@@ -24,6 +24,7 @@
   .lg-foot { margin-top: 48px; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); padding-top: 16px; }
   @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 </style>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNlY2QyOTYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNhODY5MmYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB4PSIxNiIgeT0iMTYiIHdpZHRoPSI0ODAiIGhlaWdodD0iNDgwIiByeD0iMTEyIiBmaWxsPSJ1cmwoI2cpIi8+PHBhdGggZmlsbD0iIzBhMGEwYiIgZD0iTTE3OCAxMjBoMTc2djU4SDI0NnY1OGg5NnY1NmgtOTZ2MTAwaC02OHoiLz48L3N2Zz4K">
 <style>:root { color-scheme: dark; } html, body { background: #06070d; }
 :root {
   --bg: #f8f5f0; --surface: #ffffff; --surface-2: #f2ede5; --border: #e5ddd1; --text: #1a1611; --muted: #615850;
@@ -203,7 +204,7 @@ pre.code { background: var(--surface-2); padding: 12px; border-radius: 8px; over
 @keyframes up { from { transform: translateY(8px); opacity: 0; } }
 .line-row { display: grid; grid-template-columns: 1fr 80px 100px 90px 32px; gap: 8px; align-items: center; margin-bottom: 8px; }
 .suggest { position: relative; } .suggest-list { position: absolute; left: 0; right: 0; top: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; z-index: 5; max-height: 240px; overflow-y: auto; box-shadow: var(--shadow); }
-.suggest-list div { padding: 8px 10px; cursor: pointer; font-size: .8125rem; } .suggest-list div:hover { background: var(--surface-2); }
+.suggest-list div { padding: 8px 10px; cursor: pointer; font-size: .8125rem; } .suggest-list div:hover { background: var(--surface-2); } .suggest-list [aria-selected="true"] { background: var(--surface-2); box-shadow: inset .1875rem 0 0 var(--brand); }
 
 @media (max-width: 900px) {
   .app { grid-template-columns: 1fr; }
@@ -995,8 +996,8 @@ body.mkt { --bg: #f8f4ee; --surface: #ffffff; --surface-2: #f1ebe2; --border: #e
 <body class="mkt">
 <a class="fw-skip" href="#main">Skip to content</a>
 <div class="lg">
-  <header class="lg-top"><a class="logo" href="fratercorp-site.html"><span class="logo-mark" aria-hidden="true">F</span>FraterCorp</a>
-    <nav aria-label="Legal and support"><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html" aria-current="page">Terms</a><a href="fratercorp-site.html#early">Help center</a></nav></header>
+  <header class="lg-top"><a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">F</span>FraterCorp</a>
+    <nav aria-label="Legal and support"><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html" aria-current="page">Terms</a><a href="index.html#early">Help center</a></nav></header>
   <main id="main">
 
 <h1>Terms of service</h1>

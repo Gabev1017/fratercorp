@@ -1,0 +1,94 @@
+{
+  "about": "Default marketplace fees used by the FraterCorp profit calculator. Generated from finance.js by scripts/build-fees-json.mjs; do not edit by hand.",
+  "disclaimer": "Typical published rates for most categories. Real fees vary by category, plan, region and promotions, and they change. Estimates only.",
+  "marketplaces": [
+    {
+      "name": "Amazon",
+      "referral_pct": 15,
+      "fixed_fee": 0,
+      "note": "Referral fee, most categories 8–15%. FBA fulfilment fees not included; add them as your fulfilment fee.",
+      "source": "Amazon: Selling on Amazon pricing",
+      "source_url": "https://sell.amazon.com/pricing",
+      "checked": "2026-11-24",
+      "secondary": false,
+      "watch": null
+    },
+    {
+      "name": "eBay",
+      "referral_pct": 13.25,
+      "fixed_fee": 0.4,
+      "note": "Final value fee, most categories, plus $0.40 per order. Orders of $10 or less pay $0.30; this uses $0.40.",
+      "source": "eBay: Selling fees",
+      "source_url": "https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822",
+      "checked": "2026-11-24",
+      "secondary": true,
+      "watch": "Recent guides list 13.6% for most categories, and $0.30 per order at $10 or less."
+    },
+    {
+      "name": "Etsy",
+      "referral_pct": 9.5,
+      "fixed_fee": 0.25,
+      "note": "6.5% transaction + 3% payment processing + $0.25 (US). Listing fees not included.",
+      "source": "Etsy: Fees & Payments Policy",
+      "source_url": "https://www.etsy.com/legal/fees/",
+      "checked": "2026-11-24",
+      "secondary": true,
+      "watch": null
+    },
+    {
+      "name": "Walmart",
+      "referral_pct": 15,
+      "fixed_fee": 0,
+      "note": "Referral fee, most categories 8–15%.",
+      "source": "Walmart Marketplace: Referral fee schedule",
+      "source_url": "https://marketplacelearn.walmart.com/guides/Getting%20started/Onboarding/Referral-fee-schedule-for-contract-categories",
+      "checked": "2026-11-24",
+      "secondary": false,
+      "watch": null
+    },
+    {
+      "name": "Shopify",
+      "referral_pct": 2.9,
+      "fixed_fee": 0.3,
+      "note": "Shopify Payments, Basic plan, online card rate. Subscription → add as Software expense.",
+      "source": "Shopify: Pricing",
+      "source_url": "https://www.shopify.com/pricing",
+      "checked": "2026-11-24",
+      "secondary": false,
+      "watch": null
+    },
+    {
+      "name": "WooCommerce",
+      "referral_pct": 2.9,
+      "fixed_fee": 0.3,
+      "note": "Card processing (Stripe / WooPayments standard rate).",
+      "source": "WooCommerce: WooPayments fees",
+      "source_url": "https://woocommerce.com/document/woopayments/fees-and-debits/fees/",
+      "checked": "2026-11-24",
+      "secondary": false,
+      "watch": null
+    },
+    {
+      "name": "TikTok Shop",
+      "referral_pct": 6,
+      "fixed_fee": 0,
+      "note": "Referral fee, most categories (US).",
+      "source": "TikTok Shop Seller Center",
+      "source_url": "https://seller-us.tiktok.com/",
+      "checked": "2026-11-24",
+      "secondary": true,
+      "watch": "Some sellers report 8% from August 2026; not yet in public TikTok docs."
+    },
+    {
+      "name": "Mercado Libre",
+      "referral_pct": 13,
+      "fixed_fee": 0,
+      "note": "Commission varies 10–19% by category and listing type.",
+      "source": "Mercado Libre help center",
+      "source_url": "https://www.mercadolibre.com.mx/ayuda",
+      "checked": "2026-11-24",
+      "secondary": true,
+      "watch": "Mexico: Classic 8–16%, Premium 12.5–20.5% by category."
+    }
+  ]
+}
