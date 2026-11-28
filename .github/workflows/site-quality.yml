@@ -1,0 +1,38 @@
+# Website quality gate for fratercompany.com (this repo is the generated site; edit the sources in fratercorp-app and rebuild).
+# Runs on every push and pull request, and every Monday: Lighthouse on the key pages (accessibility, best practices and SEO
+# must be 100; performance at least 90 here, because shared CI machines are slower and noisier than a real visitor's phone)
+# and a link check of every page and asset. A failure blocks the merge; the Lighthouse reports are attached to the run.
+name: Site quality
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Lighthouse CI (3 runs per page, median kept)
+        run: npx --yes @lhci/cli@0.16.1 autorun
+      - name: Keep the reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Every internal link and asset resolves
+        run: npx --yes linkinator@8.1.0 . --recurse --clean-urls --skip "^https?://(?!localhost)" --skip "^mailto:" --verbosity error
