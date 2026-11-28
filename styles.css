@@ -558,8 +558,8 @@ details.fc-how { margin-top: var(--sp-2); } details.fc-how[open] { margin-bottom
 .ov-count { font-size: .75rem; font-weight: 600; color: var(--muted); }
 .olc { position: relative; height: 13.75rem; }
 .olc-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.olc-grid { stroke: var(--border); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.olc-line { fill: none; stroke: var(--brand); stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.olc-grid { stroke: var(--border); stroke-width: 1; }
+.olc-line { fill: none; stroke: var(--brand); stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round; }
 .olc-a0 { stop-color: var(--brand); stop-opacity: .22; } .olc-a1 { stop-color: var(--brand); stop-opacity: 0; }
 .olc-dot { position: absolute; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 3px var(--surface), 0 0 0 4px var(--brand); }
 .olc-hits { position: absolute; inset: 0; display: flex; } .olc-hits span { flex: 1; } .olc-hits span:hover { background: linear-gradient(transparent, color-mix(in srgb, var(--brand) 8%, transparent)); }
@@ -605,3 +605,4 @@ a.ov-item:hover .grow, label.ov-item:hover .grow { color: var(--brand); }
   .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .tabs button { flex: none; white-space: nowrap; } /* one swipeable row, not two misaligned ones */
 }
 @media (max-width: 900px) { .sidebar.open ~ .main::after { content: ''; position: fixed; inset: 0; z-index: 29; background: rgba(10, 8, 6, .45); } } /* phone menu scrim; a tap closes the menu (app.js) */
+@media (max-width: 640px) { .kpis.ov-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ov-kpis .kpi .value { font-size: 1.375rem; } .ov-kpis .kpi-ico { display: none; } } /* phones: 2 × 2 KPI cards, the revenue chart in the first screen */

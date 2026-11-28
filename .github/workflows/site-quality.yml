@@ -1,7 +1,8 @@
 # Website quality gate for fratercompany.com (this repo is the generated site; edit the sources in fratercorp-app and rebuild).
-# Runs on every push and pull request, and every Monday: Lighthouse on the key pages (accessibility, best practices and SEO
-# must be 100; performance at least 90 here, because shared CI machines are slower and noisier than a real visitor's phone)
-# and a link check of every page and asset. A failure blocks the merge; the Lighthouse reports are attached to the run.
+# Runs on every push and pull request, and every Monday: Lighthouse on the key pages, on a phone and on a desktop (accessibility,
+# best practices and SEO must be 100; performance at least 90 here, because shared CI machines are slower and noisier than a
+# real visitor's device; 404.html is checked for accessibility and best practices only, since it is noindex on purpose), and a
+# check of every page, image, CSS url() and in-page #anchor. A failure fails the run; the Lighthouse reports are attached to it.
 name: Site quality
 on:
   push:
@@ -14,19 +15,24 @@ permissions:
 jobs:
   lighthouse:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [mobile, desktop]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Lighthouse CI (3 runs per page, median kept)
-        run: npx --yes @lhci/cli@0.16.1 autorun
+      - name: Lighthouse CI, ${{ matrix.preset }} (3 runs per page, median kept)
+        run: npx --yes @lhci/cli@0.16.1 autorun ${{ matrix.preset == 'desktop' && '--collect.settings.preset=desktop' || '' }}
       - name: Keep the reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: lighthouse-reports
+          name: lighthouse-reports-${{ matrix.preset }}
           path: .lighthouseci
+          include-hidden-files: true
   links:
     runs-on: ubuntu-latest
     steps:
@@ -34,5 +40,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Every internal link and asset resolves
-        run: npx --yes linkinator@8.1.0 . --recurse --clean-urls --skip "^https?://(?!localhost)" --skip "^mailto:" --verbosity error
+      # linkinator serves this folder on http://127.0.0.1:<port>, so only that host is checked: a "(?!localhost)" skip would
+      # skip the site itself and pass without checking anything. Other sites and mailto: links are not fetched.
+      - name: Every page, image, CSS url() and in-page #anchor resolves
+        run: npx --yes linkinator@8.1.0 . --recurse --clean-urls --check-css --check-fragments --skip '^https?://(?!127\.0\.0\.1)' --skip '^mailto:' --verbosity error
