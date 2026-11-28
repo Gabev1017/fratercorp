@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Q2cfrPJtzFBRtKDjjX1F/TfNodkeRpp71N/zb93us7I='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Marketplace profit calculator — FraterCorp</title>
 <meta name="description" content="Free profit calculator for online sellers. Compare profit per unit, margin, break-even price and monthly profit on Amazon, eBay, Etsy, Walmart, Shopify, WooCommerce, TikTok Shop and Mercado Libre.">
 
@@ -20,8 +22,7 @@
 
 
 
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
 
 
 <style>
@@ -116,7 +117,16 @@
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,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">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxNDE0MTYiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0IDMpIHNjYWxlKC44NzUpIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNC4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogIDxwYXRoIGQ9Ik0xNS41IDE4LjVIMTEuNWEyIDIgMCAwIDAtMiAyVjQ2LjVNNTQuNSA0Ni41VjIwLjVhMiAyIDAgMCAwLTItMmgtNC41Ii8+CiAgPHBhdGggZD0iTTUgNDYuNWg1NHYyLjVhMyAzIDAgMCAxLTMgM0g4YTMgMyAwIDAgMS0zLTN6Ii8+CiAgPHBhdGggZD0iTTE3IDEyLjVoMjhsLTMuNSAxM2gtMjF6Ii8+CiAgPHBhdGggZD0iTTMxIDEyLjV2MTMiLz4KICA8cGF0aCBkPSJNNDUgMTIuNWwyLjMtNS41aDQuMiIvPgogIDxjaXJjbGUgY3g9IjI1IiBjeT0iMzMuNSIgcj0iMi42Ii8+PGNpcmNsZSBjeD0iMzgiIGN5PSIzMy41IiByPSIyLjYiLz4KPC9nPjwvc3ZnPg==">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>:root { color-scheme: dark; } html, body { background: #06070d; }
+/* Self-hosted variable fonts (Inter, Plus Jakarta Sans — SIL Open Font License, see /fonts/LICENSE-*.txt).
+   Served from our own origin: no render-blocking request to Google Fonts, no third-party IP logging, and a strict CSP can say font-src 'self'.
+   Source: @fontsource-variable/inter 5.x and @fontsource-variable/plus-jakarta-sans 5.x (latin + latin-ext subsets). */
+@font-face { font-family: 'Inter'; font-style: normal; font-display: swap; font-weight: 100 900; src: url('fonts/inter-latin.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Inter'; font-style: normal; font-display: swap; font-weight: 100 900; src: url('fonts/inter-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-display: swap; font-weight: 200 800; src: url('fonts/jakarta-latin.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-display: swap; font-weight: 200 800; src: url('fonts/jakarta-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+
 :root {
   --bg: #f8f5f0; --surface: #ffffff; --surface-2: #f2ede5; --border: #e5ddd1; --text: #1a1611; --muted: #615850;
   --brand: #8a5a24; --brand-2: #74491a; --brand-soft: #f4eadb; --ok: #117b53; --ok-soft: #e3f5ec; --warn: #9e5e00; --warn-soft: #fdf1dc;
@@ -730,8 +740,12 @@ body.mkt { font-size: 16px; line-height: 1.6; text-rendering: optimizeLegibility
 /* ---------- Scroll reveal (only hidden once JS is running) ---------- */
 .fw-js [data-reveal] { opacity: 0; transform: translateY(22px); transition: opacity .9s cubic-bezier(.2, .7, .2, 1), transform .9s cubic-bezier(.2, .7, .2, 1); }
 .fw-js [data-reveal].is-in { opacity: 1; transform: none; }
-.fw-hero [data-reveal]:nth-child(2) { transition-delay: .06s; } .fw-hero [data-reveal]:nth-child(3) { transition-delay: .12s; }
-.fw-hero [data-reveal]:nth-child(4) { transition-delay: .18s; } .fw-hero [data-reveal]:nth-child(5) { transition-delay: .24s; }
+/* Hero: a CSS animation that starts with the first paint instead of waiting for site.js, so the headline and lede
+   count as painted right away (mobile Largest Contentful Paint was 4.1 s, almost all of it "render delay"). */
+@keyframes fwRise { from { opacity: .01; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.fw-js .fw-hero [data-reveal], .fw-hero [data-reveal] { opacity: 1; transform: none; transition: none; animation: fwRise .8s cubic-bezier(.2, .7, .2, 1) both; }
+.fw-hero [data-reveal]:nth-child(2) { animation-delay: .06s; } .fw-hero [data-reveal]:nth-child(3) { animation-delay: .12s; }
+.fw-hero [data-reveal]:nth-child(4) { animation-delay: .18s; } .fw-hero [data-reveal]:nth-child(5) { animation-delay: .24s; }
 
 /* ---------- Hero ---------- */
 .fw-hero { margin-top: -68px; padding: 168px 0 72px; overflow: hidden; text-align: center; }
@@ -866,6 +880,7 @@ body.mkt { font-size: 16px; line-height: 1.6; text-rendering: optimizeLegibility
     linear-gradient(170deg, #6b4a2c 0%, #3b2a1e 55%, #1d1612 100%);
   background-size: cover; background-position: center; }
 .fw-photo[data-photo="warehouse"].has-photo { --img: url('img/warehouse.jpg'); }
+@supports (background-image: image-set(url('img/warehouse.webp') type('image/webp'))) { .fw-photo[data-photo="warehouse"].has-photo { --img: image-set(url('img/warehouse.webp') type('image/webp'), url('img/warehouse.jpg') type('image/jpeg')); } }
 .fw-photo::after { content: ''; position: absolute; inset: 0; z-index: 0; background: linear-gradient(90deg, rgba(10, 10, 11, .85), rgba(10, 10, 11, .35) 70%, rgba(10, 10, 11, .2)); }
 .fw-photo > * { position: relative; z-index: 1; }
 .fw-photo-band { min-height: 460px; display: flex; align-items: center; }
@@ -913,7 +928,7 @@ body.mkt { font-size: 16px; line-height: 1.6; text-rendering: optimizeLegibility
 .fw-soon { font-size: 13px; color: var(--muted); border: 1px dashed var(--line); border-radius: 8px; padding: 6px 8px; } /* text only: Apple's badge may be used once the app is live */
 .fw-foot-brand p { margin: 14px 0 0; }
 .fw-foot nav { display: flex; flex-direction: column; gap: 10px; }
-.fw-foot h4 { margin: 0 0 4px; color: var(--text); font-size: 14px; font-weight: 700; }
+.fw-foot h4, .fw-foot .fw-foot-h { margin: 0 0 4px; color: var(--text); font: 700 14px/1.4 var(--font); letter-spacing: 0; } /* h2: footer columns follow the page outline (Lighthouse heading-order) */
 .fw-foot nav a { color: var(--muted); } .fw-foot nav a:hover { color: var(--text); }
 .fw-foot-base { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-top: 24px; margin-top: 16px; border-top: 1px solid var(--line); font-size: 13px; }
 
@@ -965,7 +980,7 @@ body.mkt { font-size: 16px; line-height: 1.6; text-rendering: optimizeLegibility
 
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .fw-js [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .fw-js [data-reveal] { opacity: 1; transform: none; transition: none; } .fw-hero [data-reveal] { animation: none; }
   .fw-scan::after { animation: none; display: none; }
   .fw-stage-shot, .fw-step, .fw-dots i { transition: none; }
   .fw-faq summary::after { transition: none; }
@@ -1033,7 +1048,7 @@ a:hover > .mm-ic, a:focus-visible > .mm-ic { color: var(--on-brand, #0a0a0b); ba
 /* ---------- Real marketplace logos (white, single-colour) ---------- */
 .mk-logo { width: 22px; height: 22px; flex: 0 0 auto; opacity: .92; }
 .mm-logo { width: 18px; height: 18px; margin-top: 2px; flex: 0 0 auto; opacity: .9; }
-.fw-tm { display: block; margin-top: 18px; color: var(--muted); font-size: 12px; opacity: .8; }
+.fw-tm { display: block; margin-top: 18px; color: var(--muted); font-size: 12px; } /* no opacity: it pushed the text under 4.5:1 contrast */
 .fw-chips li:has(.mk-logo) { padding-left: 14px; }
 .mk-word { height: 18px; width: auto; opacity: .92; display: block; }
 .mk-w-ebay { height: 20px; } .mk-w-walmart { height: 16px; } .mk-w-woocommerce { height: 15px; }
@@ -1082,6 +1097,56 @@ body.mkt { --bg: #f8f4ee; --surface: #ffffff; --surface-2: #f1ebe2; --border: #e
 .mm-fic { width: 1.1rem; height: 1.1rem; color: var(--brand); flex: none; }
 @media (max-width: 960px) { .mm-grid8 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1.5rem; } }
 @media (max-width: 520px) { .mm-grid8 { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Clear glass (2026-11-28) ----------
+   Frosted, see-through surfaces over a soft caramel ambient light. Cards keep their solid look where the
+   browser can't blur, and for visitors who ask for less transparency (macOS/iOS "Reduce transparency").
+   Blur is limited to the large surfaces; the many small pills/tags are translucent only (blur on 60+ chips
+   costs scroll performance on phones). */
+.mkt {
+  --glass: color-mix(in srgb, var(--surface) 46%, transparent);
+  --glass-sheen: linear-gradient(155deg, rgba(255, 255, 255, .075), rgba(255, 255, 255, .012) 38%, rgba(255, 255, 255, 0) 60%, rgba(255, 255, 255, .03));
+  --glass-strong: color-mix(in srgb, var(--surface) 78%, transparent);
+  --glass-line: color-mix(in srgb, var(--text) 11%, transparent);
+  --glass-hi: inset 0 1px 0 rgba(255, 255, 255, .10), inset 0 0 0 1px rgba(255, 255, 255, .015);
+  --glass-blur: blur(20px) saturate(150%);
+}
+/* The ambient light sits behind everything (z-index -1), so the page colour moves to <html> and <body> turns see-through. */
+@supports selector(:has(a)) { html:has(> body.mkt) { background: var(--bg); } body.mkt { background: transparent; } }
+body.mkt::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(42% 36% at 12% 18%, color-mix(in srgb, var(--brand) 22%, transparent), transparent 70%),
+    radial-gradient(38% 34% at 88% 52%, color-mix(in srgb, var(--accent-2) 20%, transparent), transparent 70%),
+    radial-gradient(50% 40% at 50% 105%, color-mix(in srgb, var(--brand) 16%, transparent), transparent 70%); }
+.fw-tile, .fw-plan, .fw-tool, .fw-cmp {
+  background: var(--glass-sheen), var(--glass); border-color: var(--glass-line);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-hi), var(--sh-md); }
+.fw-plan-top { -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-hi), 0 30px 70px -30px rgba(212, 178, 106, .45); }
+.fw-tile, .fw-tool { transition: transform .35s cubic-bezier(.2, .7, .2, 1), border-color .35s, box-shadow .35s; }
+@media (hover: hover) {
+  .fw-tile:hover, .fw-tool:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--brand) 38%, transparent);
+    box-shadow: var(--glass-hi), 0 24px 60px -28px color-mix(in srgb, var(--brand) 55%, transparent); }
+}
+.fw-pills li, .fw-tags li { background: var(--glass); border-color: var(--glass-line); box-shadow: var(--glass-hi); }
+.fw-chips li { border-color: var(--glass-line); box-shadow: var(--glass-hi); } /* marketplace names keep their solid fill (text contrast) */
+.fw-badge { -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: var(--glass-hi); }
+.mm-panel { background: var(--glass-strong); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); border-bottom-color: var(--glass-line); }
+.fw-faq details { transition: background .25s; }
+.fw-faq details[open] { background: linear-gradient(90deg, transparent, var(--glass) 18%, var(--glass) 82%, transparent); }
+.fw-window { box-shadow: 0 0 0 1px rgba(255, 255, 255, .06), 0 50px 120px -40px rgba(0, 0, 0, .8); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .mkt { --glass: color-mix(in srgb, var(--surface) 92%, transparent); --glass-strong: var(--surface); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .mkt { --glass: var(--surface); --glass-strong: var(--surface); --glass-sheen: linear-gradient(transparent, transparent); --glass-blur: none; }
+  body.mkt::before { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .fw-tile, .fw-tool { transition: none; } .fw-tile:hover, .fw-tool:hover { transform: none; } }
+/* Dark theme: the always-dark bands drop their own fill so the ambient light runs through the page without hard edges. */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.mkt .fw-ink { background: transparent; } }
+:root[data-theme="dark"] body.mkt .fw-ink { background: transparent; }
+@media (prefers-reduced-transparency: reduce) { body.mkt .fw-ink { background: var(--bg) !important; } }
 </style>
 </head>
 <body class="mkt">

@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-myoxHT5tNFQx08dIwkL/p/BUNe2NQNvjhB4LEN0pB3M='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>FraterCorp — ERP + CRM for online sellers</title>
 <meta name="description" content="FraterCorp connects Amazon, Shopify, eBay, Walmart, WooCommerce, Etsy, TikTok Shop and Mercado Libre to one back office: orders, stock, Excel, shipments, reviews, forecasting and customers.">
 <meta property="og:type" content="website">
@@ -20,13 +22,22 @@
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAIKADAAQAAAABAAAAIAAAAACshmLzAAAFgUlEQVRYCb1XW0xUZxD+zl6QhV1KAsuuTUSI1epDa1IDaCrRchGrRqOkD4YHUzCmSU36pKYx9cmk1tgo9QLGPiiJNbZpvDWp1oKJ9sWICcQLjUqrBhWURRBQYFdO55vlbBY4Clp0knP7LzPfP/PN/P8xMELS0gKFgLneMFAsXckjul/3s9c0cRYw9oRCbbXxSgzrIxgMZkUi5rdivFTa3Fb7BD/DAuJXl8v4urW19TZ1K4BAIJA9OGiekM8PTIE6ERIOhzE4OAin0wmXyxVTaYhrZZFXHA5jRVtb279O+XJ5PEnVhuH4ZKKMU8/MmTP18ng8CIVCiBqO4pD3gIB79+nTp8cMiXmBYZhnCCTa/f/u/f39WLLkU1RXVyM19R309vZi5cpSXLx4EQkJCfHKI6ZplIhR86uXGacbuSKHwxE/2fad49xuN8rKytT4hQt/4fr1Jty716KhGDFJbRvp6Rnd0uEd0amfkUgE06e/h+3bv0MwOHkIBDliKCiCk1iKewnO4o6B7OwsNVxYWARxMxiGFyygh263Nc7V9PT0YsqUTCxcuBAk1ZMn3aqIfR5Poiqmy+lmxpjtPp9PvVBTU4PHjx8jOfmlmey1jfvz58/h9Xoxf/7HSEtLEyA9aG5uxpo1nyuQgYEBLF26BLt27cSePXuxd+8+BUMQ+/dXYd68eWhvb8eKFcs1AxoaGuQ7ZBeG0cSj8tzcXCHRPkybNk0cFJVZs2Zh0qRJAuQfRCJhdHR0aEdXVxdaWloUgN/vx4wZM3D//gOsX/8lcnJydMydO3dQXr4W9fX1I4mIUcyiG1etWqnG6+rqcODAjzh79k+dWFxchL6+Z5rfjD+F4/nOUOTl5YEgamtrsW3bdhw8eEje6zB16lSUlCyScRZPdKreRoWAbrTSpbLyB5w8eQLFxYuEBwswd26ehsXhcIIeoWRlZSE/P185QICU8+cv4NSp33D8+HEsW7YUhYUFSE9PV8LqgLjbKADs46ooiYmJQiIfbt1qRmdnpyhbppd2Dt0qKsrByxJ6oqmpSeYlqWeog2J5zBpnPW0BWJ18spSSzRs3bhI3liirTXMQ5ArTKxyOgKRlVvT19WvBuXnzppKPY8aSURywm8BafvTozzh8+Cc15HYnCPOrsHp1may+AteuXRMX+7XkchwBjVfG9AAV0X0ZGRmorNyJzMxMiTe02OTnL0BRURG2bPlGUzU3N0cy4D527PjeNuXsQI3LA+QEY8maQC50dnYhEAhqwQkE/KpXtld9MgteUPXs7I9OQ7tR5IFsnVKSdygHWN12796tFZApevnyZc2Gq1ev4tChmlcCMK4QEBRBVFVV4dy5c4rxxo0b6oEHD1pRWvqZ1o27d+9qBYzf/+0WFN82DABdbR0kOIibUZTJem6RFhONjY06n0ZYMyisig8fPlSQBDowIAcfEc6lDgqJSd3cLa15bI8BoHFOJpEYa8rs2R+iu7tHJ2nDK95okDoo2dnZUilzpUb8raBiIGQ7NnmlpKSaGzZsNAW9YHkzIoDMdeu+MH2+VLVJu8M8QJRutwuXLtWDMaZHJkLo/smTgygoKMCcOR/hyJEjMbVxAKC7FXu83mRJs4xXYnNMo80L6wjTlsJMGar0+s0TkRZ+7lRJSR5s3boVixcveu24q1abG/lw+vQf2Lx5M54964ttTMOOZETKy+9P11oej9RG57ibmCzMhkeP2tWrcYWqxyVG6mTAcmpjB69QqCO2I47byhgDyfqR9UFtT/SxfAwc8d16LHfIv9p5KTDHYnkZP+QNvUdtmcdom5tRxOl0bBIQV94GiCHjV6I2xTYXKcfqzpQU3+/CP+bK+3JNTAGg8uHCn9NfXC7HWtncbrPLKvKxYW/79/w/tqqwvc/EL0EAAAAASUVORK5CYII=">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxNDE0MTYiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0IDMpIHNjYWxlKC44NzUpIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNC4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogIDxwYXRoIGQ9Ik0xNS41IDE4LjVIMTEuNWEyIDIgMCAwIDAtMiAyVjQ2LjVNNTQuNSA0Ni41VjIwLjVhMiAyIDAgMCAwLTItMmgtNC41Ii8+CiAgPHBhdGggZD0iTTUgNDYuNWg1NHYyLjVhMyAzIDAgMCAxLTMgM0g4YTMgMyAwIDAgMS0zLTN6Ii8+CiAgPHBhdGggZD0iTTE3IDEyLjVoMjhsLTMuNSAxM2gtMjF6Ii8+CiAgPHBhdGggZD0iTTMxIDEyLjV2MTMiLz4KICA8cGF0aCBkPSJNNDUgMTIuNWwyLjMtNS41aDQuMiIvPgogIDxjaXJjbGUgY3g9IjI1IiBjeT0iMzMuNSIgcj0iMi42Ii8+PGNpcmNsZSBjeD0iMzgiIGN5PSIzMy41IiByPSIyLjYiLz4KPC9nPjwvc3ZnPg==">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/webp" href="img/screens/dashboard.webp" imagesrcset="img/screens/dashboard-640.webp 640w, img/screens/dashboard-960.webp 960w, img/screens/dashboard.webp 1440w, img/screens/dashboard-2880.webp 2880w" imagesizes="(min-width: 1180px) 1100px, 94vw" fetchpriority="high">
 <style>
 /* Single dark look (the site's design): explicit background and dark color-scheme. */
 :root { color-scheme: dark; }
 html, body { background: #06070d; }
 body { padding-left: max(0px, env(safe-area-inset-left, 0px)); padding-right: max(0px, env(safe-area-inset-right, 0px)); }
+/* Self-hosted variable fonts (Inter, Plus Jakarta Sans — SIL Open Font License, see /fonts/LICENSE-*.txt).
+   Served from our own origin: no render-blocking request to Google Fonts, no third-party IP logging, and a strict CSP can say font-src 'self'.
+   Source: @fontsource-variable/inter 5.x and @fontsource-variable/plus-jakarta-sans 5.x (latin + latin-ext subsets). */
+@font-face { font-family: 'Inter'; font-style: normal; font-display: swap; font-weight: 100 900; src: url('fonts/inter-latin.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Inter'; font-style: normal; font-display: swap; font-weight: 100 900; src: url('fonts/inter-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-display: swap; font-weight: 200 800; src: url('fonts/jakarta-latin.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-display: swap; font-weight: 200 800; src: url('fonts/jakarta-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+
 :root {
   --bg: #f8f5f0; --surface: #ffffff; --surface-2: #f2ede5; --border: #e5ddd1; --text: #1a1611; --muted: #615850;
   --brand: #8a5a24; --brand-2: #74491a; --brand-soft: #f4eadb; --ok: #117b53; --ok-soft: #e3f5ec; --warn: #9e5e00; --warn-soft: #fdf1dc;
@@ -640,8 +651,12 @@ body.mkt { font-size: 16px; line-height: 1.6; text-rendering: optimizeLegibility
 /* ---------- Scroll reveal (only hidden once JS is running) ---------- */
 .fw-js [data-reveal] { opacity: 0; transform: translateY(22px); transition: opacity .9s cubic-bezier(.2, .7, .2, 1), transform .9s cubic-bezier(.2, .7, .2, 1); }
 .fw-js [data-reveal].is-in { opacity: 1; transform: none; }
-.fw-hero [data-reveal]:nth-child(2) { transition-delay: .06s; } .fw-hero [data-reveal]:nth-child(3) { transition-delay: .12s; }
-.fw-hero [data-reveal]:nth-child(4) { transition-delay: .18s; } .fw-hero [data-reveal]:nth-child(5) { transition-delay: .24s; }
+/* Hero: a CSS animation that starts with the first paint instead of waiting for site.js, so the headline and lede
+   count as painted right away (mobile Largest Contentful Paint was 4.1 s, almost all of it "render delay"). */
+@keyframes fwRise { from { opacity: .01; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.fw-js .fw-hero [data-reveal], .fw-hero [data-reveal] { opacity: 1; transform: none; transition: none; animation: fwRise .8s cubic-bezier(.2, .7, .2, 1) both; }
+.fw-hero [data-reveal]:nth-child(2) { animation-delay: .06s; } .fw-hero [data-reveal]:nth-child(3) { animation-delay: .12s; }
+.fw-hero [data-reveal]:nth-child(4) { animation-delay: .18s; } .fw-hero [data-reveal]:nth-child(5) { animation-delay: .24s; }
 
 /* ---------- Hero ---------- */
 .fw-hero { margin-top: -68px; padding: 168px 0 72px; overflow: hidden; text-align: center; }
@@ -776,6 +791,7 @@ body.mkt { font-size: 16px; line-height: 1.6; text-rendering: optimizeLegibility
     linear-gradient(170deg, #6b4a2c 0%, #3b2a1e 55%, #1d1612 100%);
   background-size: cover; background-position: center; }
 .fw-photo[data-photo="warehouse"].has-photo { --img: url('img/warehouse.jpg'); }
+@supports (background-image: image-set(url('img/warehouse.webp') type('image/webp'))) { .fw-photo[data-photo="warehouse"].has-photo { --img: image-set(url('img/warehouse.webp') type('image/webp'), url('img/warehouse.jpg') type('image/jpeg')); } }
 .fw-photo::after { content: ''; position: absolute; inset: 0; z-index: 0; background: linear-gradient(90deg, rgba(10, 10, 11, .85), rgba(10, 10, 11, .35) 70%, rgba(10, 10, 11, .2)); }
 .fw-photo > * { position: relative; z-index: 1; }
 .fw-photo-band { min-height: 460px; display: flex; align-items: center; }
@@ -823,7 +839,7 @@ body.mkt { font-size: 16px; line-height: 1.6; text-rendering: optimizeLegibility
 .fw-soon { font-size: 13px; color: var(--muted); border: 1px dashed var(--line); border-radius: 8px; padding: 6px 8px; } /* text only: Apple's badge may be used once the app is live */
 .fw-foot-brand p { margin: 14px 0 0; }
 .fw-foot nav { display: flex; flex-direction: column; gap: 10px; }
-.fw-foot h4 { margin: 0 0 4px; color: var(--text); font-size: 14px; font-weight: 700; }
+.fw-foot h4, .fw-foot .fw-foot-h { margin: 0 0 4px; color: var(--text); font: 700 14px/1.4 var(--font); letter-spacing: 0; } /* h2: footer columns follow the page outline (Lighthouse heading-order) */
 .fw-foot nav a { color: var(--muted); } .fw-foot nav a:hover { color: var(--text); }
 .fw-foot-base { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-top: 24px; margin-top: 16px; border-top: 1px solid var(--line); font-size: 13px; }
 
@@ -875,7 +891,7 @@ body.mkt { font-size: 16px; line-height: 1.6; text-rendering: optimizeLegibility
 
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .fw-js [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .fw-js [data-reveal] { opacity: 1; transform: none; transition: none; } .fw-hero [data-reveal] { animation: none; }
   .fw-scan::after { animation: none; display: none; }
   .fw-stage-shot, .fw-step, .fw-dots i { transition: none; }
   .fw-faq summary::after { transition: none; }
@@ -943,7 +959,7 @@ a:hover > .mm-ic, a:focus-visible > .mm-ic { color: var(--on-brand, #0a0a0b); ba
 /* ---------- Real marketplace logos (white, single-colour) ---------- */
 .mk-logo { width: 22px; height: 22px; flex: 0 0 auto; opacity: .92; }
 .mm-logo { width: 18px; height: 18px; margin-top: 2px; flex: 0 0 auto; opacity: .9; }
-.fw-tm { display: block; margin-top: 18px; color: var(--muted); font-size: 12px; opacity: .8; }
+.fw-tm { display: block; margin-top: 18px; color: var(--muted); font-size: 12px; } /* no opacity: it pushed the text under 4.5:1 contrast */
 .fw-chips li:has(.mk-logo) { padding-left: 14px; }
 .mk-word { height: 18px; width: auto; opacity: .92; display: block; }
 .mk-w-ebay { height: 20px; } .mk-w-walmart { height: 16px; } .mk-w-woocommerce { height: 15px; }
@@ -993,6 +1009,56 @@ body.mkt { --bg: #f8f4ee; --surface: #ffffff; --surface-2: #f1ebe2; --border: #e
 @media (max-width: 960px) { .mm-grid8 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1.5rem; } }
 @media (max-width: 520px) { .mm-grid8 { grid-template-columns: minmax(0, 1fr); } }
 
+/* ---------- Clear glass (2026-11-28) ----------
+   Frosted, see-through surfaces over a soft caramel ambient light. Cards keep their solid look where the
+   browser can't blur, and for visitors who ask for less transparency (macOS/iOS "Reduce transparency").
+   Blur is limited to the large surfaces; the many small pills/tags are translucent only (blur on 60+ chips
+   costs scroll performance on phones). */
+.mkt {
+  --glass: color-mix(in srgb, var(--surface) 46%, transparent);
+  --glass-sheen: linear-gradient(155deg, rgba(255, 255, 255, .075), rgba(255, 255, 255, .012) 38%, rgba(255, 255, 255, 0) 60%, rgba(255, 255, 255, .03));
+  --glass-strong: color-mix(in srgb, var(--surface) 78%, transparent);
+  --glass-line: color-mix(in srgb, var(--text) 11%, transparent);
+  --glass-hi: inset 0 1px 0 rgba(255, 255, 255, .10), inset 0 0 0 1px rgba(255, 255, 255, .015);
+  --glass-blur: blur(20px) saturate(150%);
+}
+/* The ambient light sits behind everything (z-index -1), so the page colour moves to <html> and <body> turns see-through. */
+@supports selector(:has(a)) { html:has(> body.mkt) { background: var(--bg); } body.mkt { background: transparent; } }
+body.mkt::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(42% 36% at 12% 18%, color-mix(in srgb, var(--brand) 22%, transparent), transparent 70%),
+    radial-gradient(38% 34% at 88% 52%, color-mix(in srgb, var(--accent-2) 20%, transparent), transparent 70%),
+    radial-gradient(50% 40% at 50% 105%, color-mix(in srgb, var(--brand) 16%, transparent), transparent 70%); }
+.fw-tile, .fw-plan, .fw-tool, .fw-cmp {
+  background: var(--glass-sheen), var(--glass); border-color: var(--glass-line);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-hi), var(--sh-md); }
+.fw-plan-top { -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-hi), 0 30px 70px -30px rgba(212, 178, 106, .45); }
+.fw-tile, .fw-tool { transition: transform .35s cubic-bezier(.2, .7, .2, 1), border-color .35s, box-shadow .35s; }
+@media (hover: hover) {
+  .fw-tile:hover, .fw-tool:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--brand) 38%, transparent);
+    box-shadow: var(--glass-hi), 0 24px 60px -28px color-mix(in srgb, var(--brand) 55%, transparent); }
+}
+.fw-pills li, .fw-tags li { background: var(--glass); border-color: var(--glass-line); box-shadow: var(--glass-hi); }
+.fw-chips li { border-color: var(--glass-line); box-shadow: var(--glass-hi); } /* marketplace names keep their solid fill (text contrast) */
+.fw-badge { -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: var(--glass-hi); }
+.mm-panel { background: var(--glass-strong); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); border-bottom-color: var(--glass-line); }
+.fw-faq details { transition: background .25s; }
+.fw-faq details[open] { background: linear-gradient(90deg, transparent, var(--glass) 18%, var(--glass) 82%, transparent); }
+.fw-window { box-shadow: 0 0 0 1px rgba(255, 255, 255, .06), 0 50px 120px -40px rgba(0, 0, 0, .8); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .mkt { --glass: color-mix(in srgb, var(--surface) 92%, transparent); --glass-strong: var(--surface); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .mkt { --glass: var(--surface); --glass-strong: var(--surface); --glass-sheen: linear-gradient(transparent, transparent); --glass-blur: none; }
+  body.mkt::before { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .fw-tile, .fw-tool { transition: none; } .fw-tile:hover, .fw-tool:hover { transform: none; } }
+/* Dark theme: the always-dark bands drop their own fill so the ambient light runs through the page without hard edges. */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.mkt .fw-ink { background: transparent; } }
+:root[data-theme="dark"] body.mkt .fw-ink { background: transparent; }
+@media (prefers-reduced-transparency: reduce) { body.mkt .fw-ink { background: var(--bg) !important; } }
+
 .mkt .container { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 </style>
 </head>
@@ -1007,7 +1073,7 @@ body.mkt { --bg: #f8f4ee; --surface: #ffffff; --surface-2: #f1ebe2; --border: #e
     <div class="mm-item"><button type="button" class="mm-btn" aria-expanded="false" aria-controls="mmApps">Apps</button>
       <div class="mm-panel" id="mmApps" hidden><div class="mm-inner mm-grid8"><div class="mm-col"><p class="mm-h mm-c1">Finance</p><a href="#early">Accounting &amp; ledger</a><a href="#early">Invoices &amp; bills</a><a href="#early">Bank reconciliation</a><a href="#early">Fixed assets &amp; year-end</a><a href="#early">Multi-currency</a><a href="#early">Profit calculator</a></div><div class="mm-col"><p class="mm-h mm-c2">Sales</p><a href="#early">Marketplaces</a><a href="#early">Listings &amp; prices</a><a href="#early">Repricing</a><a href="#early">CRM pipeline</a><a href="#early">B2B wholesale</a><a href="#early">Retail EDI</a></div><div class="mm-col"><p class="mm-h mm-c3">Marketing</p><a href="#early">Email campaigns</a><a href="#early">Ads analytics</a><a href="#early">Competitor research</a><a href="#early">Reviews</a><a href="#early">Sales events planner</a><a href="#early">Order updates</a></div><div class="mm-col"><p class="mm-h mm-c4">Supply chain</p><a href="#early">Inventory</a><a href="#early">Purchase</a><a href="#early">Manufacturing</a><a href="#early">Lots &amp; serials</a><a href="#early">Stock counts</a><a href="#early">Supplier portal</a></div><div class="mm-col"><p class="mm-h mm-c2">Shipping</p><a href="#early">Pick &amp; pack</a><a href="#early">Shipping labels</a><a href="#early">Order routing</a><a href="#early">Amazon FBA</a><a href="#early">Dropshipping</a><a href="#early">Returns</a></div><div class="mm-col"><p class="mm-h mm-c1">Service</p><a href="#early">Helpdesk</a><a href="#early">Messages inbox</a><a href="#early">Customer portal</a><a href="#early">Calendar</a><a href="#early">Task sync</a><a href="#early">Customer list</a></div><div class="mm-col"><p class="mm-h mm-c4">Productivity</p><a href="#early">Command Center</a><a href="#early">AI agents</a><a href="#early">AI assistant</a><a href="#early">Live Excel</a><a href="#early">Automations</a><a href="#early">Custom dashboards</a></div><div class="mm-col"><p class="mm-h mm-c3">Integrations</p><a href="#early">Amazon &amp; Walmart</a><a href="#early">Shopify &amp; WooCommerce</a><a href="#early">eBay, Etsy &amp; TikTok Shop</a><a href="#early">Gmail &amp; Outlook</a><a href="#early">Google &amp; Outlook calendar</a><a href="#early">QuickBooks</a></div><div class="mm-foot mm-foot-c"><a href="#early" class="mm-cta"><svg class="mm-fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="m3 7.5 9 4.5 9-4.5"/><path d="M12 12v9"/></svg>Choose your apps</a><a href="#features"><svg class="mm-fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg>iPhone &amp; Android app</a><a href="#early"><svg class="mm-fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/></svg>Help center</a><a href="#film"><svg class="mm-fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5.5 3.5-5.5 3.5z"/></svg>Watch the 80-second film</a></div></div></div></div>
     <div class="mm-item"><button type="button" class="mm-btn" aria-expanded="false" aria-controls="mmMarkets">Marketplaces</button>
-      <div class="mm-panel" id="mmMarkets" hidden><div class="mm-inner mm-two"><div class="mm-col"><p class="mm-h mm-c1">Connected out of the box</p><div class="mm-markets"><a href="#connect"><img class="mm-logo" src="img/logos/marketplaces/amazon.svg" alt="" width="18" height="18">Amazon</a><a href="#connect"><img class="mm-logo" src="img/logos/marketplaces/shopify.svg" alt="" width="18" height="18">Shopify</a><a href="#connect"><img class="mm-word mk-w-ebay" src="img/logos/marketplaces/ebay.svg" alt="eBay"></a><a href="#connect"><img class="mm-word mk-w-walmart" src="img/logos/marketplaces/walmart.svg" alt="Walmart"></a><a href="#connect"><img class="mm-logo" src="img/logos/marketplaces/tiktok.svg" alt="" width="18" height="18">TikTok Shop</a><a href="#connect"><img class="mm-logo" src="img/logos/marketplaces/etsy.svg" alt="" width="18" height="18">Etsy</a><a href="#connect"><img class="mm-word mk-w-woocommerce" src="img/logos/marketplaces/woocommerce.svg" alt="WooCommerce"></a><a href="#connect"><span class="mm-dot" style="background:#ffe600" aria-hidden="true"></span>Mercado Libre</a></div></div>
+      <div class="mm-panel" id="mmMarkets" hidden><div class="mm-inner mm-two"><div class="mm-col"><p class="mm-h mm-c1">Connected out of the box</p><div class="mm-markets"><a href="#connect"><img class="mm-logo" src="img/logos/marketplaces/amazon.svg" alt="" width="18" height="18">Amazon</a><a href="#connect"><img class="mm-logo" src="img/logos/marketplaces/shopify.svg" alt="" width="18" height="18">Shopify</a><a href="#connect"><img class="mm-word mk-w-ebay" src="img/logos/marketplaces/ebay.svg" alt="eBay" width="60" height="24"></a><a href="#connect"><img class="mm-word mk-w-walmart" src="img/logos/marketplaces/walmart.svg" alt="Walmart" width="83" height="20"></a><a href="#connect"><img class="mm-logo" src="img/logos/marketplaces/tiktok.svg" alt="" width="18" height="18">TikTok Shop</a><a href="#connect"><img class="mm-logo" src="img/logos/marketplaces/etsy.svg" alt="" width="18" height="18">Etsy</a><a href="#connect"><img class="mm-word mk-w-woocommerce" src="img/logos/marketplaces/woocommerce.svg" alt="WooCommerce" width="99" height="20"></a><a href="#connect"><span class="mm-dot" style="background:#ffe600" aria-hidden="true"></span>Mercado Libre</a></div></div>
         <div class="mm-col"><p class="mm-h mm-c2">What syncs</p><a href="#connect">Orders in every 15 minutes</a><a href="#connect">Stock out to every channel</a><a href="#how">Tracking back to the marketplace</a><a href="#how">A live Excel workbook per platform</a><a href="#features">Reviews and marketplace news</a></div></div></div></div>
     <div class="mm-item"><button type="button" class="mm-btn" aria-expanded="false" aria-controls="mmRes">Resources</button>
       <div class="mm-panel" id="mmRes" hidden><div class="mm-inner mm-three">
@@ -1038,7 +1104,7 @@ body.mkt { --bg: #f8f4ee; --surface: #ffffff; --surface-2: #f1ebe2; --border: #e
     <div class="fw-window-wrap">
       <div class="fw-window fw-frame">
         <div class="fw-chrome" aria-hidden="true"><i></i><i></i><i></i><span>app.fratercorp.com/dashboard</span></div>
-        <img src="img/screens/dashboard.jpg" width="1440" height="900" loading="eager" decoding="async" fetchpriority="high" alt="FraterCorp dashboard with revenue, orders, revenue by channel and recent orders">
+        <picture><source type="image/webp" srcset="img/screens/dashboard-640.webp 640w, img/screens/dashboard-960.webp 960w, img/screens/dashboard.webp 1440w, img/screens/dashboard-2880.webp 2880w" sizes="(min-width: 1180px) 1100px, 94vw"><img src="img/screens/dashboard.jpg" srcset="img/screens/dashboard-960.jpg 960w, img/screens/dashboard.jpg 1440w" sizes="(min-width: 1180px) 1100px, 94vw" width="1440" height="900" loading="eager" decoding="async" fetchpriority="high" alt="FraterCorp dashboard with revenue, orders, revenue by channel and recent orders"></picture>
         <span class="fw-scan" aria-hidden="true"></span>
       </div>
     </div>
@@ -1049,8 +1115,8 @@ body.mkt { --bg: #f8f4ee; --surface: #ffffff; --surface-2: #f1ebe2; --border: #e
 <section class="fw-ink fw-channels" aria-label="Supported marketplaces"><div class="container">
   <p>Works with the channels you already sell on</p>
   <ul class="fw-chips">
-    <li><img class="mk-logo" src="img/logos/marketplaces/amazon.svg" alt="" width="22" height="22">Amazon</li><li><img class="mk-logo" src="img/logos/marketplaces/shopify.svg" alt="" width="22" height="22">Shopify</li><li class="mk-wordli"><img class="mk-word mk-w-ebay" src="img/logos/marketplaces/ebay.svg" alt="eBay"></li><li class="mk-wordli"><img class="mk-word mk-w-walmart" src="img/logos/marketplaces/walmart.svg" alt="Walmart"></li>
-    <li class="mk-wordli"><img class="mk-word mk-w-woocommerce" src="img/logos/marketplaces/woocommerce.svg" alt="WooCommerce"></li><li><img class="mk-logo" src="img/logos/marketplaces/etsy.svg" alt="" width="22" height="22">Etsy</li><li><img class="mk-logo" src="img/logos/marketplaces/tiktok.svg" alt="" width="22" height="22">TikTok Shop</li><li><i class="mk mel">M</i>Mercado Libre</li>
+    <li><img class="mk-logo" src="img/logos/marketplaces/amazon.svg" alt="" width="22" height="22">Amazon</li><li><img class="mk-logo" src="img/logos/marketplaces/shopify.svg" alt="" width="22" height="22">Shopify</li><li class="mk-wordli"><img class="mk-word mk-w-ebay" src="img/logos/marketplaces/ebay.svg" alt="eBay" width="60" height="24"></li><li class="mk-wordli"><img class="mk-word mk-w-walmart" src="img/logos/marketplaces/walmart.svg" alt="Walmart" width="83" height="20"></li>
+    <li class="mk-wordli"><img class="mk-word mk-w-woocommerce" src="img/logos/marketplaces/woocommerce.svg" alt="WooCommerce" width="99" height="20"></li><li><img class="mk-logo" src="img/logos/marketplaces/etsy.svg" alt="" width="22" height="22">Etsy</li><li><img class="mk-logo" src="img/logos/marketplaces/tiktok.svg" alt="" width="22" height="22">TikTok Shop</li><li><i class="mk mel">M</i>Mercado Libre</li>
   </ul>
   <small class="fw-tm">Marketplace names and logos are trademarks of their owners, shown to indicate integrations. FraterCorp is not affiliated with or endorsed by them.</small>
 </div></section>
@@ -1075,42 +1141,42 @@ body.mkt { --bg: #f8f4ee; --surface: #ffffff; --surface-2: #f1ebe2; --border: #e
         <span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7H7a5 5 0 0 0 0 10h2v-2H7a3 3 0 0 1 0-6h2V7Zm6 0h-2v2h2a3 3 0 0 1 0 6h-2v2h2a5 5 0 0 0 0-10Zm-7 4h8v2H8v-2Z"/></svg></span>
         <h3>Connect your marketplaces.</h3>
         <p>Sign in or paste an API key for each channel, once. Credentials are encrypted before they are stored.</p>
-        <figure class="fw-step-shot fw-frame"><img src="img/screens/connections.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Connections screen showing marketplaces, shipping, Excel, QuickBooks and email integrations"><figcaption>Connections · one screen for every channel and tool</figcaption></figure>
+        <figure class="fw-step-shot fw-frame"><picture><source type="image/webp" srcset="img/screens/connections-640.webp 640w, img/screens/connections-960.webp 960w, img/screens/connections.webp 1440w, img/screens/connections-2880.webp 2880w" sizes="(min-width: 961px) 1px, 92vw"><img src="img/screens/connections.jpg" srcset="img/screens/connections-960.jpg 960w, img/screens/connections.jpg 1440w" sizes="(min-width: 961px) 1px, 92vw" width="1440" height="900" loading="lazy" decoding="async" alt="The Connections screen showing marketplaces, shipping, Excel, QuickBooks and email integrations"></picture><figcaption>Connections · one screen for every channel and tool</figcaption></figure>
       </article>
       <article class="fw-step" data-cap="Orders · every channel in one queue">
         <span class="fw-step-n">02<i>/ 06</i></span>
         <span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V1L8 5l4 4V6a6 6 0 0 1 6 6c0 1-.25 1.95-.7 2.8l1.5 1.5A8 8 0 0 0 12 4Zm0 14a6 6 0 0 1-6-6c0-1 .25-1.95.7-2.8L5.2 7.7A8 8 0 0 0 12 20v3l4-4-4-4v3Z"/></svg></span>
         <h3>Orders in. Stock out.</h3>
         <p>New orders arrive on their own, every 15 minutes by default. Stock levels go back to every channel, so overselling becomes rare.</p>
-        <figure class="fw-step-shot fw-frame"><img src="img/screens/orders.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Orders screen listing sales from several marketplaces"><figcaption>Orders · every channel in one queue</figcaption></figure>
+        <figure class="fw-step-shot fw-frame"><picture><source type="image/webp" srcset="img/screens/orders-640.webp 640w, img/screens/orders-960.webp 960w, img/screens/orders.webp 1440w, img/screens/orders-2880.webp 2880w" sizes="(min-width: 961px) 1px, 92vw"><img src="img/screens/orders.jpg" srcset="img/screens/orders-960.jpg 960w, img/screens/orders.jpg 1440w" sizes="(min-width: 961px) 1px, 92vw" width="1440" height="900" loading="lazy" decoding="async" alt="The Orders screen listing sales from several marketplaces"></picture><figcaption>Orders · every channel in one queue</figcaption></figure>
       </article>
       <article class="fw-step" data-cap="Excel & reports · live workbook and daily archive">
         <span class="fw-step-n">03<i>/ 06</i></span>
         <span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3V3Zm2 2v4h4V5H5Zm8-2h8v8h-8V3Zm2 2v4h4V5h-4ZM3 13h8v8H3v-8Zm2 2v4h4v-4H5Zm8-2h8v8h-8v-8Zm2 2v4h4v-4h-4Z"/></svg></span>
         <h3>Excel that fills itself.</h3>
         <p>A live workbook of daily orders per platform, plus a dated copy saved every day. Upload catalogs and stock from .xlsx, .csv, .txt, .ods or .json.</p>
-        <figure class="fw-step-shot fw-frame"><img src="img/screens/excel.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Excel and reports screen with live workbook links and a daily archive"><figcaption>Excel & reports · live workbook and daily archive</figcaption></figure>
+        <figure class="fw-step-shot fw-frame"><picture><source type="image/webp" srcset="img/screens/excel-640.webp 640w, img/screens/excel-960.webp 960w, img/screens/excel.webp 1440w, img/screens/excel-2880.webp 2880w" sizes="(min-width: 961px) 1px, 92vw"><img src="img/screens/excel.jpg" srcset="img/screens/excel-960.jpg 960w, img/screens/excel.jpg 1440w" sizes="(min-width: 961px) 1px, 92vw" width="1440" height="900" loading="lazy" decoding="async" alt="The Excel and reports screen with live workbook links and a daily archive"></picture><figcaption>Excel & reports · live workbook and daily archive</figcaption></figure>
       </article>
       <article class="fw-step" data-cap="Shipments · parcel and LTL freight">
         <span class="fw-step-n">04<i>/ 06</i></span>
         <span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h11v3h4l3 4v5h-2a3 3 0 0 1-6 0H9a3 3 0 0 1-6 0H1V7a2 2 0 0 1 2-2Zm11 5v3h5l-1.6-3H14ZM6 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/></svg></span>
         <h3>Parcels and pallets, tracked.</h3>
         <p>UPS, FedEx and USPS parcels next to LTL freight PROs. Send tracking back to the marketplace in one click.</p>
-        <figure class="fw-step-shot fw-frame"><img src="img/screens/shipment-freight.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="A freight shipment with carrier, PRO number and tracking history"><figcaption>Shipments · parcel and LTL freight</figcaption></figure>
+        <figure class="fw-step-shot fw-frame"><picture><source type="image/webp" srcset="img/screens/shipment-freight-640.webp 640w, img/screens/shipment-freight-960.webp 960w, img/screens/shipment-freight.webp 1440w, img/screens/shipment-freight-2880.webp 2880w" sizes="(min-width: 961px) 1px, 92vw"><img src="img/screens/shipment-freight.jpg" srcset="img/screens/shipment-freight-960.jpg 960w, img/screens/shipment-freight.jpg 1440w" sizes="(min-width: 961px) 1px, 92vw" width="1440" height="900" loading="lazy" decoding="async" alt="A freight shipment with carrier, PRO number and tracking history"></picture><figcaption>Shipments · parcel and LTL freight</figcaption></figure>
       </article>
       <article class="fw-step" data-cap="Reviews · policy check before you send">
         <span class="fw-step-n">05<i>/ 06</i></span>
         <span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7L12 3Z"/></svg></span>
         <h3>Replies that follow the rules.</h3>
         <p>Every review reply is checked against the platform's policy before it goes out, so a well-meant reply never offers a coupon for a better rating.</p>
-        <figure class="fw-step-shot fw-frame"><img src="img/screens/review-compliance.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="A review reply blocked because it offers a coupon, with the platform rules it would break"><figcaption>Reviews · policy check before you send</figcaption></figure>
+        <figure class="fw-step-shot fw-frame"><picture><source type="image/webp" srcset="img/screens/review-compliance-640.webp 640w, img/screens/review-compliance-960.webp 960w, img/screens/review-compliance.webp 1440w, img/screens/review-compliance-2880.webp 2880w" sizes="(min-width: 961px) 1px, 92vw"><img src="img/screens/review-compliance.jpg" srcset="img/screens/review-compliance-960.jpg 960w, img/screens/review-compliance.jpg 1440w" sizes="(min-width: 961px) 1px, 92vw" width="1440" height="900" loading="lazy" decoding="async" alt="A review reply blocked because it offers a coupon, with the platform rules it would break"></picture><figcaption>Reviews · policy check before you send</figcaption></figure>
       </article>
       <article class="fw-step" data-cap="Seasons · Black Friday plan and checklist">
         <span class="fw-step-n">06<i>/ 06</i></span>
         <span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.6 9.4 11l4 4 6.2-6.2V12h2V5.5h-6.5v2h3.2L13.4 12.4l-4-4L1.6 16.2 3 17.6Z"/></svg></span>
         <h3>Ready before the rush.</h3>
         <p>Forecasts use your sales, weekly patterns and supplier lead times. Prime Day, Black Friday and Cyber Monday come with a prep checklist.</p>
-        <figure class="fw-step-shot fw-frame"><img src="img/screens/season-blackfriday.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Black Friday plan with expected demand and a dated prep checklist"><figcaption>Seasons · Black Friday plan and checklist</figcaption></figure>
+        <figure class="fw-step-shot fw-frame"><picture><source type="image/webp" srcset="img/screens/season-blackfriday-640.webp 640w, img/screens/season-blackfriday-960.webp 960w, img/screens/season-blackfriday.webp 1440w, img/screens/season-blackfriday-2880.webp 2880w" sizes="(min-width: 961px) 1px, 92vw"><img src="img/screens/season-blackfriday.jpg" srcset="img/screens/season-blackfriday-960.jpg 960w, img/screens/season-blackfriday.jpg 1440w" sizes="(min-width: 961px) 1px, 92vw" width="1440" height="900" loading="lazy" decoding="async" alt="The Black Friday plan with expected demand and a dated prep checklist"></picture><figcaption>Seasons · Black Friday plan and checklist</figcaption></figure>
       </article>
     </div>
     <div class="fw-stage" aria-hidden="true">
@@ -1119,12 +1185,12 @@ body.mkt { --bg: #f8f4ee; --surface: #ffffff; --surface-2: #f1ebe2; --border: #e
         <div class="fw-window fw-frame fw-stage-win">
           <div class="fw-chrome"><i></i><i></i><i></i><span>app.fratercorp.com</span></div>
           <div class="fw-stage-shots">
-          <div class="fw-stage-shot is-active"><img src="img/screens/connections.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Connections screen showing marketplaces, shipping, Excel, QuickBooks and email integrations"></div>
-          <div class="fw-stage-shot"><img src="img/screens/orders.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Orders screen listing sales from several marketplaces"></div>
-          <div class="fw-stage-shot"><img src="img/screens/excel.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Excel and reports screen with live workbook links and a daily archive"></div>
-          <div class="fw-stage-shot"><img src="img/screens/shipment-freight.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="A freight shipment with carrier, PRO number and tracking history"></div>
-          <div class="fw-stage-shot"><img src="img/screens/review-compliance.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="A review reply blocked because it offers a coupon, with the platform rules it would break"></div>
-          <div class="fw-stage-shot"><img src="img/screens/season-blackfriday.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Black Friday plan with expected demand and a dated prep checklist"></div>
+          <div class="fw-stage-shot is-active"><picture><source type="image/webp" srcset="img/screens/connections-640.webp 640w, img/screens/connections-960.webp 960w, img/screens/connections.webp 1440w, img/screens/connections-2880.webp 2880w" sizes="(min-width: 961px) 58vw, 1px"><img src="img/screens/connections.jpg" srcset="img/screens/connections-960.jpg 960w, img/screens/connections.jpg 1440w" sizes="(min-width: 961px) 58vw, 1px" width="1440" height="900" loading="lazy" decoding="async" alt="The Connections screen showing marketplaces, shipping, Excel, QuickBooks and email integrations"></picture></div>
+          <div class="fw-stage-shot"><picture><source type="image/webp" srcset="img/screens/orders-640.webp 640w, img/screens/orders-960.webp 960w, img/screens/orders.webp 1440w, img/screens/orders-2880.webp 2880w" sizes="(min-width: 961px) 58vw, 1px"><img src="img/screens/orders.jpg" srcset="img/screens/orders-960.jpg 960w, img/screens/orders.jpg 1440w" sizes="(min-width: 961px) 58vw, 1px" width="1440" height="900" loading="lazy" decoding="async" alt="The Orders screen listing sales from several marketplaces"></picture></div>
+          <div class="fw-stage-shot"><picture><source type="image/webp" srcset="img/screens/excel-640.webp 640w, img/screens/excel-960.webp 960w, img/screens/excel.webp 1440w, img/screens/excel-2880.webp 2880w" sizes="(min-width: 961px) 58vw, 1px"><img src="img/screens/excel.jpg" srcset="img/screens/excel-960.jpg 960w, img/screens/excel.jpg 1440w" sizes="(min-width: 961px) 58vw, 1px" width="1440" height="900" loading="lazy" decoding="async" alt="The Excel and reports screen with live workbook links and a daily archive"></picture></div>
+          <div class="fw-stage-shot"><picture><source type="image/webp" srcset="img/screens/shipment-freight-640.webp 640w, img/screens/shipment-freight-960.webp 960w, img/screens/shipment-freight.webp 1440w, img/screens/shipment-freight-2880.webp 2880w" sizes="(min-width: 961px) 58vw, 1px"><img src="img/screens/shipment-freight.jpg" srcset="img/screens/shipment-freight-960.jpg 960w, img/screens/shipment-freight.jpg 1440w" sizes="(min-width: 961px) 58vw, 1px" width="1440" height="900" loading="lazy" decoding="async" alt="A freight shipment with carrier, PRO number and tracking history"></picture></div>
+          <div class="fw-stage-shot"><picture><source type="image/webp" srcset="img/screens/review-compliance-640.webp 640w, img/screens/review-compliance-960.webp 960w, img/screens/review-compliance.webp 1440w, img/screens/review-compliance-2880.webp 2880w" sizes="(min-width: 961px) 58vw, 1px"><img src="img/screens/review-compliance.jpg" srcset="img/screens/review-compliance-960.jpg 960w, img/screens/review-compliance.jpg 1440w" sizes="(min-width: 961px) 58vw, 1px" width="1440" height="900" loading="lazy" decoding="async" alt="A review reply blocked because it offers a coupon, with the platform rules it would break"></picture></div>
+          <div class="fw-stage-shot"><picture><source type="image/webp" srcset="img/screens/season-blackfriday-640.webp 640w, img/screens/season-blackfriday-960.webp 960w, img/screens/season-blackfriday.webp 1440w, img/screens/season-blackfriday-2880.webp 2880w" sizes="(min-width: 961px) 58vw, 1px"><img src="img/screens/season-blackfriday.jpg" srcset="img/screens/season-blackfriday-960.jpg 960w, img/screens/season-blackfriday.jpg 1440w" sizes="(min-width: 961px) 58vw, 1px" width="1440" height="900" loading="lazy" decoding="async" alt="The Black Friday plan with expected demand and a dated prep checklist"></picture></div>
           </div>
           <span class="fw-scan"></span>
         </div>
@@ -1161,23 +1227,23 @@ body.mkt { --bg: #f8f4ee; --surface: #ffffff; --surface-2: #f1ebe2; --border: #e
   <div class="fw-bento">
     <article class="fw-tile fw-tile-wide" data-reveal>
       <div class="fw-tile-copy"><span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.6 9.4 11l4 4 6.2-6.2V12h2V5.5h-6.5v2h3.2L13.4 12.4l-4-4L1.6 16.2 3 17.6Z"/></svg></span><h3>Forecasts per SKU.</h3><p>Days of stock left, stock-out dates and how much to reorder.</p></div>
-      <div class="fw-tile-shot"><img src="img/screens/forecast.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="Demand forecast with days of stock left per product"></div>
+      <div class="fw-tile-shot"><picture><source type="image/webp" srcset="img/screens/forecast-640.webp 640w, img/screens/forecast-960.webp 960w, img/screens/forecast.webp 1440w, img/screens/forecast-2880.webp 2880w" sizes="(min-width: 961px) 40vw, 92vw"><img src="img/screens/forecast.jpg" srcset="img/screens/forecast-960.jpg 960w, img/screens/forecast.jpg 1440w" sizes="(min-width: 961px) 40vw, 92vw" width="1440" height="900" loading="lazy" decoding="async" alt="Demand forecast with days of stock left per product"></picture></div>
     </article>
     <article class="fw-tile" data-reveal>
       <div class="fw-tile-copy"><span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 3.2V17h16V8.2l-8 5-8-5ZM5.2 7 12 11.2 18.8 7H5.2Z"/></svg></span><h3>One inbox.</h3><p>Gmail and Outlook, next to each customer's orders.</p></div>
-      <div class="fw-tile-shot"><img src="img/screens/inbox.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="Shared customer inbox connected to Gmail and Outlook"></div>
+      <div class="fw-tile-shot"><picture><source type="image/webp" srcset="img/screens/inbox-640.webp 640w, img/screens/inbox-960.webp 960w, img/screens/inbox.webp 1440w, img/screens/inbox-2880.webp 2880w" sizes="(min-width: 961px) 40vw, 92vw"><img src="img/screens/inbox.jpg" srcset="img/screens/inbox-960.jpg 960w, img/screens/inbox.jpg 1440w" sizes="(min-width: 961px) 40vw, 92vw" width="1440" height="900" loading="lazy" decoding="async" alt="Shared customer inbox connected to Gmail and Outlook"></picture></div>
     </article>
     <article class="fw-tile" data-reveal>
       <div class="fw-tile-copy"><span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.5 4.6 3.4 7.5 8 8-4.6.5-7.5 3.4-8 8-.5-4.6-3.4-7.5-8-8 4.6-.5 7.5-3.4 8-8Zm7 12c.2 1.8 1.2 2.8 3 3-1.8.2-2.8 1.2-3 3-.2-1.8-1.2-2.8-3-3 1.8-.2 2.8-1.2 3-3Z"/></svg></span><h3>Ask, then approve.</h3><p>The AI assistant answers from your data and only acts after you confirm.</p></div>
-      <div class="fw-tile-shot"><img src="img/screens/ai-assistant.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="AI assistant answering a question about reorders"></div>
+      <div class="fw-tile-shot"><picture><source type="image/webp" srcset="img/screens/ai-assistant-640.webp 640w, img/screens/ai-assistant-960.webp 960w, img/screens/ai-assistant.webp 1440w, img/screens/ai-assistant-2880.webp 2880w" sizes="(min-width: 961px) 40vw, 92vw"><img src="img/screens/ai-assistant.jpg" srcset="img/screens/ai-assistant-960.jpg 960w, img/screens/ai-assistant.jpg 1440w" sizes="(min-width: 961px) 40vw, 92vw" width="1440" height="900" loading="lazy" decoding="async" alt="AI assistant answering a question about reorders"></picture></div>
     </article>
     <article class="fw-tile" data-reveal>
       <div class="fw-tile-copy"><span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 9V5L3 12l7 7v-4.1c5 0 8.5 1.6 11 5.1-1-5-4-10-11-11Z"/></svg></span><h3>Returns, restocked.</h3><p>Approve, receive, refund. Resellable units go back to stock.</p></div>
-      <div class="fw-tile-shot"><img src="img/screens/returns.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="Returns list with statuses from requested to refunded"></div>
+      <div class="fw-tile-shot"><picture><source type="image/webp" srcset="img/screens/returns-640.webp 640w, img/screens/returns-960.webp 960w, img/screens/returns.webp 1440w, img/screens/returns-2880.webp 2880w" sizes="(min-width: 961px) 40vw, 92vw"><img src="img/screens/returns.jpg" srcset="img/screens/returns-960.jpg 960w, img/screens/returns.jpg 1440w" sizes="(min-width: 961px) 40vw, 92vw" width="1440" height="900" loading="lazy" decoding="async" alt="Returns list with statuses from requested to refunded"></picture></div>
     </article>
     <article class="fw-tile" data-reveal>
       <div class="fw-tile-copy"><span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3V2ZM5 9v10h14V9H5Zm2 2h4v4H7v-4Z"/></svg></span><h3>A calendar that syncs.</h3><p>Google or Outlook, with sales events and deadlines.</p></div>
-      <div class="fw-tile-shot"><img src="img/screens/calendar.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="Calendar synced with Google and Outlook"></div>
+      <div class="fw-tile-shot"><picture><source type="image/webp" srcset="img/screens/calendar-640.webp 640w, img/screens/calendar-960.webp 960w, img/screens/calendar.webp 1440w, img/screens/calendar-2880.webp 2880w" sizes="(min-width: 961px) 40vw, 92vw"><img src="img/screens/calendar.jpg" srcset="img/screens/calendar-960.jpg 960w, img/screens/calendar.jpg 1440w" sizes="(min-width: 961px) 40vw, 92vw" width="1440" height="900" loading="lazy" decoding="async" alt="Calendar synced with Google and Outlook"></picture></div>
     </article>
   </div>
   <ul class="fw-pills fw-pills-center" aria-label="Also included" data-reveal>
@@ -1196,7 +1262,7 @@ body.mkt { --bg: #f8f4ee; --surface: #ffffff; --surface-2: #f1ebe2; --border: #e
         <li><b>Sign in with Google or Microsoft</b><small>On their own page. Click Allow.</small></li>
         <li><b>Done</b><small>Customer emails show up, next to the order. New mail every 5 min.</small></li>
       </ol>
-      <figure class="fw-tool-shot"><img src="img/screens/inbox-960.jpg" width="960" height="600" loading="lazy" decoding="async" alt="FraterCorp inbox with a customer email and the linked order beside it"></figure>
+      <figure class="fw-tool-shot"><picture><source type="image/webp" srcset="img/screens/inbox-960.webp"><img src="img/screens/inbox-960.jpg" width="960" height="600" loading="lazy" decoding="async" alt="FraterCorp inbox with a customer email and the linked order beside it"></picture></figure>
     </article>
     <article class="fw-tool" data-reveal>
       <div class="fw-tool-top"><h3>Google &amp; Outlook Calendar</h3><span class="fw-tool-time">About 1 min</span></div>
@@ -1205,7 +1271,7 @@ body.mkt { --bg: #f8f4ee; --surface: #ffffff; --surface-2: #f1ebe2; --border: #e
         <li><b>Open Calendar</b><small>Your meetings show next to sales events and stock-out dates.</small></li>
         <li><b>Add an event</b><small>Pick "Also add to" Google or Outlook, with a Meet or Teams link.</small></li>
       </ol>
-      <figure class="fw-tool-shot"><img src="img/screens/calendar-960.jpg" width="960" height="600" loading="lazy" decoding="async" alt="FraterCorp month calendar with events, deadlines and Google or Outlook meetings"></figure>
+      <figure class="fw-tool-shot"><picture><source type="image/webp" srcset="img/screens/calendar-960.webp"><img src="img/screens/calendar-960.jpg" width="960" height="600" loading="lazy" decoding="async" alt="FraterCorp month calendar with events, deadlines and Google or Outlook meetings"></picture></figure>
     </article>
     <article class="fw-tool" data-reveal>
       <div class="fw-tool-top"><h3>Google Tasks &amp; Microsoft To Do <span class="fw-new">New</span></h3><span class="fw-tool-time">About 1 min</span></div>
@@ -1214,7 +1280,7 @@ body.mkt { --bg: #f8f4ee; --surface: #ffffff; --surface-2: #f1ebe2; --border: #e
         <li><b>Turn on "Sync tasks"</b><small>Next to your Google or Outlook connection.</small></li>
         <li><b>Find the "FraterCorp" list</b><small>Create, rename or complete a task. It syncs both ways.</small></li>
       </ol>
-      <figure class="fw-tool-shot"><img src="img/screens/connections-960.jpg" width="960" height="600" loading="lazy" decoding="async" alt="FraterCorp Connections page listing Excel, Gmail, Outlook, calendars and more"></figure>
+      <figure class="fw-tool-shot"><picture><source type="image/webp" srcset="img/screens/connections-960.webp"><img src="img/screens/connections-960.jpg" width="960" height="600" loading="lazy" decoding="async" alt="FraterCorp Connections page listing Excel, Gmail, Outlook, calendars and more"></picture></figure>
     </article>
     <article class="fw-tool" data-reveal>
       <div class="fw-tool-top"><h3>Excel</h3><span class="fw-tool-time">About 3 min</span></div>
@@ -1223,7 +1289,7 @@ body.mkt { --bg: #f8f4ee; --surface: #ffffff; --surface-2: #f1ebe2; --border: #e
         <li><b>Click "Open live workbook in Excel"</b><small>Open the small file. Allow the data connection.</small></li>
         <li><b>Set it to refresh</b><small>Daily orders per platform, always up to date. Google Sheets works too.</small></li>
       </ol>
-      <figure class="fw-tool-shot"><img src="img/screens/excel-960.jpg" width="960" height="600" loading="lazy" decoding="async" alt="FraterCorp Excel page with the live workbook, daily archive and reports"></figure>
+      <figure class="fw-tool-shot"><picture><source type="image/webp" srcset="img/screens/excel-960.webp"><img src="img/screens/excel-960.jpg" width="960" height="600" loading="lazy" decoding="async" alt="FraterCorp Excel page with the live workbook, daily archive and reports"></picture></figure>
     </article>
   </div>
   <p class="fw-tools-foot" data-reveal>Step-by-step guide: <a href="#early">Connect Gmail, Outlook, calendars, tasks and Excel</a>. Remove access any time from your Google or Microsoft account.</p>
@@ -1238,7 +1304,7 @@ body.mkt { --bg: #f8f4ee; --surface: #ffffff; --surface-2: #f1ebe2; --border: #e
 <!-- ============ FILM ============ -->
 <section class="fw-sec fw-film" id="film"><div class="container">
   <div class="fw-head" data-reveal><span class="fw-kicker">Watch · 80 seconds</span><h2>AI is built in.<br><span>And it follows every marketplace's rules.</span></h2><p>Ask questions, draft policy-safe review replies and reorder on time. Real screens, demo data.</p></div>
-  <div class="fw-film-frame" data-reveal><video controls preload="none" playsinline poster="videos/ai-built-in.jpg" src="videos/ai-built-in-share.mp4" aria-label="FraterCorp product film: AI is built in"></video></div>
+  <div class="fw-film-frame" data-reveal><video controls preload="none" playsinline poster="videos/ai-built-in.webp" src="videos/ai-built-in-share.mp4" aria-label="FraterCorp product film: AI is built in"></video></div>
 </div></section>
 
 <!-- ============ SECURITY ============ -->
@@ -1298,10 +1364,10 @@ body.mkt { --bg: #f8f4ee; --surface: #ffffff; --surface-2: #f1ebe2; --border: #e
 
 <footer class="fw-foot"><div class="container">
   <div class="fw-foot-brand"><a class="logo" href="#main"><svg class="logo-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.5 18.5H11.5a2 2 0 0 0-2 2V46.5M54.5 46.5V20.5a2 2 0 0 0-2-2h-4.5"/><path d="M5 46.5h54v2.5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M17 12.5h28l-3.5 13h-21z"/><path d="M31 12.5v13"/><path d="M45 12.5l2.3-5.5h4.2"/><circle cx="25" cy="33.5" r="2.6"/><circle cx="38" cy="33.5" r="2.6"/></svg>FraterCorp</a><p>Every marketplace. One back office.</p></div>
-  <nav aria-label="Product"><h4>Product</h4><a href="#how">How it works</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="profit-calculator.html">Profit calculator</a><a href="#faq">FAQ</a></nav>
-  <nav aria-label="Integrations"><h4>Integrations</h4><a href="#connect">Marketplaces</a><a href="#connect">Shipping &amp; freight</a><a href="#connect">Accounting</a><a href="#tools">Email, calendar &amp; Excel</a></nav>
-  <nav aria-label="Account"><h4>Account</h4><a href="#early">Start free trial</a><a href="#early">Sign in</a><a href="#film">Live demo</a></nav>
-  <nav aria-label="Legal and support"><h4>Company</h4><a href="support.html">Support</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><span class="fw-soon">iPhone app: coming soon on the App Store</span></nav>
+  <nav aria-label="Product"><h2 class="fw-foot-h">Product</h2><a href="#how">How it works</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="profit-calculator.html">Profit calculator</a><a href="#faq">FAQ</a></nav>
+  <nav aria-label="Integrations"><h2 class="fw-foot-h">Integrations</h2><a href="#connect">Marketplaces</a><a href="#connect">Shipping &amp; freight</a><a href="#connect">Accounting</a><a href="#tools">Email, calendar &amp; Excel</a></nav>
+  <nav aria-label="Account"><h2 class="fw-foot-h">Account</h2><a href="#early">Start free trial</a><a href="#early">Sign in</a><a href="#film">Live demo</a></nav>
+  <nav aria-label="Legal and support"><h2 class="fw-foot-h">Company</h2><a href="support.html">Support</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><span class="fw-soon">iPhone app: coming soon on the App Store</span></nav>
   <div class="fw-foot-base"><span>© 2026 FraterCorp</span><span>Encrypted credentials · Isolated workspaces · Stripe billing</span></div>
 </div></footer>
 
@@ -1350,15 +1416,17 @@ document.body.classList.add('mkt');
      Photo slots ([data-photo]) show /img/<name>.jpg only when the name is listed in
      /img/manifest.json, so a missing file never causes a 404. Until then the CSS fallback scene shows.
      ===================================================================== */
+  const WEBP = (() => { try { return document.createElement('canvas').toDataURL('image/webp').indexOf('data:image/webp') === 0; } catch { return false; } })();
   function photos() {
     const slots = $$('[data-photo]'); if (!slots.length || !window.fetch) return;
     fetch('img/manifest.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((m) => {
       const list = new Set((m && Array.isArray(m.photos) ? m.photos : []).map(String));
       slots.forEach((el) => {
         const name = el.dataset.photo; if (!list.has(name)) return;
-        const img = new Image();
+        const img = new Image(); // WebP first (a third of the bytes), the .jpg when the browser or the file says no
         img.onload = () => el.classList.add('has-photo');
-        img.src = 'img/' + name + '.jpg';
+        img.onerror = () => { if (/\.webp$/.test(img.src)) img.src = 'img/' + name + '.jpg'; };
+        img.src = 'img/' + name + (WEBP ? '.webp' : '.jpg');
       });
     }).catch(() => {});
   }
