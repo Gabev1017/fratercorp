@@ -979,6 +979,15 @@ body.mkt { --bg: #f8f4ee; --surface: #ffffff; --surface-2: #f1ebe2; --border: #e
 .fw-tools-foot a { color: var(--brand); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 860px) { .fw-tools { grid-template-columns: minmax(0, 1fr); } }
 
+/* ---------- Workbooks & reports gallery (#reports): real demo-workspace files, rendered ---------- */
+.fw-books { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.fw-book { margin: 0; overflow: hidden; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--border); box-shadow: var(--sh-md); }
+.fw-book img { display: block; width: 100%; height: auto; }
+.fw-book figcaption { padding: 1rem 1.25rem 1.15rem; font-size: .9375rem; line-height: 1.45; color: var(--muted); }
+.fw-book figcaption b { display: block; margin-bottom: .15rem; font-size: 1rem; color: var(--text); }
+.fw-book-wide { grid-column: 1 / -1; }
+@media (max-width: 860px) { .fw-books { grid-template-columns: minmax(0, 1fr); } }
+
 /* Apps mega menu: Odoo-style category grid, text links (2026-11-17) */
 .mm-grid8 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.75rem 2.5rem; }
 .mm-grid8 .mm-col { display: flex; flex-direction: column; gap: .1rem; min-width: 0; }
@@ -1228,6 +1237,18 @@ body.mkt { --bg: #f8f4ee; --surface: #ffffff; --surface-2: #f1ebe2; --border: #e
   </div>
   <p class="fw-tools-foot" data-reveal>Step-by-step guide: <a href="#early">Connect Gmail, Outlook, calendars, tasks and Excel</a>. Remove access any time from your Google or Microsoft account.</p>
   <small class="fw-tm">Gmail, Google Calendar and Google Tasks are trademarks of Google LLC. Outlook, Microsoft To Do, Microsoft Teams and Excel are trademarks of Microsoft Corporation. Names are shown to indicate integrations. FraterCorp is not affiliated with or endorsed by them.</small>
+</div></section>
+
+<!-- ============ WORKBOOKS & REPORTS (rendered from the demo workspace's own .xlsx files) ============ -->
+<section class="fw-sec fw-sec-tight" id="reports" aria-labelledby="reportsTitle"><div class="container">
+  <div class="fw-head" data-reveal><span class="fw-kicker">Workbooks &amp; reports</span><h2 id="reportsTitle">Your numbers, as real spreadsheets.<br><span>Open them in Excel or Google Sheets.</span></h2><p>These are the actual files the demo workspace downloads, shown as they open. Every report also comes as .csv or .txt.</p></div>
+  <div class="fw-books">
+    <figure class="fw-book fw-book-wide" data-reveal><picture><source media="(max-width: 860px)" srcset="img/reports/workbook-daily-by-platform-960.jpg" width="960" height="600"><img src="img/reports/workbook-daily-by-platform.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="Spreadsheet of daily orders by platform: orders, units and revenue per day for Amazon, Direct and POS, with a tab for each marketplace"></picture><figcaption><b>Daily orders by platform</b>Orders, units and revenue per marketplace per day, plus a sheet of order lines for each platform. It refreshes itself.</figcaption></figure>
+    <figure class="fw-book" data-reveal><img src="img/reports/workbook-daily-archive-960.jpg" width="960" height="600" loading="lazy" decoding="async" alt="Spreadsheet orders-2026-11-27.xlsx showing the top and bottom sellers by units and revenue"><figcaption><b>Daily archive copy</b>A dated copy of yesterday saved every morning, with top and bottom sellers per platform.</figcaption></figure>
+    <figure class="fw-book" data-reveal><img src="img/reports/report-sales-960.jpg" width="960" height="600" loading="lazy" decoding="async" alt="Sales report spreadsheet listing revenue, product cost, gross profit and margin per product"><figcaption><b>Sales by channel &amp; product</b>Revenue, product cost, gross profit and margin per product, channel and period.</figcaption></figure>
+    <figure class="fw-book" data-reveal><img src="img/reports/report-inventory-960.jpg" width="960" height="600" loading="lazy" decoding="async" alt="Inventory report spreadsheet with stock, reorder point, days of cover and low stock alerts highlighted"><figcaption><b>Inventory &amp; reorder</b>Stock, days of cover and a suggested order, with low-stock and overstock rows flagged.</figcaption></figure>
+    <figure class="fw-book" data-reveal><img src="img/reports/report-pnl-960.jpg" width="960" height="600" loading="lazy" decoding="async" alt="Monthly profit and loss spreadsheet from revenue and refunds to net profit and margin, with a total row"><figcaption><b>Profit &amp; loss (monthly)</b>Revenue down to net profit and margin for each month, with a summary sheet.</figcaption></figure>
+  </div>
 </div></section>
 
 <!-- ============ PHOTO BAND (optional photo) ============ -->
