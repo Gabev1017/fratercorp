@@ -1,7 +1,7 @@
 # Website quality gate for fratercompany.com (this repo is the generated site; edit the sources in fratercorp-app and rebuild).
 # Runs on every push and pull request, and every Monday: Lighthouse on the key pages, on a phone and on a desktop (accessibility,
-# best practices and SEO must be 100; performance at least 90 here, because shared CI machines are slower and noisier than a
-# real visitor's device; 404.html is checked for accessibility and best practices only, since it is noindex on purpose), and a
+# best practices and SEO must be 100 (median of 3 runs); performance fails under 95 and warns under 100, because shared CI machines
+# are slower and noisier than a real visitor's device; 404.html is checked for accessibility and best practices only, since it is noindex on purpose), and a
 # check of every page, image, CSS url() and in-page #anchor. A failure fails the run; the Lighthouse reports are attached to it.
 name: Site quality
 on:
@@ -42,5 +42,5 @@ jobs:
           node-version: 22
       # linkinator serves this folder on http://127.0.0.1:<port>, so only that host is checked: a "(?!localhost)" skip would
       # skip the site itself and pass without checking anything. Other sites and mailto: links are not fetched.
-      - name: Every page, image, CSS url() and in-page #anchor resolves
+      - name: 'Every page, image, CSS url() and in-page #anchor resolves'
         run: npx --yes linkinator@8.1.0 . --recurse --clean-urls --check-css --check-fragments --skip '^https?://(?!127\.0\.0\.1)' --skip '^mailto:' --verbosity error

@@ -1,5 +1,5 @@
 Contact: mailto:cs@fratercompany.com
-Expires: 2027-05-27T23:36:18Z
+Expires: 2027-05-28T01:54:54Z
 Preferred-Languages: en
 Canonical: https://fratercompany.com/.well-known/security.txt
 Policy: https://fratercompany.com/support.html#security
