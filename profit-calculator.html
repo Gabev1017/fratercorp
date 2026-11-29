@@ -1141,6 +1141,55 @@ div.lg { display: block; width: auto; height: auto; border-radius: 0; margin: 0 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .mkt .pc-form, .mkt .pc-res, .mkt .pc-sec, .mkt .lg-box, .mkt .lg table, .mkt .lg-top nav { background: #161412; }
 }
+/* ---------- Light glass (owner 2026-11-28: no black) — pearl ground, frosted white glass, caramel + gold ---------- */
+body.mkt, .mkt .fw-ink { --bg: #f5f0e8; --surface: #ffffff; --surface-2: #f1eadf; --border: rgba(70, 45, 15, .13); --text: #17130e; --muted: #5f554a; --brand: #8a5a24; --brand-2: #a0692c; --accent-2: #b06f33; --ice: #8a5a24; --brand-soft: rgba(212, 178, 106, .22); --ok: #117b53; --ok-soft: #e3f5ec; --line: rgba(70, 45, 15, .10); --on-brand: #1a1206; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.mkt, :root:not([data-theme="light"]) .mkt .fw-ink { --bg: #f5f0e8; --surface: #ffffff; --surface-2: #f1eadf; --border: rgba(70, 45, 15, .13); --text: #17130e; --muted: #5f554a; --brand: #8a5a24; --brand-2: #a0692c; --accent-2: #b06f33; --ice: #8a5a24; --brand-soft: rgba(212, 178, 106, .22); --ok: #117b53; --ok-soft: #e3f5ec; --line: rgba(70, 45, 15, .10); --on-brand: #1a1206; color-scheme: light; } }
+:root[data-theme="dark"] body.mkt, :root[data-theme="dark"] .mkt .fw-ink { --bg: #f5f0e8; --surface: #ffffff; --surface-2: #f1eadf; --border: rgba(70, 45, 15, .13); --text: #17130e; --muted: #5f554a; --brand: #8a5a24; --brand-2: #a0692c; --accent-2: #b06f33; --ice: #8a5a24; --brand-soft: rgba(212, 178, 106, .22); --ok: #117b53; --ok-soft: #e3f5ec; --line: rgba(70, 45, 15, .10); --on-brand: #1a1206; color-scheme: light; }
+body.mkt { background: #f5f0e8; }
+body.mkt::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(36% 32% at 10% 14%, rgba(212, 178, 106, .45), transparent 70%),
+    radial-gradient(34% 30% at 92% 30%, rgba(201, 137, 76, .30), transparent 70%),
+    radial-gradient(40% 34% at 55% 96%, rgba(236, 200, 170, .50), transparent 70%); }
+.mkt .fw-ink { background: transparent; }
+.mkt .fw-glass { background: linear-gradient(150deg, rgba(255, 255, 255, .75), rgba(255, 255, 255, .45) 55%, rgba(255, 246, 230, .5));
+  border-color: rgba(255, 255, 255, .9); box-shadow: inset 0 1px 0 #fff, 0 24px 60px -30px rgba(90, 60, 20, .35); }
+.mkt .fw-window { background: linear-gradient(160deg, rgba(255, 255, 255, .8), rgba(255, 255, 255, .45) 45%, rgba(255, 240, 215, .5));
+  box-shadow: inset 0 1px 0 #fff, 0 40px 90px -40px rgba(90, 60, 20, .45); }
+.mkt .fw-frame { box-shadow: 0 0 0 1px rgba(255, 255, 255, .9), 0 40px 90px -40px rgba(90, 60, 20, .45); }
+.mkt .fw-chrome { border-bottom-color: rgba(70, 45, 15, .10); } .mkt .fw-chrome i { background: rgba(70, 45, 15, .18); } .mkt .fw-chrome span { color: #7a6e60; }
+.mkt .fw-step-ic { color: #8a5a24; background: linear-gradient(140deg, rgba(255, 255, 255, .85), rgba(236, 210, 150, .45)); border-color: rgba(255, 255, 255, .95); }
+.mkt .fw-step-shot { background: rgba(255, 255, 255, .6); border-color: rgba(255, 255, 255, .9); }
+.mkt .site-nav:not(.at-top) .container { background: linear-gradient(180deg, rgba(255, 255, 255, .85), rgba(255, 255, 255, .55)); border-color: rgba(255, 255, 255, .95);
+  box-shadow: inset 0 1px 1px #fff, 0 16px 40px -20px rgba(90, 60, 20, .45); }
+.mkt .site-nav.at-top .logo, .mkt .site-nav.at-top .btn.ghost { color: var(--text); }
+.mkt .site-nav.at-top .nav-links a, .mkt .site-nav.at-top .mm-btn { color: var(--muted); } .mkt .site-nav.at-top .nav-links a:hover { color: var(--text); }
+.mkt .site-nav.at-top .btn.ghost:hover { background: rgba(255, 255, 255, .6); }
+.mkt .fw-btn-glass { color: var(--text); background: linear-gradient(180deg, rgba(255, 255, 255, .9), rgba(255, 255, 255, .5)); border-color: rgba(255, 255, 255, .95);
+  box-shadow: inset 0 1px 1px #fff, inset 0 -2px 6px rgba(120, 80, 30, .10), 0 8px 22px -10px rgba(90, 60, 20, .45); }
+.mkt .btn.primary { color: #1a1206; }
+
+/* Light glass, part 2: tokens and leftovers that were hard-coded dark */
+html, body { background: #f5f0e8; }
+.mkt { --glass: linear-gradient(180deg, rgba(255, 255, 255, .78), rgba(255, 255, 255, .5)); --glass-edge: rgba(255, 255, 255, .92);
+  --elev: inset 0 1px 0 #fff, 0 1px 2px rgba(90, 60, 20, .08), 0 30px 70px -34px rgba(90, 60, 20, .35);
+  --elev-hi: inset 0 1px 0 #fff, 0 1px 2px rgba(90, 60, 20, .10), 0 40px 90px -34px rgba(90, 60, 20, .45), 0 0 60px -25px rgba(212, 178, 106, .45); }
+.mkt .site-nav { background: transparent !important; border-bottom-color: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.mkt .mm-panel { background: linear-gradient(180deg, rgba(255, 255, 255, .96), rgba(250, 245, 237, .96)) !important; color: var(--text); }
+.mkt .fw-hero h1 { color: var(--text); }
+.mkt .fw-hero h1 span { background: linear-gradient(92deg, #b07a35 0%, #8a5a24 50%, #c9854a 100%); -webkit-background-clip: text; background-clip: text; filter: none; }
+.mkt .fw-badge { color: var(--muted); background: rgba(255, 255, 255, .6); border-color: rgba(255, 255, 255, .95); }
+.mkt .mk-word, .mkt .mm-word { filter: brightness(0); opacity: .72; }
+.mkt .fw-tile-shot { box-shadow: 0 0 0 1px rgba(255, 255, 255, .9), 0 -10px 40px -24px rgba(90, 60, 20, .45); }
+.mkt .fw-tile-shot::after { background: linear-gradient(transparent, rgba(245, 240, 232, .35)); }
+.mkt .fw-plan-top { background: linear-gradient(180deg, rgba(236, 210, 150, .35), rgba(255, 255, 255, .6)); }
+
+/* Light glass, part 3: clear glass plates with light glints on the edges (owner reference) */
+.mkt .fw-scan { display: none; }
+.mkt { --glints: radial-gradient(34% 2px at 26% 0, #fff, rgba(255, 255, 255, 0) 70%) no-repeat, radial-gradient(22% 2px at 82% 100%, rgba(255, 255, 255, .95), rgba(255, 255, 255, 0) 70%) no-repeat, radial-gradient(2px 26% at 0 30%, rgba(255, 255, 255, .9), rgba(255, 255, 255, 0) 70%) no-repeat; --glass: var(--glints), linear-gradient(180deg, rgba(255, 255, 255, .62), rgba(255, 255, 255, .34)); --glass-edge: rgba(255, 255, 255, .95); }
+.mkt .fw-glass { background: var(--glints), linear-gradient(150deg, rgba(255, 255, 255, .62), rgba(255, 255, 255, .30) 55%, rgba(255, 246, 230, .38)); }
+.mkt .fw-window { background: var(--glints), linear-gradient(160deg, rgba(255, 255, 255, .7), rgba(255, 255, 255, .34) 45%, rgba(255, 240, 215, .4)); }
+.mkt .site-nav:not(.at-top) .container, .mkt .fw-btn-glass, .mkt .fw-badge, .mkt .fw-pills li, .mkt .fw-chips li { background-image: var(--glints), linear-gradient(180deg, rgba(255, 255, 255, .8), rgba(255, 255, 255, .42)); }
+.mkt .fw-pills li, .mkt .fw-chips li { border-color: rgba(255, 255, 255, .95); box-shadow: inset 0 1px 0 #fff, 0 8px 20px -14px rgba(90, 60, 20, .45); }
 </style>
 </head>
 <body class="mkt">
