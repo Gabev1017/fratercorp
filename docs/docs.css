@@ -2,11 +2,11 @@
    always shows the website's dark brand look (the tokens are redefined on .dc-root, like the site's .fw-ink sections).
    Classes are prefixed dc- so nothing collides with the app or the marketing site. */
 :root.dc-root {
-  --bg: #0a0a0b; --surface: #141311; --surface-2: #1c1a17; --border: rgba(255, 236, 210, .10); --text: #f4efe7; --muted: #aa9f92; /* Midnight caramel, same as the website */
-  --brand: #d4b26a; --brand-2: #e3c78a; --brand-soft: rgba(212, 178, 106, .14); --ok: #3cc98d; --ok-soft: rgba(60, 201, 141, .14);
-  --warn: #f0a83a; --warn-soft: rgba(240, 168, 58, .12); --bad: #f07174; --bad-soft: rgba(240, 113, 116, .12); --info: #6aaaf0; --info-soft: rgba(106, 170, 240, .12);
-  --line: rgba(255, 255, 255, .08);
-  color-scheme: dark; scroll-padding-top: 84px;
+  --bg: #f5f0e8; --surface: #ffffff; --surface-2: #faf6ef; --border: rgba(70, 45, 15, .13); --text: #17130e; --muted: #5f554a; /* light pearl + caramel, same as the website */
+  --brand: #8a5a24; --brand-2: #8a5a24; --brand-soft: rgba(212, 178, 106, .22); --ok: #117b53; --ok-soft: #e3f5ec;
+  --warn: #8a5300; --warn-soft: #fdf0d9; --bad: #b4232a; --bad-soft: #fde7e7; --info: #1d5fa8; --info-soft: #e5effa;
+  --line: rgba(70, 45, 15, .10);
+  color-scheme: light; scroll-padding-top: 84px;
 }
 .dc { background: var(--bg); color: var(--text); font: 16px/1.65 var(--font); overflow-x: hidden; margin: 0; }
 @supports (overflow: clip) { .dc { overflow-x: clip; } }
@@ -14,7 +14,7 @@
 .dc a:hover { text-decoration: underline; }
 .dc :focus-visible { outline: 2px solid var(--brand-2); outline-offset: 2px; border-radius: 6px; }
 .dc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.dc-skip { position: absolute; left: -999px; top: 8px; z-index: 50; background: var(--brand); color: #0a0a0b !important; padding: 8px 14px; border-radius: 8px; }
+.dc-skip { position: absolute; left: -999px; top: 8px; z-index: 50; background: var(--brand); color: #fff !important; padding: 8px 14px; border-radius: 8px; }
 .dc-skip:focus { left: 12px; }
 .dc-wrap { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
 
@@ -25,9 +25,9 @@
 .dc-logo .logo-icon { width: 1.75rem; height: 1.75rem; }
 .dc-hc { color: var(--muted) !important; font-weight: 600; font-size: 14px; padding-left: 12px; border-left: 1px solid var(--border); }
 .dc-search { position: relative; flex: 1 1 260px; max-width: 460px; margin-left: auto; }
-.dc-search input { width: 100%; height: 40px; padding: 0 14px 0 38px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23aa9f92' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 4 4'/%3E%3C/svg%3E") no-repeat 13px center; color: var(--text); font-size: 16px; }
+.dc-search input { width: 100%; height: 40px; padding: 0 14px 0 38px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%235f554a' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 4 4'/%3E%3C/svg%3E") no-repeat 13px center; color: var(--text); font-size: 16px; }
 .dc-search input::placeholder { color: var(--muted); }
-.dc-results { position: absolute; left: 0; right: 0; top: 46px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 20px 50px -12px rgba(0, 0, 0, .6); max-height: min(70vh, 520px); overflow: auto; padding: 6px; z-index: 30; }
+.dc-results { position: absolute; left: 0; right: 0; top: 46px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 20px 50px -12px rgba(90, 60, 20, .3); max-height: min(70vh, 520px); overflow: auto; padding: 6px; z-index: 30; }
 .dc-results a { display: block; padding: 9px 11px; border-radius: 8px; color: var(--text) !important; text-decoration: none !important; }
 .dc-results a b { display: block; font-size: 15px; }
 .dc-results a span { display: block; font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -36,7 +36,7 @@
 .dc-results .dc-none { padding: 12px; color: var(--muted); font-size: 14px; }
 .dc-toplinks { display: flex; align-items: center; gap: 14px; font-size: 14px; font-weight: 600; }
 .dc-toplinks a { color: var(--text) !important; }
-.dc-btn { background: linear-gradient(180deg, #ecd296, #c9a24f); color: #0a0a0b !important; font-weight: 600; padding: 8px 14px; border-radius: 9px; text-decoration: none !important; }
+.dc-btn { background: linear-gradient(180deg, #ecd296, #c9a24f); color: #1a1206 !important; font-weight: 600; padding: 8px 14px; border-radius: 9px; text-decoration: none !important; }
 .dc-btn:hover { background: var(--brand-2); }
 .dc-body a { text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; } /* links in text don't rely on colour alone */
 
@@ -82,7 +82,7 @@
 .dc-steps > li::before { content: counter(dcstep); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--brand-soft); color: var(--brand-2); font-weight: 800; font-size: 14px; border: 1px solid color-mix(in srgb, var(--brand) 40%, transparent); }
 .dc-body li > ul { margin: 6px 0 0; padding-left: 20px; }
 .dc-shot { margin: 22px 0; }
-.dc-shot img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); box-shadow: 0 18px 50px -20px rgba(0, 0, 0, .7); }
+.dc-shot img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); box-shadow: 0 18px 50px -20px rgba(90, 60, 20, .4); }
 .dc-shot figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
 .dc-callout { border: 1px solid var(--border); border-left: 4px solid var(--info); background: var(--info-soft); border-radius: 10px; padding: 12px 16px; margin: 18px 0; }
 .dc-callout b { display: block; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--info); margin-bottom: 2px; }
