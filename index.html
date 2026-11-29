@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-kw4tkG4cLtrUJRdIYDGn/d09EvQounjMJ68I5qZCye0=' 'sha256-fpGX5vdWNASJIXCv+iETo3XqhcT1XKVpM24yxMRBgLE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-kw4tkG4cLtrUJRdIYDGn/d09EvQounjMJ68I5qZCye0=' 'sha256-PqEvNlE9qvaXPgL8ySCX3taz2XTxQGeXb/2flfwxKAk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FraterCorp — ERP + CRM for online sellers</title>
 <meta name="description" content="One back office for Amazon, Shopify, eBay, Walmart, WooCommerce, Etsy, TikTok Shop and Mercado Libre sellers: orders, stock, Excel and customers.">
@@ -203,8 +203,8 @@ details > summary { cursor: pointer; color: var(--brand); font-weight: 600; font
 @media (max-width: 640px){.tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
 .tabs button { flex: none; white-space: nowrap; }}
 @media (max-width: 900px){.sidebar.open ~ .main::after { content: ''; position: fixed; inset: 0; z-index: 29; background: rgba(10, 8, 6, .45); }}
-@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('fonts/inter-latin.woff2') format('woff2'); unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212; }
-@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 600 800; font-display: swap; src: url('fonts/plus-jakarta-sans-latin.woff2') format('woff2'); unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('fonts/inter-latin.woff2') format('woff2'); unicode-range: U+0020-007E, U+00A0-00AC, U+00AE-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+215D, U+2190-2193, U+2212, U+2318, U+2606, U+2713, U+2913; }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 600 800; font-display: swap; src: url('fonts/plus-jakarta-sans-latin.woff2') format('woff2'); unicode-range: U+0020-007E, U+00A0-00AC, U+00AE-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2190-2193, U+2212, U+2215; }
 :root {
 --accent-2: #a8692f; --ice: #8a5a24;
 --r-sm: 10px; --r-md: 14px; --r-lg: 20px; --r-xl: 28px;
@@ -508,9 +508,13 @@ box-shadow: 0 30px 70px -30px rgba(212, 178, 106, .7); }
 .mm-foot span { color: var(--muted); margin-left: auto; }
 .mm-cta { color: var(--brand-2) !important; }
 .mm-burger { display: none; width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--border); background: transparent; flex-direction: column; justify-content: center; align-items: center; gap: 4px; cursor: pointer; }
-.mm-burger span { width: 18px; height: 2px; border-radius: 2px; background: var(--text); }
+.mm-burger span { width: 18px; height: 2px; border-radius: 2px; background: var(--text); transition: transform .2s ease, opacity .15s ease; }
 .mkt .site-nav.at-top .mm-burger span { background: #fff; }
 .mkt .site-nav.at-top .mm-burger { border-color: rgba(255, 255, 255, .24); }
+.mm-burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.mm-burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.mm-burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+@media (prefers-reduced-motion: reduce){.mm-burger span { transition: none; }}
 @media (forced-colors: active){.mm-burger span { forced-color-adjust: none; background: CanvasText !important; }}
 .mkt .site-nav.mm-on { backdrop-filter: none; -webkit-backdrop-filter: none; }
 .mkt .site-nav.mm-on:not(.at-top) { background: var(--bg); }
@@ -821,7 +825,7 @@ border-bottom: 1px solid color-mix(in srgb, currentColor 35%, transparent); }
 </div></section>
 
 <!-- ============ PHOTO BAND (optional photo) ============ -->
-<section class="fw-photo-band fw-photo" data-photo="warehouse" aria-label="Built for sellers">
+<section class="fw-photo-band fw-photo" data-photo="warehouse" data-photo-on aria-label="Built for sellers">
   <div class="container"><p data-reveal>Built for the people who<br>pack the boxes.</p></div>
 </section>
 
@@ -947,19 +951,21 @@ document.body.classList.add('mkt');
 
   /* =====================================================================
      0. PHOTOS + HEADER
-     Photo slots ([data-photo]) show /img/<name>.jpg only when the name is listed in
-     /img/manifest.json, so a missing file never causes a 404. Until then the CSS fallback scene shows.
+     A photo slot ([data-photo]) gets .has-photo (site.css: its WebP) near the viewport if data-photo-on (set by build-share.mjs)
+     or, on the app-served page, if /img/manifest.json lists it, so a missing file never causes a 404. Else the CSS scene shows.
      ===================================================================== */
   function photos() {
-    const slots = $$('[data-photo]'); if (!slots.length || !window.fetch) return;
+    const slots = $$('[data-photo]'); if (!slots.length) return;
+    // only when it nears the viewport (it was a 591 KB eager download); site.css picks the 1200 / 1600 px WebP
+    const show = (el) => {
+      if (!('IntersectionObserver' in window)) { el.classList.add('has-photo'); return; }
+      new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { el.classList.add('has-photo'); o.disconnect(); } }, { rootMargin: '800px 0px' }).observe(el);
+    };
+    const ask = slots.filter((el) => { if (el.hasAttribute('data-photo-on')) { show(el); return false; } return true; });
+    if (!ask.length || !window.fetch) return;
     fetch('img/manifest.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((m) => {
       const list = new Set((m && Array.isArray(m.photos) ? m.photos : []).map(String));
-      slots.forEach((el) => {
-        const name = el.dataset.photo; if (!list.has(name)) return;
-        // only when it nears the viewport (it was a 591 KB eager download); site.css picks the 1200 / 1600 px WebP
-        if (!('IntersectionObserver' in window)) { el.classList.add('has-photo'); return; }
-        new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { el.classList.add('has-photo'); o.disconnect(); } }, { rootMargin: '800px 0px' }).observe(el);
-      });
+      ask.forEach((el) => { if (list.has(el.dataset.photo)) show(el); });
     }).catch(() => {});
   }
   // The bar is transparent over the top 24 px of the page (.at-top, which the page ships with). A 24 px marker at the top of the page tells
@@ -1011,16 +1017,19 @@ document.body.classList.add('mkt');
       const cs = getComputedStyle(cv), g = (n) => cs.getPropertyValue(n).trim();
       col = { brand: g('--brand') || '#5b4bdb', ok: g('--ok') || '#13865a', text: g('--text') || '#161a26', muted: g('--muted') || '#646b80', surface: g('--surface') || '#fff', accent: g('--accent-2') || '#c08347' };
     };
-    const resize = () => {
-      dpr = Math.min(2, window.devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight;
-      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    // ctx.font = … flushes pending style even for the same value: set it only on a change (a new canvas size resets it).
+    let curFont = '';
+    const setFont = (f) => { if (f !== curFont) { ctx.font = f; curFont = f; } };
+    const resize = (w, h) => {
+      dpr = Math.min(2, window.devicePixelRatio || 1); W = w; H = h;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); curFont = '';
     };
     // Reduced motion shows one still frame: turn the globe to the angle where no name sits on another marketplace's node or name and
     // no node hides behind the core (tried every 3°, the same projection as draw()); ties go to the most spread-out nodes.
     const restYaw = () => {
       if (!W || !H) return yaw;
       const R = Math.min(W, H) * 0.34, DST = 3.4, cp = Math.cos(0.32), sp = Math.sin(0.32), fs = W < 420 ? 10.5 : 12, core = R * 0.17 * 1.4;
-      ctx.font = `600 ${fs}px 'Plus Jakarta Sans', Inter, system-ui, sans-serif`;
+      setFont(`600 ${fs}px 'Plus Jakarta Sans', Inter, system-ui, sans-serif`);
       const widths = nodes.map((nd) => ctx.measureText(nd.n).width);
       let best = yaw, bestScore = Infinity;
       for (let d = 0; d < 360; d += 3) {
@@ -1104,7 +1113,7 @@ document.body.classList.add('mkt');
         ctx.fillStyle = col.surface; ctx.beginPath(); ctx.arc(q[0], q[1], r, 0, Math.PI * 2); ctx.fill();
         ctx.strokeStyle = col.brand; ctx.lineWidth = 1.5; ctx.stroke();
         ctx.fillStyle = col.brand; ctx.beginPath(); ctx.arc(q[0], q[1], r * 0.3, 0, Math.PI * 2); ctx.fill(); // a plain node; the name below says which channel
-        ctx.globalAlpha = 0.3 + 0.7 * depth; ctx.fillStyle = col.text; ctx.font = `600 ${fs}px 'Plus Jakarta Sans', Inter, system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.globalAlpha = 0.3 + 0.7 * depth; ctx.fillStyle = col.text; setFont(`600 ${fs}px 'Plus Jakarta Sans', Inter, system-ui, sans-serif`); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         ctx.fillText(nd.n, q[0], q[1] + r + fs * 0.95);
       };
       const order = np.map((q, i) => [q[2], i]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
@@ -1156,14 +1165,15 @@ document.body.classList.add('mkt');
     const end = () => { dragging = false; cv.classList.remove('drag'); };
     cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
     cv.addEventListener('pointerleave', () => { pitchT = 0.32; });
-    readColors(); resize();
-    if ('ResizeObserver' in window) new ResizeObserver(() => { resize(); if (!loop.on) { if (reduced) seedStatic(); draw(0); } }).observe(cv);
+    // colours, size and the first frame in the ResizeObserver callback (right after layout): no forced reflow at start
+    const sized = (w, h) => { if (!col.brand) readColors(); resize(w, h); if (!loop.on) { if (reduced) seedStatic(); draw(0); } };
+    if ('ResizeObserver' in window) new ResizeObserver(([e]) => sized(e.contentRect.width, e.contentRect.height)).observe(cv);
+    else sized(cv.clientWidth, cv.clientHeight);
     const recolor = () => { readColors(); if (!loop.on) draw(0); };
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', recolor);
     new MutationObserver(recolor).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
     inView(cv, (v) => { visible = v; sync(); });
     visHooks.push(sync); motionHooks.push(sync);
-    draw(0);
   }
 
   /* =====================================================================
@@ -1173,9 +1183,13 @@ document.body.classList.add('mkt');
     const stage = $('#fwHero'); if (!stage) return;
     const win = $('.fw-window', stage);
     let tx = 0, ty = 0, cx = 0, cy = 0, visible = true, lastP = -1;
+    // No layout read in the frame loop (a forced reflow): stage offset + viewport come from a ResizeObserver (right after layout) and
+    // resize, the scroll offset from the scroll listener.
+    let top0 = null, vw = 0, vh = 0, sy = 0;
+    const measure = () => { sy = window.scrollY; top0 = stage.getBoundingClientRect().top + sy; vw = innerWidth; vh = innerHeight; };
     const apply = () => {
-      const r = stage.getBoundingClientRect();
-      const p = clamp(1 - (r.top - innerHeight * 0.15) / (innerHeight * 0.85)); // 0 when below the fold → 1 when near top
+      if (top0 === null) { loop.stop(); return; } // not measured yet
+      const p = clamp(1 - (top0 - sy - vh * 0.15) / (vh * 0.85)); // 0 when below the fold → 1 when near top
       const k = 0.12; cx += (tx - cx) * k; cy += (ty - cy) * k;
       if (Math.abs(tx - cx) < 0.002 && Math.abs(ty - cy) < 0.002 && Math.abs(p - lastP) < 0.0005) loop.stop(); // settled: no work every frame
       lastP = p;
@@ -1184,15 +1198,21 @@ document.body.classList.add('mkt');
       win.style.setProperty('--s', (0.94 + p * 0.06).toFixed(4));
     };
     const loop = Loop(apply);
-    const wake = () => { if (!reduced && visible && !document.hidden) loop.start(); };
-    window.addEventListener('scroll', wake, { passive: true });
+    const wake = () => { if (!reduced && visible && !document.hidden && top0 !== null) loop.start(); };
+    window.addEventListener('scroll', () => { sy = window.scrollY; wake(); }, { passive: true });
+    window.addEventListener('resize', () => { if (top0 !== null) { measure(); wake(); } }, { passive: true });
     const sync = () => {
       if (reduced) { loop.stop(); win.style.setProperty('--rx', '0deg'); win.style.setProperty('--ry', '0deg'); win.style.setProperty('--s', '1'); return; }
-      if (visible && !document.hidden) loop.start(); else loop.stop();
+      if (visible && !document.hidden) wake(); else loop.stop();
     };
     if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      window.addEventListener('pointermove', (e) => { tx = (e.clientX / innerWidth - 0.5) * 2; ty = (e.clientY / innerHeight - 0.5) * 2; wake(); }, { passive: true });
+      window.addEventListener('pointermove', (e) => { if (top0 === null) return; tx = (e.clientX / vw - 0.5) * 2; ty = (e.clientY / vh - 0.5) * 2; wake(); }, { passive: true });
     }
+    // stage + page box: a size change above or of the stage moves it. Reads, then writes.
+    if ('ResizeObserver' in window) {
+      const ro = new ResizeObserver(() => { measure(); if (!reduced) { apply(); wake(); } });
+      ro.observe(stage); ro.observe(document.documentElement);
+    } else { measure(); }
     inView(stage, (v) => { visible = v; sync(); }, 0);
     visHooks.push(sync); motionHooks.push(sync);
     sync();
@@ -1222,7 +1242,8 @@ document.body.classList.add('mkt');
     // all download at load: lazy loading ignores opacity). A screen gets its real source once the gallery is near and its step,
     // or the step before it, is the current one. Phones hide the stage and use the inline step shots, so nothing is fetched there.
     const load = (s) => { const im = s && s.querySelector('img'); if (!im) return; if (im.dataset.sizes) { im.sizes = im.dataset.sizes; delete im.dataset.sizes; } if (im.dataset.srcset) { im.srcset = im.dataset.srcset; delete im.dataset.srcset; } if (im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; } im.loading = 'eager'; };
-    const preload = () => { if (near && stage && stage.offsetParent) { load(shots[cur]); load(shots[cur + 1]); } };
+    const narrow = matchMedia('(max-width: 960px)'); // site.css hides the stage there (not offsetParent: a layout read after set()'s writes)
+    const preload = () => { if (near && stage && !narrow.matches) { load(shots[cur]); load(shots[cur + 1]); } };
     const set = (i) => {
       if (i === cur) return; cur = i;
       steps.forEach((s, j) => s.classList.toggle('is-active', j === i));
@@ -1236,7 +1257,7 @@ document.body.classList.add('mkt');
       steps.forEach((s) => io.observe(s));
       new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { near = true; preload(); o.disconnect(); } }, { rootMargin: '600px 0px' }).observe(root);
     } else near = true;
-    const wideMq = matchMedia('(min-width: 961px)'); if (wideMq.addEventListener) wideMq.addEventListener('change', preload); // phone → desktop: the stage appears
+    if (narrow.addEventListener) narrow.addEventListener('change', preload); // phone → desktop: the stage appears
     set(0);
   }
 
