@@ -637,3 +637,46 @@ html { background: #0a0a0b; }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .mkt .pc-form, .mkt .pc-res, .mkt .pc-sec, .mkt .lg-box, .mkt .legal table, .mkt .lg-top nav { background: #161412; }
 }
+
+/* Ported from the live site (2026-11-28 evening): see-through How-it-works panels, liquid-glass nav pill and buttons */
+/* ---------- Glass: see-through panels (How it works + product windows) ---------- */
+.fw-how { isolation: isolate; }
+.fw-how::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(26% 20% at 20% 36%, rgba(212, 178, 106, .30), transparent 70%),
+    radial-gradient(30% 24% at 80% 56%, rgba(192, 131, 71, .28), transparent 70%),
+    radial-gradient(22% 16% at 50% 86%, rgba(236, 210, 150, .16), transparent 70%);
+  filter: blur(24px); animation: fw-drift 24s ease-in-out infinite alternate; }
+@keyframes fw-drift { to { transform: translate3d(3%, -4%, 0) scale(1.06); } }
+.fw-glass, .fw-window, .fw-step-shot, .fw-step-ic {
+  -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%); }
+.fw-glass { padding: 32px 34px; border-radius: 22px;
+  background: linear-gradient(150deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .025) 45%, rgba(212, 178, 106, .06));
+  border: 1px solid rgba(255, 255, 255, .13);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 30px 80px -30px rgba(0, 0, 0, .7); }
+.fw-step-ic { color: var(--ice); background: linear-gradient(140deg, rgba(212, 178, 106, .38), rgba(154, 106, 53, .14));
+  border: 1px solid rgba(236, 210, 150, .38); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 10px 30px -12px rgba(212, 178, 106, .7); }
+.fw-window { padding: 0 10px 10px; background: linear-gradient(160deg, rgba(255, 255, 255, .10), rgba(255, 255, 255, .03) 40%, rgba(212, 178, 106, .07)); }
+.fw-chrome { background: transparent; border-bottom-color: rgba(255, 255, 255, .1); margin: 0 -10px 10px; }
+.fw-chrome i { background: rgba(255, 255, 255, .22); }
+.fw-window img, .fw-stage-shots { border-radius: 10px; }
+.fw-stage-shots::after, .fw-window > img + .fw-scan::before { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1; border-radius: inherit;
+  background: linear-gradient(125deg, rgba(255, 255, 255, .10), transparent 32%, transparent 70%, rgba(236, 210, 150, .06)); }
+.fw-scan { inset: 48px 10px 10px; border-radius: 10px; }
+@media (max-width: 640px) { .fw-scan { inset: 40px 10px 10px; } .fw-glass { padding: 24px 20px; border-radius: 18px; } }
+@media (max-width: 960px) { .fw-step-shot { background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .12); } }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .fw-glass, .fw-window, .fw-step-shot { background: rgba(20, 17, 14, .94); } }
+@media (prefers-reduced-motion: reduce) { .fw-how::after { animation: none; } }
+
+/* ---------- Liquid glass: floating nav pill + buttons ---------- */
+.mkt .site-nav:not(.at-top) { background: transparent; border-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.mkt .site-nav:not(.at-top) .container { margin-top: 10px; height: 58px; padding-inline: 22px 10px; border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .10), rgba(255, 255, 255, .02) 60%), rgba(20, 17, 14, .55);
+  border: 1px solid rgba(255, 255, 255, .13); box-shadow: inset 0 1px 1px rgba(255, 255, 255, .22), 0 18px 40px -18px rgba(0, 0, 0, .8);
+  -webkit-backdrop-filter: blur(20px) saturate(170%); backdrop-filter: blur(20px) saturate(170%); }
+.mkt .btn.primary { background: linear-gradient(180deg, rgba(255, 246, 225, .6), transparent 52%), linear-gradient(160deg, #ecd296, #c9894c); border: 1px solid rgba(255, 240, 210, .55);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, .75), inset 0 -3px 8px rgba(120, 70, 20, .35), 0 10px 30px -10px rgba(212, 178, 106, .9); }
+.mkt .fw-btn-glass { background: linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .03) 55%), rgba(255, 255, 255, .04);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, .3), inset 0 -2px 6px rgba(0, 0, 0, .25), 0 8px 22px -10px rgba(0, 0, 0, .7);
+  -webkit-backdrop-filter: blur(12px) saturate(170%); backdrop-filter: blur(12px) saturate(170%); }
+@media (max-width: 640px) { .mkt .site-nav:not(.at-top) .container { margin-top: 8px; height: 54px; padding-inline: 16px 8px; } }
