@@ -1098,6 +1098,35 @@ body.mkt::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .mkt .fw-tile, .mkt .fw-plan, .mkt .fw-cmp, .mkt .fw-trust, .mkt .fw-faq-list, .mkt .fw-final-in, .mkt .fw-groups { background: #161412; }
 }
+
+/* ---------- Glass: see-through panels (How it works + product windows) ---------- */
+.fw-how { isolation: isolate; }
+.fw-how::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(26% 20% at 20% 36%, rgba(212, 178, 106, .30), transparent 70%),
+    radial-gradient(30% 24% at 80% 56%, rgba(192, 131, 71, .28), transparent 70%),
+    radial-gradient(22% 16% at 50% 86%, rgba(236, 210, 150, .16), transparent 70%);
+  filter: blur(24px); animation: fw-drift 24s ease-in-out infinite alternate; }
+@keyframes fw-drift { to { transform: translate3d(3%, -4%, 0) scale(1.06); } }
+.fw-glass, .fw-window, .fw-step-shot, .fw-step-ic {
+  -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%); }
+.fw-glass { padding: 32px 34px; border-radius: 22px;
+  background: linear-gradient(150deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .025) 45%, rgba(212, 178, 106, .06));
+  border: 1px solid rgba(255, 255, 255, .13);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 30px 80px -30px rgba(0, 0, 0, .7); }
+.fw-step-ic { color: var(--ice); background: linear-gradient(140deg, rgba(212, 178, 106, .38), rgba(154, 106, 53, .14));
+  border: 1px solid rgba(236, 210, 150, .38); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 10px 30px -12px rgba(212, 178, 106, .7); }
+.fw-window { padding: 0 10px 10px; background: linear-gradient(160deg, rgba(255, 255, 255, .10), rgba(255, 255, 255, .03) 40%, rgba(212, 178, 106, .07)); }
+.fw-chrome { background: transparent; border-bottom-color: rgba(255, 255, 255, .1); margin: 0 -10px 10px; }
+.fw-chrome i { background: rgba(255, 255, 255, .22); }
+.fw-window img, .fw-stage-shots { border-radius: 10px; }
+.fw-stage-shots::after, .fw-window > img + .fw-scan::before { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1; border-radius: inherit;
+  background: linear-gradient(125deg, rgba(255, 255, 255, .10), transparent 32%, transparent 70%, rgba(236, 210, 150, .06)); }
+.fw-scan { inset: 48px 10px 10px; border-radius: 10px; }
+@media (max-width: 640px) { .fw-scan { inset: 40px 10px 10px; } .fw-glass { padding: 24px 20px; border-radius: 18px; } }
+@media (max-width: 960px) { .fw-step-shot { background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .12); } }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .fw-glass, .fw-window, .fw-step-shot { background: rgba(20, 17, 14, .94); } }
+@media (prefers-reduced-motion: reduce) { .fw-how::after { animation: none; } }
 </style>
 </head>
 <body class="mkt">
@@ -1165,48 +1194,48 @@ body.mkt::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-
   <div class="fw-head" data-reveal><span class="fw-kicker">How it works</span><h2>Six screens.<br><span>One afternoon to set up.</span></h2></div>
   <div class="fw-gallery" id="fwGallery">
     <div class="fw-steps">
-      <article class="fw-step" data-cap="Connections · one screen for every channel and tool">
+      <article class="fw-step" data-cap="Connections · one screen for every channel and tool"><div class="fw-glass">
         <span class="fw-step-n">01<i>/ 06</i></span>
         <span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7H7a5 5 0 0 0 0 10h2v-2H7a3 3 0 0 1 0-6h2V7Zm6 0h-2v2h2a3 3 0 0 1 0 6h-2v2h2a5 5 0 0 0 0-10Zm-7 4h8v2H8v-2Z"/></svg></span>
         <h3>Connect your marketplaces.</h3>
         <p>Sign in or paste an API key for each channel, once. Credentials are encrypted before they are stored.</p>
         <figure class="fw-step-shot fw-frame"><img src="img/screens/connections.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Connections screen showing marketplaces, shipping, Excel, QuickBooks and email integrations"><figcaption>Connections · one screen for every channel and tool</figcaption></figure>
-      </article>
-      <article class="fw-step" data-cap="Orders · every channel in one queue">
+      </div></article>
+      <article class="fw-step" data-cap="Orders · every channel in one queue"><div class="fw-glass">
         <span class="fw-step-n">02<i>/ 06</i></span>
         <span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V1L8 5l4 4V6a6 6 0 0 1 6 6c0 1-.25 1.95-.7 2.8l1.5 1.5A8 8 0 0 0 12 4Zm0 14a6 6 0 0 1-6-6c0-1 .25-1.95.7-2.8L5.2 7.7A8 8 0 0 0 12 20v3l4-4-4-4v3Z"/></svg></span>
         <h3>Orders in. Stock out.</h3>
         <p>New orders arrive on their own, every 15 minutes by default. Stock levels go back to every channel, so overselling becomes rare.</p>
         <figure class="fw-step-shot fw-frame"><img src="img/screens/orders.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Orders screen listing sales from several marketplaces"><figcaption>Orders · every channel in one queue</figcaption></figure>
-      </article>
-      <article class="fw-step" data-cap="Excel & reports · live workbook and daily archive">
+      </div></article>
+      <article class="fw-step" data-cap="Excel & reports · live workbook and daily archive"><div class="fw-glass">
         <span class="fw-step-n">03<i>/ 06</i></span>
         <span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3V3Zm2 2v4h4V5H5Zm8-2h8v8h-8V3Zm2 2v4h4V5h-4ZM3 13h8v8H3v-8Zm2 2v4h4v-4H5Zm8-2h8v8h-8v-8Zm2 2v4h4v-4h-4Z"/></svg></span>
         <h3>Excel that fills itself.</h3>
         <p>A live workbook of daily orders per platform, plus a dated copy saved every day. Upload catalogs and stock from .xlsx, .csv, .txt, .ods or .json.</p>
         <figure class="fw-step-shot fw-frame"><img src="img/screens/excel.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Excel and reports screen with live workbook links and a daily archive"><figcaption>Excel & reports · live workbook and daily archive</figcaption></figure>
-      </article>
-      <article class="fw-step" data-cap="Shipments · parcel and LTL freight">
+      </div></article>
+      <article class="fw-step" data-cap="Shipments · parcel and LTL freight"><div class="fw-glass">
         <span class="fw-step-n">04<i>/ 06</i></span>
         <span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h11v3h4l3 4v5h-2a3 3 0 0 1-6 0H9a3 3 0 0 1-6 0H1V7a2 2 0 0 1 2-2Zm11 5v3h5l-1.6-3H14ZM6 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/></svg></span>
         <h3>Parcels and pallets, tracked.</h3>
         <p>UPS, FedEx and USPS parcels next to LTL freight PROs. Send tracking back to the marketplace in one click.</p>
         <figure class="fw-step-shot fw-frame"><img src="img/screens/shipment-freight.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="A freight shipment with carrier, PRO number and tracking history"><figcaption>Shipments · parcel and LTL freight</figcaption></figure>
-      </article>
-      <article class="fw-step" data-cap="Reviews · policy check before you send">
+      </div></article>
+      <article class="fw-step" data-cap="Reviews · policy check before you send"><div class="fw-glass">
         <span class="fw-step-n">05<i>/ 06</i></span>
         <span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7L12 3Z"/></svg></span>
         <h3>Replies that follow the rules.</h3>
         <p>Every review reply is checked against the platform's policy before it goes out, so a well-meant reply never offers a coupon for a better rating.</p>
         <figure class="fw-step-shot fw-frame"><img src="img/screens/review-compliance.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="A review reply blocked because it offers a coupon, with the platform rules it would break"><figcaption>Reviews · policy check before you send</figcaption></figure>
-      </article>
-      <article class="fw-step" data-cap="Seasons · Black Friday plan and checklist">
+      </div></article>
+      <article class="fw-step" data-cap="Seasons · Black Friday plan and checklist"><div class="fw-glass">
         <span class="fw-step-n">06<i>/ 06</i></span>
         <span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.6 9.4 11l4 4 6.2-6.2V12h2V5.5h-6.5v2h3.2L13.4 12.4l-4-4L1.6 16.2 3 17.6Z"/></svg></span>
         <h3>Ready before the rush.</h3>
         <p>Forecasts use your sales, weekly patterns and supplier lead times. Prime Day, Black Friday and Cyber Monday come with a prep checklist.</p>
         <figure class="fw-step-shot fw-frame"><img src="img/screens/season-blackfriday.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Black Friday plan with expected demand and a dated prep checklist"><figcaption>Seasons · Black Friday plan and checklist</figcaption></figure>
-      </article>
+      </div></article>
     </div>
     <div class="fw-stage" aria-hidden="true">
       <div class="fw-stage-sticky">
