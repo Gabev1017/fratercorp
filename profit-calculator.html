@@ -1805,6 +1805,19 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
 @media (max-width: 960px) { .ft-out .ft-chip { text-align: left; } }
 @media (max-width: 520px) { .ft-pn { grid-template-columns: 1fr; } .ft-pn .ft-next { text-align: left; } }
 @media (prefers-reduced-motion: reduce) { .ft-core, .ft-chip { transition: none; } .ft-core.lit { transform: none; } .ft-chip:hover { transform: none; } }
+
+/* ---- Home links into the feature pages ---- */
+.fw-chips li a, .fw-tags li a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: inherit; }
+.fw-chips li a::after, .fw-tags li a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.fw-chips li, .fw-tags li { position: relative; transition: transform .18s ease, border-color .18s ease; }
+.fw-chips li:has(a):hover, .fw-tags li:has(a):hover { transform: translateY(-2px); border-color: var(--brand); }
+.fw-chips li:has(a:focus-visible), .fw-tags li:has(a:focus-visible) { outline: 2px solid var(--brand); outline-offset: 2px; }
+.fw-chips li a:focus-visible, .fw-tags li a:focus-visible { outline: none; }
+.fw-more { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-weight: 600; font-size: 14px; color: var(--brand); text-decoration: none; }
+.fw-more span { transition: transform .18s ease; }
+.fw-more:hover span { transform: translateX(3px); }
+.fw-tile:has(.fw-more) { cursor: default; }
+@media (prefers-reduced-motion: reduce) { .fw-chips li, .fw-tags li, .fw-more span { transition: none; } .fw-chips li:has(a):hover, .fw-tags li:has(a):hover { transform: none; } }
 </style>
 </head>
 <body class="mkt">
