@@ -1190,6 +1190,75 @@ html, body { background: #f5f0e8; }
 .mkt .fw-window { background: var(--glints), linear-gradient(160deg, rgba(255, 255, 255, .7), rgba(255, 255, 255, .34) 45%, rgba(255, 240, 215, .4)); }
 .mkt .site-nav:not(.at-top) .container, .mkt .fw-btn-glass, .mkt .fw-badge, .mkt .fw-pills li, .mkt .fw-chips li { background-image: var(--glints), linear-gradient(180deg, rgba(255, 255, 255, .8), rgba(255, 255, 255, .42)); }
 .mkt .fw-pills li, .mkt .fw-chips li { border-color: rgba(255, 255, 255, .95); box-shadow: inset 0 1px 0 #fff, 0 8px 20px -14px rgba(90, 60, 20, .45); }
+/* ---------- Real liquid glass (2026-11-29) ---------- */
+/* Light glass, part 4: liquid glass — rim, thickness, pointer light, refraction in Chromium (inline script at end of body) */
+.mkt {
+  --lg-rim-hi: rgba(255, 255, 255, .98); --lg-rim-mid: rgba(255, 255, 255, .32); --lg-rim-lo: rgba(255, 255, 255, .75);
+  --lg-rim-box: inset 1px 1px 0 rgba(255, 255, 255, .95), inset -1px -1px 0 rgba(255, 255, 255, .55);
+  --lg-thick: inset 0 10px 16px -12px rgba(255, 255, 255, .9), inset 0 -12px 18px -14px rgba(140, 95, 40, .22);
+  --lg-fringe: inset 1px 0 0 rgba(255, 196, 140, .28), inset -1px 0 0 rgba(175, 205, 240, .18);
+  --lg-contact: 0 1px 1px rgba(90, 60, 20, .08), 0 2px 6px -2px rgba(90, 60, 20, .14), 0 14px 30px -16px rgba(90, 60, 20, .32);
+  --lg-blur: 5px; --lg-sat: 180%;
+  --elev: var(--lg-rim-box), var(--lg-thick), 0 1px 2px rgba(90, 60, 20, .08), 0 30px 70px -34px rgba(90, 60, 20, .35);
+  --elev-hi: var(--lg-rim-box), var(--lg-thick), 0 1px 2px rgba(90, 60, 20, .10), 0 40px 90px -34px rgba(90, 60, 20, .45), 0 0 60px -25px rgba(212, 178, 106, .45); }
+
+/* Tier B: big plates get rim + thickness, never displacement (tiles/plans/cmp/trust/faq/final/groups use --elev above) */
+.mkt .fw-glass { box-shadow: var(--lg-rim-box), var(--lg-thick), var(--lg-fringe), 0 24px 60px -30px rgba(90, 60, 20, .35); }
+.mkt .fw-window { box-shadow: var(--lg-rim-box), var(--lg-thick), 0 40px 90px -40px rgba(90, 60, 20, .45); }
+
+/* Tier A: nav pill, glass buttons, badge, pills, gold button */
+.mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-badge, .fw-pills li, .fw-chips li, .btn.primary) { position: relative; isolation: isolate; }
+.mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-badge, .fw-pills li, .fw-chips li) { box-shadow: var(--lg-thick), var(--lg-fringe), var(--lg-contact); }
+.mkt .btn.primary { --lg-rim-hi: rgba(255, 250, 235, .95); --lg-rim-mid: rgba(255, 240, 210, .25); --lg-rim-lo: rgba(255, 236, 200, .6); }
+.mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-badge, .fw-pills li, .fw-chips li, .btn.primary)::after {
+  content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1.25px; pointer-events: none; z-index: -1;
+  background: radial-gradient(90px 56px at var(--lg-x, 24%) var(--lg-y, 0%), rgb(255 255 255 / calc(.6 * var(--lg-o, 0))), transparent 70%),
+    linear-gradient(135deg, var(--lg-rim-hi) 0%, var(--lg-rim-mid) 24%, transparent 42%, transparent 58%, var(--lg-rim-mid) 76%, var(--lg-rim-lo) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; }
+html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-badge, .fw-pills li, .fw-chips li, .btn.primary)::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
+  background: radial-gradient(140px circle at var(--lg-x, 50%) var(--lg-y, 0%), rgb(255 255 255 / .55), rgb(255 250 240 / .16) 45%, transparent 70%);
+  opacity: var(--lg-o, 0); transition: opacity .3s ease; }
+/* The nav pill already has backdrop-filter, so it is already the containing block for .mm-panel; position:relative changes nothing there. */
+
+/* Refraction (Chromium, wide screens only; the JS also checks minWidth 961) */
+html.lg-refract .mkt .lg-on:not(.site-nav .container), html.lg-refract .mkt .site-nav:not(.at-top) .container.lg-on {
+  -webkit-backdrop-filter: var(--lg-filter) blur(var(--lg-blur)) saturate(var(--lg-sat));
+  backdrop-filter: var(--lg-filter) blur(var(--lg-blur)) saturate(var(--lg-sat)); }
+html.lg-refract .mkt .site-nav:not(.at-top) .container.lg-on { --lg-blur: 7px; }
+/* Less blur on refracting controls, so keep a denser white fill (>= .58) under the text for AA contrast; also beats the near-clear .fw-btn-glass:hover shorthand */
+html.lg-refract .mkt .lg-on:not(.site-nav .container), html.lg-refract .mkt .site-nav:not(.at-top) .container.lg-on { background-image: var(--glints), linear-gradient(180deg, rgba(255, 255, 255, .85), rgba(255, 255, 255, .58)); }
+@media (max-width: 960px) {
+  html.lg-refract .mkt .lg-on:not(.site-nav .container), html.lg-refract .mkt .site-nav:not(.at-top) .container.lg-on { -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%); } }
+
+/* Fallbacks. This also fixes the older @supports-not blocks that still painted #161412 / rgba(20,17,14,.94) under dark text. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .mkt :is(.fw-tile, .fw-plan, .fw-cmp, .fw-trust, .fw-faq-list, .fw-final-in, .fw-groups, .fw-glass, .fw-window, .fw-step-shot) { background: #fffdf9; }
+  .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-badge, .fw-pills li, .fw-chips li) { background: #fffdf9; }
+  .mkt :is(.pc-form, .pc-res, .pc-sec, .lg-box, .lg table, .lg-top nav) { background: #fffdf9; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  body.mkt::before, .fw-how::after { display: none; }
+  .mkt :is(.fw-tile, .fw-plan, .fw-cmp, .fw-trust, .fw-faq-list, .fw-final-in, .fw-groups, .fw-glass, .fw-window, .fw-step-shot, .fw-step-ic, .site-nav:not(.at-top) .container, .fw-btn-glass, .fw-badge, .fw-pills li, .fw-chips li) {
+    background: #fffdf9; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .mkt :is(.site-nav .container, .fw-btn-glass, .fw-badge, .fw-pills li, .fw-chips li, .btn.primary)::before { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-badge, .fw-pills li, .fw-chips li, .btn.primary)::before { transition: none; } }
+@media (prefers-contrast: more) {
+  .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-badge, .fw-pills li, .fw-chips li) { background: #fffdf9; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-badge, .fw-pills li, .fw-chips li, .btn.primary)::before { display: none; }
+}
+@media (forced-colors: active) {
+  .mkt :is(.site-nav .container, .fw-btn-glass, .fw-badge, .fw-pills li, .fw-chips li, .btn.primary)::before,
+  .mkt :is(.site-nav .container, .fw-btn-glass, .fw-badge, .fw-pills li, .fw-chips li, .btn.primary)::after { display: none; }
+  html.lg-refract .mkt .lg-on:not(.site-nav .container), html.lg-refract .mkt .site-nav:not(.at-top) .container.lg-on { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media print {
+  .mkt :is(.site-nav .container, .fw-btn-glass, .fw-badge, .fw-pills li, .fw-chips li, .btn.primary)::before,
+  .mkt :is(.site-nav .container, .fw-btn-glass, .fw-badge, .fw-pills li, .fw-chips li, .btn.primary)::after { display: none; }
+  html.lg-refract .mkt .lg-on:not(.site-nav .container), html.lg-refract .mkt .site-nav:not(.at-top) .container.lg-on { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
 </style>
 </head>
 <body class="mkt">
@@ -1549,6 +1618,180 @@ html, body { background: #f5f0e8; }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>/* ---------- Real liquid glass (2026-11-29): config + core. Kill switch: ?lg=0 or localStorage lg-off=1 ---------- */
+window.LG_CONFIG = {
+  cap: 6, maxArea: 90000, totalArea: 200000, minWidth: 961,
+  light: '.mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-badge, .fw-pills li, .fw-chips li, .btn.primary)',
+  targets: [
+    { sel: '.mkt .site-nav:not(.at-top) .container', bezel: (w, h) => h * .34, scale: (w, h) => h * .62 },   /* no ca: sticky nav re-filters every scroll frame */
+    { sel: '.mkt .fw-badge', bezel: (w, h) => h * .4, scale: (w, h) => h * .6 },
+    { sel: '.mkt .fw-btn-glass', bezel: (w, h) => h * .38, scale: (w, h) => h * .64 },
+    { sel: '.mkt :is(.fw-pills, .fw-chips) li', bezel: (w, h) => h * .4, scale: (w, h) => h * .5 }
+  ] };
+/* Liquid glass v1: pointer light (all browsers) + edge refraction (Chromium only). Safe no-op elsewhere. */
+(() => {
+  'use strict';
+  const C = Object.assign({ cap: 6, maxArea: 180000, totalArea: 420000, minWidth: 0, targets: [], light: '' }, window.LG_CONFIG || {});
+  const root = document.documentElement;
+  const mq = (q) => { try { return matchMedia(q).matches; } catch (e) { return false; } };
+  try { if (localStorage.getItem('lg-off') === '1' || /[?&]lg=0(&|$)/.test(location.search)) return; } catch (e) { /* storage blocked: carry on */ }
+
+  /* ---- pointer light ---- */
+  let raf = 0, ev = null, lit = null, lightOn = false;
+  const lightOK = () => !!C.light && mq('(hover: hover) and (pointer: fine)') && !mq('(prefers-reduced-motion: reduce)') && !mq('(prefers-reduced-transparency: reduce)') && !mq('(prefers-contrast: more)');
+  const unlit = () => { if (lit) { lit.style.removeProperty('--lg-o'); lit = null; } };
+  const paint = () => {
+    raf = 0; const t = ev && ev.target;
+    const host = t && t.closest ? t.closest(C.light) : null;
+    if (lit && lit !== host) unlit();
+    if (!host) return;
+    const r = host.getBoundingClientRect(); if (!r.width || !r.height) return;
+    host.style.setProperty('--lg-x', ((ev.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+    host.style.setProperty('--lg-y', ((ev.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+    host.style.setProperty('--lg-o', '1'); lit = host;
+  };
+  const onMove = (e) => { if (e.pointerType === 'touch') return; ev = e; if (!raf) raf = requestAnimationFrame(paint); };
+  const syncLight = () => {
+    const ok = lightOK(); if (ok === lightOn) return; lightOn = ok;
+    root.classList.toggle('lg-light', ok);
+    if (ok) { document.addEventListener('pointermove', onMove, { passive: true }); root.addEventListener('mouseleave', unlit); }
+    else { document.removeEventListener('pointermove', onMove); root.removeEventListener('mouseleave', unlit); unlit(); }
+  };
+
+  /* ---- refraction (Chromium only) ---- */
+  const brands = navigator.userAgentData && navigator.userAgentData.brands;
+  const chromium = Array.isArray(brands) && brands.some((b) => /Chromium/i.test(b.brand));
+  const canRefract = () => chromium && C.targets.length > 0 && CSS.supports('backdrop-filter', 'blur(1px)') && innerWidth >= C.minWidth
+    && (navigator.hardwareConcurrency || 8) >= 4 && (navigator.deviceMemory || 8) >= 4
+    && !mq('(prefers-reduced-transparency: reduce)') && !mq('(forced-colors: active)') && !mq('(prefers-contrast: more)');
+  const NS = 'http://www.w3.org/2000/svg', XL = 'http://www.w3.org/1999/xlink';
+  const attrs = (el, a) => { for (const k in a) el.setAttribute(k, a[k]); return el; };
+  let defs = null;
+  const getDefs = () => {
+    if (defs && defs.isConnected) return defs;
+    const svg = attrs(document.createElementNS(NS, 'svg'), { width: 0, height: 0, 'aria-hidden': 'true', focusable: 'false' });
+    svg.style.cssText = 'position:absolute;left:0;top:0;width:0;height:0;overflow:hidden;pointer-events:none'; /* never display:none */
+    defs = svg.appendChild(document.createElementNS(NS, 'defs')); document.body.appendChild(svg); return defs;
+  };
+
+  /* Displacement map: neutral centre, inward bend inside the bezel. R = x, G = y, 128 = no shift. */
+  const maps = new Map();
+  const mapURL = (w, h, r, bez) => {
+    const key = w + 'x' + h + 'r' + r + 'b' + bez;
+    if (maps.has(key)) return maps.get(key);
+    if (maps.size > 64) maps.clear();
+    const k = Math.min(1, 256 / Math.max(w, h));            /* one uniform factor keeps corner shapes true */
+    const W = Math.max(4, Math.round(w * k)), H = Math.max(4, Math.round(h * k));
+    const hw = W / 2, hh = H / 2, R = Math.min(r * k, hw, hh), B = Math.max(1, bez * k);
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const ctx = cv.getContext('2d'); const img = ctx.createImageData(W, H); const d = img.data;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const px = x + .5 - hw, py = y + .5 - hh;
+      const qx = Math.abs(px) - (hw - R), qy = Math.abs(py) - (hh - R);
+      let nx = 0, ny = 0, sd;
+      if (qx > 0 && qy > 0) { const l = Math.hypot(qx, qy) || 1; sd = l - R; nx = qx / l; ny = qy / l; }
+      else if (qx > qy) { sd = qx - R; nx = 1; } else { sd = qy - R; ny = 1; }
+      nx *= px < 0 ? -1 : 1; ny *= py < 0 ? -1 : 1;            /* outward normal */
+      const dist = -sd; let m = 0;                               /* px inside the edge */
+      if (dist >= 0 && dist < B) { const t = 1 - dist / B; m = t * t; }
+      const i = (y * W + x) * 4;
+      d[i] = Math.round(128 - 127 * m * nx);                     /* minus = sample inward */
+      d[i + 1] = Math.round(128 - 127 * m * ny);
+      d[i + 2] = 128; d[i + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+    const url = cv.toDataURL('image/png'); maps.set(key, url); return url;
+  };
+
+  const filters = new Map(); let fid = 0;
+  const filterFor = (w, h, r, o) => {
+    const bez = Math.max(2, Math.round(o.bezel(w, h, r))), scale = Math.round(o.scale(w, h, r));
+    const key = [w, h, r, bez, scale, o.ca ? 1 : 0].join('_');
+    if (filters.has(key)) return filters.get(key);
+    const id = 'lg-f' + (++fid);
+    const f = attrs(document.createElementNS(NS, 'filter'), { id, x: 0, y: 0, width: w, height: h,
+      filterUnits: 'userSpaceOnUse', primitiveUnits: 'userSpaceOnUse', 'color-interpolation-filters': 'sRGB' });
+    const fe = (tag, a) => f.appendChild(attrs(document.createElementNS(NS, tag), a));
+    const url = mapURL(w, h, r, bez);
+    const im = fe('feImage', { href: url, x: 0, y: 0, width: w, height: h, preserveAspectRatio: 'none', result: 'map' });
+    im.setAttributeNS(XL, 'xlink:href', url);
+    const dm = { in: 'SourceGraphic', in2: 'map', xChannelSelector: 'R', yChannelSelector: 'G', 'color-interpolation-filters': 'sRGB' };
+    if (!o.ca) fe('feDisplacementMap', Object.assign({ scale }, dm));
+    else {
+      [[1, '1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0', 'r'], [1.05, '0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0', 'g'], [1.1, '0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0', 'b']]
+        .forEach(([m, mat, n]) => {
+          fe('feDisplacementMap', Object.assign({ scale: Math.round(scale * m), result: 'd' + n }, dm));
+          fe('feColorMatrix', { in: 'd' + n, type: 'matrix', values: mat, result: 'c' + n });
+        });
+      fe('feBlend', { in: 'cr', in2: 'cg', mode: 'screen', result: 'rg' });
+      fe('feBlend', { in: 'rg', in2: 'cb', mode: 'screen' });
+    }
+    getDefs().appendChild(f); filters.set(key, id); return id;
+  };
+
+  const cands = new Set(), vis = new Set(), on = new Set();
+  let st = 0; const schedule = () => { clearTimeout(st); st = setTimeout(apply, 120); };
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? vis.add(e.target) : vis.delete(e.target))); schedule(); }, { rootMargin: '48px' }) : null;
+  const ro = 'ResizeObserver' in window ? new ResizeObserver(schedule) : null;
+  const collect = () => C.targets.forEach((o, i) => document.querySelectorAll(o.sel).forEach((el) => {
+    if (cands.has(el)) return; el.__lgT = i; cands.add(el); io.observe(el); ro.observe(el); }));
+  const blocked = (el) => {                                       /* backdrop-root ancestor: refraction would show only the parent fill */
+    for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+      const s = getComputedStyle(p);
+      if (s.backdropFilter !== 'none' || s.filter !== 'none' || s.opacity !== '1' || s.mixBlendMode !== 'normal'
+        || s.clipPath !== 'none' || (s.maskImage || 'none') !== 'none') return true;
+    }
+    return false;
+  };
+  const release = (el) => { if (el.classList.contains('lg-on')) el.classList.remove('lg-on'); el.style.removeProperty('--lg-filter'); };
+  const prune = () => {
+    const used = new Set([...on].map((el) => el.style.getPropertyValue('--lg-filter').replace(/^url\(#|\)$/g, '')));
+    filters.forEach((id, key) => { if (!used.has(id)) { const n = document.getElementById(id); if (n) n.remove(); filters.delete(key); } });
+  };
+  function apply() {
+    const ok = canRefract(); root.classList.toggle('lg-refract', ok);
+    const want = new Set(); let n = 0, area = 0;
+    if (ok) {
+      cands.forEach((el) => { if (!el.isConnected) { cands.delete(el); vis.delete(el); on.delete(el); io.unobserve(el); ro.unobserve(el); } });
+      const list = [...cands].filter((el) => vis.has(el)).sort((a, b) => a.__lgT - b.__lgT);
+      for (const el of list) {
+        if (n >= C.cap) break;
+        const o = C.targets[el.__lgT]; if (!el.matches(o.sel)) continue;
+        const w = el.offsetWidth, h = el.offsetHeight, a = w * h;     /* layout size: ignores hover transforms */
+        if (w < 8 || h < 8 || a > C.maxArea || area + a > C.totalArea || blocked(el)) continue;
+        const r = Math.round(Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, w / 2, h / 2));
+        el.style.setProperty('--lg-filter', 'url(#' + filterFor(w, h, r, o) + ')');
+        if (!el.classList.contains('lg-on')) el.classList.add('lg-on');
+        want.add(el); n++; area += a;
+      }
+    }
+    on.forEach((el) => { if (!want.has(el)) release(el); });
+    on.clear(); want.forEach((el) => on.add(el));
+    if (filters.size > 48) prune();
+  }
+  const strip = (s) => (s || '').replace(/\blg-(on|light|refract)\b/g, '').replace(/\s+/g, ' ').trim();
+  let mt = 0;
+  const mo = new MutationObserver((recs) => {
+    if (recs.every((r) => r.type === 'attributes' && r.attributeName === 'class' && strip(r.oldValue) === strip(r.target.getAttribute('class')))) return; /* our own toggles */
+    if (recs.some((r) => r.target.id === 'siteNav' && r.attributeName === 'class')) {   /* nav pill <-> at-top: drop refraction now, re-check soon */
+      const c = document.querySelector('#siteNav.at-top .container'); if (c) release(c); schedule(); }
+    clearTimeout(mt); mt = setTimeout(() => { collect(); schedule(); }, 250);
+  });
+
+  const start = () => {
+    syncLight();
+    ['(prefers-reduced-motion: reduce)', '(prefers-reduced-transparency: reduce)', '(hover: hover) and (pointer: fine)', '(forced-colors: active)', '(prefers-contrast: more)']
+      .forEach((q) => { try { matchMedia(q).addEventListener('change', () => { syncLight(); if (chromium) schedule(); }); } catch (e) { /* old engine */ } });
+    if (!chromium || !C.targets.length || !io || !ro) return;
+    collect(); schedule();
+    mo.observe(document.body, { subtree: true, childList: true, attributes: true, attributeOldValue: true, attributeFilter: ['class', 'aria-selected', 'hidden'] });
+    addEventListener('resize', schedule, { passive: true });
+    document.addEventListener('transitionend', schedule, { passive: true, capture: true });   /* data-reveal fades finish -> re-check opacity ancestors */
+    document.addEventListener('animationend', schedule, { passive: true, capture: true });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true }); else start();
+})();
 </script>
 </body>
 </html>
