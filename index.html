@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ivMM3/dDQENxntLWrTWG/KnjQxM6Y+ZvnA3jutgwZjM=' 'sha256-BGV29oevjGCYxYv0Z8z2Fpb3GgLDzPIajiSxrEcaxpI=' 'sha256-wdZJyLg3jboQ5tDOOkZjH7RyKukjQBIkQ8urTdFCFF0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hr1ZEjbusH2RexVvSO8lMiO1i61Hul3vOTMKYRKCVqM=' 'sha256-BGV29oevjGCYxYv0Z8z2Fpb3GgLDzPIajiSxrEcaxpI=' 'sha256-wdZJyLg3jboQ5tDOOkZjH7RyKukjQBIkQ8urTdFCFF0=' 'sha256-tNkAtOECZd1zYIG/KR0BQzHY8Dvh0h+s+MPAjlvGzL8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>FraterCorp — ERP + CRM for online sellers</title>
 <meta name="description" content="FraterCorp connects Amazon, Shopify, eBay, Walmart, WooCommerce, Etsy, TikTok Shop and Mercado Libre to one back office: orders, stock, Excel, shipments, reviews, forecasting and customers.">
@@ -23,7 +23,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxNDE0MTYiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0IDMpIHNjYWxlKC44NzUpIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNC4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogIDxwYXRoIGQ9Ik0xNS41IDE4LjVIMTEuNWEyIDIgMCAwIDAtMiAyVjQ2LjVNNTQuNSA0Ni41VjIwLjVhMiAyIDAgMCAwLTItMmgtNC41Ii8+CiAgPHBhdGggZD0iTTUgNDYuNWg1NHYyLjVhMyAzIDAgMCAxLTMgM0g4YTMgMyAwIDAgMS0zLTN6Ii8+CiAgPHBhdGggZD0iTTE3IDEyLjVoMjhsLTMuNSAxM2gtMjF6Ii8+CiAgPHBhdGggZD0iTTMxIDEyLjV2MTMiLz4KICA8cGF0aCBkPSJNNDUgMTIuNWwyLjMtNS41aDQuMiIvPgogIDxjaXJjbGUgY3g9IjI1IiBjeT0iMzMuNSIgcj0iMi42Ii8+PGNpcmNsZSBjeD0iMzgiIGN5PSIzMy41IiByPSIyLjYiLz4KPC9nPjwvc3ZnPg==">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" type="image/webp" href="img/screens/dashboard.webp" imagesrcset="img/screens/dashboard-640.webp 640w, img/screens/dashboard-960.webp 960w, img/screens/dashboard.webp 1440w, img/screens/dashboard-2880.webp 2880w" imagesizes="(min-width: 1180px) 1100px, 94vw" fetchpriority="high">
 <style>
 /* Single dark look (the site's design): explicit background and dark color-scheme. */
@@ -688,7 +688,7 @@ body.mkt { font-size: 16px; line-height: 1.6; text-rendering: optimizeLegibility
 .fw-frame { box-shadow: 0 0 0 1px rgba(255, 255, 255, .1), 0 1px 0 rgba(255, 255, 255, .14) inset, 0 50px 120px -30px rgba(0, 0, 0, .8), 0 0 80px -20px rgba(212, 178, 106, .45); }
 .fw-window::before { content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none; z-index: 2;
   background: linear-gradient(160deg, rgba(246, 227, 180, .9), rgba(236, 210, 150, .25) 30%, transparent 55%, rgba(192, 131, 71, .55) 100%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+  -webkit-mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000); -webkit-mask-composite: xor; mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000); mask-clip: content-box, border-box; mask-composite: exclude; }
 .fw-chrome { display: flex; align-items: center; gap: 7px; height: 38px; padding: 0 14px; border-bottom: 1px solid rgba(255, 255, 255, .07); background: #0f1120; border-radius: 16px 16px 0 0; }
 .fw-chrome i { width: 10px; height: 10px; border-radius: 50%; background: #2a2e44; }
 .fw-chrome span { flex: 1; text-align: center; margin-right: 50px; font: 500 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: #8f8579; }
@@ -790,8 +790,7 @@ body.mkt { font-size: 16px; line-height: 1.6; text-rendering: optimizeLegibility
     repeating-linear-gradient(0deg, rgba(255, 230, 190, .06) 0 3px, transparent 3px 70px),
     linear-gradient(170deg, #6b4a2c 0%, #3b2a1e 55%, #1d1612 100%);
   background-size: cover; background-position: center; }
-.fw-photo[data-photo="warehouse"].has-photo { --img: url('img/warehouse.jpg'); }
-@supports (background-image: image-set(url('img/warehouse.webp') type('image/webp'))) { .fw-photo[data-photo="warehouse"].has-photo { --img: image-set(url('img/warehouse.webp') type('image/webp'), url('img/warehouse.jpg') type('image/jpeg')); } }
+.fw-photo[data-photo="warehouse"].has-photo { --img: url('img/warehouse.webp'); } /* WebP is universal now; image-set() tripped the W3C checker */
 .fw-photo::after { content: ''; position: absolute; inset: 0; z-index: 0; background: linear-gradient(90deg, rgba(10, 10, 11, .85), rgba(10, 10, 11, .35) 70%, rgba(10, 10, 11, .2)); }
 .fw-photo > * { position: relative; z-index: 1; }
 .fw-photo-band { min-height: 460px; display: flex; align-items: center; }
@@ -1361,8 +1360,8 @@ html, body { background: #f5f0e8; }
   content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1.25px; pointer-events: none; z-index: -1;
   background: radial-gradient(90px 56px at var(--lg-x, 24%) var(--lg-y, 0%), rgb(255 255 255 / calc(.6 * var(--lg-o, 0))), transparent 70%),
     linear-gradient(135deg, var(--lg-rim-hi) 0%, var(--lg-rim-mid) 24%, transparent 42%, transparent 58%, var(--lg-rim-mid) 76%, var(--lg-rim-lo) 100%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; }
+  -webkit-mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000); -webkit-mask-composite: xor;
+  mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000); mask-clip: content-box, border-box; mask-composite: exclude; }
 html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-badge, .fw-pills li, .fw-chips li, .btn.primary)::before {
   content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
   background: radial-gradient(140px circle at var(--lg-x, 50%) var(--lg-y, 0%), rgb(255 255 255 / .55), rgb(255 250 240 / .16) 45%, transparent 70%);
@@ -1836,6 +1835,20 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
 .mkt .fw-hero h1 span { background: none; -webkit-background-clip: border-box; background-clip: border-box; -webkit-text-fill-color: currentColor; color: var(--brand); }
 .ft-hero-copy h1 { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--text); }
 
+/* ---- Phone glass, lighter (2026-11-30 audit). Lighthouse mobile lost ~6 points to the glass: a 24px blur over a fixed wallpaper
+   wider than the screen, a noise filter, 28px backdrop blurs on every pane and 14px on every pill. On phones and tablets the wallpaper
+   is drawn sharp (its radial gradients are already soft), the noise goes, panes keep a short blur and pills/badges become tinted fills.
+   Same look at arm's length, a fraction of the GPU work. Desktop is unchanged. ---- */
+@media (max-width: 960px), (hover: none) and (pointer: coarse) {
+  body.mkt::before { filter: none; inset: 0; animation: none; }
+  body.mkt::after { display: none; }
+  :root:not(#fc) body.mkt, :root:not(#fc) body.mkt .fw-ink { --glass-blur: blur(10px) saturate(150%); --glass-fill: rgb(255 255 255 / .24); --glass-fill-text: rgb(255 255 255 / .32); }
+  .mkt :is(.fw-badge, .fw-pills li, .fw-chips li, .fw-btn-glass, .fw-pills li, .fw-tags li) {
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+    background: linear-gradient(180deg, rgb(255 255 255 / .55), rgb(255 255 255 / .30)) !important; }
+  .mkt .fw-window-wrap::before, .mkt .fw-globe::before { filter: none; }
+}
+
 .mkt .container { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 </style>
 </head>
@@ -1908,42 +1921,42 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
         <span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7H7a5 5 0 0 0 0 10h2v-2H7a3 3 0 0 1 0-6h2V7Zm6 0h-2v2h2a3 3 0 0 1 0 6h-2v2h2a5 5 0 0 0 0-10Zm-7 4h8v2H8v-2Z"/></svg></span>
         <h3>Connect your marketplaces.</h3>
         <p>Sign in or paste an API key for each channel, once. Credentials are encrypted before they are stored.</p>
-        <figure class="fw-step-shot fw-frame"><picture><source type="image/webp" srcset="img/screens/connections-640.webp 640w, img/screens/connections-960.webp 960w, img/screens/connections.webp 1440w, img/screens/connections-2880.webp 2880w" sizes="(min-width: 961px) 1px, 92vw"><img src="img/screens/connections.jpg" srcset="img/screens/connections-960.jpg 960w, img/screens/connections.jpg 1440w" sizes="(min-width: 961px) 1px, 92vw" width="1440" height="900" loading="lazy" decoding="async" alt="The Connections screen showing marketplaces, shipping, Excel, QuickBooks and email integrations"></picture><figcaption>Connections · one screen for every channel and tool</figcaption></figure>
+        <figure class="fw-step-shot fw-frame"><picture><source type="image/webp" srcset="img/screens/connections-640.webp 640w, img/screens/connections-960.webp 960w, img/screens/connections.webp 1440w, img/screens/connections-2880.webp 2880w" sizes="(min-width: 961px) 1px, 72vw"><img src="img/screens/connections.jpg" srcset="img/screens/connections-960.jpg 960w, img/screens/connections.jpg 1440w" sizes="(min-width: 961px) 1px, 72vw" width="1440" height="900" loading="lazy" decoding="async" alt="The Connections screen showing marketplaces, shipping, Excel, QuickBooks and email integrations"></picture><figcaption>Connections · one screen for every channel and tool</figcaption></figure>
       </div></article>
       <article class="fw-step" data-cap="Orders · every channel in one queue"><div class="fw-glass">
         <span class="fw-step-n">02<i>/ 06</i></span>
         <span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V1L8 5l4 4V6a6 6 0 0 1 6 6c0 1-.25 1.95-.7 2.8l1.5 1.5A8 8 0 0 0 12 4Zm0 14a6 6 0 0 1-6-6c0-1 .25-1.95.7-2.8L5.2 7.7A8 8 0 0 0 12 20v3l4-4-4-4v3Z"/></svg></span>
         <h3>Orders in. Stock out.</h3>
         <p>New orders arrive on their own, every 15 minutes by default. Stock levels go back to every channel, so overselling becomes rare.</p>
-        <figure class="fw-step-shot fw-frame"><picture><source type="image/webp" srcset="img/screens/orders-640.webp 640w, img/screens/orders-960.webp 960w, img/screens/orders.webp 1440w, img/screens/orders-2880.webp 2880w" sizes="(min-width: 961px) 1px, 92vw"><img src="img/screens/orders.jpg" srcset="img/screens/orders-960.jpg 960w, img/screens/orders.jpg 1440w" sizes="(min-width: 961px) 1px, 92vw" width="1440" height="900" loading="lazy" decoding="async" alt="The Orders screen listing sales from several marketplaces"></picture><figcaption>Orders · every channel in one queue</figcaption></figure>
+        <figure class="fw-step-shot fw-frame"><picture><source type="image/webp" srcset="img/screens/orders-640.webp 640w, img/screens/orders-960.webp 960w, img/screens/orders.webp 1440w, img/screens/orders-2880.webp 2880w" sizes="(min-width: 961px) 1px, 72vw"><img src="img/screens/orders.jpg" srcset="img/screens/orders-960.jpg 960w, img/screens/orders.jpg 1440w" sizes="(min-width: 961px) 1px, 72vw" width="1440" height="900" loading="lazy" decoding="async" alt="The Orders screen listing sales from several marketplaces"></picture><figcaption>Orders · every channel in one queue</figcaption></figure>
       </div></article>
       <article class="fw-step" data-cap="Excel & reports · live workbook and daily archive"><div class="fw-glass">
         <span class="fw-step-n">03<i>/ 06</i></span>
         <span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3V3Zm2 2v4h4V5H5Zm8-2h8v8h-8V3Zm2 2v4h4V5h-4ZM3 13h8v8H3v-8Zm2 2v4h4v-4H5Zm8-2h8v8h-8v-8Zm2 2v4h4v-4h-4Z"/></svg></span>
         <h3>Excel that fills itself.</h3>
         <p>A live workbook of daily orders per platform, plus a dated copy saved every day. Upload catalogs and stock from .xlsx, .csv, .txt, .ods or .json.</p>
-        <figure class="fw-step-shot fw-frame"><picture><source type="image/webp" srcset="img/screens/excel-640.webp 640w, img/screens/excel-960.webp 960w, img/screens/excel.webp 1440w, img/screens/excel-2880.webp 2880w" sizes="(min-width: 961px) 1px, 92vw"><img src="img/screens/excel.jpg" srcset="img/screens/excel-960.jpg 960w, img/screens/excel.jpg 1440w" sizes="(min-width: 961px) 1px, 92vw" width="1440" height="900" loading="lazy" decoding="async" alt="The Excel and reports screen with live workbook links and a daily archive"></picture><figcaption>Excel & reports · live workbook and daily archive</figcaption></figure>
+        <figure class="fw-step-shot fw-frame"><picture><source type="image/webp" srcset="img/screens/excel-640.webp 640w, img/screens/excel-960.webp 960w, img/screens/excel.webp 1440w, img/screens/excel-2880.webp 2880w" sizes="(min-width: 961px) 1px, 72vw"><img src="img/screens/excel.jpg" srcset="img/screens/excel-960.jpg 960w, img/screens/excel.jpg 1440w" sizes="(min-width: 961px) 1px, 72vw" width="1440" height="900" loading="lazy" decoding="async" alt="The Excel and reports screen with live workbook links and a daily archive"></picture><figcaption>Excel & reports · live workbook and daily archive</figcaption></figure>
       </div></article>
       <article class="fw-step" data-cap="Shipments · parcel and LTL freight"><div class="fw-glass">
         <span class="fw-step-n">04<i>/ 06</i></span>
         <span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h11v3h4l3 4v5h-2a3 3 0 0 1-6 0H9a3 3 0 0 1-6 0H1V7a2 2 0 0 1 2-2Zm11 5v3h5l-1.6-3H14ZM6 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/></svg></span>
         <h3>Parcels and pallets, tracked.</h3>
         <p>UPS, FedEx and USPS parcels next to LTL freight PROs. Send tracking back to the marketplace in one click.</p>
-        <figure class="fw-step-shot fw-frame"><picture><source type="image/webp" srcset="img/screens/shipment-freight-640.webp 640w, img/screens/shipment-freight-960.webp 960w, img/screens/shipment-freight.webp 1440w, img/screens/shipment-freight-2880.webp 2880w" sizes="(min-width: 961px) 1px, 92vw"><img src="img/screens/shipment-freight.jpg" srcset="img/screens/shipment-freight-960.jpg 960w, img/screens/shipment-freight.jpg 1440w" sizes="(min-width: 961px) 1px, 92vw" width="1440" height="900" loading="lazy" decoding="async" alt="A freight shipment with carrier, PRO number and tracking history"></picture><figcaption>Shipments · parcel and LTL freight</figcaption></figure>
+        <figure class="fw-step-shot fw-frame"><picture><source type="image/webp" srcset="img/screens/shipment-freight-640.webp 640w, img/screens/shipment-freight-960.webp 960w, img/screens/shipment-freight.webp 1440w, img/screens/shipment-freight-2880.webp 2880w" sizes="(min-width: 961px) 1px, 72vw"><img src="img/screens/shipment-freight.jpg" srcset="img/screens/shipment-freight-960.jpg 960w, img/screens/shipment-freight.jpg 1440w" sizes="(min-width: 961px) 1px, 72vw" width="1440" height="900" loading="lazy" decoding="async" alt="A freight shipment with carrier, PRO number and tracking history"></picture><figcaption>Shipments · parcel and LTL freight</figcaption></figure>
       </div></article>
       <article class="fw-step" data-cap="Reviews · policy check before you send"><div class="fw-glass">
         <span class="fw-step-n">05<i>/ 06</i></span>
         <span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7L12 3Z"/></svg></span>
         <h3>Replies that follow the rules.</h3>
         <p>Every review reply is checked against the platform's policy before it goes out, so a well-meant reply never offers a coupon for a better rating.</p>
-        <figure class="fw-step-shot fw-frame"><picture><source type="image/webp" srcset="img/screens/review-compliance-640.webp 640w, img/screens/review-compliance-960.webp 960w, img/screens/review-compliance.webp 1440w, img/screens/review-compliance-2880.webp 2880w" sizes="(min-width: 961px) 1px, 92vw"><img src="img/screens/review-compliance.jpg" srcset="img/screens/review-compliance-960.jpg 960w, img/screens/review-compliance.jpg 1440w" sizes="(min-width: 961px) 1px, 92vw" width="1440" height="900" loading="lazy" decoding="async" alt="A review reply blocked because it offers a coupon, with the platform rules it would break"></picture><figcaption>Reviews · policy check before you send</figcaption></figure>
+        <figure class="fw-step-shot fw-frame"><picture><source type="image/webp" srcset="img/screens/review-compliance-640.webp 640w, img/screens/review-compliance-960.webp 960w, img/screens/review-compliance.webp 1440w, img/screens/review-compliance-2880.webp 2880w" sizes="(min-width: 961px) 1px, 72vw"><img src="img/screens/review-compliance.jpg" srcset="img/screens/review-compliance-960.jpg 960w, img/screens/review-compliance.jpg 1440w" sizes="(min-width: 961px) 1px, 72vw" width="1440" height="900" loading="lazy" decoding="async" alt="A review reply blocked because it offers a coupon, with the platform rules it would break"></picture><figcaption>Reviews · policy check before you send</figcaption></figure>
       </div></article>
       <article class="fw-step" data-cap="Seasons · Black Friday plan and checklist"><div class="fw-glass">
         <span class="fw-step-n">06<i>/ 06</i></span>
         <span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.6 9.4 11l4 4 6.2-6.2V12h2V5.5h-6.5v2h3.2L13.4 12.4l-4-4L1.6 16.2 3 17.6Z"/></svg></span>
         <h3>Ready before the rush.</h3>
         <p>Forecasts use your sales, weekly patterns and supplier lead times. Prime Day, Black Friday and Cyber Monday come with a prep checklist.</p>
-        <figure class="fw-step-shot fw-frame"><picture><source type="image/webp" srcset="img/screens/season-blackfriday-640.webp 640w, img/screens/season-blackfriday-960.webp 960w, img/screens/season-blackfriday.webp 1440w, img/screens/season-blackfriday-2880.webp 2880w" sizes="(min-width: 961px) 1px, 92vw"><img src="img/screens/season-blackfriday.jpg" srcset="img/screens/season-blackfriday-960.jpg 960w, img/screens/season-blackfriday.jpg 1440w" sizes="(min-width: 961px) 1px, 92vw" width="1440" height="900" loading="lazy" decoding="async" alt="The Black Friday plan with expected demand and a dated prep checklist"></picture><figcaption>Seasons · Black Friday plan and checklist</figcaption></figure>
+        <figure class="fw-step-shot fw-frame"><picture><source type="image/webp" srcset="img/screens/season-blackfriday-640.webp 640w, img/screens/season-blackfriday-960.webp 960w, img/screens/season-blackfriday.webp 1440w, img/screens/season-blackfriday-2880.webp 2880w" sizes="(min-width: 961px) 1px, 72vw"><img src="img/screens/season-blackfriday.jpg" srcset="img/screens/season-blackfriday-960.jpg 960w, img/screens/season-blackfriday.jpg 1440w" sizes="(min-width: 961px) 1px, 72vw" width="1440" height="900" loading="lazy" decoding="async" alt="The Black Friday plan with expected demand and a dated prep checklist"></picture><figcaption>Seasons · Black Friday plan and checklist</figcaption></figure>
       </div></article>
     </div>
     <div class="fw-stage" aria-hidden="true">
@@ -2114,6 +2127,7 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
   <nav aria-label="Legal and support"><h2 class="fw-foot-h">Company</h2><a href="support.html">Support</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><span class="fw-soon">iPhone app: coming soon on the App Store</span></nav>
   <div class="fw-foot-base"><span>© 2026 FraterCorp</span><span>Encrypted credentials · Isolated workspaces · Stripe billing</span></div>
 </div></footer>
+
 
 
 </div>
@@ -2337,7 +2351,9 @@ document.body.classList.add('mkt');
   function heroScene() {
     const stage = $('#fwHero'); if (!stage) return;
     const win = $('.fw-window', stage);
-    let tx = 0, ty = 0, cx = 0, cy = 0, visible = true;
+    let tx = 0, ty = 0, cx = 0, cy = 0, visible = true, lastP = -1;
+    // Runs only while something is moving: a scroll or pointer move kicks it, and it stops itself once the tilt has settled.
+    // (It used to run every frame for as long as the hero was on screen, which Lighthouse counted as ~250 ms of blocking time on phones.)
     const apply = () => {
       const r = stage.getBoundingClientRect();
       const p = clamp(1 - (r.top - innerHeight * 0.15) / (innerHeight * 0.85)); // 0 when below the fold → 1 when near top
@@ -2345,14 +2361,18 @@ document.body.classList.add('mkt');
       win.style.setProperty('--rx', ((1 - p) * 14 - cy * 2).toFixed(2) + 'deg');
       win.style.setProperty('--ry', (cx * 3).toFixed(2) + 'deg');
       win.style.setProperty('--s', (0.94 + p * 0.06).toFixed(4));
+      if (Math.abs(tx - cx) < 0.002 && Math.abs(ty - cy) < 0.002 && Math.abs(p - lastP) < 0.0005) loop.stop();
+      lastP = p;
     };
     const loop = Loop(apply);
+    const kick = () => { if (!reduced && visible && !document.hidden) loop.start(); };
     const sync = () => {
       if (reduced) { loop.stop(); win.style.setProperty('--rx', '0deg'); win.style.setProperty('--ry', '0deg'); win.style.setProperty('--s', '1'); return; }
-      if (visible && !document.hidden) loop.start(); else loop.stop();
+      if (visible && !document.hidden) kick(); else loop.stop();
     };
+    window.addEventListener('scroll', kick, { passive: true });
     if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      window.addEventListener('pointermove', (e) => { tx = (e.clientX / innerWidth - 0.5) * 2; ty = (e.clientY / innerHeight - 0.5) * 2; }, { passive: true });
+      window.addEventListener('pointermove', (e) => { tx = (e.clientX / innerWidth - 0.5) * 2; ty = (e.clientY / innerHeight - 0.5) * 2; kick(); }, { passive: true });
     }
     inView(stage, (v) => { visible = v; sync(); }, 0);
     visHooks.push(sync); motionHooks.push(sync);
@@ -2662,6 +2682,127 @@ window.LG_CONFIG = {
   };
   /* inlined into <head> on the static site, so wait for the page */
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true }); else start();
+})();
+</script>
+<link rel="stylesheet" href="site-3d.css">
+<script>
+/* ---------- Depth: 3D scroll layer (2026-11-30). Kill switch: ?d3=0 ----------
+   The motion itself lives in site-3d.css as scroll-driven animations (animation-timeline: view()), which run on the
+   compositor in Chrome/Edge and Safari 26+: no scroll listeners, no layout work per frame. This file only
+   1. tags elements (MAP below: selector -> motion), so index.html stays untouched by other edits,
+   2. adds the floating depth layer behind the page,
+   3. drives the SAME keyframes in browsers without scroll timelines (Firefox, older Safari): each CSS animation is
+      paused and its currentTime set from one rAF pass over the elements that are on screen,
+   4. tilts glass cards toward the pointer on desktop.
+   Nothing runs with prefers-reduced-motion. Animations use the individual translate/rotate/scale properties, so they
+   stack with the transforms site.js and site.css already set (reveals, hover lift, hero window). */
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const mq = (q) => { try { return matchMedia(q).matches; } catch (e) { return false; } };
+  if (mq('(prefers-reduced-motion: reduce)')) return;
+  try { if (/[?&]d3=0(&|$)/.test(location.search)) { root.classList.add('d3-off'); return; } } catch (e) { /* no location: carry on */ }
+
+  const MAP = [
+    ['.fw-hero-copy', 'recede'],
+    ['.fw-head', 'drift'],
+    ['.fw-steps', 'stage'], ['.fw-step', 'rise'],
+    ['.fw-bento', 'stage'], ['.fw-tile', 'rise'],
+    ['.fw-cats', 'stage'], ['.fw-cat', 'rise'],
+    ['.fw-books', 'stage'], ['.fw-book', 'rise'],
+    ['.fw-groups', 'lift'],
+    ['.fw-film .container', 'stage'], ['.fw-film-frame', 'lift'],
+    ['.fw-pricing', 'stage'], ['.fw-plan', 'rise'],
+    ['.fw-final .container', 'stage'], ['.fw-final-in', 'lift'],
+  ];
+  const TILT = '.fw-tile, .fw-plan, .fw-book';
+
+  /* lazy (native scroll timelines only): tagging every card at load restyled ~60 animated glass panes in one long task on phones
+     (2026-11-30 audit). Each element is tagged when it comes within a screen and a half of the viewport instead, before it can be
+     seen, so it still starts from its "before" pose. */
+  const tag = (lazy) => {
+    const io = lazy && 'IntersectionObserver' in window
+      ? new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; const t = e.target; io.unobserve(t);
+          if (t.dataset.d3Mode === 'stage') t.setAttribute('data-d3-stage', ''); else if (!t.hasAttribute('data-d3')) t.setAttribute('data-d3', t.dataset.d3Mode);
+          delete t.dataset.d3Mode; }), { rootMargin: '150% 0px' })
+      : null;
+    for (const [sel, mode] of MAP) document.querySelectorAll(sel).forEach((el) => {
+      if (io) { if (!el.hasAttribute('data-d3')) { el.dataset.d3Mode = mode; io.observe(el); } return; }
+      if (mode === 'stage') { el.setAttribute('data-d3-stage', ''); return; }
+      if (!el.hasAttribute('data-d3')) el.setAttribute('data-d3', mode);
+    });
+    /* alternate the swing direction across a row so cards fan in from both sides */
+    for (const [sel, mode] of MAP) if (mode === 'stage') document.querySelectorAll(sel).forEach((st) => {
+      let i = 0; for (const c of st.children) if (c.getAttribute('data-d3') === 'rise' || c.dataset.d3Mode === 'rise') c.style.setProperty('--d3-side', (i++ % 2) ? '1' : '-1');
+    });
+    if (!document.querySelector('.d3-orbs')) {
+      const o = document.createElement('div'); o.className = 'd3-orbs'; o.setAttribute('aria-hidden', 'true');
+      o.innerHTML = '<i data-d3="orb"></i><i data-d3="orb"></i><i data-d3="orb"></i>'; document.body.prepend(o);
+    }
+  };
+
+  /* ---- fallback scrubbing (no scroll timelines) ---- */
+  const RANGE = { rise: [0, 0.4], lift: [0, 0.5], drift: [0, 1] }; /* fractions of "cover", matching site-3d.css */
+  const clamp = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+  const fallback = () => {
+    root.classList.add('d3-js');
+    const els = [...document.querySelectorAll('[data-d3]')];
+    const live = new Set(els.filter((e) => e.getAttribute('data-d3') === 'orb'));
+    let raf = 0;
+    const cache = new Map();
+    const anim = (el) => {
+      let a = cache.get(el);
+      if (!a && el.getAnimations) { a = el.getAnimations().find((x) => String(x.animationName || '').startsWith('d3-')); if (a && a.timeline === document.timeline) { a.pause(); cache.set(el, a); } else a = null; }
+      return a;
+    };
+    const paint = () => {
+      raf = 0; const vh = innerHeight; const max = Math.max(1, root.scrollHeight - vh);
+      for (const el of live) {
+        const mode = el.getAttribute('data-d3'); let p;
+        if (mode === 'orb') p = scrollY / max;
+        else {
+          const r = el.getBoundingClientRect();
+          if (mode === 'recede') p = -r.top / Math.max(1, r.height);
+          else { const [a, b] = RANGE[mode] || RANGE.rise; p = ((vh - r.top) / (vh + r.height) - a) / (b - a); }
+        }
+        const a = anim(el); if (a) a.currentTime = clamp(p) * 1000; /* the CSS animation is 1s long and paused */
+      }
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(paint); };
+    if ('IntersectionObserver' in window) {
+      /* an element leaving the screen gets one last paint, so it settles at its end state */
+      const io = new IntersectionObserver((es) => { es.forEach((e) => live.add(e.target)); paint(); es.forEach((e) => { if (!e.isIntersecting) live.delete(e.target); }); }, { rootMargin: '25% 0px' });
+      els.forEach((e) => { if (e.getAttribute('data-d3') !== 'orb') io.observe(e); });
+    } else els.forEach((e) => live.add(e));
+    addEventListener('scroll', kick, { passive: true }); addEventListener('resize', kick, { passive: true });
+    paint();
+  };
+
+  /* ---- pointer tilt (desktop, fine pointer) ---- */
+  const tilt = () => {
+    if (!mq('(hover: hover) and (pointer: fine)') || innerWidth < 961) return;
+    root.classList.add('d3-tilt');
+    let raf = 0, ev = null, cur = null;
+    const reset = (el) => { el.style.removeProperty('--d3-rx'); el.style.removeProperty('--d3-ry'); };
+    const paint = () => {
+      raf = 0; const host = ev && ev.target && ev.target.closest ? ev.target.closest(TILT) : null;
+      if (cur && cur !== host) reset(cur);
+      cur = host; if (!host) return;
+      const r = host.getBoundingClientRect(); if (!r.width) return;
+      const x = (ev.clientX - r.left) / r.width - 0.5, y = (ev.clientY - r.top) / r.height - 0.5;
+      host.style.setProperty('--d3-rx', (-y * 7).toFixed(2) + 'deg'); host.style.setProperty('--d3-ry', (x * 9).toFixed(2) + 'deg');
+    };
+    document.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; ev = e; if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
+    root.addEventListener('mouseleave', () => { if (cur) { reset(cur); cur = null; } });
+  };
+
+  const init = () => {
+    const native = !!(window.CSS && CSS.supports && CSS.supports('animation-timeline: view()'));
+    tag(native);
+    if (!native) fallback();
+    tilt();
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 </script>
 </body>

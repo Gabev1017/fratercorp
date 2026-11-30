@@ -21,7 +21,7 @@
 <header class="dc-top"><div class="dc-wrap dc-topin">
   <a class="dc-logo" href="../index.html"><svg class="logo-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.5 18.5H11.5a2 2 0 0 0-2 2V46.5M54.5 46.5V20.5a2 2 0 0 0-2-2h-4.5"/><path d="M5 46.5h54v2.5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M17 12.5h28l-3.5 13h-21z"/><path d="M31 12.5v13"/><path d="M45 12.5l2.3-5.5h4.2"/><circle cx="25" cy="33.5" r="2.6"/><circle cx="38" cy="33.5" r="2.6"/></svg>FraterCorp</a><a class="dc-hc" href="index.html">Help center</a>
   <form class="dc-search" role="search" action="index.html" method="get"><label class="dc-sr" for="dcQ">Search the Help center</label>
-    <input id="dcQ" name="q" type="search" placeholder="Search help — e.g. FBA, reviews, Excel" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="dcResults" aria-expanded="false">
+    <input id="dcQ" name="q" type="text" inputmode="search" enterkeyhint="search" placeholder="Search help — e.g. FBA, reviews, Excel" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="dcResults" aria-expanded="false">
     <div class="dc-results" id="dcResults" role="listbox" aria-label="Search results" hidden></div></form>
   <nav class="dc-toplinks" aria-label="Site"><a href="../index.html">FraterCorp website</a><a class="dc-btn" href="../early-access.html">Early access</a></nav>
 </div></header>
@@ -47,30 +47,30 @@
 <p><strong>Live chat</strong> adds a small chat button to your own store. Shoppers ask a question, and the chat lands in <strong>Helpdesk</strong> and <strong>Messages</strong> with a short reply deadline.</p>
 <p>If you don&#39;t see <strong>Customers → Live chat</strong>, an owner or admin can turn on the <strong>Live chat</strong> app under <strong>Apps</strong>.</p>
 <div class="dc-callout dc-note" role="note"><b>Note</b><p>Live chat is only for shoppers on your own store. It is never used to contact marketplace buyers.</p></div>
-<h3 id="set-it-up">Set it up</h3>
+<h2 id="set-it-up">Set it up</h2>
 <ol class="dc-steps"><li>Open <strong>Customers → Live chat</strong> and click <strong>Set up chat</strong>.</li><li>Under <strong>Your store websites</strong>, type your store address, for example <code>https://your-store.com</code>. Add each address shoppers use, like <code>https://www.your-store.com</code>.</li><li>Pick a button colour, a greeting and your office hours. Hours use your workspace time zone.</li><li>Set <strong>Reply within (minutes)</strong>. Five minutes is a good start.</li><li>Tick <strong>Show the chat on my store</strong> and click <strong>Save</strong>.</li><li>Open <strong>Install on your store</strong> and click <strong>Copy snippet</strong>.</li></ol>
 <p>Only the websites in your list can open the chat. A copy of the snippet on any other site shows nothing.</p>
-<h3 id="paste-the-snippet-into-shopify">Paste the snippet into Shopify</h3>
+<h2 id="paste-the-snippet-into-shopify">Paste the snippet into Shopify</h2>
 <ol class="dc-steps"><li>In Shopify, go to <strong>Online Store → Themes</strong>.</li><li>On your current theme, click <strong>⋯ → Edit code</strong>.</li><li>Open the <strong>theme.liquid</strong> layout file.</li><li>Paste the snippet just above the closing <code>&lt;/body&gt;</code> line.</li><li>Click <strong>Save</strong> and open your store. The <strong>Chat</strong> button shows at the bottom right.</li></ol>
-<h3 id="paste-the-snippet-into-woocommerce-or-wordpress">Paste the snippet into WooCommerce or WordPress</h3>
+<h2 id="paste-the-snippet-into-woocommerce-or-wordpress">Paste the snippet into WooCommerce or WordPress</h2>
 <ol class="dc-steps"><li>Install a header and footer plugin you trust, for example <strong>WPCode</strong>.</li><li>Open its <strong>Footer</strong> box and paste the snippet.</li><li>Save, then open your store to see the <strong>Chat</strong> button.</li></ol>
 <p>Using another website builder? Paste the snippet in its &quot;custom code before the closing body tag&quot; setting.</p>
 <div class="dc-callout dc-tip" role="note"><b>Tip</b><p>If your store uses a strict security policy, your web developer may need to allow your FraterCorp address for scripts and connections.</p></div>
-<h3 id="answer-a-chat">Answer a chat</h3>
+<h2 id="answer-a-chat">Answer a chat</h2>
 <p>New chats show on <strong>Customers → Live chat</strong> and as tickets in <strong>Helpdesk</strong>. Click a chat, type your answer and click <strong>Send</strong>.</p>
 <ul><li>While the shopper is on the page, your answer appears in their chat window.</li><li>When they have left, or closed the chat window, your answer goes out by email, if they gave one. It also waits in their chat. The chat button shows how many answers are new.</li><li>An email a shopper types is marked <strong>email not verified</strong>. The chat is linked to your customer only after they check an order with that email under <strong>Where is my order?</strong>. The email can&#39;t be changed once the chat has started.</li><li><strong>Saved reply</strong> and <strong>AI draft</strong> use your Helpdesk saved replies. Always read an AI draft before you send it.</li><li>You can also answer from <strong>Messages</strong> or the ticket in <strong>Helpdesk</strong>. It is the same conversation.</li></ul>
 <p>The tiles at the top count <strong>Chats today</strong>, <strong>Waiting now</strong>, <strong>First reply</strong> and <strong>Missed</strong>. Click one to see those chats.</p>
-<h3 id="when-you-are-offline">When you are offline</h3>
+<h2 id="when-you-are-offline">When you are offline</h2>
 <p>Outside your office hours the chat shows a short form: name, email and message. It becomes a normal email ticket in Helpdesk, so you answer it like any other email. A chat that is already going when your hours end carries on.</p>
-<h3 id="where-is-my-order">Where is my order?</h3>
+<h2 id="where-is-my-order">Where is my order?</h2>
 <p>Shoppers can click <strong>Where is my order?</strong> and type their order number and the email they ordered with. Both must match. They see the status and tracking from FraterCorp, and their email counts as verified. Orders placed on a marketplace say where to track them instead.</p>
-<h3 id="marketplace-buyers">Marketplace buyers</h3>
+<h2 id="marketplace-buyers">Marketplace buyers</h2>
 <p>If a shopper types an Amazon, eBay or other marketplace relay address, or an email that only ever bought on marketplaces, FraterCorp:</p>
 <ul><li>adds a warning to the ticket,</li><li>keeps that email off the conversation,</li><li>blocks email follow-ups and chat copies.</li></ul>
 <p>Answering inside the open chat is fine. After the chat, answer them through the marketplace.</p>
-<h3 id="copies-and-ratings">Copies and ratings</h3>
+<h2 id="copies-and-ratings">Copies and ratings</h2>
 <ul><li>A shopper can click <strong>Email me this chat</strong> to get a copy once your team has answered. It is a one-time service email, never a newsletter.</li><li>At the end, shoppers can rate the chat <strong>Good</strong> or <strong>Not good</strong>, once. Ratings show in the Helpdesk report.</li></ul>
-<h3 id="safety">Safety</h3>
+<h2 id="safety">Safety</h2>
 <ul><li>Every message is shown as plain text, never as web code.</li><li>Too many messages or look-ups from one shopper or network are slowed down.</li><li>A hidden trap field catches spam robots.</li><li>Click <strong>New key</strong> if you think your snippet is used somewhere it shouldn&#39;t be, then paste the new snippet.</li></ul>
 </div>
 </article>

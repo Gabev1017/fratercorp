@@ -21,7 +21,7 @@
 <header class="dc-top"><div class="dc-wrap dc-topin">
   <a class="dc-logo" href="../index.html"><svg class="logo-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.5 18.5H11.5a2 2 0 0 0-2 2V46.5M54.5 46.5V20.5a2 2 0 0 0-2-2h-4.5"/><path d="M5 46.5h54v2.5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M17 12.5h28l-3.5 13h-21z"/><path d="M31 12.5v13"/><path d="M45 12.5l2.3-5.5h4.2"/><circle cx="25" cy="33.5" r="2.6"/><circle cx="38" cy="33.5" r="2.6"/></svg>FraterCorp</a><a class="dc-hc" href="index.html">Help center</a>
   <form class="dc-search" role="search" action="index.html" method="get"><label class="dc-sr" for="dcQ">Search the Help center</label>
-    <input id="dcQ" name="q" type="search" placeholder="Search help — e.g. FBA, reviews, Excel" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="dcResults" aria-expanded="false">
+    <input id="dcQ" name="q" type="text" inputmode="search" enterkeyhint="search" placeholder="Search help — e.g. FBA, reviews, Excel" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="dcResults" aria-expanded="false">
     <div class="dc-results" id="dcResults" role="listbox" aria-label="Search results" hidden></div></form>
   <nav class="dc-toplinks" aria-label="Site"><a href="../index.html">FraterCorp website</a><a class="dc-btn" href="../early-access.html">Early access</a></nav>
 </div></header>
@@ -46,27 +46,27 @@
 <div class="dc-body">
 <p>Open <strong>Inventory → Print labels</strong>. You can also start from:</p>
 <ul><li>a product: <strong>Print labels</strong> at the top of the product drawer,</li><li>an FBA shipment: <strong>Print FNSKU labels</strong> (one label per unit in the shipment),</li><li>a goods-in receipt: <strong>Print labels for received units</strong> (received minus damaged),</li><li>a purchase order drawer: <strong>Print labels</strong> (one per ordered unit),</li><li><strong>Pick &amp; pack → Bins</strong>: <strong>Print bin labels</strong>.</li></ul>
-<h3 id="1-choose-the-label-and-the-sheet">1. Choose the label and the sheet</h3>
+<h2 id="1-choose-the-label-and-the-sheet">1. Choose the label and the sheet</h2>
 <div class="dc-table"><table><thead><tr><th>Label</th><th>What&#39;s on it</th><th>Sheets</th></tr></thead><tbody><tr><td>Amazon FNSKU</td><td>FNSKU barcode (Code 128), the FNSKU, the title, the condition</td><td>30 per sheet US Letter (1&quot; × 2⅝&quot;), 24 or 21 per sheet A4, 2.25&quot; × 1.25&quot; thermal</td></tr><tr><td>Product</td><td>Name, UPC-A or EAN-13 (or the SKU as Code 128), SKU, price if you want</td><td>same as FNSKU</td></tr><tr><td>Shelf / bin</td><td>The bin code in big letters and a Code 128 barcode</td><td>10 or 30 per sheet US Letter, 21 per sheet A4, thermal</td></tr><tr><td>Location</td><td>Location name and code with a barcode</td><td>10 per sheet US Letter, 4&quot; × 6&quot;, 2.25&quot; × 1.25&quot;</td></tr><tr><td>Carton</td><td>Carton 3 of 12, from, to, reference, contents, carton barcode</td><td>4&quot; × 6&quot; thermal, 10 per sheet US Letter</td></tr></tbody></table></div>
 <p>Each card shows a sample label at its actual size. FraterCorp remembers the label and sheet you used last.</p>
-<h3 id="2-add-what-to-print">2. Add what to print</h3>
+<h2 id="2-add-what-to-print">2. Add what to print</h2>
 <p>Search for products, or pick a purchase order, goods-in receipt or FBA shipment. The number of labels starts at the quantity on that document, and you can change any line.</p>
 <p>Lines with a problem are shown in yellow and are not printed:</p>
 <ul><li><strong>No FNSKU</strong>: add it on the FBA shipments page (product mapping) or import an Amazon inventory report.</li><li><strong>Wrong check digit</strong>: a UPC or EAN whose last digit doesn&#39;t match the rest. FraterCorp shows the correct digit and can save it on the product. Check it against the package first, because a wrong check digit often means a typo somewhere else in the number.</li></ul>
 <p>To check a number without saving it, use <strong>Check a UPC / EAN</strong> under Options. Type 11 digits (UPC) or 12 digits (EAN) to work out the check digit.</p>
-<h3 id="3-start-on-a-partly-used-sheet">3. Start on a partly used sheet</h3>
+<h2 id="3-start-on-a-partly-used-sheet">3. Start on a partly used sheet</h2>
 <p>Click the first free label in the grid. The labels before it stay blank, so you can use up half-printed sheets.</p>
-<h3 id="4-print-or-save-a-pdf">4. Print or save a PDF</h3>
+<h2 id="4-print-or-save-a-pdf">4. Print or save a PDF</h2>
 <ol class="dc-steps"><li>Look at the preview, then click <strong>Print</strong>.</li><li>In the print window, set the scale to <strong>100 %</strong> (Actual size), the margins to <strong>None</strong>, and turn headers and footers off.</li><li>To get a PDF, choose <strong>Save as PDF</strong> as the printer.</li></ol>
 <p>Print one sheet on plain paper first and hold it against a label sheet. If everything is a little off, use <strong>Nudge right / down</strong> (in mm) and print again. Turn on <strong>Print label outlines</strong> for that test sheet.</p>
 <p>For thermal printers, set the paper size in the printer settings to the label size (2.25&quot; × 1.25&quot; or 4&quot; × 6&quot;).</p>
-<h3 id="amazon-fnsku-labels">Amazon FNSKU labels</h3>
+<h2 id="amazon-fnsku-labels">Amazon FNSKU labels</h2>
 <p>Amazon&#39;s FBA item label rules:</p>
 <ul><li>The label is between 1&quot; × 2&quot; and 2&quot; × 3&quot;, on white.</li><li>It shows the barcode with blank space (quiet zone) around it, the FNSKU as text, the title and the condition (&quot;New&quot;).</li></ul>
 <p>FraterCorp also aims for these numbers, which come from Amazon&#39;s box label rules: Code 128, bars at least 0.0075&quot; wide, and about 0.25&quot; of blank space on each side when the label is wide enough. Long titles are shortened in the middle, like &quot;Women&#39;s Linen Wrap...Blue&quot;.</p>
 <div class="dc-callout dc-note" role="note"><b>Note</b><p>Amazon changes its prep and labeling rules from time to time. Check the current rules in Seller Central before you label a big shipment.</p></div>
 <p>Carton labels from FraterCorp are for your own warehouse. Amazon FBA box labels come from Amazon: print them from the shipment, using <strong>Box labels (PDF)</strong> or Seller Central.</p>
-<h3 id="barcode-types">Barcode types</h3>
+<h2 id="barcode-types">Barcode types</h2>
 <ul><li><strong>UPC-A</strong>: 12 digits, used in the US and Canada.</li><li><strong>EAN-13</strong>: 13 digits, used in most other countries. A 12-digit UPC printed as EAN-13 gets a 0 in front.</li><li><strong>Code 128</strong>: letters and digits, used for SKUs, FNSKUs, bins and cartons.</li></ul>
 <p>FraterCorp checks the check digit of every UPC and EAN before it prints one.</p>
 </div>

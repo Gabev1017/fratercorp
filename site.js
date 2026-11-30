@@ -216,7 +216,9 @@
   function heroScene() {
     const stage = $('#fwHero'); if (!stage) return;
     const win = $('.fw-window', stage);
-    let tx = 0, ty = 0, cx = 0, cy = 0, visible = true;
+    let tx = 0, ty = 0, cx = 0, cy = 0, visible = true, lastP = -1;
+    // Runs only while something is moving: a scroll or pointer move kicks it, and it stops itself once the tilt has settled.
+    // (It used to run every frame for as long as the hero was on screen, which Lighthouse counted as ~250 ms of blocking time on phones.)
     const apply = () => {
       const r = stage.getBoundingClientRect();
       const p = clamp(1 - (r.top - innerHeight * 0.15) / (innerHeight * 0.85)); // 0 when below the fold → 1 when near top
@@ -224,14 +226,18 @@
       win.style.setProperty('--rx', ((1 - p) * 14 - cy * 2).toFixed(2) + 'deg');
       win.style.setProperty('--ry', (cx * 3).toFixed(2) + 'deg');
       win.style.setProperty('--s', (0.94 + p * 0.06).toFixed(4));
+      if (Math.abs(tx - cx) < 0.002 && Math.abs(ty - cy) < 0.002 && Math.abs(p - lastP) < 0.0005) loop.stop();
+      lastP = p;
     };
     const loop = Loop(apply);
+    const kick = () => { if (!reduced && visible && !document.hidden) loop.start(); };
     const sync = () => {
       if (reduced) { loop.stop(); win.style.setProperty('--rx', '0deg'); win.style.setProperty('--ry', '0deg'); win.style.setProperty('--s', '1'); return; }
-      if (visible && !document.hidden) loop.start(); else loop.stop();
+      if (visible && !document.hidden) kick(); else loop.stop();
     };
+    window.addEventListener('scroll', kick, { passive: true });
     if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      window.addEventListener('pointermove', (e) => { tx = (e.clientX / innerWidth - 0.5) * 2; ty = (e.clientY / innerHeight - 0.5) * 2; }, { passive: true });
+      window.addEventListener('pointermove', (e) => { tx = (e.clientX / innerWidth - 0.5) * 2; ty = (e.clientY / innerHeight - 0.5) * 2; kick(); }, { passive: true });
     }
     inView(stage, (v) => { visible = v; sync(); }, 0);
     visHooks.push(sync); motionHooks.push(sync);

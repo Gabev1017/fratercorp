@@ -1,0 +1,74 @@
+/* ---------- Depth: 3D scroll layer (2026-11-30) ----------
+   Paired with site-3d.js, which tags elements with data-d3="rise | lift | drift | recede | orb" and their grids with
+   data-d3-stage (the perspective). One set of keyframes serves both engines:
+   - native: animation-timeline: view() / scroll(), compositor-driven (Chrome/Edge 115+, Safari 26+)
+   - fallback (html.d3-js): the same animations paused, scrubbed by site-3d.js through their currentTime
+   Only translate / rotate / scale / opacity-free motion: these stack with existing transforms, and never turn a parent
+   of a frosted element into a backdrop root (opacity or filter on a parent would flatten the liquid glass).
+   Reduced motion: none of this applies. ?d3=0 turns it off. */
+
+@media (prefers-reduced-motion: no-preference) {
+  :root { --d3-k: 1; }
+  @media (max-width: 760px) { :root { --d3-k: .55; } } /* phones: same idea, gentler angles */
+
+  html:not(.d3-off) [data-d3-stage] { perspective: 1400px; perspective-origin: 50% 30%; }
+
+  html:not(.d3-off) [data-d3] { animation-timing-function: linear; animation-fill-mode: both; }
+  html:not(.d3-off) [data-d3="rise"] { animation-name: d3-rise; transform-origin: 50% 100%; }
+  html:not(.d3-off) [data-d3="lift"] { animation-name: d3-lift; transform-origin: 50% 100%; }
+  html:not(.d3-off) [data-d3="drift"] { animation-name: d3-drift; }
+  html:not(.d3-off) [data-d3="recede"] { animation-name: d3-recede; transform-origin: 50% 0; }
+
+  /* cards: come up out of the page, fanned in from alternating sides (--d3-side set per card) */
+  @keyframes d3-rise {
+    from { translate: calc(var(--d3-side, 0) * 28px * var(--d3-k)) calc(70px * var(--d3-k)) calc(-180px * var(--d3-k));
+           rotate: 1 calc(var(--d3-side, 0) * -.6) 0 calc(20deg * var(--d3-k)); scale: .94; }
+    to { translate: none; rotate: none; scale: none; }
+  }
+  /* big panels (film, final call to action): lie back, then stand up flat as they reach the middle */
+  @keyframes d3-lift {
+    from { translate: 0 calc(60px * var(--d3-k)) calc(-120px * var(--d3-k)); rotate: x calc(28deg * var(--d3-k)); scale: .9; }
+    to { translate: none; rotate: none; scale: none; }
+  }
+  /* headings float slower than the page: depth by parallax */
+  @keyframes d3-drift {
+    from { translate: 0 calc(46px * var(--d3-k)); }
+    to { translate: 0 calc(-46px * var(--d3-k)); }
+  }
+  /* hero copy tips back into the screen as you leave it */
+  @keyframes d3-recede {
+    from { translate: none; rotate: none; scale: none; }
+    to { translate: 0 calc(-90px * var(--d3-k)) calc(-140px * var(--d3-k)); rotate: x calc(-14deg * var(--d3-k)); scale: .9; }
+  }
+
+  @supports (animation-timeline: view()) {
+    html:not(.d3-off) [data-d3] { animation-duration: auto; animation-timeline: view(); }
+    html:not(.d3-off) [data-d3="rise"] { animation-range: entry 0% cover 40%; }
+    html:not(.d3-off) [data-d3="lift"] { animation-range: entry 0% cover 50%; }
+    html:not(.d3-off) [data-d3="drift"] { animation-range: cover 0% cover 100%; }
+    html:not(.d3-off) [data-d3="recede"] { animation-range: exit-crossing 0% exit-crossing 100%; }
+    html:not(.d3-off) .d3-orbs [data-d3="orb"] { animation-timeline: scroll(root); animation-range: normal; }
+  }
+  html.d3-js [data-d3] { animation-duration: 1s; animation-play-state: paused; }
+
+  /* depth layer: soft glass lights at three distances behind the page, moving at three speeds. They are what the
+     frosted panels refract, so the glass visibly shifts as you scroll. Plain gradients, no blur filter: cheap on phones. */
+  .d3-orbs { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; contain: strict; }
+  html.d3-off .d3-orbs { display: none; }
+  .d3-orbs i { position: absolute; border-radius: 50%; animation-name: d3-orb; }
+  .d3-orbs i:nth-child(1) { --d3-o: -38vh; width: 46vmax; height: 46vmax; left: -12vmax; top: 30vh;
+    background: radial-gradient(closest-side, rgb(242 197 92 / .34), rgb(242 197 92 / .10) 55%, transparent); }
+  .d3-orbs i:nth-child(2) { --d3-o: -78vh; width: 34vmax; height: 34vmax; right: -8vmax; top: 60vh;
+    background: radial-gradient(closest-side, rgb(124 192 242 / .28), rgb(124 192 242 / .08) 55%, transparent); }
+  .d3-orbs i:nth-child(3) { --d3-o: -125vh; width: 22vmax; height: 22vmax; left: 38vw; top: 110vh;
+    background: radial-gradient(closest-side, rgb(214 150 90 / .26), rgb(214 150 90 / .06) 55%, transparent); }
+  @keyframes d3-orb { from { translate: 0 0; rotate: 0deg; } to { translate: 0 var(--d3-o); rotate: 40deg; } }
+
+  /* pointer tilt on glass cards (desktop): leans toward the cursor, keeps the existing hover lift */
+  html.d3-tilt .mkt :is(.fw-tile, .fw-plan, .fw-book):hover {
+    transform: perspective(1000px) rotateX(var(--d3-rx, 0deg)) rotateY(var(--d3-ry, 0deg)) translateY(-4px);
+    transition: transform .25s cubic-bezier(.2, .7, .2, 1), box-shadow .3s;
+  }
+}
+@media (prefers-reduced-transparency: reduce) { .d3-orbs { display: none; } }
+@media (forced-colors: active) { .d3-orbs { display: none; } }

@@ -21,7 +21,7 @@
 <header class="dc-top"><div class="dc-wrap dc-topin">
   <a class="dc-logo" href="../index.html"><svg class="logo-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.5 18.5H11.5a2 2 0 0 0-2 2V46.5M54.5 46.5V20.5a2 2 0 0 0-2-2h-4.5"/><path d="M5 46.5h54v2.5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M17 12.5h28l-3.5 13h-21z"/><path d="M31 12.5v13"/><path d="M45 12.5l2.3-5.5h4.2"/><circle cx="25" cy="33.5" r="2.6"/><circle cx="38" cy="33.5" r="2.6"/></svg>FraterCorp</a><a class="dc-hc" href="index.html">Help center</a>
   <form class="dc-search" role="search" action="index.html" method="get"><label class="dc-sr" for="dcQ">Search the Help center</label>
-    <input id="dcQ" name="q" type="search" placeholder="Search help — e.g. FBA, reviews, Excel" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="dcResults" aria-expanded="false">
+    <input id="dcQ" name="q" type="text" inputmode="search" enterkeyhint="search" placeholder="Search help — e.g. FBA, reviews, Excel" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="dcResults" aria-expanded="false">
     <div class="dc-results" id="dcResults" role="listbox" aria-label="Search results" hidden></div></form>
   <nav class="dc-toplinks" aria-label="Site"><a href="../index.html">FraterCorp website</a><a class="dc-btn" href="../early-access.html">Early access</a></nav>
 </div></header>
@@ -46,23 +46,23 @@
 <div class="dc-body">
 <p>The live workbook gives you a <strong>Daily by platform</strong> summary (orders, units and revenue per marketplace per day) plus one sheet of order lines for each platform. It updates itself, so you never export by hand again.</p>
 <figure class="dc-shot"><img src="../img/screens/excel.jpg" alt="The Excel page: live workbook, daily archive and reports" fetchpriority="high" decoding="async"><figcaption>The Excel page: live workbook, daily archive and reports</figcaption></figure>
-<h3 id="everything-in-one-live-workbook">Everything in one live workbook</h3>
+<h2 id="everything-in-one-live-workbook">Everything in one live workbook</h2>
 <p>The <strong>Live workbook</strong> at the top of the Excel page holds every sheet in one file: products, inventory, availability, orders, order lines, customers, purchase orders, purchase-order lines, vendors, vendor contacts and vendor prices.</p>
 <p>It keeps itself up to date: a few seconds after anything changes in FraterCorp — a new order, a stock count, an upload, a purchase order or a new vendor contact — the workbook is rebuilt. The page (and the Purchasing page) shows when it last synced, for example &quot;Up to date · synced 2 min ago&quot;. Click <strong>Sync now</strong> to rebuild it right away.</p>
 <ol class="dc-steps"><li>Click <strong>Copy link</strong> under <strong>Live workbook</strong> on the Excel &amp; downloads page.</li><li>In Excel, go to <strong>Data → From Web</strong>, paste the link, pick the sheets and load them.</li><li>In <strong>Queries &amp; Connections → Properties</strong>, tick <strong>Refresh every 1 minute</strong> and <strong>Refresh data when opening the file</strong>. Excel then picks up your changes within a minute.</li></ol>
-<h3 id="open-it-in-excel-windows-or-mac">Open it in Excel (Windows or Mac)</h3>
+<h2 id="open-it-in-excel-windows-or-mac">Open it in Excel (Windows or Mac)</h2>
 <ol class="dc-steps"><li>Open <strong>Excel &amp; downloads</strong> in the sidebar.</li><li>Under <strong>Live workbook</strong>, click <strong>Copy link</strong>.</li><li>In Excel, go to <strong>Data → From Web</strong> and paste the link. Or open <strong>How to connect Excel</strong> and download the small connection file, then allow the data connection when Excel asks.</li><li>To refresh, click <strong>Data → Refresh All</strong> (or set the connection to refresh every minute).</li></ol>
-<h3 id="open-it-in-google-sheets">Open it in Google Sheets</h3>
+<h2 id="open-it-in-google-sheets">Open it in Google Sheets</h2>
 <ol class="dc-steps"><li>Open <strong>How to connect Excel</strong> under Live workbook and click <strong>Copy formula</strong> next to Google Sheets.</li><li>Paste it into cell A1 of an empty sheet. Google refreshes it about once an hour.</li></ol>
 <div class="dc-callout dc-warning" role="note"><b>Warning</b><p>The link is private to your workspace. If it is ever shared by mistake, open <strong>How to connect Excel</strong> and click <strong>Reset private links</strong>; the old link stops working at once.</p></div>
-<h3 id="daily-archive">Daily archive</h3>
+<h2 id="daily-archive">Daily archive</h2>
 <p>Every closed day is also saved as its own workbook and kept for 120 days. Download any day from the archive list.</p>
-<h3 id="linked-workbooks">Linked workbooks</h3>
+<h2 id="linked-workbooks">Linked workbooks</h2>
 <p>Keep a supplier price list or stock sheet in OneDrive, SharePoint, Google Sheets or Dropbox? Paste its share link and FraterCorp re-imports it on a schedule.</p>
 <p>For a stock sheet, choose what its quantities mean:</p>
 <ul><li><strong>Full counts</strong>: stock is set to each number.</li><li><strong>Received units (add)</strong>: each row is a delivery. FraterCorp remembers every row, so a sync adds only new rows. Changing a row&#39;s quantity adds the difference. Unchanged rows are never added again. Deleting a row takes nothing back.</li><li><strong>Received units (mirror file)</strong>: the same, but deleting a row takes its units back out of stock. Switching an existing link to mirror also takes back rows deleted earlier.</li></ul>
 <div class="dc-callout dc-tip" role="note"><b>Tip</b><p>Add a <strong>received date</strong> or <strong>reference</strong> column. It keeps two deliveries of the same SKU apart when you sort or insert rows.</p></div>
-<h3 id="all-channel-reports">All-channel reports</h3>
+<h2 id="all-channel-reports">All-channel reports</h2>
 <p>Ready-made reports with charts are at the top of the page (see <a href="report-downloads.html">Download ready-made Excel reports with charts</a>). Under <strong>Exports</strong>, the same page has raw tables for any date range and channel: orders, order lines with profit, sales by channel, SKU or day, cancellations, stock moves, inventory and customers. Download them as Excel, CSV or text.</p>
 </div>
 </article>

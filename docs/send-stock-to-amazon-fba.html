@@ -21,7 +21,7 @@
 <header class="dc-top"><div class="dc-wrap dc-topin">
   <a class="dc-logo" href="../index.html"><svg class="logo-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.5 18.5H11.5a2 2 0 0 0-2 2V46.5M54.5 46.5V20.5a2 2 0 0 0-2-2h-4.5"/><path d="M5 46.5h54v2.5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M17 12.5h28l-3.5 13h-21z"/><path d="M31 12.5v13"/><path d="M45 12.5l2.3-5.5h4.2"/><circle cx="25" cy="33.5" r="2.6"/><circle cx="38" cy="33.5" r="2.6"/></svg>FraterCorp</a><a class="dc-hc" href="index.html">Help center</a>
   <form class="dc-search" role="search" action="index.html" method="get"><label class="dc-sr" for="dcQ">Search the Help center</label>
-    <input id="dcQ" name="q" type="search" placeholder="Search help — e.g. FBA, reviews, Excel" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="dcResults" aria-expanded="false">
+    <input id="dcQ" name="q" type="text" inputmode="search" enterkeyhint="search" placeholder="Search help — e.g. FBA, reviews, Excel" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="dcResults" aria-expanded="false">
     <div class="dc-results" id="dcResults" role="listbox" aria-label="Search results" hidden></div></form>
   <nav class="dc-toplinks" aria-label="Site"><a href="../index.html">FraterCorp website</a><a class="dc-btn" href="../early-access.html">Early access</a></nav>
 </div></header>
@@ -45,15 +45,15 @@
 
 <div class="dc-body">
 <p><strong>FBA shipments</strong> plans, sends and checks the stock you send to Amazon&#39;s warehouses.</p>
-<h3 id="1-plan-the-shipment">1. Plan the shipment</h3>
+<h2 id="1-plan-the-shipment">1. Plan the shipment</h2>
 <ol class="dc-steps"><li>Open <strong>FBA shipments</strong> and click <strong>+ New FBA shipment</strong>.</li><li>Pick the products and the warehouse they come from. FraterCorp <strong>suggests quantities</strong> from your last 30 and 60 days of sales, minus what&#39;s already at FBA or on the way, rounded up to full boxes.</li><li>Every product needs an <strong>FNSKU</strong> (if you label units yourself) or an <strong>ASIN</strong>.</li></ol>
-<h3 id="2-boxes">2. Boxes</h3>
+<h2 id="2-boxes">2. Boxes</h2>
 <p>Enter the box count, units per box, box size and weight, and who preps and labels (you, Amazon or nobody).</p>
-<h3 id="3-send-it-to-amazon">3. Send it to Amazon</h3>
+<h2 id="3-send-it-to-amazon">3. Send it to Amazon</h2>
 <ul><li><strong>With Amazon connected:</strong> click <strong>Send</strong>. FraterCorp creates the shipment with Amazon step by step, picks the placement and carrier options, and gets your box labels. If Amazon refuses something, you see Amazon&#39;s message and can retry from that step.</li><li><strong>Without the connection:</strong> download the <strong>Send-to-Amazon file</strong>, create the shipment in Seller Central yourself, then type the shipment ID(s) back into FraterCorp.</li></ul>
-<h3 id="4-mark-it-shipped">4. Mark it shipped</h3>
+<h2 id="4-mark-it-shipped">4. Mark it shipped</h2>
 <p>Click <strong>Mark shipped</strong>. The units leave your warehouse and show as in transit to FBA, so they&#39;re never counted twice.</p>
-<h3 id="5-check-what-amazon-received">5. Check what Amazon received</h3>
+<h2 id="5-check-what-amazon-received">5. Check what Amazon received</h2>
 <p>Check-ins are pulled from Amazon every few hours (or enter them by hand or from a CSV). The <strong>reconciliation</strong> shows shipped vs received for every SKU.</p>
 <div class="dc-callout dc-important" role="note"><b>Important</b><p>If a shipment closes with units missing, it&#39;s marked <strong>closed – missing units</strong>, you get an alert and an &quot;open a case&quot; checklist. FraterCorp never files cases for you — open the case in Seller Central and record the case ID. Missing units also appear in <a href="fba-reimbursements.html">Reimbursements</a>.</p></div>
 </div>

@@ -14,9 +14,11 @@
 <link rel="icon" href="../img/brand/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../fonts.css">
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../site-3d.css">
 <script src="../site.js" defer></script>
 <script>
 /* ---------- Real liquid glass (2026-11-29): config + core. Kill switch: ?lg=0 or localStorage lg-off=1 ---------- */
@@ -193,6 +195,7 @@ window.LG_CONFIG = {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true }); else start();
 })();
 </script>
+<script src="../site-3d.js" defer></script>
 <script>
 /* Feature pages (/features/*): the "How it connects" diagram plays when you tap a part, and the overview can be filtered. */
 (() => {

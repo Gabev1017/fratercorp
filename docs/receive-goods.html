@@ -21,7 +21,7 @@
 <header class="dc-top"><div class="dc-wrap dc-topin">
   <a class="dc-logo" href="../index.html"><svg class="logo-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.5 18.5H11.5a2 2 0 0 0-2 2V46.5M54.5 46.5V20.5a2 2 0 0 0-2-2h-4.5"/><path d="M5 46.5h54v2.5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M17 12.5h28l-3.5 13h-21z"/><path d="M31 12.5v13"/><path d="M45 12.5l2.3-5.5h4.2"/><circle cx="25" cy="33.5" r="2.6"/><circle cx="38" cy="33.5" r="2.6"/></svg>FraterCorp</a><a class="dc-hc" href="index.html">Help center</a>
   <form class="dc-search" role="search" action="index.html" method="get"><label class="dc-sr" for="dcQ">Search the Help center</label>
-    <input id="dcQ" name="q" type="search" placeholder="Search help — e.g. FBA, reviews, Excel" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="dcResults" aria-expanded="false">
+    <input id="dcQ" name="q" type="text" inputmode="search" enterkeyhint="search" placeholder="Search help — e.g. FBA, reviews, Excel" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="dcResults" aria-expanded="false">
     <div class="dc-results" id="dcResults" role="listbox" aria-label="Search results" hidden></div></form>
   <nav class="dc-toplinks" aria-label="Site"><a href="../index.html">FraterCorp website</a><a class="dc-btn" href="../early-access.html">Early access</a></nav>
 </div></header>
@@ -45,9 +45,9 @@
 
 <div class="dc-body">
 <p><strong>Goods in</strong> checks a delivery against what you ordered, one scan at a time.</p>
-<h3 id="receive-a-delivery">Receive a delivery</h3>
+<h2 id="receive-a-delivery">Receive a delivery</h2>
 <ol class="dc-steps"><li>Open <strong>Goods in</strong> (or click <strong>📥 Receive with scanner</strong> on an ordered PO).</li><li>Start a goods-received note for the PO and choose which location the stock goes into.</li><li>Scan each item. Any USB or Bluetooth scanner works, and FraterCorp matches barcodes, UPCs, SKUs and ASINs.</li><li>Each scan shows a green or red banner (with a beep you can turn off).<ul><li>Items <strong>not on the PO</strong> are refused.</li><li>Anything <strong>over the ordered quantity</strong> is refused unless you tick <strong>Allow excess</strong>.</li></ul></li><li>Tick <strong>Damaged</strong> for units that arrived broken. They count as received but never become sellable stock.</li><li>Click <strong>Complete</strong>. You see the differences first (short, damaged, over), then the good units are added to stock.</li></ol>
-<h3 id="handy-extras">Handy extras</h3>
+<h2 id="handy-extras">Handy extras</h2>
 <ul><li>Type a quantity by hand for big counts.</li><li><strong>Undo</strong> the last scan.</li><li>Scan a barcode FraterCorp doesn&#39;t know and save it to the right product. If that product already has a barcode, FraterCorp asks before replacing it.</li></ul>
 <p>A part delivery leaves the PO open; the next goods-in receives the rest. Nothing is ever counted twice.</p>
 </div>

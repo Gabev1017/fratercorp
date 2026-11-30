@@ -21,7 +21,7 @@
 <header class="dc-top"><div class="dc-wrap dc-topin">
   <a class="dc-logo" href="../index.html"><svg class="logo-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.5 18.5H11.5a2 2 0 0 0-2 2V46.5M54.5 46.5V20.5a2 2 0 0 0-2-2h-4.5"/><path d="M5 46.5h54v2.5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M17 12.5h28l-3.5 13h-21z"/><path d="M31 12.5v13"/><path d="M45 12.5l2.3-5.5h4.2"/><circle cx="25" cy="33.5" r="2.6"/><circle cx="38" cy="33.5" r="2.6"/></svg>FraterCorp</a><a class="dc-hc" href="index.html">Help center</a>
   <form class="dc-search" role="search" action="index.html" method="get"><label class="dc-sr" for="dcQ">Search the Help center</label>
-    <input id="dcQ" name="q" type="search" placeholder="Search help — e.g. FBA, reviews, Excel" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="dcResults" aria-expanded="false">
+    <input id="dcQ" name="q" type="text" inputmode="search" enterkeyhint="search" placeholder="Search help — e.g. FBA, reviews, Excel" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="dcResults" aria-expanded="false">
     <div class="dc-results" id="dcResults" role="listbox" aria-label="Search results" hidden></div></form>
   <nav class="dc-toplinks" aria-label="Site"><a href="../index.html">FraterCorp website</a><a class="dc-btn" href="../early-access.html">Early access</a></nav>
 </div></header>
@@ -46,35 +46,35 @@
 <div class="dc-body">
 <p><strong>Quality</strong> helps you catch problems when stock arrives, keep faulty units from being sold and see which suppliers cause the most trouble.</p>
 <p>If you don&#39;t see <strong>Purchasing → Quality</strong>, an owner or admin can turn on the <strong>Quality</strong> app under <strong>Apps</strong>.</p>
-<h3 id="make-a-checklist">Make a checklist</h3>
+<h2 id="make-a-checklist">Make a checklist</h2>
 <ol class="dc-steps"><li>Open <strong>Purchasing → Quality</strong> and click <strong>New checklist</strong>.</li><li>Give it a name, like &quot;Incoming goods check&quot;.</li><li>Add the items to check. Each item has a type:<ul><li><strong>Pass / fail</strong> — for example &quot;Carton undamaged&quot;</li><li><strong>Number</strong> — a measurement with a lowest and highest allowed value, like weight or size</li><li><strong>Photo or document</strong> — a picture of the pallet or a test report</li><li><strong>Text</strong> — anything to write down</li></ul></li><li>Tick <strong>Required</strong> for items that must be answered. A required item that fails fails the whole check.</li><li>Under <strong>Applies to</strong>, pick products, a product category, suppliers or <strong>All products</strong>.</li><li>Choose how much to check under <strong>Sampling</strong>.</li><li>Click <strong>Create checklist</strong>.</li></ol>
 <p>When several checklists fit a product, the most specific one is used: a product checklist first, then its category, then its supplier, then <strong>All products</strong>.</p>
-<h3 id="how-much-to-check">How much to check</h3>
+<h2 id="how-much-to-check">How much to check</h2>
 <div class="dc-table"><table><thead><tr><th>Sampling</th><th>What you check</th></tr></thead><tbody><tr><td>Every unit</td><td>All units in the delivery</td></tr><tr><td>N per lot</td><td>For example 3 units from each lot or batch</td></tr><tr><td>% of the quantity</td><td>For example 10%, rounded up, at least 1 unit</td></tr><tr><td>First receipt from a new supplier</td><td>Every unit, but only on that supplier&#39;s first delivery</td></tr></tbody></table></div>
-<h3 id="check-a-delivery">Check a delivery</h3>
+<h2 id="check-a-delivery">Check a delivery</h2>
 <ol class="dc-steps"><li>Receive the delivery in <strong>Purchasing → Goods in</strong> as usual.</li><li>The <strong>Quality check</strong> box shows each item that needs a check and how many units to look at.</li><li>Click <strong>Inspect</strong> and answer each item.</li><li>If something fails, pick a <strong>Defect reason</strong> and click <strong>Save inspection</strong>.</li></ol>
 <p>On a phone you see one item at a time. Tap <strong>Pass</strong> or <strong>Fail</strong>, and the next item opens. With a keyboard, press P or F, and Enter moves on.</p>
 <p>Deliveries still to check also show under <strong>Inspections due</strong> on the Quality page.</p>
-<h3 id="quality-holds">Quality holds</h3>
+<h2 id="quality-holds">Quality holds</h2>
 <p>When a required item fails, the units from that delivery go on a <strong>quality hold</strong>. If the delivery has lots, only the failed lot is held.</p>
 <p>Held units are not sellable. They are not given to orders, not picked and not sent to your marketplaces as stock. If you check a delivery before you complete it, the hold starts when you complete it.</p>
 <p>You can also hold stock yourself. Open the <strong>Holds</strong> tab, click <strong>Hold stock</strong>, pick a product or a lot and say why. In <strong>Lots &amp; serials → Recall lookup</strong>, click <strong>Hold lot</strong> to hold everything left of a lot.</p>
-<h3 id="release-return-or-scrap">Release, return or scrap</h3>
+<h2 id="release-return-or-scrap">Release, return or scrap</h2>
 <p>Open a hold and choose what to do with all or part of the units:</p>
 <ul><li><strong>Release</strong> — the units go back to sellable stock</li><li><strong>Return to vendor</strong> — the units leave stock and go back to the supplier</li><li><strong>Scrap</strong> — the units leave stock as a write-off</li></ul>
 <p>Each step is saved once, with who did it and when, in the hold&#39;s history. Holds can still be closed when the Quality app is off.</p>
 <p>You get an alert in your Teams channel and on your phone when a hold starts, if you set those up.</p>
-<h3 id="defect-reasons">Defect reasons</h3>
+<h2 id="defect-reasons">Defect reasons</h2>
 <p>One list is used for checks and for customer returns: <strong>Damaged</strong>, <strong>Wrong item</strong>, <strong>Out of spec</strong>, <strong>Expired</strong>, <strong>Missing parts</strong> and <strong>Packaging</strong>.</p>
 <p>On a return, pick the <strong>Defect reason</strong> in the return. FraterCorp also reads the return reason: &quot;Defective&quot; becomes Out of spec. Damage in transit, a wrong size or a changed mind is not counted against the supplier.</p>
 <p>FraterCorp then finds where the item came from: the lot that was shipped, else the last purchase order for that product. That return then counts on the supplier&#39;s scorecard.</p>
-<h3 id="supplier-scorecard">Supplier scorecard</h3>
+<h2 id="supplier-scorecard">Supplier scorecard</h2>
 <p>The <strong>Suppliers</strong> tab compares your suppliers:</p>
 <ul><li><strong>Pass rate</strong> — checks passed out of all checks</li><li><strong>Defect rate</strong> — held and returned faulty units per unit received</li><li><strong>Top defect</strong> — the most common defect reason</li><li><strong>On time</strong> — deliveries received by the expected date</li><li><strong>Returns traced</strong> — customer returns linked to that supplier</li></ul>
 <p>The same numbers show in the <strong>Quality</strong> box on each vendor page. Pick 30 days, 90 days or 12 months. Days count in your workspace time zone.</p>
-<h3 id="the-tiles">The tiles</h3>
+<h2 id="the-tiles">The tiles</h2>
 <p>The four tiles on top filter the list below: <strong>On hold units</strong>, <strong>Inspections due</strong>, <strong>Failed this week</strong> and <strong>Pass rate 30 days</strong>.</p>
-<h3 id="who-can-do-what">Who can do what</h3>
+<h2 id="who-can-do-what">Who can do what</h2>
 <div class="dc-table"><table><thead><tr><th>Role</th><th>Quality</th></tr></thead><tbody><tr><td>Owner, admin, warehouse, sales</td><td>Make checklists, inspect, hold, release, return and scrap</td></tr><tr><td>Finance, viewer</td><td>See checks, holds and scorecards</td></tr><tr><td>Roles without Purchasing</td><td>No supplier scorecards</td></tr></tbody></table></div>
 </div>
 </article>

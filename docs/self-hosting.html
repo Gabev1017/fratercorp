@@ -21,7 +21,7 @@
 <header class="dc-top"><div class="dc-wrap dc-topin">
   <a class="dc-logo" href="../index.html"><svg class="logo-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.5 18.5H11.5a2 2 0 0 0-2 2V46.5M54.5 46.5V20.5a2 2 0 0 0-2-2h-4.5"/><path d="M5 46.5h54v2.5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M17 12.5h28l-3.5 13h-21z"/><path d="M31 12.5v13"/><path d="M45 12.5l2.3-5.5h4.2"/><circle cx="25" cy="33.5" r="2.6"/><circle cx="38" cy="33.5" r="2.6"/></svg>FraterCorp</a><a class="dc-hc" href="index.html">Help center</a>
   <form class="dc-search" role="search" action="index.html" method="get"><label class="dc-sr" for="dcQ">Search the Help center</label>
-    <input id="dcQ" name="q" type="search" placeholder="Search help — e.g. FBA, reviews, Excel" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="dcResults" aria-expanded="false">
+    <input id="dcQ" name="q" type="text" inputmode="search" enterkeyhint="search" placeholder="Search help — e.g. FBA, reviews, Excel" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="dcResults" aria-expanded="false">
     <div class="dc-results" id="dcResults" role="listbox" aria-label="Search results" hidden></div></form>
   <nav class="dc-toplinks" aria-label="Site"><a href="../index.html">FraterCorp website</a><a class="dc-btn" href="../early-access.html">Early access</a></nav>
 </div></header>
@@ -47,17 +47,17 @@
 <p>This page is for whoever runs your servers. If you use FraterCorp&#39;s hosted service, you can skip it.</p>
 <p>FraterCorp is one Node 22 process with a SQLite database file. Everything it needs to keep lives in the <code>data/</code> folder: the database, <code>secret.key</code> (which encrypts every saved marketplace credential), daily backups and the daily Excel archive.</p>
 <div class="dc-callout dc-warning" role="note"><b>Warning</b><p>Back up <code>data/</code>. Losing <code>secret.key</code> means every connected marketplace has to be reconnected.</p></div>
-<h3 id="1-pick-a-host">1. Pick a host</h3>
+<h2 id="1-pick-a-host">1. Pick a host</h2>
 <div class="dc-table"><table><thead><tr><th>Option</th><th>Good for</th><th>Notes</th></tr></thead><tbody><tr><td>Railway / Render</td><td>First customers</td><td>Deploy from GitHub with the included Dockerfile; add a persistent volume mounted at <code>/app/data</code>; HTTPS is automatic</td></tr><tr><td>Fly.io</td><td>Low cost</td><td><code>fly launch</code>, then <code>fly volumes create data --size 3</code> and mount it at <code>/app/data</code></td></tr><tr><td>A VPS (Hetzner, DigitalOcean, Lightsail)</td><td>Full control</td><td>Docker plus Caddy in front for automatic HTTPS</td></tr></tbody></table></div>
 <p>Run <strong>one</strong> copy only: SQLite and the built-in schedulers expect a single instance.</p>
-<h3 id="2-settings">2. Settings</h3>
+<h2 id="2-settings">2. Settings</h2>
 <p>Copy what you use from <code>.env.example</code>. The minimum for production:</p>
 <pre><code>APP_URL=https://app.yourdomain.com
 APP_SECRET=&lt;long random string&gt;     # optional: instead of data/secret.key
 STRIPE_SECRET_KEY=sk_live_...  STRIPE_WEBHOOK_SECRET=whsec_...
 ANTHROPIC_API_KEY=...                 # AI assistant, AI agents, AI drafts</code></pre>
 <p><code>APP_URL</code> turns on secure cookies and is used for every sign-in redirect. See <a href="self-hosting-integrations.html">connecting Google, Microsoft, QuickBooks, Stripe and AI</a> for the optional keys.</p>
-<h3 id="3-vps-recipe-docker-caddy">3. VPS recipe (Docker + Caddy)</h3>
+<h2 id="3-vps-recipe-docker-caddy">3. VPS recipe (Docker + Caddy)</h2>
 <pre><code>docker build -t fratercorp .
 docker run -d --name fratercorp --restart unless-stopped -p 127.0.0.1:3000:3000 \
   --env-file /srv/fratercorp.env -v /srv/fratercorp:/app/data fratercorp</code></pre>
@@ -66,11 +66,11 @@ docker run -d --name fratercorp --restart unless-stopped -p 127.0.0.1:3000:3000 
   reverse_proxy 127.0.0.1:3000
 }</code></pre>
 <p>Caddy gets and renews the HTTPS certificate by itself.</p>
-<h3 id="4-backups">4. Backups</h3>
+<h2 id="4-backups">4. Backups</h2>
 <ul><li>A consistent snapshot of the database is written to <code>data/backups/</code> once a day; the newest 14 are kept (<code>BACKUP_KEEP</code>, <code>BACKUP_DIR</code>, <code>BACKUPS=off</code>).</li><li>Copy <code>data/backups/</code> <strong>and</strong> <code>data/secret.key</code> off the server regularly (for example a nightly <code>rclone</code> to S3 or Backblaze, or your host&#39;s volume snapshots).</li><li>To restore: stop the app, replace <code>data/fratercorp.db</code> with a backup file, start the app.</li></ul>
-<h3 id="5-health-and-updates">5. Health and updates</h3>
+<h2 id="5-health-and-updates">5. Health and updates</h2>
 <ul><li><code>GET /api/health</code> returns <code>{ ok: true }</code> for uptime monitoring (the Dockerfile has a health check).</li><li>To update: pull the new code, <code>docker build</code>, restart the container. The database upgrades itself on start.</li><li>Run <code>npm test</code> before every release.</li></ul>
-<h3 id="6-before-charging-customers">6. Before charging customers</h3>
+<h2 id="6-before-charging-customers">6. Before charging customers</h2>
 <ul><li>HTTPS working and <code>APP_URL</code> set to the https address.</li><li>Stripe in live mode with the live webhook.</li><li><code>data/</code> on a persistent volume, with backups copied off the server.</li><li>Each marketplace connection tested with one real store.</li><li>Privacy policy and terms pages in place.</li><li>Decide whether to keep the demo workspace (it is only created on an empty database).</li></ul>
 </div>
 </article>
