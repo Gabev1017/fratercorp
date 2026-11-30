@@ -731,3 +731,74 @@ html, body { background: #f5f0e8; }
 .mkt .fw-window { background: var(--glints), linear-gradient(160deg, rgba(255, 255, 255, .7), rgba(255, 255, 255, .34) 45%, rgba(255, 240, 215, .4)); }
 .mkt .site-nav:not(.at-top) .container, .mkt .fw-btn-glass, .mkt .fw-badge, .mkt .fw-pills li, .mkt .fw-chips li { background-image: var(--glints), linear-gradient(180deg, rgba(255, 255, 255, .8), rgba(255, 255, 255, .42)); }
 .mkt .fw-pills li, .mkt .fw-chips li { border-color: rgba(255, 255, 255, .95); box-shadow: inset 0 1px 0 #fff, 0 8px 20px -14px rgba(90, 60, 20, .45); }
+
+/* Ported from the live site (2026-11-29 21:10): real liquid glass; refraction script in site-glass.js */
+/* ---------- Real liquid glass (2026-11-29) ---------- */
+/* Light glass, part 4: liquid glass — rim, thickness, pointer light, refraction in Chromium (inline script at end of body) */
+.mkt {
+  --lg-rim-hi: rgba(255, 255, 255, .98); --lg-rim-mid: rgba(255, 255, 255, .32); --lg-rim-lo: rgba(255, 255, 255, .75);
+  --lg-rim-box: inset 1px 1px 0 rgba(255, 255, 255, .95), inset -1px -1px 0 rgba(255, 255, 255, .55);
+  --lg-thick: inset 0 10px 16px -12px rgba(255, 255, 255, .9), inset 0 -12px 18px -14px rgba(140, 95, 40, .22);
+  --lg-fringe: inset 1px 0 0 rgba(255, 196, 140, .28), inset -1px 0 0 rgba(175, 205, 240, .18);
+  --lg-contact: 0 1px 1px rgba(90, 60, 20, .08), 0 2px 6px -2px rgba(90, 60, 20, .14), 0 14px 30px -16px rgba(90, 60, 20, .32);
+  --lg-blur: 5px; --lg-sat: 180%;
+  --elev: var(--lg-rim-box), var(--lg-thick), 0 1px 2px rgba(90, 60, 20, .08), 0 30px 70px -34px rgba(90, 60, 20, .35);
+  --elev-hi: var(--lg-rim-box), var(--lg-thick), 0 1px 2px rgba(90, 60, 20, .10), 0 40px 90px -34px rgba(90, 60, 20, .45), 0 0 60px -25px rgba(212, 178, 106, .45); }
+
+/* Tier B: big plates get rim + thickness, never displacement (tiles/plans/cmp/trust/faq/final/groups use --elev above) */
+.mkt .fw-glass { box-shadow: var(--lg-rim-box), var(--lg-thick), var(--lg-fringe), 0 24px 60px -30px rgba(90, 60, 20, .35); }
+.mkt .fw-window { box-shadow: var(--lg-rim-box), var(--lg-thick), 0 40px 90px -40px rgba(90, 60, 20, .45); }
+
+/* Tier A: nav pill, glass buttons, badge, pills, gold button */
+.mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-badge, .fw-pills li, .fw-chips li, .btn.primary) { position: relative; isolation: isolate; }
+.mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-badge, .fw-pills li, .fw-chips li) { box-shadow: var(--lg-thick), var(--lg-fringe), var(--lg-contact); }
+.mkt .btn.primary { --lg-rim-hi: rgba(255, 250, 235, .95); --lg-rim-mid: rgba(255, 240, 210, .25); --lg-rim-lo: rgba(255, 236, 200, .6); }
+.mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-badge, .fw-pills li, .fw-chips li, .btn.primary)::after {
+  content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1.25px; pointer-events: none; z-index: -1;
+  background: radial-gradient(90px 56px at var(--lg-x, 24%) var(--lg-y, 0%), rgb(255 255 255 / calc(.6 * var(--lg-o, 0))), transparent 70%),
+    linear-gradient(135deg, var(--lg-rim-hi) 0%, var(--lg-rim-mid) 24%, transparent 42%, transparent 58%, var(--lg-rim-mid) 76%, var(--lg-rim-lo) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; }
+html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-badge, .fw-pills li, .fw-chips li, .btn.primary)::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
+  background: radial-gradient(140px circle at var(--lg-x, 50%) var(--lg-y, 0%), rgb(255 255 255 / .55), rgb(255 250 240 / .16) 45%, transparent 70%);
+  opacity: var(--lg-o, 0); transition: opacity .3s ease; }
+/* The nav pill already has backdrop-filter, so it is already the containing block for .mm-panel; position:relative changes nothing there. */
+
+/* Refraction (Chromium, wide screens only; the JS also checks minWidth 961) */
+html.lg-refract .mkt .lg-on:not(.site-nav .container), html.lg-refract .mkt .site-nav:not(.at-top) .container.lg-on {
+  -webkit-backdrop-filter: var(--lg-filter) blur(var(--lg-blur)) saturate(var(--lg-sat));
+  backdrop-filter: var(--lg-filter) blur(var(--lg-blur)) saturate(var(--lg-sat)); }
+html.lg-refract .mkt .site-nav:not(.at-top) .container.lg-on { --lg-blur: 7px; }
+/* Less blur on refracting controls, so keep a denser white fill (>= .58) under the text for AA contrast; also beats the near-clear .fw-btn-glass:hover shorthand */
+html.lg-refract .mkt .lg-on:not(.site-nav .container), html.lg-refract .mkt .site-nav:not(.at-top) .container.lg-on { background-image: var(--glints), linear-gradient(180deg, rgba(255, 255, 255, .85), rgba(255, 255, 255, .58)); }
+@media (max-width: 960px) {
+  html.lg-refract .mkt .lg-on:not(.site-nav .container), html.lg-refract .mkt .site-nav:not(.at-top) .container.lg-on { -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%); } }
+
+/* Fallbacks. This also fixes the older @supports-not blocks that still painted #161412 / rgba(20,17,14,.94) under dark text. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .mkt :is(.fw-tile, .fw-plan, .fw-cmp, .fw-trust, .fw-faq-list, .fw-final-in, .fw-groups, .fw-glass, .fw-window, .fw-step-shot) { background: #fffdf9; }
+  .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-badge, .fw-pills li, .fw-chips li) { background: #fffdf9; }
+  .mkt :is(.pc-form, .pc-res, .pc-sec, .lg-box, .lg table, .lg-top nav) { background: #fffdf9; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  body.mkt::before, .fw-how::after { display: none; }
+  .mkt :is(.fw-tile, .fw-plan, .fw-cmp, .fw-trust, .fw-faq-list, .fw-final-in, .fw-groups, .fw-glass, .fw-window, .fw-step-shot, .fw-step-ic, .site-nav:not(.at-top) .container, .fw-btn-glass, .fw-badge, .fw-pills li, .fw-chips li) {
+    background: #fffdf9; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .mkt :is(.site-nav .container, .fw-btn-glass, .fw-badge, .fw-pills li, .fw-chips li, .btn.primary)::before { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-badge, .fw-pills li, .fw-chips li, .btn.primary)::before { transition: none; } }
+@media (prefers-contrast: more) {
+  .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-badge, .fw-pills li, .fw-chips li) { background: #fffdf9; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-badge, .fw-pills li, .fw-chips li, .btn.primary)::before { display: none; }
+}
+@media (forced-colors: active) {
+  .mkt :is(.site-nav .container, .fw-btn-glass, .fw-badge, .fw-pills li, .fw-chips li, .btn.primary)::before,
+  .mkt :is(.site-nav .container, .fw-btn-glass, .fw-badge, .fw-pills li, .fw-chips li, .btn.primary)::after { display: none; }
+  html.lg-refract .mkt .lg-on:not(.site-nav .container), html.lg-refract .mkt .site-nav:not(.at-top) .container.lg-on { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media print {
+  .mkt :is(.site-nav .container, .fw-btn-glass, .fw-badge, .fw-pills li, .fw-chips li, .btn.primary)::before,
+  .mkt :is(.site-nav .container, .fw-btn-glass, .fw-badge, .fw-pills li, .fw-chips li, .btn.primary)::after { display: none; }
+  html.lg-refract .mkt .lg-on:not(.site-nav .container), html.lg-refract .mkt .site-nav:not(.at-top) .container.lg-on { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
