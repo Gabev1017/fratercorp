@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BGV29oevjGCYxYv0Z8z2Fpb3GgLDzPIajiSxrEcaxpI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BGV29oevjGCYxYv0Z8z2Fpb3GgLDzPIajiSxrEcaxpI=' 'sha256-hVjmp7Fe97lbO8p6IWAlJ1BnvpIm3dC/djvBQs40HRY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Command Center — FraterCorp</title>
 <meta name="description" content="One screen of what needs you today: late orders, low stock, unanswered messages and approvals.">
@@ -193,8 +193,84 @@ window.LG_CONFIG = {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true }); else start();
 })();
 </script>
+<script>
+/* Feature pages (/features/*): the "How it connects" diagram plays when you tap a part, and the overview can be filtered. */
+(() => {
+  const run = () => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const calm = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
+
+  /* ---- How it connects: tap an input to send it through the core; tap an output to see what it is built from ---- */
+  const flow = $('.ft-flow');
+  if (flow) {
+    const ins = $$('.ft-in .ft-chip', flow), outs = $$('.ft-out .ft-chip', flow), core = $('.ft-core', flow), say = $('.ft-flow-say');
+    const title = flow.dataset.title || 'FraterCorp';
+    const list = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
+    let timers = [], touched = false;
+    const reset = () => {
+      timers.forEach(clearTimeout); timers = [];
+      $$('.ft-chip', flow).forEach((c) => c.classList.remove('on', 'lit'));
+      core.classList.remove('lit'); flow.classList.remove('run-in', 'run-out');
+    };
+    const play = (chip) => {
+      reset();
+      const fromIn = chip.dataset.side === 'in';
+      const name = chip.textContent.trim();
+      chip.classList.add('on');
+      $$('.ft-chip', flow).forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+      const step = calm() ? 0 : 420;
+      if (fromIn) {
+        flow.classList.add('run-in');
+        timers.push(setTimeout(() => core.classList.add('lit'), step));
+        outs.forEach((o, i) => timers.push(setTimeout(() => o.classList.add('lit'), step * 2 + i * 160)));
+        say.textContent = `${name}: FraterCorp ${title} uses it to keep ${list(outs.map((o) => o.textContent.trim()))} up to date.`;
+      } else {
+        flow.classList.add('run-out');
+        ins.forEach((o, i) => timers.push(setTimeout(() => o.classList.add('lit'), i * 160)));
+        timers.push(setTimeout(() => core.classList.add('lit'), step + ins.length * 160));
+        say.textContent = `${name}: built by FraterCorp ${title} from ${list(ins.map((o) => o.textContent.trim()))}.`;
+      }
+    };
+    $$('.ft-chip', flow).forEach((c) => { c.setAttribute('aria-pressed', 'false'); c.addEventListener('click', () => { touched = true; play(c); }); });
+    /* play the first input once when the diagram scrolls into view, so it is clear the parts can be tapped */
+    if ('IntersectionObserver' in window && ins[0] && !calm()) {
+      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); if (!touched) play(ins[0]); } }, { threshold: 0.6 });
+      io.observe(flow);
+    }
+  }
+
+  /* ---- Overview: filter by menu column, and search ---- */
+  const q = $('#ftQ'), count = $('#ftCount');
+  if (q) {
+    let g = '';
+    const tabs = $$('.ft-tab'), groups = $$('.ft-group');
+    const apply = () => {
+      const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+      let n = 0;
+      groups.forEach((sec) => {
+        let shown = 0;
+        $$('li[data-k]', sec).forEach((li) => {
+          const ok = (!g || sec.id === g) && words.every((w) => li.dataset.k.includes(w));
+          li.hidden = !ok; if (ok) shown++;
+        });
+        sec.hidden = !shown; n += shown;
+      });
+      count.textContent = n ? `${n} part${n === 1 ? '' : 's'}` : 'Nothing matches. Try another word.';
+    };
+    tabs.forEach((t) => t.addEventListener('click', () => {
+      g = t.dataset.g; tabs.forEach((x) => x.setAttribute('aria-pressed', String(x === t))); apply();
+    }));
+    q.addEventListener('input', apply);
+    const h = location.hash.slice(1); const t0 = h && tabs.find((t) => t.dataset.g === h);
+    if (t0) t0.click(); else apply();
+  }
+  };
+  /* inlined into <head> on the static site, so wait for the page */
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run, { once: true }); else run();
+})();
+</script>
 </head>
-<body class="mkt ft">
+<body class="mkt ft" data-g="productivity">
 <a class="fw-skip" href="#main">Skip to content</a>
 
 <nav class="site-nav fw-nav" id="siteNav" aria-label="Main"><div class="container">
@@ -230,13 +306,14 @@ window.LG_CONFIG = {
 
 <section class="ft-sec" aria-labelledby="flowTitle"><div class="container">
   <div class="fw-head"><span class="fw-kicker">How it connects</span><h2 id="flowTitle">What goes in.<br><span>What comes out.</span></h2></div>
-  <div class="ft-flow" role="img" aria-label="Orders, Stock, Messages &amp; approvals flow into FraterCorp Command Center, which sends out Today’s to-do, Alerts, One-click fixes">
-    <ul class="ft-node ft-in" aria-hidden="true"><li>Orders</li><li>Stock</li><li>Messages &amp; approvals</li></ul>
+  <div class="ft-flow" data-title="Command Center">
+    <ul class="ft-node ft-in" aria-label="Goes in"><li><button type="button" class="ft-chip" data-side="in" data-i="0">Orders</button></li><li><button type="button" class="ft-chip" data-side="in" data-i="1">Stock</button></li><li><button type="button" class="ft-chip" data-side="in" data-i="2">Messages &amp; approvals</button></li></ul>
     <div class="ft-wire" aria-hidden="true"><i></i></div>
     <div class="ft-core" aria-hidden="true"><b>FraterCorp</b><span>Command Center</span></div>
     <div class="ft-wire" aria-hidden="true"><i></i></div>
-    <ul class="ft-node ft-out" aria-hidden="true"><li>Today’s to-do</li><li>Alerts</li><li>One-click fixes</li></ul>
+    <ul class="ft-node ft-out" aria-label="Comes out"><li><button type="button" class="ft-chip" data-side="out" data-i="0">Today’s to-do</button></li><li><button type="button" class="ft-chip" data-side="out" data-i="1">Alerts</button></li><li><button type="button" class="ft-chip" data-side="out" data-i="2">One-click fixes</button></li></ul>
   </div>
+  <p class="ft-flow-say" aria-live="polite">Tap anything above to follow it through FraterCorp.</p>
   <p class="ft-flow-note">Orders and stock sync every 15 minutes by default. AI suggestions only take effect after you approve them.</p>
 </div></section>
 
@@ -252,6 +329,7 @@ window.LG_CONFIG = {
 <section class="ft-sec ft-sec-tight" aria-labelledby="moreTitle"><div class="container">
   <div class="fw-head"><span class="fw-kicker">Work smarter</span><h2 id="moreTitle">Works together with</h2></div>
   <ul class="ft-more"><li><a href="ai-agents.html"><b>AI agents</b><span>Scheduled AI helpers that draft replies, reorders, price changes and month-end steps for you to approve.</span></a></li><li><a href="ai-assistant.html"><b>AI assistant</b><span>Ask questions about your business in plain words and get answers from your own data.</span></a></li><li><a href="live-excel.html"><b>Live Excel</b><span>A workbook of daily orders per platform that refreshes itself in Excel, Google Sheets or Power BI.</span></a></li><li><a href="automations.html"><b>Automations</b><span>&quot;When this happens, do that&quot; rules for tags, emails, holds and alerts, without code.</span></a></li><li><a href="dashboards.html"><b>Custom dashboards</b><span>Build your own dashboard from any report, and email it to your team every Monday.</span></a></li></ul>
+  <nav class="ft-pn" aria-label="More in Productivity"><a class="ft-prev" href="dashboards.html" rel="prev"><small>&larr; Previous in Productivity</small><b>Custom dashboards</b></a><a class="ft-next" href="ai-agents.html" rel="next"><small>Next in Productivity &rarr;</small><b>AI agents</b></a></nav>
   <p class="ft-all"><a href="index.html">See everything FraterCorp connects <span aria-hidden="true">&rarr;</span></a></p>
 </div></section>
 

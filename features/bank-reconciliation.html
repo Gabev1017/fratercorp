@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BGV29oevjGCYxYv0Z8z2Fpb3GgLDzPIajiSxrEcaxpI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BGV29oevjGCYxYv0Z8z2Fpb3GgLDzPIajiSxrEcaxpI=' 'sha256-hVjmp7Fe97lbO8p6IWAlJ1BnvpIm3dC/djvBQs40HRY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Bank reconciliation — FraterCorp</title>
 <meta name="description" content="Match bank lines to payouts and bills so your books agree with your bank, every month.">
@@ -193,8 +193,84 @@ window.LG_CONFIG = {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true }); else start();
 })();
 </script>
+<script>
+/* Feature pages (/features/*): the "How it connects" diagram plays when you tap a part, and the overview can be filtered. */
+(() => {
+  const run = () => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const calm = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
+
+  /* ---- How it connects: tap an input to send it through the core; tap an output to see what it is built from ---- */
+  const flow = $('.ft-flow');
+  if (flow) {
+    const ins = $$('.ft-in .ft-chip', flow), outs = $$('.ft-out .ft-chip', flow), core = $('.ft-core', flow), say = $('.ft-flow-say');
+    const title = flow.dataset.title || 'FraterCorp';
+    const list = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
+    let timers = [], touched = false;
+    const reset = () => {
+      timers.forEach(clearTimeout); timers = [];
+      $$('.ft-chip', flow).forEach((c) => c.classList.remove('on', 'lit'));
+      core.classList.remove('lit'); flow.classList.remove('run-in', 'run-out');
+    };
+    const play = (chip) => {
+      reset();
+      const fromIn = chip.dataset.side === 'in';
+      const name = chip.textContent.trim();
+      chip.classList.add('on');
+      $$('.ft-chip', flow).forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+      const step = calm() ? 0 : 420;
+      if (fromIn) {
+        flow.classList.add('run-in');
+        timers.push(setTimeout(() => core.classList.add('lit'), step));
+        outs.forEach((o, i) => timers.push(setTimeout(() => o.classList.add('lit'), step * 2 + i * 160)));
+        say.textContent = `${name}: FraterCorp ${title} uses it to keep ${list(outs.map((o) => o.textContent.trim()))} up to date.`;
+      } else {
+        flow.classList.add('run-out');
+        ins.forEach((o, i) => timers.push(setTimeout(() => o.classList.add('lit'), i * 160)));
+        timers.push(setTimeout(() => core.classList.add('lit'), step + ins.length * 160));
+        say.textContent = `${name}: built by FraterCorp ${title} from ${list(ins.map((o) => o.textContent.trim()))}.`;
+      }
+    };
+    $$('.ft-chip', flow).forEach((c) => { c.setAttribute('aria-pressed', 'false'); c.addEventListener('click', () => { touched = true; play(c); }); });
+    /* play the first input once when the diagram scrolls into view, so it is clear the parts can be tapped */
+    if ('IntersectionObserver' in window && ins[0] && !calm()) {
+      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); if (!touched) play(ins[0]); } }, { threshold: 0.6 });
+      io.observe(flow);
+    }
+  }
+
+  /* ---- Overview: filter by menu column, and search ---- */
+  const q = $('#ftQ'), count = $('#ftCount');
+  if (q) {
+    let g = '';
+    const tabs = $$('.ft-tab'), groups = $$('.ft-group');
+    const apply = () => {
+      const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+      let n = 0;
+      groups.forEach((sec) => {
+        let shown = 0;
+        $$('li[data-k]', sec).forEach((li) => {
+          const ok = (!g || sec.id === g) && words.every((w) => li.dataset.k.includes(w));
+          li.hidden = !ok; if (ok) shown++;
+        });
+        sec.hidden = !shown; n += shown;
+      });
+      count.textContent = n ? `${n} part${n === 1 ? '' : 's'}` : 'Nothing matches. Try another word.';
+    };
+    tabs.forEach((t) => t.addEventListener('click', () => {
+      g = t.dataset.g; tabs.forEach((x) => x.setAttribute('aria-pressed', String(x === t))); apply();
+    }));
+    q.addEventListener('input', apply);
+    const h = location.hash.slice(1); const t0 = h && tabs.find((t) => t.dataset.g === h);
+    if (t0) t0.click(); else apply();
+  }
+  };
+  /* inlined into <head> on the static site, so wait for the page */
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run, { once: true }); else run();
+})();
+</script>
 </head>
-<body class="mkt ft">
+<body class="mkt ft" data-g="finance">
 <a class="fw-skip" href="#main">Skip to content</a>
 
 <nav class="site-nav fw-nav" id="siteNav" aria-label="Main"><div class="container">
@@ -230,13 +306,14 @@ window.LG_CONFIG = {
 
 <section class="ft-sec" aria-labelledby="flowTitle"><div class="container">
   <div class="fw-head"><span class="fw-kicker">How it connects</span><h2 id="flowTitle">What goes in.<br><span>What comes out.</span></h2></div>
-  <div class="ft-flow" role="img" aria-label="Bank statement lines, Marketplace payouts, Paid bills flow into FraterCorp Bank reconciliation, which sends out Matched transactions, Month-end close, Accountant report">
-    <ul class="ft-node ft-in" aria-hidden="true"><li>Bank statement lines</li><li>Marketplace payouts</li><li>Paid bills</li></ul>
+  <div class="ft-flow" data-title="Bank reconciliation">
+    <ul class="ft-node ft-in" aria-label="Goes in"><li><button type="button" class="ft-chip" data-side="in" data-i="0">Bank statement lines</button></li><li><button type="button" class="ft-chip" data-side="in" data-i="1">Marketplace payouts</button></li><li><button type="button" class="ft-chip" data-side="in" data-i="2">Paid bills</button></li></ul>
     <div class="ft-wire" aria-hidden="true"><i></i></div>
     <div class="ft-core" aria-hidden="true"><b>FraterCorp</b><span>Bank reconciliation</span></div>
     <div class="ft-wire" aria-hidden="true"><i></i></div>
-    <ul class="ft-node ft-out" aria-hidden="true"><li>Matched transactions</li><li>Month-end close</li><li>Accountant report</li></ul>
+    <ul class="ft-node ft-out" aria-label="Comes out"><li><button type="button" class="ft-chip" data-side="out" data-i="0">Matched transactions</button></li><li><button type="button" class="ft-chip" data-side="out" data-i="1">Month-end close</button></li><li><button type="button" class="ft-chip" data-side="out" data-i="2">Accountant report</button></li></ul>
   </div>
+  <p class="ft-flow-say" aria-live="polite">Tap anything above to follow it through FraterCorp.</p>
   <p class="ft-flow-note">Orders and stock sync every 15 minutes by default. AI suggestions only take effect after you approve them.</p>
 </div></section>
 
@@ -252,6 +329,7 @@ window.LG_CONFIG = {
 <section class="ft-sec ft-sec-tight" aria-labelledby="moreTitle"><div class="container">
   <div class="fw-head"><span class="fw-kicker">Money</span><h2 id="moreTitle">Works together with</h2></div>
   <ul class="ft-more"><li><a href="accounting.html"><b>Accounting &amp; ledger</b><span>A double-entry ledger that fills itself from your marketplace sales, fees, refunds and bills.</span></a></li><li><a href="invoices.html"><b>Invoices &amp; bills</b><span>Send invoices to wholesale buyers and track the bills you owe, with real profit on every order.</span></a></li><li><a href="fixed-assets.html"><b>Fixed assets &amp; year-end</b><span>Track equipment, depreciate it on schedule and close the year without a spreadsheet.</span></a></li><li><a href="multi-currency.html"><b>Multi-currency</b><span>Sell in dollars, pesos, euros or pounds and see every number in your home currency.</span></a></li><li><a href="../profit-calculator.html"><b>Profit calculator</b><span>Your real margin on Amazon, Walmart, eBay, Shopify and more, using the same fee tables as the app.</span></a></li></ul>
+  <nav class="ft-pn" aria-label="More in Finance"><a class="ft-prev" href="invoices.html" rel="prev"><small>&larr; Previous in Finance</small><b>Invoices &amp; bills</b></a><a class="ft-next" href="fixed-assets.html" rel="next"><small>Next in Finance &rarr;</small><b>Fixed assets &amp; year-end</b></a></nav>
   <p class="ft-all"><a href="index.html">See everything FraterCorp connects <span aria-hidden="true">&rarr;</span></a></p>
 </div></section>
 
