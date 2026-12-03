@@ -1,125 +1,27 @@
-/* =====================================================================
-   Vivid liquid glass (owner reference images, 2026-11-30)
-   Loaded LAST on every page, so it wins over the pearl/light layers.
-   The look: saturated violet / magenta / blue light behind everything,
-   with clear frosted panels you can see that colour through.
-   To roll back: delete the <link href="glass-vivid.css"> line in a page.
-   ===================================================================== */
-
+/* Vivid liquid glass (owner reference images, 2026-11-30), as a preset on top of Glass Lab v4 (site-glass.css).
+   v4 draws a dark navy ground with near-colourless glass. This file only swaps the ground for saturated
+   violet / magenta / blue light (violet, never black) and makes the glass tiers a little whiter, so the colour
+   shows through the panels like the reference dashboards. Text, layout and components stay v4's.
+   To roll back: delete the <link href="glass-vivid.css"> line in a page. */
 :root {
-  --vg-ink: #1b0b3d;            /* deepest backdrop tone (violet, not black) */
-  --vg-magenta: #e0329f;
-  --vg-violet: #7b3cf0;
-  --vg-blue: #3f7dff;
-  --vg-peach: #ff8f6b;
-  --vg-text: #ffffff;
-  --vg-muted: rgba(255, 255, 255, .78);
-  --vg-faint: rgba(255, 255, 255, .58);
-  --vg-panel: linear-gradient(155deg, rgba(255, 255, 255, .24), rgba(255, 255, 255, .09) 55%, rgba(255, 255, 255, .14));
-  --vg-panel-strong: linear-gradient(155deg, rgba(255, 255, 255, .30), rgba(255, 255, 255, .14) 55%, rgba(255, 255, 255, .20));
-  --vg-edge: rgba(255, 255, 255, .42);
-  --vg-blur: blur(26px) saturate(170%);
-  --vg-shadow: inset 1px 1px 0 rgba(255, 255, 255, .55), inset -1px -1px 0 rgba(255, 255, 255, .14),
-               inset 0 12px 24px -18px rgba(255, 255, 255, .55), 0 30px 70px -32px rgba(30, 6, 70, .65);
+  --ground-0: #2a0f5c; --ground-1: #3a1580; --ground-glow: #7b3cf0;
+  --glass-0: rgba(255, 255, 255, .08); --glass-1: rgba(255, 255, 255, .11); --glass-2: rgba(255, 255, 255, .16); --glass-3: rgba(255, 255, 255, .22);
+  --glass-float: rgba(60, 24, 130, .70); --glass-sheet: rgba(46, 18, 104, .95);
+  --rim-c: rgba(255, 255, 255, .22); --rim-bright-c: rgba(255, 255, 255, .36);
+  --sheen: linear-gradient(155deg, rgba(255, 255, 255, .18) 0%, rgba(255, 255, 255, .04) 40%, rgba(255, 255, 255, 0) 60%, rgba(255, 255, 255, .06) 100%);
+  --shadow-panel: 0 2px 6px rgba(30, 6, 70, .30), 0 24px 60px -24px rgba(30, 6, 70, .65);
+  --solid-panel: #3a1a7a; --solid-raised: #4a2290; --solid-selected: #5a2ba6;
 }
-
-/* ---------- 1. The backdrop you see through the glass ---------- */
-html { background: var(--vg-ink) !important; }
-body, body.mkt { background: transparent !important; }
-body.mkt::before {
-  content: ''; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+html body.mkt {
   background:
-    radial-gradient(48vmax 40vmax at 6% 8%, rgba(224, 50, 159, .95), transparent 62%),
-    radial-gradient(46vmax 40vmax at 96% 18%, rgba(63, 125, 255, .85), transparent 62%),
-    radial-gradient(52vmax 44vmax at 50% 58%, rgba(123, 60, 240, .90), transparent 64%),
-    radial-gradient(44vmax 36vmax at 12% 98%, rgba(255, 143, 107, .70), transparent 62%),
-    radial-gradient(44vmax 36vmax at 92% 96%, rgba(200, 40, 170, .80), transparent 62%),
+    radial-gradient(48vmax 40vmax at 6% 8%, rgba(224, 50, 159, .85), transparent 62%),
+    radial-gradient(46vmax 40vmax at 96% 18%, rgba(63, 125, 255, .75), transparent 62%),
+    radial-gradient(52vmax 44vmax at 50% 58%, rgba(123, 60, 240, .85), transparent 64%),
+    radial-gradient(44vmax 36vmax at 12% 98%, rgba(255, 128, 110, .55), transparent 62%),
+    radial-gradient(44vmax 36vmax at 92% 96%, rgba(200, 40, 170, .70), transparent 62%),
     linear-gradient(160deg, #3a1580, #22104f 60%, #2a0f5c);
+  background-color: var(--ground-0); background-attachment: fixed;
 }
-/* big soft glass bubbles, like the circles in the reference */
-body.mkt::after {
-  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background:
-    radial-gradient(circle at 86% 6%, rgba(255, 255, 255, .20) 0 15vmax, rgba(255, 255, 255, .34) 15vmax calc(15vmax + 1.5px), transparent calc(15vmax + 2px)),
-    radial-gradient(circle at 4% 86%, rgba(255, 255, 255, .16) 0 19vmax, rgba(255, 255, 255, .30) 19vmax calc(19vmax + 1.5px), transparent calc(19vmax + 2px));
-  animation: vg-float 30s ease-in-out infinite alternate;
-}
-@keyframes vg-float { to { transform: translate3d(-1.5%, 2%, 0); } }
-.mkt .fw-ink, .mkt .fw-sec, .mkt .fw-hero, .mkt .fw-hero-bg, .mkt .fw-foot, .mkt section, .mkt header.fw-ink { background: transparent !important; }
-.mkt .fw-hero-bg, .fw-how::after { opacity: .35; }
-
-/* ---------- 2. Text on colour ---------- */
-body.mkt, .mkt, .mkt .fw-ink, :root[data-theme] body.mkt {
-  --text: var(--vg-text); --muted: var(--vg-muted); --line: rgba(255, 255, 255, .18); --border: rgba(255, 255, 255, .24);
-  --brand: #ffd98a; --brand-2: #ffe6ad; --ice: #ffe0a0; --accent-2: #ffc27a; --brand-soft: rgba(255, 217, 138, .18);
-  --ok: #6ff0b8; --ok-soft: rgba(111, 240, 184, .16); --surface: rgba(255, 255, 255, .14); --surface-2: rgba(255, 255, 255, .08);
-  color-scheme: dark; color: var(--vg-text);
-}
-.mkt h1, .mkt h2, .mkt h3, .mkt h4, .mkt strong, .mkt .fw-hero h1 { color: #fff; }
-.mkt p, .mkt li, .mkt dd, .mkt td, .mkt .fw-lede { color: var(--vg-muted); }
-.mkt .fw-hero h1 { text-shadow: 0 2px 30px rgba(40, 8, 90, .35); }
-.mkt .fw-hero h1 span {
-  background-image: linear-gradient(92deg, #ffe3a6 0%, #ffffff 45%, #ffc1e6 100%) !important;
-  -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; -webkit-text-fill-color: transparent; filter: none; text-shadow: none; }
-.mkt .fw-kicker, .mkt .mm-h { color: #ffe0a0 !important; }
-.mkt a:not(.btn) { color: inherit; }
-.mkt .nav-links a, .mkt .mm-btn, .mkt .site-nav.at-top .nav-links a, .mkt .site-nav.at-top .mm-btn { color: rgba(255, 255, 255, .86) !important; }
-.mkt .nav-links a:hover, .mkt .mm-btn:hover { color: #fff !important; }
-.mkt .logo, .mkt .site-nav.at-top .logo, .mkt .btn.ghost, .mkt .site-nav.at-top .btn.ghost { color: #fff !important; }
-/* marketplace word-marks were forced to black for the pearl page: make them white */
-.mkt .mk-word, .mkt .mm-word { filter: brightness(0) invert(1); opacity: .9; }
-
-/* ---------- 3. The glass panels ---------- */
-.mkt :is(.fw-tile, .fw-plan, .fw-cmp, .fw-trust, .fw-faq-list, .fw-final-in, .fw-groups, .fw-glass, .fw-window, .fw-step-shot,
-         .pc-form, .pc-res, .pc-sec, .lg-box, .lg-top nav, .sp-card, .sp-box) {
-  background: var(--vg-panel) !important; border: 1px solid var(--vg-edge) !important; box-shadow: var(--vg-shadow) !important;
-  -webkit-backdrop-filter: var(--vg-blur) !important; backdrop-filter: var(--vg-blur) !important; color: var(--vg-text); }
-.mkt :is(.fw-tile, .fw-plan):hover { box-shadow: var(--vg-shadow), 0 0 0 1px rgba(255, 255, 255, .5), 0 40px 90px -30px rgba(30, 6, 70, .8) !important; }
-.mkt .fw-plan-top { background: var(--vg-panel-strong) !important; border-color: rgba(255, 224, 160, .75) !important; }
-.mkt .fw-tile-shot { box-shadow: 0 0 0 1px rgba(255, 255, 255, .45), 0 -10px 40px -20px rgba(30, 6, 70, .7) !important; }
-.mkt .fw-tile-shot::after { background: linear-gradient(transparent, rgba(60, 20, 120, .25)) !important; }
-.mkt .fw-chrome { border-bottom-color: rgba(255, 255, 255, .22) !important; }
-.mkt .fw-chrome i { background: rgba(255, 255, 255, .5) !important; }
-.mkt .fw-chrome span { color: rgba(255, 255, 255, .8) !important; }
-.mkt .fw-frame { box-shadow: 0 0 0 1px rgba(255, 255, 255, .45), 0 40px 90px -40px rgba(30, 6, 70, .8) !important; }
-.mkt .fw-film-frame { border-color: rgba(255, 255, 255, .42) !important; }
-.mkt .fw-step-ic { color: #fff !important; background: linear-gradient(140deg, rgba(255, 255, 255, .42), rgba(255, 255, 255, .12)) !important; border-color: rgba(255, 255, 255, .6) !important; }
-.mkt table th, .mkt table td { border-color: rgba(255, 255, 255, .16) !important; }
-.mkt hr { border-color: rgba(255, 255, 255, .2); }
-
-/* ---------- 4. Pills, nav, buttons ---------- */
-.mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-badge, .fw-pills li, .fw-chips li, .fw-tags li, .lg-on) {
-  background: linear-gradient(180deg, rgba(255, 255, 255, .30), rgba(255, 255, 255, .10)) !important;
-  border: 1px solid rgba(255, 255, 255, .5) !important; color: #fff !important;
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, .65), inset 0 -6px 12px -8px rgba(255, 255, 255, .35), 0 12px 30px -16px rgba(30, 6, 70, .7) !important; }
-.mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-badge, .fw-pills li, .fw-chips li) {
-  -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%); }
-.mkt .fw-badge, .mkt .fw-pills li, .mkt .fw-chips li { color: #fff !important; }
-.mkt .fw-ic { fill: currentColor; color: #ffe0a0; }
-.mkt .btn.primary { color: #2a1206 !important; }
-.mkt .mm-panel {
-  background: linear-gradient(160deg, rgba(90, 40, 170, .78), rgba(60, 22, 120, .82)) !important; border: 1px solid rgba(255, 255, 255, .35) !important;
-  -webkit-backdrop-filter: blur(30px) saturate(170%); backdrop-filter: blur(30px) saturate(170%); color: #fff; }
-.mkt .mm-panel a { color: rgba(255, 255, 255, .9) !important; }
-.mkt .mm-panel a:hover { color: #fff !important; background: rgba(255, 255, 255, .12); }
-.mkt .mm-burger span { background: #fff !important; }
-
-/* form fields on the calculator / support pages */
-.mkt :is(input, select, textarea) {
-  background: rgba(255, 255, 255, .16) !important; color: #fff !important; border: 1px solid rgba(255, 255, 255, .45) !important; }
-.mkt :is(input, textarea)::placeholder { color: rgba(255, 255, 255, .6); }
-.mkt select option { color: #1b0b3d; }
-.mkt :focus-visible { outline: 2px solid #ffe0a0; outline-offset: 2px; }
-
-/* ---------- 5. Safety fallbacks ---------- */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .mkt :is(.fw-tile, .fw-plan, .fw-cmp, .fw-trust, .fw-faq-list, .fw-final-in, .fw-groups, .fw-glass, .fw-window, .fw-step-shot,
-           .site-nav:not(.at-top) .container, .fw-btn-glass, .fw-badge, .fw-pills li, .fw-chips li, .pc-form, .pc-res, .pc-sec, .lg-box) {
-    background: rgba(70, 30, 140, .92) !important; } }
-@media (prefers-reduced-transparency: reduce) {
-  body.mkt::after { display: none; }
-  .mkt :is(.fw-tile, .fw-plan, .fw-cmp, .fw-trust, .fw-faq-list, .fw-final-in, .fw-groups, .fw-glass, .fw-window, .fw-step-shot,
-           .site-nav:not(.at-top) .container, .fw-btn-glass, .fw-badge, .fw-pills li, .fw-chips li, .pc-form, .pc-res, .pc-sec, .lg-box) {
-    background: #4a1f96 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; } }
-@media (prefers-reduced-motion: reduce) { body.mkt::after { animation: none; } }
-@media print { body.mkt::before, body.mkt::after { display: none; } html, body, body.mkt { background: #fff !important; } .mkt * { color: #000 !important; } }
+@media (hover: none) { html body.mkt { background-attachment: scroll; } }
+@media (prefers-reduced-transparency: reduce) { html body.mkt { background: linear-gradient(160deg, #3a1580, #2a0f5c); } }
+@media print { html body.mkt { background: #fff; } }
