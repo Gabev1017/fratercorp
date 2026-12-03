@@ -39,25 +39,25 @@ Choose one system to hold the real stock number. Everything else reads from it.
 <svg viewBox="0 0 720 300" role="img" aria-labelledby="inv-t inv-d" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif">
 <title id="inv-t">One stock record feeding every channel</title>
 <desc id="inv-d">A central stock record sends quantity out to Amazon, Shopify, Walmart and eBay, and each channel sends orders back to it.</desc>
-<rect width="720" height="300" fill="#fffdf9"/>
-<rect x="260" y="110" width="200" height="80" rx="16" fill="#f4e7cc" stroke="#d4b26a" stroke-width="2"/>
-<text x="360" y="145" text-anchor="middle" font-size="18" font-weight="700" fill="#2a2230">One stock record</text>
-<text x="360" y="170" text-anchor="middle" font-size="14" fill="#5f554a">on hand − committed</text>
-<g font-size="15" font-weight="600" fill="#2a2230" text-anchor="middle">
-<rect x="40" y="30" width="150" height="54" rx="12" fill="#fff" stroke="#cfc6e8"/><text x="115" y="62">Amazon</text>
-<rect x="40" y="216" width="150" height="54" rx="12" fill="#fff" stroke="#cfc6e8"/><text x="115" y="248">Shopify</text>
-<rect x="530" y="30" width="150" height="54" rx="12" fill="#fff" stroke="#cfc6e8"/><text x="605" y="62">Walmart</text>
-<rect x="530" y="216" width="150" height="54" rx="12" fill="#fff" stroke="#cfc6e8"/><text x="605" y="248">eBay</text>
+<rect width="720" height="300" fill="#161b3a"/>
+<rect x="260" y="110" width="200" height="80" rx="16" fill="#2a3158" stroke="#7c6cff" stroke-width="2"/>
+<text x="360" y="145" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">One stock record</text>
+<text x="360" y="170" text-anchor="middle" font-size="14" fill="#b8c2e8">on hand − committed</text>
+<g font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">
+<rect x="40" y="30" width="150" height="54" rx="12" fill="#1f2547" stroke="#4a527e"/><text x="115" y="62">Amazon</text>
+<rect x="40" y="216" width="150" height="54" rx="12" fill="#1f2547" stroke="#4a527e"/><text x="115" y="248">Shopify</text>
+<rect x="530" y="30" width="150" height="54" rx="12" fill="#1f2547" stroke="#4a527e"/><text x="605" y="62">Walmart</text>
+<rect x="530" y="216" width="150" height="54" rx="12" fill="#1f2547" stroke="#4a527e"/><text x="605" y="248">eBay</text>
 </g>
-<g stroke="#8a5a24" stroke-width="2" fill="none" marker-end="url(#a)">
+<g stroke="#6fb6ff" stroke-width="2" fill="none" marker-end="url(#a)">
 <path d="M260 130 L190 70"/><path d="M260 170 L190 236"/><path d="M460 130 L530 70"/><path d="M460 170 L530 236"/>
 </g>
 <g stroke="#9aa0c8" stroke-width="2" stroke-dasharray="5 5" fill="none" marker-end="url(#b)">
 <path d="M175 84 L262 146"/><path d="M175 216 L262 156"/><path d="M545 84 L458 146"/><path d="M545 216 L458 156"/>
 </g>
-<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a5a24"/></marker>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6fb6ff"/></marker>
 <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9aa0c8"/></marker></defs>
-<text x="360" y="290" text-anchor="middle" font-size="13" fill="#5f554a">Solid: stock pushed out · Dashed: orders coming in</text>
+<text x="360" y="290" text-anchor="middle" font-size="13" fill="#b8c2e8">Solid: stock pushed out · Dashed: orders coming in</text>
 </svg>
 <figcaption>Every channel reads stock from one record and sends its orders back to it.</figcaption>
 </figure>

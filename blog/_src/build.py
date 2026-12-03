@@ -25,8 +25,12 @@ def esc(s): return html.escape(s, quote=True)
 
 # ---------- shared site shell (styles, favicon, liquid-glass script) ----------
 sup = (ROOT / "support.html").read_text()
-i = sup.index("<style>:root { color-scheme: dark; }")
-SITE_CSS = sup[i:sup.index("</style>", i) + 8]
+if 'href="site-glass.css"' in sup:          # v4+: shared stylesheet file
+    SITE_CSS = '<link rel="stylesheet" href="/site-glass.css">'
+else:                                        # older builds inlined the shared styles
+    i = sup.index("<style>:root { color-scheme: dark; }")
+    SITE_CSS = sup[i:sup.index("</style>", i) + 8]
+BUBBLES = '<div class="v4-bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>' if "v4-bubbles" in sup else ""
 ICONS = "\n".join(re.findall(r'<link rel="(?:icon|apple-touch-icon)"[^>]*>', sup)).replace('href="icons/', 'href="/icons/')
 k = sup.index("<script>/* ---------- Real liquid glass")
 GLASS_JS = sup[k:sup.index("</script>", k) + 9]
@@ -37,8 +41,8 @@ BLOG_CSS = (BLOG / "_src" / "blog.css").read_text()
 
 def header(active="blog"):
     return f'''<a class="fw-skip" href="#main">Skip to content</a>
-<header class="bl-top"><a class="logo" href="/">{LOGO_SVG}FraterCorp</a>
-  <nav aria-label="Main"><a href="/#features">Features</a><a href="/#pricing">Pricing</a><a href="/blog/"{' aria-current="page"' if active=="blog" else ''}>Blog</a><a class="btn primary" href="{TRIAL}">Start free trial</a></nav></header>'''
+<header class="bl-top fc-bar"><a class="logo" href="/">{LOGO_SVG}FraterCorp</a>
+  <nav aria-label="Main"><span class="fc-seg bl-links"><a href="/#features">Features</a><a href="/#pricing">Pricing</a><a href="/blog/"{' aria-current="page"' if active=="blog" else ''}>Blog</a></span><a class="btn primary fc-primary" href="{TRIAL}">Start free trial</a></nav></header>'''
 
 FOOTER = f'''<footer class="bl-foot"><div><a class="logo" href="/">{LOGO_SVG}FraterCorp</a><p>Every marketplace. One back office.</p></div>
   <nav aria-label="Footer"><a href="/">Home</a><a href="/blog/">Blog</a><a href="/profit-calculator.html">Profit calculator</a><a href="/#pricing">Pricing</a><a href="/support.html">Support</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/blog/feed.xml">RSS</a></nav>
@@ -76,6 +80,7 @@ def page(title, desc, canonical, body, og_image, og_alt, og_type="website", json
 {ld}
 </head>
 <body class="mkt">
+{BUBBLES}
 <div class="bl">
 {header()}
 <main id="main">
@@ -130,7 +135,7 @@ def og_image_for(p):
     W, H = 1200, 630
     img = Image.new("RGB", (W, H))
     px = img.load()
-    stops = [(0, (245, 196, 120)), (.45, (240, 170, 205)), (1, (150, 170, 240))]
+    stops = [(0, (11, 16, 36)), (.55, (27, 22, 64)), (1, (58, 42, 107))]
     for x in range(W):
         for y in range(0, H, 1):
             t = (x / W) * .75 + (y / H) * .25
@@ -139,13 +144,13 @@ def og_image_for(p):
                     u = (t - a[0]) / (b[0] - a[0]); c = tuple(int(a[1][j] + (b[1][j] - a[1][j]) * u) for j in range(3)); break
             px[x, y] = c
     d = ImageDraw.Draw(img, "RGBA")
-    d.rounded_rectangle((60, 60, W - 60, H - 60), 36, fill=(255, 255, 255, 92), outline=(255, 255, 255, 190), width=2)
+    d.rounded_rectangle((60, 60, W - 60, H - 60), 36, fill=(255, 255, 255, 16), outline=(255, 255, 255, 60), width=2)
     fdir = "/usr/share/fonts/opentype/inter/"
     big = ImageFont.truetype(fdir + "InterDisplay-ExtraBold.otf", 62)
     small = ImageFont.truetype(fdir + "Inter-SemiBold.otf", 28)
     tag = ImageFont.truetype(fdir + "Inter-Bold.otf", 24)
     label = p["type"].upper() + "  ·  " + " · ".join(p["topics"][:2]).upper()
-    d.text((110, 110), label, font=tag, fill=(94, 58, 14))
+    d.text((110, 110), label, font=tag, fill=(184, 194, 232))
     words, lines, cur = p["title"].split(), [], ""
     for w in words:
         test = (cur + " " + w).strip()
@@ -154,13 +159,13 @@ def og_image_for(p):
     lines.append(cur)
     y = 165
     for ln in lines[:4]:
-        d.text((108, y), ln, font=big, fill=(24, 20, 30)); y += 74
-    d.text((110, H - 130), "FraterCorp Blog  ·  Every marketplace. One back office.", font=small, fill=(60, 50, 70))
+        d.text((108, y), ln, font=big, fill=(255, 255, 255)); y += 74
+    d.text((110, H - 130), "FraterCorp Blog  ·  Every marketplace. One back office.", font=small, fill=(200, 205, 235))
     img.save(out, optimize=True)
     return f"{SITE}/blog/og/{p['slug']}.png"
 
 def card(p, size=""):
-    return f'''<article class="bl-card fw-glass {size}" data-topics="{esc(' '.join(t.lower() for t in p['topics']))} {'tip' if p['type']=='Quick tip' else 'guide'}">
+    return f'''<article class="bl-card fc-panel {size}" data-topics="{esc(' '.join(t.lower() for t in p['topics']))} {'tip' if p['type']=='Quick tip' else 'guide'}">
   <a href="/blog/{p['slug']}/" class="bl-card-link">
     <div class="bl-card-img"><img src="{p['hero']}" alt="" loading="lazy" decoding="async" width="1440" height="900"></div>
     <div class="bl-card-body"><p class="bl-kicker"><span class="bl-type {'tip' if p['type']=='Quick tip' else ''}">{p['type']}</span> {p['minutes']} min read</p>
@@ -197,12 +202,12 @@ def build():
   <p class="bl-dek">{esc(p['description'])}</p>
   <p class="bl-byline">By {AUTHOR} · <time datetime="{p['date']}">{nice_date(p['date'])}</time>{upd} · {p['minutes']} min read</p>
 </header>
-<figure class="bl-hero fw-glass"><img src="{p['hero']}" alt="{esc(p['hero_alt'])}" width="1440" height="900" fetchpriority="high" decoding="async"></figure>
+<figure class="bl-hero fc-panel"><img src="{p['hero']}" alt="{esc(p['hero_alt'])}" width="1440" height="900" fetchpriority="high" decoding="async"></figure>
 <div class="bl-layout">
-  <aside class="bl-toc fw-glass" aria-label="On this page"><p>On this page</p><ol>{toc_html}</ol></aside>
+  <aside class="bl-toc fc-panel" aria-label="On this page"><p>On this page</p><ol>{toc_html}</ol></aside>
   <div class="bl-body">
 {body_html}
-  <aside class="bl-cta fw-glass" aria-label="Try FraterCorp">
+  <aside class="bl-cta fc-panel" aria-label="Try FraterCorp">
     <h2>Run every marketplace from one back office</h2>
     <p>FraterCorp connects Amazon, Shopify, eBay, Walmart, WooCommerce, Etsy, TikTok Shop and Mercado Libre. Orders sync every 15 minutes by default, your Excel workbook fills itself, and the AI assistant only acts after you confirm.</p>
     <p class="bl-cta-btns"><a class="btn primary" href="{TRIAL}">Start your 14-day free trial</a><a class="btn fw-btn-glass" href="/profit-calculator.html">Try the free profit calculator</a></p>
@@ -226,9 +231,9 @@ def build():
             "".join(f'<button type="button" class="bl-chip" aria-pressed="false" data-f="{t.lower()}">{t}</button>' for t in topics)
     lead, rest = posts[0], posts[1:]
     body = f'''<header class="bl-index-head">
-  <p class="fw-badge"><i></i>The FraterCorp Blog</p>
-  <h1>AI and automation guides<br><span>for multichannel sellers.</span></h1>
-  <p class="bl-dek">Practical guides and quick tips on using AI with Shopify, Amazon Seller Central, Walmart Marketplace and Excel. Written by operators, with sources you can check.</p>
+  <p class="fc-eyebrow">The FraterCorp Blog</p>
+  <h1 class="fc-h1">AI and automation guides<br><span>for multichannel sellers.</span></h1>
+  <p class="bl-dek fc-lede">Practical guides and quick tips on using AI with Shopify, Amazon Seller Central, Walmart Marketplace and Excel. Written by operators, with sources you can check.</p>
 </header>
 <section aria-label="Featured article" class="bl-feature">{card(lead, "bl-card-lg")}</section>
 <section aria-labelledby="all-h"><div class="bl-filter-row"><h2 id="all-h">All articles</h2><div class="bl-chips" role="group" aria-label="Filter articles">{chips}</div></div>
