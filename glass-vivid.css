@@ -1,0 +1,27 @@
+/* Vivid liquid glass (owner reference images, 2026-11-30), as a preset on top of Glass Lab v4 (site-glass.css).
+   v4 draws a dark navy ground with near-colourless glass. This file only swaps the ground for saturated
+   violet / magenta / blue light (violet, never black) and makes the glass tiers a little whiter, so the colour
+   shows through the panels like the reference dashboards. Text, layout and components stay v4's.
+   To roll back: delete the <link href="glass-vivid.css"> line in a page. */
+:root {
+  --ground-0: #2a0f5c; --ground-1: #3a1580; --ground-glow: #7b3cf0;
+  --glass-0: rgba(255, 255, 255, .08); --glass-1: rgba(255, 255, 255, .11); --glass-2: rgba(255, 255, 255, .16); --glass-3: rgba(255, 255, 255, .22);
+  --glass-float: rgba(60, 24, 130, .70); --glass-sheet: rgba(46, 18, 104, .95);
+  --rim-c: rgba(255, 255, 255, .22); --rim-bright-c: rgba(255, 255, 255, .36);
+  --sheen: linear-gradient(155deg, rgba(255, 255, 255, .18) 0%, rgba(255, 255, 255, .04) 40%, rgba(255, 255, 255, 0) 60%, rgba(255, 255, 255, .06) 100%);
+  --shadow-panel: 0 2px 6px rgba(30, 6, 70, .30), 0 24px 60px -24px rgba(30, 6, 70, .65);
+  --solid-panel: #3a1a7a; --solid-raised: #4a2290; --solid-selected: #5a2ba6;
+}
+html body.mkt {
+  background:
+    radial-gradient(48vmax 40vmax at 6% 8%, rgba(224, 50, 159, .85), transparent 62%),
+    radial-gradient(46vmax 40vmax at 96% 18%, rgba(63, 125, 255, .75), transparent 62%),
+    radial-gradient(52vmax 44vmax at 50% 58%, rgba(123, 60, 240, .85), transparent 64%),
+    radial-gradient(44vmax 36vmax at 12% 98%, rgba(255, 128, 110, .55), transparent 62%),
+    radial-gradient(44vmax 36vmax at 92% 96%, rgba(200, 40, 170, .70), transparent 62%),
+    linear-gradient(160deg, #3a1580, #22104f 60%, #2a0f5c);
+  background-color: var(--ground-0); background-attachment: fixed;
+}
+@media (hover: none) { html body.mkt { background-attachment: scroll; } }
+@media (prefers-reduced-transparency: reduce) { html body.mkt { background: linear-gradient(160deg, #3a1580, #2a0f5c); } }
+@media print { html body.mkt { background: #fff; } }
