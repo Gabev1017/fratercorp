@@ -1259,3 +1259,122 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
 .mkt .fw-kicker { font: 500 14px/1.2 var(--font, inherit); letter-spacing: 0; text-transform: none; }
 .mkt .fw-hero h1 span { background: none; -webkit-background-clip: border-box; background-clip: border-box; -webkit-text-fill-color: currentColor; color: var(--brand); }
 .ft-hero-copy h1 { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--text); }
+
+/* ---------- Clear liquid glass v4 (2026-12-01) ----------
+   Owner reference: docs/look-references/liquid (clear slabs, thick bright bevels, glass bubbles, glowing capsule bars, thin rings).
+   Additive: retunes the v3 tokens (same selector, later in the file) and adds an edge band, bubble buttons, background bubbles,
+   capsule bars and the margin ring. Never sets backdrop-filter on .lg-on controls, so the refraction script keeps working.
+   One layer of glass: bevels, spheres and bubbles are gradients and inset shadows only, no new backdrop-filters.
+   Ink stays dark: clearer panes move the ground toward the open wallpaper, where v3 measured text 8.9:1, muted 5.5:1, brand 4.9:1;
+   the bubbles only add white behind dark ink. Fallback blocks of v3 (no blur, reduced transparency, more contrast, forced colours,
+   print) still win for fills; the new decorations are switched off in the matching blocks at the end. */
+
+/* A. Tokens: clearer fill, thicker bevel */
+:root:not(#fc) body.mkt, :root:not(#fc) body.mkt .fw-ink {
+  --glass-fill: rgb(255 255 255 / .08); --glass-fill-text: rgb(255 255 255 / .14);
+  --glass-blur: blur(22px) saturate(175%); --glass-edge: rgb(255 255 255 / .82);
+  --glass-sheen: linear-gradient(155deg, rgb(255 255 255 / .40), rgb(255 255 255 / .06) 28%, rgb(255 255 255 / 0) 60%, rgb(255 255 255 / .16));
+  --lg-rim-box: inset 2px 2px 1px -1px rgb(255 255 255 / .98), inset -2px -2px 1px -1px rgb(255 255 255 / .62), inset 0 0 0 1px rgb(255 255 255 / .22);
+  --lg-thick: inset 0 18px 22px -18px rgb(255 255 255 / .92), inset 0 -18px 24px -18px rgb(60 40 120 / .26),
+    inset 16px 0 20px -18px rgb(255 255 255 / .55), inset -16px 0 20px -18px rgb(60 40 120 / .16);
+  --lg-fringe: inset 2px 0 0 -1px rgb(255 190 140 / .40), inset -2px 0 0 -1px rgb(150 190 255 / .36);
+  --elev: var(--lg-rim-box), var(--lg-thick), var(--lg-fringe), 0 0 0 1px rgb(255 255 255 / .18), 0 2px 4px rgb(40 30 90 / .07), 0 30px 60px -32px rgb(40 30 90 / .46);
+  --elev-hi: var(--lg-rim-box), var(--lg-thick), var(--lg-fringe), 0 0 0 1px rgb(255 255 255 / .30), 0 2px 4px rgb(40 30 90 / .08), 0 40px 80px -32px rgb(40 30 90 / .52), 0 0 60px -24px rgb(255 255 255 / .70);
+  --v4-band: linear-gradient(140deg, rgb(255 255 255 / .95), rgb(255 255 255 / .28) 14%, rgb(255 255 255 / 0) 34%, rgb(255 255 255 / 0) 64%, rgb(255 255 255 / .22) 84%, rgb(255 255 255 / .80));
+  --v4-blue: #0e6fc4; }
+
+/* B. Slabs: a bright refracting edge band (5px, masked ring) over the bevel. Layout untouched. */
+.mkt :is(.fw-glass, .fw-groups, .fw-faq-list, .pc-form, .pc-res, .pc-sec, .lg-box) { position: relative; }
+.mkt :is(.fw-tile, .fw-plan, .fw-glass, .fw-groups, .fw-faq-list, .fw-final-in, .pc-form, .pc-res, .pc-sec, .lg-box)::before {
+  content: ''; position: absolute; inset: 0; z-index: 3; border-radius: inherit; padding: 6px; pointer-events: none;
+  background: var(--v4-band);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; opacity: .9; }
+.mkt :is(.fw-tile, .fw-plan, .fw-final-in, .fw-glass) { border-radius: 26px; }
+.mkt .fw-flag { z-index: 4; }
+.mkt .fw-plan.fw-plan-top { background: linear-gradient(180deg, rgb(242 197 92 / .20), rgb(255 255 255 / .06) 60%), var(--glass-fill) !important; border-color: rgb(255 240 205 / .95); }
+/* hero and gallery window: thick clear slab */
+.mkt .fw-window { border-radius: 26px; box-shadow: var(--elev-hi); }
+.mkt .fw-window::before { padding: 2px; background: var(--v4-band); }
+.mkt .fw-step-shot, .mkt .fw-tile-shot { box-shadow: 0 0 0 1px rgb(255 255 255 / .85), inset 0 1px 0 #fff; }
+
+/* C. Small glass controls: thicker bevel only (fill and backdrop stay with v3 and the refraction script) */
+:root:not(#fc) .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-badge, .fw-pills li, .fw-chips li) {
+  border-color: rgb(255 255 255 / .92);
+  box-shadow: inset 1.5px 1.5px 1px -.5px #fff, inset -1.5px -1.5px 1px -.5px rgb(255 255 255 / .6), inset 0 10px 14px -10px rgb(255 255 255 / .9),
+    inset 0 -10px 14px -10px rgb(60 40 120 / .22), var(--lg-fringe), 0 1px 1px rgb(40 30 90 / .08), 0 10px 24px -14px rgb(40 30 90 / .42); }
+:root:not(#fc) .mkt .btn.primary { box-shadow: inset 1.5px 1.5px 1px -.5px rgb(255 250 235 / .95), inset 0 -8px 12px -8px rgb(110 60 10 / .35), 0 1px 1px rgb(90 60 20 / .12), 0 12px 26px -14px rgb(150 90 20 / .55); }
+
+/* D. Bubble buttons: icon in a clear sphere with a top highlight (departments, steps, bento, burger) */
+.mkt .fw-step-ic, .mkt .fw-depts .fw-step-ic, .mkt .fw-tile-copy .fw-step-ic { border-radius: 50%; }
+.mkt .fw-step-ic, .mkt .mm-burger {
+  color: var(--brand); border: 1px solid rgb(255 255 255 / .85);
+  background: radial-gradient(38% 26% at 36% 22%, rgb(255 255 255 / .95), rgb(255 255 255 / 0) 100%),
+    radial-gradient(60% 34% at 50% 100%, rgb(255 255 255 / .55), rgb(255 255 255 / 0) 100%),
+    radial-gradient(circle at 50% 45%, rgb(255 255 255 / .06) 40%, rgb(255 255 255 / .30) 80%, rgb(255 255 255 / .62) 100%);
+  box-shadow: inset 0 -4px 8px -2px rgb(60 40 120 / .20), inset 0 2px 3px -1px #fff, inset 1px 0 0 rgb(255 190 140 / .35), inset -1px 0 0 rgb(150 190 255 / .35),
+    0 8px 16px -8px rgb(40 30 90 / .40);
+  -webkit-backdrop-filter: none; backdrop-filter: none; }
+.mkt .mm-burger { border-radius: 50%; }
+
+/* E. Decorative bubbles: a fixed layer behind everything, kept to the edges; static with reduced motion */
+.v4-bubbles { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.v4-bubbles i { position: absolute; width: var(--s); height: var(--s); left: var(--x); top: var(--y); border-radius: 50%;
+  background: radial-gradient(22% 16% at 34% 24%, rgb(255 255 255 / .95), rgb(255 255 255 / 0) 100%),
+    radial-gradient(50% 26% at 56% 92%, rgb(255 255 255 / .45), rgb(255 255 255 / 0) 100%),
+    radial-gradient(circle at 50% 50%, rgb(255 255 255 / 0) 52%, rgb(200 220 255 / .18) 70%, rgb(255 255 255 / .62) 97%, rgb(255 255 255 / .2) 100%);
+  box-shadow: inset 0 -6px 14px -6px rgb(120 80 200 / .22), inset 4px 0 6px -4px rgb(255 190 140 / .35), 0 12px 30px -16px rgb(40 30 90 / .35);
+  animation: v4-float var(--d, 18s) ease-in-out infinite alternate; }
+.v4-bubbles i:nth-child(1) { --s: 120px; --x: 3%;  --y: 20%; --d: 21s; }
+.v4-bubbles i:nth-child(2) { --s: 46px;  --x: 9%;  --y: 58%; --d: 16s; }
+.v4-bubbles i:nth-child(3) { --s: 170px; --x: 87%; --y: 34%; --d: 24s; }
+.v4-bubbles i:nth-child(4) { --s: 28px;  --x: 93%; --y: 14%; --d: 14s; }
+.v4-bubbles i:nth-child(5) { --s: 74px;  --x: 90%; --y: 78%; --d: 19s; }
+.v4-bubbles i:nth-child(6) { --s: 20px;  --x: 5%;  --y: 86%; --d: 13s; }
+.v4-bubbles i:nth-child(7) { --s: 14px;  --x: 14%; --y: 10%; --d: 12s; }
+@keyframes v4-float { to { transform: translate3d(0, -26px, 0); } }
+@media (max-width: 960px) {
+  .v4-bubbles i:nth-child(1) { --s: 70px; --x: -6%; --y: 24%; } .v4-bubbles i:nth-child(3) { --s: 96px; --x: 84%; --y: 52%; }
+  .v4-bubbles i:nth-child(2), .v4-bubbles i:nth-child(5), .v4-bubbles i:nth-child(7) { display: none; } }
+@media (prefers-reduced-motion: reduce) { .v4-bubbles i { animation: none; } }
+
+/* F. Charts: glowing capsule bars (calculator). The bar keeps its marketplace colour at the tip; the body is white glass. */
+.mkt .pc-bar { height: 12px; overflow: visible; border-radius: 99px;
+  background: linear-gradient(180deg, rgb(255 255 255 / .36), rgb(255 255 255 / .10));
+  box-shadow: inset 0 1px 2px rgb(40 30 90 / .20), inset 0 -1px 0 rgb(255 255 255 / .75), 0 0 0 1px rgb(255 255 255 / .55); }
+.mkt .pc-bar i { border-radius: 99px; min-width: 12px;
+  background: linear-gradient(180deg, rgb(255 255 255 / .70), rgb(255 255 255 / 0) 60%),
+    linear-gradient(90deg, rgb(255 255 255 / .95), color-mix(in srgb, var(--bar) 30%, #fff) 45%, var(--bar));
+  box-shadow: 0 0 10px rgb(255 255 255 / .85), 0 0 16px -2px color-mix(in srgb, var(--bar) 60%, transparent), inset 0 -1px 1px rgb(40 30 90 / .18); }
+.mkt .pc-loss .pc-bar i { background: linear-gradient(180deg, rgb(255 255 255 / .6), rgb(255 255 255 / 0) 60%), var(--muted); opacity: .45; box-shadow: none; }
+/* thin ring gauge next to the margin (render() sets --m = margin %, clamped 0..100); the number stays as text */
+.mkt .pc-nums > div:nth-child(2) dd { display: inline-flex; align-items: center; gap: 6px; }
+.mkt .pc-nums > div:nth-child(2) dd::before { content: ''; flex: none; width: 15px; height: 15px; border-radius: 50%;
+  background: conic-gradient(var(--v4-blue) calc(var(--m, 0) * 1%), rgb(30 24 60 / .16) 0);
+  -webkit-mask: radial-gradient(circle, transparent 4.6px, #000 5px); mask: radial-gradient(circle, transparent 4.6px, #000 5px);
+  filter: drop-shadow(0 0 3px rgb(255 255 255 / .9)); }
+@media (max-width: 640px) { .mkt .pc-nums > div:nth-child(2) dd { justify-content: flex-end; } }
+/* hub legend dots as small spheres */
+.mkt .hub-legend i { border-radius: 50%; box-shadow: inset 0 1px 1px rgb(255 255 255 / .8), 0 0 6px rgb(255 255 255 / .8); }
+
+/* G. Fallbacks for the new decorations */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .mkt :is(.fw-tile, .fw-plan, .fw-glass, .fw-groups, .fw-faq-list, .fw-final-in, .pc-form, .pc-res, .pc-sec, .lg-box)::before { opacity: .5; }
+  .mkt .fw-plan.fw-plan-top { background: linear-gradient(180deg, rgb(250 224 170 / .94), rgb(252 236 214 / .94)) !important; } }
+@media (prefers-reduced-transparency: reduce) {
+  .v4-bubbles { display: none; }
+  .mkt .fw-plan.fw-plan-top { background: rgb(252 251 255 / .94) !important; }
+  .mkt .fw-step-ic, .mkt .mm-burger { background: rgb(252 248 240); } }
+@media (prefers-contrast: more) {
+  .v4-bubbles { display: none; }
+  .mkt :is(.fw-tile, .fw-plan, .fw-glass, .fw-groups, .fw-faq-list, .fw-final-in, .pc-form, .pc-res, .pc-sec, .lg-box)::before { display: none; }
+  .mkt .fw-plan.fw-plan-top { background: #fbfbff !important; } }
+@media (forced-colors: active) {
+  .v4-bubbles { display: none; }
+  .mkt :is(.fw-tile, .fw-plan, .fw-glass, .fw-groups, .fw-faq-list, .fw-final-in, .pc-form, .pc-res, .pc-sec, .lg-box)::before { display: none; }
+  .mkt .fw-plan.fw-plan-top { background: Canvas !important; }
+  .mkt .pc-bar i { background: CanvasText; box-shadow: none; } .mkt .pc-nums > div:nth-child(2) dd::before { display: none; } }
+@media print {
+  .v4-bubbles { display: none; }
+  .mkt :is(.fw-tile, .fw-plan, .fw-glass, .fw-groups, .fw-faq-list, .fw-final-in, .pc-form, .pc-res, .pc-sec, .lg-box)::before { display: none; }
+  .mkt .fw-plan.fw-plan-top { background: #fff !important; } }
