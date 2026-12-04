@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ACoS vs TACoS on Amazon: Formulas and Break-Even ACoS | FraterCorp Blog</title>
+<meta name="description" content="How to calculate ACoS, TACoS and ROAS, how to find your break-even ACoS from your profit margin, and how to read the two together so ad spend grows total sales, not just ad sales.">
+<link rel="canonical" href="https://fratercompany.com/blog/acos-vs-tacos/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="alternate" type="application/rss+xml" title="FraterCorp Blog" href="https://fratercompany.com/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FraterCorp">
+<meta property="og:title" content="ACoS vs TACoS on Amazon: Formulas and Break-Even ACoS | FraterCorp Blog">
+<meta property="og:description" content="How to calculate ACoS, TACoS and ROAS, how to find your break-even ACoS from your profit margin, and how to read the two together so ad spend grows total sales, not just ad sales.">
+<meta property="og:url" content="https://fratercompany.com/blog/acos-vs-tacos/">
+<meta property="og:image" content="https://fratercompany.com/blog/og/acos-vs-tacos.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ACoS vs TACoS on Amazon: Formulas and Break-Even ACoS">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ACoS vs TACoS on Amazon: Formulas and Break-Even ACoS | FraterCorp Blog">
+<meta name="twitter:description" content="How to calculate ACoS, TACoS and ROAS, how to find your break-even ACoS from your profit margin, and how to read the two together so ad spend grows total sales, not just ad sales.">
+<meta name="twitter:image" content="https://fratercompany.com/blog/og/acos-vs-tacos.png">
+<meta property="article:published_time" content="2026-12-04">
+<meta property="article:modified_time" content="2026-12-04">
+<meta name="theme-color" content="#0b1024">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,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">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxNDE0MTYiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0IDMpIHNjYWxlKC44NzUpIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNC4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogIDxwYXRoIGQ9Ik0xNS41IDE4LjVIMTEuNWEyIDIgMCAwIDAtMiAyVjQ2LjVNNTQuNSA0Ni41VjIwLjVhMiAyIDAgMCAwLTItMmgtNC41Ii8+CiAgPHBhdGggZD0iTTUgNDYuNWg1NHYyLjVhMyAzIDAgMCAxLTMgM0g4YTMgMyAwIDAgMS0zLTN6Ii8+CiAgPHBhdGggZD0iTTE3IDEyLjVoMjhsLTMuNSAxM2gtMjF6Ii8+CiAgPHBhdGggZD0iTTMxIDEyLjV2MTMiLz4KICA8cGF0aCBkPSJNNDUgMTIuNWwyLjMtNS41aDQuMiIvPgogIDxjaXJjbGUgY3g9IjI1IiBjeT0iMzMuNSIgcj0iMi42Ii8+PGNpcmNsZSBjeD0iMzgiIGN5PSIzMy41IiByPSIyLjYiLz4KPC9nPjwvc3ZnPg==">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site-glass.css">
+<style>/* FraterCorp blog layout. Colours, glass and type come from the site styles (copied from support.html). */
+.bl { max-width: 76rem; margin: 0 auto; padding: calc(1.5rem + env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) calc(3rem + env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left)); }
+.bl-top { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+.bl-top nav { display: flex; gap: 1.1rem; flex-wrap: wrap; margin-left: auto; align-items: center; font-size: 1rem; }
+@media (max-width: 34rem) { .bl-links a:not([aria-current]) { display: none; } }
+.mkt .bl h1 { font-family: var(--font-display); letter-spacing: -.035em; line-height: 1.04; margin: 0 0 .75rem; }
+.mkt .bl h1 span { color: var(--accent-b); }
+.bl-dek { font-size: 1.2rem; line-height: 1.55; color: var(--muted); max-width: 46rem; margin: 0 0 1rem; }
+
+/* index */
+.bl-index-head { text-align: center; margin: 1rem auto 2.5rem; max-width: 52rem; }
+.bl-index-head h1 { font-size: clamp(2.3rem, 6vw, 4rem); }
+.bl-index-head .bl-dek { margin-inline: auto; }
+.bl-index-head .fw-badge { display: inline-flex; margin-bottom: 1.25rem; }
+.bl-feature { margin-bottom: 3rem; }
+.bl-filter-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; margin-bottom: 1.25rem; }
+.bl-filter-row h2 { margin: 0; font-family: var(--font-display); font-size: 1.6rem; }
+.bl-chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.bl-chip { font: 600 .9rem/1 var(--font); padding: .55rem .9rem; border-radius: 999px; border: var(--rim); background: var(--glass-1); color: var(--text); cursor: pointer; }
+.bl-chip[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+.bl-chip:focus-visible { outline: 2px solid var(--accent-b); outline-offset: 2px; }
+.bl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: 1.25rem; }
+.bl-card { border-radius: 1.25rem; overflow: hidden; display: flex; }
+.bl-card[hidden] { display: none; }
+.bl-card-link { display: flex; flex-direction: column; color: inherit; text-decoration: none; width: 100%; }
+.bl-card-img { aspect-ratio: 16 / 9; overflow: hidden; border-bottom: 1px solid var(--line); }
+.bl-card-img img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; transition: transform .4s ease; }
+.bl-card-link:hover .bl-card-img img { transform: scale(1.03); }
+.bl-card-body { padding: 1.1rem 1.25rem 1.4rem; }
+.bl-card h3 { font: 700 1.2rem/1.3 var(--font-display); margin: .5rem 0; letter-spacing: -.01em; }
+.bl-card-link:hover h3 { color: var(--accent-b); }
+.bl-card p { margin: 0; color: var(--muted); font-size: .98rem; line-height: 1.5; }
+.bl-card-lg .bl-card-link { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+.bl-card-lg .bl-card-img { aspect-ratio: auto; border-bottom: 0; border-right: 1px solid var(--line); min-height: 18rem; }
+.bl-card-lg .bl-card-body { padding: 2rem; align-self: center; }
+.bl-card-lg h3 { font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.15; }
+@media (max-width: 48rem) { .bl-card-lg .bl-card-link { grid-template-columns: 1fr; } .bl-card-lg .bl-card-img { border-right: 0; border-bottom: 1px solid var(--line); min-height: 0; aspect-ratio: 16/9; } .bl-card-lg .bl-card-body { padding: 1.25rem; } }
+.bl-empty { color: var(--muted); }
+
+/* labels */
+.bl-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 0; font-size: .85rem; color: var(--muted); font-weight: 500; }
+.bl-type { display: inline-block; padding: .25rem .6rem; border-radius: 999px; font-weight: 700; font-size: .75rem; letter-spacing: .04em; text-transform: uppercase; background: var(--accent); color: var(--on-accent); }
+.bl-type.tip { background: var(--glass-3); color: var(--text); border: var(--rim-bright); }
+.bl-topic { padding: .25rem .6rem; border-radius: 999px; border: 1px solid var(--line); color: var(--text); font-size: .8rem; font-weight: 600; background: var(--glass-1); }
+
+/* post */
+.bl-crumbs { display: flex; gap: .5rem; flex-wrap: wrap; font-size: .9rem; color: var(--muted); margin-bottom: 1.25rem; }
+.bl-crumbs a { color: var(--muted); } .bl-crumbs a:hover { color: var(--text); }
+.bl-head { max-width: 50rem; }
+.bl-head h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin-top: .9rem; }
+.bl-byline { font-size: .92rem; color: var(--muted); margin: 0 0 1.75rem; }
+.bl-hero { margin: 0 0 2.5rem; border-radius: 1.25rem; overflow: hidden; padding: .5rem; }
+.bl-hero img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 8; object-fit: cover; object-position: center top; border-radius: .9rem; }
+.bl-layout { display: grid; grid-template-columns: 15rem minmax(0, 46rem); gap: 3rem; justify-content: center; align-items: start; }
+@media (max-width: 62rem) { .bl-layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; } }
+.bl-toc { position: sticky; top: 1.25rem; border-radius: 1rem; padding: 1rem 1.1rem; font-size: .9rem; }
+@media (max-width: 62rem) { .bl-toc { position: static; } }
+.bl-toc p { margin: 0 0 .5rem; font-weight: 700; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.bl-toc ol { margin: 0; padding-left: 1.1rem; display: grid; gap: .45rem; }
+.bl-toc a { color: var(--text); line-height: 1.35; } .bl-toc a:hover { color: var(--accent-b); }
+.bl-body { font-size: 1.08rem; line-height: 1.75; min-width: 0; }
+.bl-body > *:first-child { margin-top: 0; }
+.bl-body h2 { font: 700 1.65rem/1.25 var(--font-display); letter-spacing: -.02em; margin: 2.6rem 0 .8rem; scroll-margin-top: 1.5rem; }
+.bl-body h3 { font: 700 1.2rem/1.35 var(--font-display); margin: 1.9rem 0 .5rem; }
+.bl-body p, .bl-body li { color: var(--text); }
+.bl-body ul, .bl-body ol { padding-left: 1.3rem; } .bl-body li { margin: .35rem 0; }
+.bl-body a { color: var(--accent-b); text-decoration: underline; text-underline-offset: .15em; text-decoration-thickness: 1px; }
+.bl-body strong { font-weight: 700; }
+.bl-body blockquote { margin: 1.5rem 0; padding: .9rem 1.2rem; border-left: 3px solid var(--accent-b); background: var(--glass-1); border-radius: 0 .75rem .75rem 0; }
+.bl-body blockquote p { margin: .3rem 0; }
+.bl-body code { font-size: .92em; background: var(--glass-2); padding: .1em .35em; border-radius: .3em; }
+.bl-body pre { background: #1a1622; color: #f4efe7; padding: 1rem 1.2rem; border-radius: .8rem; overflow-x: auto; font-size: .9rem; line-height: 1.55; }
+.bl-body pre code { background: none; padding: 0; color: inherit; }
+.bl-table { overflow-x: auto; margin: 1.25rem 0; border-radius: .9rem; border: 1px solid var(--line); background: var(--glass-1); }
+.bl-body table { width: 100%; border-collapse: collapse; font-size: .95rem; line-height: 1.5; }
+.bl-body th, .bl-body td { text-align: left; vertical-align: top; padding: .65rem .85rem; border-bottom: 1px solid var(--line); }
+.bl-body th { font-weight: 700; background: var(--glass-1); }
+.bl-body tr:last-child td { border-bottom: 0; }
+.bl-body figure { margin: 2rem 0; }
+.bl-body figure img, .bl-body figure svg { display: block; width: 100%; height: auto; border-radius: .9rem; border: 1px solid var(--line); background: var(--solid-panel, #161b3a); }
+.bl-body figcaption { font-size: .9rem; color: var(--muted); margin-top: .6rem; line-height: 1.5; }
+.bl-key { border-radius: 1rem; padding: 1.1rem 1.4rem; margin: 0 0 2rem; background: var(--glass-1); border: var(--rim); }
+.bl-key h2 { font-size: 1rem !important; text-transform: uppercase; letter-spacing: .06em; margin: 0 0 .4rem !important; color: var(--muted); }
+.bl-key ul { margin: 0; }
+.bl-tip { border-radius: 1rem; padding: 1rem 1.3rem; margin: 1.5rem 0; background: linear-gradient(140deg, rgba(124, 108, 255, .20), rgba(111, 182, 255, .08)); border: 1px solid rgba(124, 108, 255, .4); }
+.bl-tip p { margin: .25rem 0; }
+.bl-refs ol { font-size: .95rem; line-height: 1.55; } .bl-refs li { word-break: break-word; }
+.bl-shots { display: grid; gap: 1.25rem; }
+.bl-cta { margin: 3rem 0 0; padding: 1.75rem; border-radius: 1.25rem; }
+.bl-cta h2 { margin: 0 0 .5rem !important; font-size: 1.5rem !important; }
+.bl-cta-btns { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.1rem 0 .5rem; }
+.bl-cta-btns .btn { text-decoration: none; }
+.bl-cta-note { font-size: .9rem; color: var(--muted); margin: 0; }
+.bl-related { margin-top: 4rem; } .bl-related h2 { font: 700 1.6rem/1.2 var(--font-display); margin: 0 0 1.25rem; }
+
+/* footer */
+.bl-foot { margin-top: 4.5rem; padding-top: 1.75rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; justify-content: space-between; color: var(--muted); font-size: .95rem; }
+.bl-foot p { margin: .4rem 0 0; } .bl-foot nav { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; align-items: center; }
+.bl-foot nav a { color: var(--muted); } .bl-foot nav a:hover { color: var(--text); }
+.bl-copy { flex-basis: 100%; font-size: .85rem; }
+@media (prefers-reduced-motion: reduce) { .bl-card-img img { transition: none; } }
+.bl-body ul.bl-checklist { list-style: none; padding-left: 0; }
+.bl-check { position: relative; padding-left: 2rem; }
+.bl-check::before { content: ""; position: absolute; left: 0; top: .3em; width: 1.1em; height: 1.1em; border: 2px solid var(--accent-b); border-radius: .3em; background: var(--glass-2); }
+
+.mkt .bl .fc-h1 { font-size: clamp(2.3rem, 6vw, 4rem); }
+.bl-index-head .fc-eyebrow { margin: 0 0 1rem; }
+.bl-head h1 { color: var(--text); }
+.bl-body h2, .bl-body h3, .bl-card h3 { color: var(--text); }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "ACoS vs TACoS on Amazon: Formulas and Break-Even ACoS", "description": "How to calculate ACoS, TACoS and ROAS, how to find your break-even ACoS from your profit margin, and how to read the two together so ad spend grows total sales, not just ad sales.", "image": ["https://fratercompany.com/blog/og/acos-vs-tacos.png", "https://fratercompany.com/img/screens/dashboard.jpg"], "datePublished": "2026-12-04", "dateModified": "2026-12-04", "author": {"@type": "Organization", "name": "FraterCorp Editorial Team", "url": "https://fratercompany.com/blog/"}, "publisher": {"@type": "Organization", "name": "FraterCorp", "url": "https://fratercompany.com", "logo": {"@type": "ImageObject", "url": "https://fratercompany.com/icons/apple-touch-icon.png"}}, "mainEntityOfPage": "https://fratercompany.com/blog/acos-vs-tacos/", "keywords": "acos vs tacos, Amazon, Excel", "wordCount": 735, "articleSection": "Quick tip", "inLanguage": "en-US"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://fratercompany.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://fratercompany.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "ACoS vs TACoS on Amazon: Formulas and Break-Even ACoS", "item": "https://fratercompany.com/blog/acos-vs-tacos/"}]}</script>
+</head>
+<body class="mkt">
+<div class="v4-bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="bl">
+<a class="fw-skip" href="#main">Skip to content</a>
+<header class="bl-top fc-bar"><a class="logo" href="/"><svg class="logo-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.5 18.5H11.5a2 2 0 0 0-2 2V46.5M54.5 46.5V20.5a2 2 0 0 0-2-2h-4.5"/><path d="M5 46.5h54v2.5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M17 12.5h28l-3.5 13h-21z"/><path d="M31 12.5v13"/><path d="M45 12.5l2.3-5.5h4.2"/><circle cx="25" cy="33.5" r="2.6"/><circle cx="38" cy="33.5" r="2.6"/></svg>FraterCorp</a>
+  <nav aria-label="Main"><span class="fc-seg bl-links"><a href="/#features">Features</a><a href="/#pricing">Pricing</a><a href="/blog/" aria-current="page">Blog</a></span><a class="btn primary fc-primary" href="/#early">Start free trial</a></nav></header>
+<main id="main">
+<article class="bl-post">
+<nav class="bl-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog/">Blog</a><span aria-hidden="true">/</span><span>Amazon</span></nav>
+<header class="bl-head">
+  <p class="bl-kicker"><span class="bl-type tip">Quick tip</span><a class="bl-topic" href="/blog/#amazon">Amazon</a><a class="bl-topic" href="/blog/#excel">Excel</a></p>
+  <h1>ACoS vs TACoS on Amazon: Formulas and Break-Even ACoS</h1>
+  <p class="bl-dek">How to calculate ACoS, TACoS and ROAS, how to find your break-even ACoS from your profit margin, and how to read the two together so ad spend grows total sales, not just ad sales.</p>
+  <p class="bl-byline">By FraterCorp Editorial Team · <time datetime="2026-12-04">December 4, 2026</time> · 4 min read</p>
+</header>
+<figure class="bl-hero fc-panel"><img src="/img/screens/dashboard.jpg" alt="FraterCorp dashboard with sales and profit across marketplaces" width="1440" height="900" fetchpriority="high" decoding="async"></figure>
+<div class="bl-layout">
+  <aside class="bl-toc fc-panel" aria-label="On this page"><p>On this page</p><ol><li><a href="#acos-advertising-cost-of-sales">ACoS: advertising cost of sales</a></li><li><a href="#tacos-total-advertising-cost-of-sales">TACoS: total advertising cost of sales</a></li><li><a href="#acos-vs-tacos-a-worked-example">ACoS vs TACoS: a worked example</a></li><li><a href="#what-is-a-good-acos">What is a good ACoS?</a></li><li><a href="#how-to-use-the-two-together">How to use the two together</a></li><li><a href="#faq">FAQ</a></li><li><a href="#see-it-in-fratercorp">See it in FraterCorp</a></li></ol></aside>
+  <div class="bl-body">
+<div class="bl-key">
+<h2 id="the-short-version">The short version</h2>
+<ul>
+<li><strong>ACoS = ad spend ÷ ad sales × 100.</strong> It tells you how efficient your ads are.</li>
+<li><strong>TACoS = ad spend ÷ total sales × 100.</strong> It tells you how much your whole business depends on ads.</li>
+<li><strong>Break-even ACoS = your profit margin before ad costs.</strong> Below it, ads make money; above it, they lose money on the attributed sales.</li>
+<li>Read them together: falling TACoS with steady ACoS usually means ads are lifting organic sales.</li>
+</ul>
+</div>
+<h2 id="acos-advertising-cost-of-sales">ACoS: advertising cost of sales</h2>
+<p>Amazon Ads defines ACoS as ad spend divided by the sales attributed to your ads, shown as a percentage. If you spend $50 and the ads drive $100 in sales, your ACoS is 50% (<a href="https://advertising.amazon.com/library/guides/acos-advertising-cost-of-sales" target="_blank" rel="noopener">Amazon Ads</a>).</p>
+<pre><code>ACoS = (ad spend ÷ ad-attributed sales) × 100
+</code></pre>
+<p><strong>ROAS</strong> is the same ratio flipped: ad sales ÷ ad spend. A 50% ACoS equals a ROAS of 2.</p>
+<h2 id="tacos-total-advertising-cost-of-sales">TACoS: total advertising cost of sales</h2>
+<p>TACoS is not an Amazon Ads console metric. It is a seller-industry term, used widely by tools such as Jungle Scout and Helium 10 (<a href="https://www.junglescout.com/blog/amazon-tacos/" target="_blank" rel="noopener">Jungle Scout</a>, <a href="https://www.helium10.com/blog/what-is-amazon-tacos/" target="_blank" rel="noopener">Helium 10</a>):</p>
+<pre><code>TACoS = (ad spend ÷ total sales) × 100
+</code></pre>
+<p>"Total sales" means ad-attributed <strong>plus</strong> organic sales for the same products and period. You pull total sales from Seller Central's business reports and ad spend from the Ads console.</p>
+<h2 id="acos-vs-tacos-a-worked-example">ACoS vs TACoS: a worked example</h2>
+<div class="bl-table"><table>
+<thead>
+<tr>
+<th>Month</th>
+<th>Ad spend</th>
+<th>Ad sales</th>
+<th>Total sales</th>
+<th>ACoS</th>
+<th>TACoS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>September</td>
+<td>$1,000</td>
+<td>$4,000</td>
+<td>$10,000</td>
+<td>25%</td>
+<td>10%</td>
+</tr>
+<tr>
+<td>October</td>
+<td>$1,000</td>
+<td>$4,000</td>
+<td>$12,500</td>
+<td>25%</td>
+<td>8%</td>
+</tr>
+</tbody>
+</table></div>
+<p>ACoS didn't move. TACoS fell from 10% to 8% because organic sales grew. That is the pattern sellers look for when ads help a product rank: the same spend supports more total revenue.</p>
+<p>If TACoS <strong>rises</strong> while total sales stay flat, you are buying sales you would have made anyway, or ads are replacing organic sales instead of adding to them.</p>
+<h2 id="what-is-a-good-acos">What is a good ACoS?</h2>
+<p>There is no universal number. Amazon Ads says ACoS should sit below your profit margin to stay profitable, and shouldn't be your only metric (<a href="https://advertising.amazon.com/library/guides/acos-advertising-cost-of-sales" target="_blank" rel="noopener">Amazon Ads</a>). Work out your own break-even:</p>
+<pre><code>Break-even ACoS = (price − product cost − Amazon fees − shipping) ÷ price × 100
+</code></pre>
+<p>Example: price $30, product cost $9, referral and FBA fees $9, inbound shipping $1. Profit before ads = $11. Break-even ACoS = 11 ÷ 30 = <strong>36.7%</strong>.</p>
+<ul>
+<li>ACoS under 36.7%: the ad-attributed sales are profitable.</li>
+<li>ACoS above it: those sales lose money, which can still be a deliberate choice for a launch.</li>
+</ul>
+<div class="bl-tip">
+<p><strong>Excel version.</strong> With price in B2, product cost in C2, fees in D2 and shipping in E2: <code>=(B2-C2-D2-E2)/B2</code> and format the cell as a percentage. Compare it to the ACoS column from your ad report.</p>
+</div>
+<h2 id="how-to-use-the-two-together">How to use the two together</h2>
+<ul>
+<li><strong>Launch phase:</strong> accept ACoS above break-even for a set period while you build reviews and rank. Watch TACoS trend down.</li>
+<li><strong>Mature product:</strong> keep ACoS under break-even. Aim for a stable or falling TACoS.</li>
+<li><strong>Seasonal peaks:</strong> ACoS often rises because clicks cost more. Judge December by profit per unit, not ACoS alone.</li>
+</ul>
+<h2 id="faq">FAQ</h2>
+<p><strong>Is a lower ACoS always better?</strong>
+No. A very low ACoS can mean you are under-spending and missing profitable sales. Compare it to break-even and watch total sales.</p>
+<p><strong>Where do I find TACoS in Seller Central?</strong>
+It isn't a built-in Amazon Ads metric. Divide ad spend from the Ads console by total sales from business reports, or use a tool that combines both.</p>
+<p><strong>What is the difference between ACoS and ROAS?</strong>
+They are inverses. ACoS = spend ÷ sales; ROAS = sales ÷ spend.</p>
+<h2 id="see-it-in-fratercorp">See it in FraterCorp</h2>
+<p>FraterCorp's ads analytics shows ACoS and TACoS next to profit per product, so you can see which ads make money after fees. Read more in our guide to <a href="/blog/amazon-seller-central-ai-tools/">Amazon Seller Central AI tools</a>, or build your own version with our <a href="/blog/ecommerce-sales-report-excel/">Excel sales report guide</a>.</p>
+<div class="bl-shots">
+<figure>
+<p><img alt="FraterCorp dashboard with sales and profit" height="900" loading="lazy" src="/img/screens/dashboard.jpg" width="1440" /></p>
+<figcaption>Sales and profit across channels. Demo workspace · sample data.</figcaption>
+</figure>
+</div>
+<div class="bl-refs">
+<h2 id="references">References</h2>
+<ol>
+<li>Amazon Ads, "What is ACOS? Advertising cost of sales." <a href="https://advertising.amazon.com/library/guides/acos-advertising-cost-of-sales" target="_blank" rel="noopener">https://advertising.amazon.com/library/guides/acos-advertising-cost-of-sales</a></li>
+<li>Jungle Scout, "Amazon TACoS." <a href="https://www.junglescout.com/blog/amazon-tacos/" target="_blank" rel="noopener">https://www.junglescout.com/blog/amazon-tacos/</a></li>
+<li>Helium 10, "What is Amazon TACoS?" <a href="https://www.helium10.com/blog/what-is-amazon-tacos/" target="_blank" rel="noopener">https://www.helium10.com/blog/what-is-amazon-tacos/</a></li>
+</ol>
+</div>
+  <aside class="bl-cta fc-panel" aria-label="Try FraterCorp">
+    <h2>Run every marketplace from one back office</h2>
+    <p>FraterCorp connects Amazon, Shopify, eBay, Walmart, WooCommerce, Etsy, TikTok Shop and Mercado Libre. Orders sync every 15 minutes by default, your Excel workbook fills itself, and the AI assistant only acts after you confirm.</p>
+    <p class="bl-cta-btns"><a class="btn primary" href="/#early">Start your 14-day free trial</a><a class="btn fw-btn-glass" href="/profit-calculator.html">Try the free profit calculator</a></p>
+    <p class="bl-cta-note">No credit card needed. Plans from $29/month.</p>
+  </aside>
+  </div>
+</div>
+<section class="bl-related" aria-labelledby="rel-h"><h2 id="rel-h">Keep reading</h2><div class="bl-grid"><article class="bl-card fc-panel " data-topics="amazon ai guide">
+  <a href="/blog/amazon-seller-central-ai-tools/" class="bl-card-link">
+    <div class="bl-card-img"><img src="/img/screens/season-blackfriday.jpg" alt="" loading="lazy" decoding="async" width="1440" height="900"></div>
+    <div class="bl-card-body"><p class="bl-kicker"><span class="bl-type ">Guide</span> 5 min read</p>
+    <h3>Amazon Seller Central AI Tools: Seller Assistant, Canvas and AI Listings Explained</h3><p>How Amazon&#x27;s AI tools for sellers work in 2026, including the generative AI listing tool, agentic Seller Assistant and Canvas, plus how to connect Seller Central data to your other channels.</p></div></a></article><article class="bl-card fc-panel " data-topics="excel amazon shopify walmart guide">
+  <a href="/blog/ecommerce-sales-report-excel/" class="bl-card-link">
+    <div class="bl-card-img"><img src="/img/screens/excel.jpg" alt="" loading="lazy" decoding="async" width="1440" height="900"></div>
+    <div class="bl-card-body"><p class="bl-kicker"><span class="bl-type ">Guide</span> 5 min read</p>
+    <h3>How to Build an Ecommerce Sales Report in Excel That Refreshes Itself</h3><p>Step-by-step guide to a daily multichannel sales report in Excel using Power Query. Combine Amazon, Shopify and Walmart exports, refresh on open, and add the five numbers that matter.</p></div></a></article><article class="bl-card fc-panel " data-topics="ai amazon shopify walmart guide">
+  <a href="/blog/how-to-use-ai-in-ecommerce/" class="bl-card-link">
+    <div class="bl-card-img"><img src="/img/screens/dashboard.jpg" alt="" loading="lazy" decoding="async" width="1440" height="900"></div>
+    <div class="bl-card-body"><p class="bl-kicker"><span class="bl-type ">Guide</span> 7 min read</p>
+    <h3>How to Use AI in Ecommerce: A Practical Playbook for Multichannel Sellers</h3><p>Where AI actually saves time for Amazon, Shopify and Walmart sellers in 2026, which built-in tools to use first, and the guardrails that keep your accounts safe.</p></div></a></article></div></section>
+</article>
+</main>
+<footer class="bl-foot"><div><a class="logo" href="/"><svg class="logo-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.5 18.5H11.5a2 2 0 0 0-2 2V46.5M54.5 46.5V20.5a2 2 0 0 0-2-2h-4.5"/><path d="M5 46.5h54v2.5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M17 12.5h28l-3.5 13h-21z"/><path d="M31 12.5v13"/><path d="M45 12.5l2.3-5.5h4.2"/><circle cx="25" cy="33.5" r="2.6"/><circle cx="38" cy="33.5" r="2.6"/></svg>FraterCorp</a><p>Every marketplace. One back office.</p></div>
+  <nav aria-label="Footer"><a href="/">Home</a><a href="/blog/">Blog</a><a href="/profit-calculator.html">Profit calculator</a><a href="/#pricing">Pricing</a><a href="/support.html">Support</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/blog/feed.xml">RSS</a></nav>
+  <p class="bl-copy">© 2026 FraterCorp · Encrypted credentials · Isolated workspaces</p></footer>
+</div>
+<script>/* ---------- Real liquid glass (2026-11-29): config + core. Kill switch: ?lg=0 or localStorage lg-off=1 ---------- */
+window.LG_CONFIG = {
+  cap: 6, maxArea: 90000, totalArea: 200000, minWidth: 961,
+  light: '.mkt :is(.fc-nav:not(.at-top) .container, .fc-pill, .fc-primary, .fc-chip)',
+  targets: [
+    { sel: '.mkt .site-nav:not(.at-top) .container', bezel: (w, h) => h * .34, scale: (w, h) => h * .62 },   /* no ca: sticky nav re-filters every scroll frame */
+    { sel: '.mkt .fc-hero-actions .fc-pill', bezel: (w, h) => h * .38, scale: (w, h) => h * .64 },
+    { sel: '.mkt .fw-channels .fc-chip', bezel: (w, h) => h * .4, scale: (w, h) => h * .5 }
+  ] };
+/* Liquid glass v1: pointer light (all browsers) + edge refraction (Chromium only). Safe no-op elsewhere. */
+(() => {
+  'use strict';
+  const C = Object.assign({ cap: 6, maxArea: 180000, totalArea: 420000, minWidth: 0, targets: [], light: '' }, window.LG_CONFIG || {});
+  const root = document.documentElement;
+  const mq = (q) => { try { return matchMedia(q).matches; } catch (e) { return false; } };
+  try { if (localStorage.getItem('lg-off') === '1' || /[?&]lg=0(&|$)/.test(location.search)) return; } catch (e) { /* storage blocked: carry on */ }
+
+  /* ---- pointer light ---- */
+  let raf = 0, ev = null, lit = null, lightOn = false;
+  const lightOK = () => !!C.light && mq('(hover: hover) and (pointer: fine)') && !mq('(prefers-reduced-motion: reduce)') && !mq('(prefers-reduced-transparency: reduce)') && !mq('(prefers-contrast: more)');
+  const unlit = () => { if (lit) { lit.style.removeProperty('--lg-o'); lit = null; } };
+  const paint = () => {
+    raf = 0; const t = ev && ev.target;
+    const host = t && t.closest ? t.closest(C.light) : null;
+    if (lit && lit !== host) unlit();
+    if (!host) return;
+    const r = host.getBoundingClientRect(); if (!r.width || !r.height) return;
+    host.style.setProperty('--lg-x', ((ev.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+    host.style.setProperty('--lg-y', ((ev.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+    host.style.setProperty('--lg-o', '1'); lit = host;
+  };
+  const onMove = (e) => { if (e.pointerType === 'touch') return; ev = e; if (!raf) raf = requestAnimationFrame(paint); };
+  const syncLight = () => {
+    const ok = lightOK(); if (ok === lightOn) return; lightOn = ok;
+    root.classList.toggle('lg-light', ok);
+    if (ok) { document.addEventListener('pointermove', onMove, { passive: true }); root.addEventListener('mouseleave', unlit); }
+    else { document.removeEventListener('pointermove', onMove); root.removeEventListener('mouseleave', unlit); unlit(); }
+  };
+
+  /* ---- refraction (Chromium only) ---- */
+  const brands = navigator.userAgentData && navigator.userAgentData.brands;
+  const chromium = Array.isArray(brands) && brands.some((b) => /Chromium/i.test(b.brand));
+  const canRefract = () => chromium && C.targets.length > 0 && CSS.supports('backdrop-filter', 'blur(1px)') && innerWidth >= C.minWidth
+    && (navigator.hardwareConcurrency || 8) >= 4 && (navigator.deviceMemory || 8) >= 4
+    && !mq('(prefers-reduced-transparency: reduce)') && !mq('(forced-colors: active)') && !mq('(prefers-contrast: more)');
+  const NS = 'http://www.w3.org/2000/svg', XL = 'http://www.w3.org/1999/xlink';
+  const attrs = (el, a) => { for (const k in a) el.setAttribute(k, a[k]); return el; };
+  let defs = null;
+  const getDefs = () => {
+    if (defs && defs.isConnected) return defs;
+    const svg = attrs(document.createElementNS(NS, 'svg'), { width: 0, height: 0, 'aria-hidden': 'true', focusable: 'false' });
+    svg.style.cssText = 'position:absolute;left:0;top:0;width:0;height:0;overflow:hidden;pointer-events:none'; /* never display:none */
+    defs = svg.appendChild(document.createElementNS(NS, 'defs')); document.body.appendChild(svg); return defs;
+  };
+
+  /* Displacement map: neutral centre, inward bend inside the bezel. R = x, G = y, 128 = no shift. */
+  const maps = new Map();
+  const mapURL = (w, h, r, bez) => {
+    const key = w + 'x' + h + 'r' + r + 'b' + bez;
+    if (maps.has(key)) return maps.get(key);
+    if (maps.size > 64) maps.clear();
+    const k = Math.min(1, 256 / Math.max(w, h));            /* one uniform factor keeps corner shapes true */
+    const W = Math.max(4, Math.round(w * k)), H = Math.max(4, Math.round(h * k));
+    const hw = W / 2, hh = H / 2, R = Math.min(r * k, hw, hh), B = Math.max(1, bez * k);
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const ctx = cv.getContext('2d'); const img = ctx.createImageData(W, H); const d = img.data;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const px = x + .5 - hw, py = y + .5 - hh;
+      const qx = Math.abs(px) - (hw - R), qy = Math.abs(py) - (hh - R);
+      let nx = 0, ny = 0, sd;
+      if (qx > 0 && qy > 0) { const l = Math.hypot(qx, qy) || 1; sd = l - R; nx = qx / l; ny = qy / l; }
+      else if (qx > qy) { sd = qx - R; nx = 1; } else { sd = qy - R; ny = 1; }
+      nx *= px < 0 ? -1 : 1; ny *= py < 0 ? -1 : 1;            /* outward normal */
+      const dist = -sd; let m = 0;                               /* px inside the edge */
+      if (dist >= 0 && dist < B) { const t = 1 - dist / B; m = t * t; }
+      const i = (y * W + x) * 4;
+      d[i] = Math.round(128 - 127 * m * nx);                     /* minus = sample inward */
+      d[i + 1] = Math.round(128 - 127 * m * ny);
+      d[i + 2] = 128; d[i + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+    const url = cv.toDataURL('image/png'); maps.set(key, url); return url;
+  };
+
+  const filters = new Map(); let fid = 0;
+  const filterFor = (w, h, r, o) => {
+    const bez = Math.max(2, Math.round(o.bezel(w, h, r))), scale = Math.round(o.scale(w, h, r));
+    const key = [w, h, r, bez, scale, o.ca ? 1 : 0].join('_');
+    if (filters.has(key)) return filters.get(key);
+    const id = 'lg-f' + (++fid);
+    const f = attrs(document.createElementNS(NS, 'filter'), { id, x: 0, y: 0, width: w, height: h,
+      filterUnits: 'userSpaceOnUse', primitiveUnits: 'userSpaceOnUse', 'color-interpolation-filters': 'sRGB' });
+    const fe = (tag, a) => f.appendChild(attrs(document.createElementNS(NS, tag), a));
+    const url = mapURL(w, h, r, bez);
+    const im = fe('feImage', { href: url, x: 0, y: 0, width: w, height: h, preserveAspectRatio: 'none', result: 'map' });
+    im.setAttributeNS(XL, 'xlink:href', url);
+    const dm = { in: 'SourceGraphic', in2: 'map', xChannelSelector: 'R', yChannelSelector: 'G', 'color-interpolation-filters': 'sRGB' };
+    if (!o.ca) fe('feDisplacementMap', Object.assign({ scale }, dm));
+    else {
+      [[1, '1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0', 'r'], [1.05, '0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0', 'g'], [1.1, '0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0', 'b']]
+        .forEach(([m, mat, n]) => {
+          fe('feDisplacementMap', Object.assign({ scale: Math.round(scale * m), result: 'd' + n }, dm));
+          fe('feColorMatrix', { in: 'd' + n, type: 'matrix', values: mat, result: 'c' + n });
+        });
+      fe('feBlend', { in: 'cr', in2: 'cg', mode: 'screen', result: 'rg' });
+      fe('feBlend', { in: 'rg', in2: 'cb', mode: 'screen' });
+    }
+    getDefs().appendChild(f); filters.set(key, id); return id;
+  };
+
+  const cands = new Set(), vis = new Set(), on = new Set();
+  let st = 0; const schedule = () => { clearTimeout(st); st = setTimeout(apply, 120); };
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? vis.add(e.target) : vis.delete(e.target))); schedule(); }, { rootMargin: '48px' }) : null;
+  const ro = 'ResizeObserver' in window ? new ResizeObserver(schedule) : null;
+  const collect = () => C.targets.forEach((o, i) => document.querySelectorAll(o.sel).forEach((el) => {
+    if (cands.has(el)) return; el.__lgT = i; cands.add(el); io.observe(el); ro.observe(el); }));
+  const blocked = (el) => {                                       /* backdrop-root ancestor: refraction would show only the parent fill */
+    for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+      const s = getComputedStyle(p);
+      if (s.backdropFilter !== 'none' || s.filter !== 'none' || s.opacity !== '1' || s.mixBlendMode !== 'normal'
+        || s.clipPath !== 'none' || (s.maskImage || 'none') !== 'none') return true;
+    }
+    return false;
+  };
+  const release = (el) => { if (el.classList.contains('lg-on')) el.classList.remove('lg-on'); el.style.removeProperty('--lg-filter'); };
+  const prune = () => {
+    const used = new Set([...on].map((el) => el.style.getPropertyValue('--lg-filter').replace(/^url\(#|\)$/g, '')));
+    filters.forEach((id, key) => { if (!used.has(id)) { const n = document.getElementById(id); if (n) n.remove(); filters.delete(key); } });
+  };
+  function apply() {
+    const ok = canRefract(); root.classList.toggle('lg-refract', ok);
+    const want = new Set(); let n = 0, area = 0;
+    if (ok) {
+      cands.forEach((el) => { if (!el.isConnected) { cands.delete(el); vis.delete(el); on.delete(el); io.unobserve(el); ro.unobserve(el); } });
+      const list = [...cands].filter((el) => vis.has(el)).sort((a, b) => a.__lgT - b.__lgT);
+      for (const el of list) {
+        if (n >= C.cap) break;
+        const o = C.targets[el.__lgT]; if (!el.matches(o.sel)) continue;
+        const w = el.offsetWidth, h = el.offsetHeight, a = w * h;     /* layout size: ignores hover transforms */
+        if (w < 8 || h < 8 || a > C.maxArea || area + a > C.totalArea || blocked(el)) continue;
+        const r = Math.round(Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, w / 2, h / 2));
+        el.style.setProperty('--lg-filter', 'url(#' + filterFor(w, h, r, o) + ')');
+        if (!el.classList.contains('lg-on')) el.classList.add('lg-on');
+        want.add(el); n++; area += a;
+      }
+    }
+    on.forEach((el) => { if (!want.has(el)) release(el); });
+    on.clear(); want.forEach((el) => on.add(el));
+    if (filters.size > 48) prune();
+  }
+  const strip = (s) => (s || '').replace(/\blg-(on|light|refract)\b/g, '').replace(/\s+/g, ' ').trim();
+  let mt = 0;
+  const mo = new MutationObserver((recs) => {
+    if (recs.every((r) => r.type === 'attributes' && r.attributeName === 'class' && strip(r.oldValue) === strip(r.target.getAttribute('class')))) return; /* our own toggles */
+    if (recs.some((r) => r.target.id === 'siteNav' && r.attributeName === 'class')) {   /* nav pill <-> at-top: drop refraction now, re-check soon */
+      const c = document.querySelector('#siteNav.at-top .container'); if (c) release(c); schedule(); }
+    clearTimeout(mt); mt = setTimeout(() => { collect(); schedule(); }, 250);
+  });
+
+  const start = () => {
+    syncLight();
+    ['(prefers-reduced-motion: reduce)', '(prefers-reduced-transparency: reduce)', '(hover: hover) and (pointer: fine)', '(forced-colors: active)', '(prefers-contrast: more)']
+      .forEach((q) => { try { matchMedia(q).addEventListener('change', () => { syncLight(); if (chromium) schedule(); }); } catch (e) { /* old engine */ } });
+    if (!chromium || !C.targets.length || !io || !ro) return;
+    collect(); schedule();
+    mo.observe(document.body, { subtree: true, childList: true, attributes: true, attributeOldValue: true, attributeFilter: ['class', 'aria-selected', 'hidden'] });
+    addEventListener('resize', schedule, { passive: true });
+    document.addEventListener('transitionend', schedule, { passive: true, capture: true });   /* data-reveal fades finish -> re-check opacity ancestors */
+    document.addEventListener('animationend', schedule, { passive: true, capture: true });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true }); else start();
+})();
+</script>
+</body>
+</html>

@@ -30,6 +30,9 @@ The build copies the site's shared styles from `support.html`, so if the site lo
 | reorder-point-formula | reorder point formula | Quick tip |
 | can-you-offer-a-coupon-for-a-review | coupon for a review Amazon / FTC review rule | Quick tip |
 | ai-product-description-prompts | AI prompts for product descriptions | Quick tip |
+| holiday-shipping-deadlines-2026 | holiday shipping deadlines 2026 (refresh dates each Sept) | Quick tip |
+| acos-vs-tacos | acos vs tacos | Quick tip |
+| quickbooks-online-amazon-shopify | quickbooks online amazon integration | Guide |
 
 ## Rules for new posts
 
