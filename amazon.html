@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amazon integration — FraterCorp</title>
+<meta name="description" content="Connect Amazon Seller Central to FraterCorp: orders every 15 minutes, stock, prices and tracking back to Amazon, FBA and merchant-fulfilled, in 13 Amazon countries.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FraterCorp">
+<meta property="og:title" content="Amazon integration — FraterCorp">
+<meta property="og:description" content="Connect Amazon Seller Central to FraterCorp: orders every 15 minutes, stock, prices and tracking back to Amazon, FBA and merchant-fulfilled, in 13 Amazon countries.">
+<meta property="og:image" content="https://fratercompany.com/img/brand/og-1200x630.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FraterCorp logo, a laptop with a shopping cart. Every marketplace. One back office.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Amazon integration — FraterCorp">
+<meta name="twitter:description" content="Connect Amazon Seller Central to FraterCorp: orders every 15 minutes, stock, prices and tracking back to Amazon, FBA and merchant-fulfilled, in 13 Amazon countries.">
+<link rel="canonical" href="https://fratercompany.com/amazon.html">
+<meta name="theme-color" content="#0b1024">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAIKADAAQAAAABAAAAIAAAAACshmLzAAAFgUlEQVRYCb1XW0xUZxD+zl6QhV1KAsuuTUSI1epDa1IDaCrRchGrRqOkD4YHUzCmSU36pKYx9cmk1tgo9QLGPiiJNbZpvDWp1oKJ9sWICcQLjUqrBhWURRBQYFdO55vlbBY4Clp0knP7LzPfP/PN/P8xMELS0gKFgLneMFAsXckjul/3s9c0cRYw9oRCbbXxSgzrIxgMZkUi5rdivFTa3Fb7BD/DAuJXl8v4urW19TZ1K4BAIJA9OGiekM8PTIE6ERIOhzE4OAin0wmXyxVTaYhrZZFXHA5jRVtb279O+XJ5PEnVhuH4ZKKMU8/MmTP18ng8CIVCiBqO4pD3gIB79+nTp8cMiXmBYZhnCCTa/f/u/f39WLLkU1RXVyM19R309vZi5cpSXLx4EQkJCfHKI6ZplIhR86uXGacbuSKHwxE/2fad49xuN8rKytT4hQt/4fr1Jty716KhGDFJbRvp6Rnd0uEd0amfkUgE06e/h+3bv0MwOHkIBDliKCiCk1iKewnO4o6B7OwsNVxYWARxMxiGFyygh263Nc7V9PT0YsqUTCxcuBAk1ZMn3aqIfR5Poiqmy+lmxpjtPp9PvVBTU4PHjx8jOfmlmey1jfvz58/h9Xoxf/7HSEtLEyA9aG5uxpo1nyuQgYEBLF26BLt27cSePXuxd+8+BUMQ+/dXYd68eWhvb8eKFcs1AxoaGuQ7ZBeG0cSj8tzcXCHRPkybNk0cFJVZs2Zh0qRJAuQfRCJhdHR0aEdXVxdaWloUgN/vx4wZM3D//gOsX/8lcnJydMydO3dQXr4W9fX1I4mIUcyiG1etWqnG6+rqcODAjzh79k+dWFxchL6+Z5rfjD+F4/nOUOTl5YEgamtrsW3bdhw8eEje6zB16lSUlCyScRZPdKreRoWAbrTSpbLyB5w8eQLFxYuEBwswd26ehsXhcIIeoWRlZSE/P185QICU8+cv4NSp33D8+HEsW7YUhYUFSE9PV8LqgLjbKADs46ooiYmJQiIfbt1qRmdnpyhbppd2Dt0qKsrByxJ6oqmpSeYlqWeog2J5zBpnPW0BWJ18spSSzRs3bhI3liirTXMQ5ArTKxyOgKRlVvT19WvBuXnzppKPY8aSURywm8BafvTozzh8+Cc15HYnCPOrsHp1may+AteuXRMX+7XkchwBjVfG9AAV0X0ZGRmorNyJzMxMiTe02OTnL0BRURG2bPlGUzU3N0cy4D527PjeNuXsQI3LA+QEY8maQC50dnYhEAhqwQkE/KpXtld9MgteUPXs7I9OQ7tR5IFsnVKSdygHWN12796tFZApevnyZc2Gq1ev4tChmlcCMK4QEBRBVFVV4dy5c4rxxo0b6oEHD1pRWvqZ1o27d+9qBYzf/+0WFN82DABdbR0kOIibUZTJem6RFhONjY06n0ZYMyisig8fPlSQBDowIAcfEc6lDgqJSd3cLa15bI8BoHFOJpEYa8rs2R+iu7tHJ2nDK95okDoo2dnZUilzpUb8raBiIGQ7NnmlpKSaGzZsNAW9YHkzIoDMdeu+MH2+VLVJu8M8QJRutwuXLtWDMaZHJkLo/smTgygoKMCcOR/hyJEjMbVxAKC7FXu83mRJs4xXYnNMo80L6wjTlsJMGar0+s0TkRZ+7lRJSR5s3boVixcveu24q1abG/lw+vQf2Lx5M54964ttTMOOZETKy+9P11oej9RG57ibmCzMhkeP2tWrcYWqxyVG6mTAcmpjB69QqCO2I47byhgDyfqR9UFtT/SxfAwc8d16LHfIv9p5KTDHYnkZP+QNvUdtmcdom5tRxOl0bBIQV94GiCHjV6I2xTYXKcfqzpQU3+/CP+bK+3JNTAGg8uHCn9NfXC7HWtncbrPLKvKxYW/79/w/tqqwvc/EL0EAAAAASUVORK5CYII=">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxNDE0MTYiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0IDMpIHNjYWxlKC44NzUpIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNC4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogIDxwYXRoIGQ9Ik0xNS41IDE4LjVIMTEuNWEyIDIgMCAwIDAtMiAyVjQ2LjVNNTQuNSA0Ni41VjIwLjVhMiAyIDAgMCAwLTItMmgtNC41Ii8+CiAgPHBhdGggZD0iTTUgNDYuNWg1NHYyLjVhMyAzIDAgMCAxLTMgM0g4YTMgMyAwIDAgMS0zLTN6Ii8+CiAgPHBhdGggZD0iTTE3IDEyLjVoMjhsLTMuNSAxM2gtMjF6Ii8+CiAgPHBhdGggZD0iTTMxIDEyLjV2MTMiLz4KICA8cGF0aCBkPSJNNDUgMTIuNWwyLjMtNS41aDQuMiIvPgogIDxjaXJjbGUgY3g9IjI1IiBjeT0iMzMuNSIgcj0iMi42Ii8+PGNpcmNsZSBjeD0iMzgiIGN5PSIzMy41IiByPSIyLjYiLz4KPC9nPjwvc3ZnPg==">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site-glass.css">
+<style>
+  /* Amazon page (v4 tokens from site-glass.css; shared pr-* helpers kept from Pricing) */
+  .pr-hero { padding-top: 7rem; }
+  @media (min-width: 48rem) { .pr-hero { padding-top: 8.5rem; } }
+  .pr-crumbs { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: 1.5rem; font: 500 .8125rem/1.2 var(--font); color: var(--text-3); }
+  .pr-crumbs a { color: var(--text-2); text-decoration: none; }
+  .pr-crumbs a:hover { color: var(--text); text-decoration: underline; }
+  .pr-h1 { margin-top: 1rem; font-size: clamp(2.125rem, 1.3rem + 3.4vw, 3.75rem); max-width: 20ch; }
+  .pr-h1 span, .fc-h2 span { color: var(--text-2); }
+  .pr-more { margin-top: 1rem; font-size: .875rem; color: var(--text-3); }
+  .az-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+  @media (min-width: 64rem) { .az-top { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: end; gap: 3rem; } }
+  .az-top .fc-hero-actions { margin-top: 2rem; justify-content: flex-start; }
+  .az-brand { display: inline-flex; align-items: center; gap: .5rem; }
+  .az-logo { display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: .5rem; background: linear-gradient(160deg, rgba(255, 170, 70, .38), rgba(255, 255, 255, .08)); border: var(--rim-bright); box-shadow: var(--rim-light); flex: none; }
+  .az-logo img { width: 1.125rem; height: 1.125rem; }
+  .az-logo--lg { width: 3.25rem; height: 3.25rem; border-radius: 1rem; box-shadow: var(--shadow-panel); }
+  .az-logo--lg img { width: 1.75rem; height: 1.75rem; }
+  .az-logo--fc { background: var(--accent); color: var(--on-accent); }
+  .az-logo--fc svg { width: 1.875rem; height: 1.875rem; }
+  .az-facts { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  .az-facts li { padding: 1.125rem 1.125rem 1rem; display: grid; gap: .25rem; }
+  .az-facts b { font: 800 1.75rem/1 var(--font-display); letter-spacing: -.02em; color: var(--text); font-variant-numeric: tabular-nums; }
+  .az-facts span { font-size: .8125rem; line-height: 1.35; color: var(--text-3); }
+
+  /* Flow: Amazon | lanes | FraterCorp. Dots move the way the data moves. */
+  .az-flow { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding: 1.25rem; }
+  @media (min-width: 64rem) { .az-flow { grid-template-columns: 10rem minmax(0, 1fr) 13rem; gap: 1.5rem; padding: 2rem; align-items: center; } }
+  .az-node { display: grid; justify-items: start; gap: .375rem; padding: 1.125rem; border-radius: 1rem; background: var(--glass-1); border: var(--rim); box-shadow: var(--rim-light); }
+  @media (min-width: 64rem) { .az-node { justify-items: center; text-align: center; padding: 1.5rem 1rem; } }
+  .az-node b { margin-top: .5rem; font: 700 1.125rem/1.2 var(--font); color: var(--text); }
+  .az-node small { font-size: .8125rem; color: var(--text-3); }
+  .az-lands { list-style: none; padding: 0; margin: .5rem 0 0; display: flex; flex-wrap: wrap; gap: .375rem; }
+  @media (min-width: 64rem) { .az-lands { justify-content: center; } }
+  .az-lands li { padding: .3rem .625rem; border-radius: 99rem; background: var(--glass-2); border: var(--rim); font-size: .75rem; color: var(--text-2); }
+  .az-lanes { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+  .az-lane { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: .25rem .875rem; align-items: center; padding: .75rem .875rem; border-radius: .875rem; background: var(--glass-0); border: var(--hairline); }
+  @media (min-width: 48rem) { .az-lane { grid-template-columns: 3rem minmax(0, 1fr) minmax(6rem, 34%); } }
+  .az-lane b { display: block; font: 600 .9375rem/1.3 var(--font); color: var(--text); }
+  .az-lane small { display: block; font-size: .8125rem; line-height: 1.4; color: var(--text-3); }
+  .az-dir { justify-self: start; padding: .25rem .5rem; border-radius: .375rem; font: 700 .6875rem/1 var(--font); letter-spacing: .08em; text-transform: uppercase; }
+  .is-in .az-dir { color: var(--live); background: rgba(94, 224, 160, .12); }
+  .is-out .az-dir { color: var(--accent-b); background: rgba(111, 182, 255, .12); }
+  .az-track { grid-column: 1 / -1; position: relative; height: 4px; border-radius: 4px; background: var(--glass-2); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+  @media (min-width: 48rem) { .az-track { grid-column: auto; } }
+  .az-track i { position: absolute; top: 0; width: 30%; height: 4px; border-radius: 4px; }
+  .is-in .az-track i { background: linear-gradient(90deg, transparent, var(--live)); animation: az-in 2.6s var(--ease) infinite; box-shadow: 0 0 12px rgba(94, 224, 160, .7); }
+  .is-out .az-track i { background: linear-gradient(270deg, transparent, var(--accent-b)); animation: az-out 2.6s var(--ease) infinite; box-shadow: 0 0 12px rgba(111, 182, 255, .7); }
+  .az-lane:nth-child(2) i { animation-delay: .35s; } .az-lane:nth-child(3) i { animation-delay: .7s; } .az-lane:nth-child(5) i { animation-delay: .35s; } .az-lane:nth-child(6) i { animation-delay: .7s; } .az-lane:nth-child(7) i { animation-delay: 1.05s; }
+  @keyframes az-in { from { left: -30%; } to { left: 100%; } }
+  @keyframes az-out { from { left: 100%; } to { left: -30%; } }
+  @media (prefers-reduced-motion: reduce) { .az-track i { animation: none !important; left: 35%; } }
+
+  /* FBA vs merchant-fulfilled */
+  .az-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  @media (min-width: 48rem) { .az-split { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; } }
+  .az-side { padding: 1.5rem; }
+  @media (min-width: 48rem) { .az-side { padding: 2rem; } }
+  .az-side h3 { margin-top: .875rem; font: 700 1.5rem/1.2 var(--font-display); letter-spacing: -.015em; }
+  .az-tag { display: inline-flex; }
+  .az-list { list-style: none; padding: 0; margin: 1.25rem 0 0; display: grid; gap: .875rem; }
+  .az-list li { padding-left: 1rem; border-left: 2px solid var(--rim-c); color: var(--text-2); font-size: .9375rem; line-height: 1.5; }
+  .az-list b { color: var(--text); }
+  .az-side:last-child .az-list li { border-left-color: rgba(111, 182, 255, .5); }
+
+  /* Screenshot (pr-when/pr-shot pattern from Pricing) */
+  .pr-when { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+  @media (min-width: 64rem) { .pr-when { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 3rem; align-items: center; } }
+  .pr-when .fc-h2 { margin-top: 1rem; }
+  .az-when .fc-h2, .az-connect .fc-h2 { font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem); }
+  .pr-shot { margin: 0; }
+  .pr-shot-frame { padding: .5rem; border-radius: 1.25rem; }
+  .pr-shot img { display: block; width: 100%; height: auto; border-radius: .875rem; }
+  .pr-shot figcaption { margin-top: .875rem; font-size: .8125rem; color: var(--text-3); }
+  .az-checks { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: .625rem; }
+  .az-checks li { position: relative; padding-left: 1.75rem; color: var(--text-2); font-size: .9375rem; }
+  .az-checks li::before { content: ""; position: absolute; left: 0; top: .2rem; width: 1.125rem; height: 1.125rem; border-radius: 50%; background: rgba(94, 224, 160, .16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235ee0a0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4L18 8'/%3E%3C/svg%3E") center / .75rem no-repeat; }
+
+  /* Connect steps */
+  .az-connect { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; padding: 1.5rem; }
+  @media (min-width: 64rem) { .az-connect { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; padding: 2.5rem; } }
+  .az-connect .fc-h2 { margin-top: 1rem; }
+  .az-mk-h { margin-top: 1.75rem; font: 600 .75rem/1 var(--font); letter-spacing: .14em; text-transform: uppercase; color: var(--eyebrow); }
+  .az-mk { margin-top: .875rem; }
+  .az-mk .fc-chip { font-size: .8125rem; }
+  .pr-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
+  .pr-steps li { position: relative; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 1rem; padding-bottom: 1.5rem; }
+  .pr-steps li:last-child { padding-bottom: 0; }
+  .pr-steps li:not(:last-child)::before { content: ""; position: absolute; left: 1.25rem; top: 2.5rem; bottom: 0; width: 1px; background: var(--rim-c); }
+  .pr-dot { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--glass-2); border: var(--rim); box-shadow: var(--rim-light); font: 700 .9375rem/1 var(--font); color: var(--text); }
+  .pr-steps small { display: block; font: 600 .75rem/1.3 var(--font); letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); }
+  .pr-steps b { display: block; margin-top: .25rem; font: 700 1.0625rem/1.3 var(--font); color: var(--text); }
+  .pr-steps p { margin-top: .25rem; color: var(--text-2); font-size: .9375rem; }
+
+  /* CTA */
+  .az-cta { padding: 2rem 1.5rem; text-align: center; display: grid; justify-items: center; gap: 1rem; }
+  @media (min-width: 48rem) { .az-cta { padding: 3.5rem 2rem; } }
+  .az-cta .fc-hero-actions { justify-content: center; flex-wrap: wrap; }
+</style>
+</head>
+<body class="mkt">
+<div class="v4-bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="mkt">
+
+<a class="fw-skip" href="#main">Skip to content</a>
+
+<nav class="site-nav fw-nav fc-nav" id="siteNav" aria-label="Main"><div class="container">
+  <a class="logo" href="index.html"><svg class="logo-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.5 18.5H11.5a2 2 0 0 0-2 2V46.5M54.5 46.5V20.5a2 2 0 0 0-2-2h-4.5"/><path d="M5 46.5h54v2.5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M17 12.5h28l-3.5 13h-21z"/><path d="M31 12.5v13"/><path d="M45 12.5l2.3-5.5h4.2"/><circle cx="25" cy="33.5" r="2.6"/><circle cx="38" cy="33.5" r="2.6"/></svg>FraterCorp</a>
+  <div class="nav-links fw-menu" id="fwMenu">
+    <div class="mm-item"><button type="button" class="mm-btn" aria-expanded="false" aria-controls="mmApps">Apps</button>
+      <div class="mm-panel" id="mmApps" hidden><div class="mm-inner mm-grid8"><div class="mm-col"><p class="mm-h">Finance</p><a href="index.html#early">Accounting &amp; ledger</a><a href="index.html#early">Invoices &amp; bills</a><a href="index.html#early">Bank reconciliation</a><a href="index.html#early">Fixed assets &amp; year-end</a><a href="index.html#early">Multi-currency</a><a href="index.html#early">Profit calculator</a></div><div class="mm-col"><p class="mm-h">Sales</p><a href="index.html#early">Marketplaces</a><a href="index.html#early">Listings &amp; prices</a><a href="index.html#early">Repricing</a><a href="index.html#early">CRM pipeline</a><a href="index.html#early">B2B wholesale</a><a href="index.html#early">Retail EDI</a></div><div class="mm-col"><p class="mm-h">Marketing</p><a href="index.html#early">Email campaigns</a><a href="index.html#early">Ads analytics</a><a href="index.html#early">Competitor research</a><a href="index.html#early">Reviews</a><a href="index.html#early">Sales events planner</a><a href="index.html#early">Order updates</a></div><div class="mm-col"><p class="mm-h">Supply chain</p><a href="index.html#early">Inventory</a><a href="index.html#early">Purchase</a><a href="index.html#early">Manufacturing</a><a href="index.html#early">Lots &amp; serials</a><a href="index.html#early">Stock counts</a><a href="index.html#early">Supplier portal</a></div><div class="mm-col"><p class="mm-h">Shipping</p><a href="index.html#early">Pick &amp; pack</a><a href="index.html#early">Shipping labels</a><a href="index.html#early">Order routing</a><a href="index.html#early">Amazon FBA</a><a href="index.html#early">Dropshipping</a><a href="index.html#early">Returns</a></div><div class="mm-col"><p class="mm-h">Service</p><a href="index.html#early">Helpdesk</a><a href="index.html#early">Messages inbox</a><a href="index.html#early">Customer portal</a><a href="index.html#early">Calendar</a><a href="index.html#early">Task sync</a><a href="index.html#early">Customer list</a></div><div class="mm-col"><p class="mm-h">Productivity</p><a href="index.html#early">Command Center</a><a href="index.html#early">AI agents</a><a href="index.html#early">AI assistant</a><a href="index.html#early">Live Excel</a><a href="index.html#early">Automations</a><a href="index.html#early">Custom dashboards</a></div><div class="mm-col"><p class="mm-h">Integrations</p><a href="index.html#early">Amazon &amp; Walmart</a><a href="index.html#early">Shopify &amp; WooCommerce</a><a href="index.html#early">eBay, Etsy &amp; TikTok Shop</a><a href="index.html#early">Gmail &amp; Outlook</a><a href="index.html#early">Google &amp; Outlook calendar</a><a href="index.html#early">QuickBooks</a></div><div class="mm-foot mm-foot-c"><a href="index.html#departments"><svg class="mm-fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>All 8 departments</a><a href="index.html#early" class="mm-cta"><svg class="mm-fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="m3 7.5 9 4.5 9-4.5"/><path d="M12 12v9"/></svg>Choose your apps</a><a href="index.html#features"><svg class="mm-fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg>iPhone &amp; Android app</a><a href="index.html#early"><svg class="mm-fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/></svg>Help center</a><a href="index.html#film"><svg class="mm-fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5.5 3.5-5.5 3.5z"/></svg>Watch the 80-second film</a></div></div></div></div>
+    <div class="mm-item"><button type="button" class="mm-btn" aria-expanded="false" aria-controls="mmMarkets">Marketplaces</button>
+      <div class="mm-panel" id="mmMarkets" hidden><div class="mm-inner mm-two"><div class="mm-col"><p class="mm-h">Connected out of the box</p><div class="mm-markets"><a href="amazon.html"><img class="mm-logo" src="img/logos/marketplaces/amazon.svg" alt="" width="18" height="18">Amazon</a><a href="index.html#connect"><img class="mm-logo" src="img/logos/marketplaces/shopify.svg" alt="" width="18" height="18">Shopify</a><a href="index.html#connect"><img class="mm-word mk-w-ebay" src="img/logos/marketplaces/ebay.svg" alt="eBay"></a><a href="index.html#connect"><img class="mm-word mk-w-walmart" src="img/logos/marketplaces/walmart.svg" alt="Walmart"></a><a href="index.html#connect"><img class="mm-logo" src="img/logos/marketplaces/tiktok.svg" alt="" width="18" height="18">TikTok Shop</a><a href="index.html#connect"><img class="mm-logo" src="img/logos/marketplaces/etsy.svg" alt="" width="18" height="18">Etsy</a><a href="index.html#connect"><img class="mm-word mk-w-woocommerce" src="img/logos/marketplaces/woocommerce.svg" alt="WooCommerce"></a><a href="index.html#connect"><span class="mm-dot" aria-hidden="true"></span>Mercado Libre</a></div></div>
+        <div class="mm-col"><p class="mm-h">What syncs</p><a href="index.html#connect">Orders in every 15 minutes</a><a href="index.html#connect">Stock out to every channel</a><a href="index.html#how">Tracking back to the marketplace</a><a href="index.html#how">A live Excel workbook per platform</a><a href="index.html#features">Reviews and marketplace news</a></div></div></div></div>
+    <div class="mm-item"><button type="button" class="mm-btn" aria-expanded="false" aria-controls="mmRes">Resources</button>
+      <div class="mm-panel" id="mmRes" hidden><div class="mm-inner mm-three">
+        <div class="mm-col"><p class="mm-h">Learn</p><a href="index.html#how">How it works</a><a href="index.html#film">Watch the film</a><a href="index.html#compare">Compare FraterCorp</a><a href="index.html#faq">Questions and answers</a><a href="profit-calculator.html">Profit calculator</a><a href="index.html#early">Help center</a></div>
+        <div class="mm-col"><p class="mm-h">Get started</p><a href="index.html#early">Choose your apps</a><a href="pricing.html">Pricing</a><a href="index.html#early">Start a free trial</a><a href="index.html#early">Sign in</a></div>
+        <div class="mm-col"><p class="mm-h">Trust</p><a href="index.html#security">Security and privacy</a><a href="index.html#features">Marketplace rules we follow</a><a href="index.html#security">You approve every AI change</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><a href="support.html">Support</a></div></div>
+        <div class="mm-foot"><a href="index.html#film">▶ Get a demo</a><span>14-day free trial · no credit card</span></div></div></div>
+    <a href="pricing.html">Pricing</a>
+  </div>
+  <button type="button" class="mm-burger" id="mmBurger" aria-expanded="false" aria-controls="fwMenu" aria-label="Open menu"><span></span><span></span><span></span></button>
+  <div class="fc-navbtns"><a href="index.html#early" class="fc-pill fc-signin">Sign in</a><a href="index.html#early" class="fc-pill">Start free trial</a></div>
+</div></nav>
+
+<main id="main">
+<header class="fc-sec pr-hero az-hero"><div class="container">
+  <nav class="pr-crumbs" aria-label="Breadcrumb"><a href="index.html">FraterCorp</a><span aria-hidden="true">/</span><a href="index.html#connect">Marketplaces</a><span aria-hidden="true">/</span><span aria-current="page">Amazon</span></nav>
+  <div class="az-top">
+    <div><span class="fc-eyebrow az-brand"><span class="az-logo"><img src="img/logos/marketplaces/amazon.svg" alt="" width="18" height="18"></span>Amazon Seller Central</span>
+      <h1 class="fc-h2 pr-h1">Your Amazon orders, stock and tracking.<br><span>In the same place as everything else.</span></h1>
+      <p class="fc-sub">FraterCorp talks to Amazon through its official Selling Partner API. Orders come in every 15 minutes, and stock, prices and tracking go back out, for FBA and merchant-fulfilled sellers in 13 Amazon countries.</p>
+      <div class="fc-hero-actions"><a href="#flow" class="fc-pill fc-pill--lg">See what syncs</a><a href="index.html#early" class="fc-primary fc-pill--lg">Start 14-day free trial</a></div></div>
+    <ul class="az-facts" aria-label="Amazon connection at a glance">
+      <li class="fc-panel"><b>15 min</b><span>between order syncs, by default</span></li>
+      <li class="fc-panel"><b>7 days</b><span>of past orders on the first sync</span></li>
+      <li class="fc-panel"><b>13</b><span>Amazon countries to pick from</span></li>
+      <li class="fc-panel"><b>17</b><span>Amazon reports you can pull in</span></li>
+    </ul>
+  </div>
+</div></header>
+
+<section class="fc-sec" id="flow" aria-labelledby="flowH"><div class="container">
+  <div class="fc-head"><span class="fc-eyebrow">What syncs, which way</span><h2 class="fc-h2" id="flowH">Seven lanes between Amazon and you.<br><span>Each one does one job.</span></h2></div>
+  <div class="fc-panel az-flow">
+    <div class="az-node az-node--amz"><span class="az-logo az-logo--lg"><img src="img/logos/marketplaces/amazon.svg" alt="" width="28" height="28"></span><b>Amazon</b><small>Selling Partner API</small></div>
+    <ol class="az-lanes">
+      <li class="az-lane is-in"><span class="az-dir">In</span><div><b>Orders</b><small>New and updated orders every 15 minutes. FBA orders are tagged.</small></div><span class="az-track" aria-hidden="true"><i></i></span></li>
+      <li class="az-lane is-in"><span class="az-dir">In</span><div><b>Listing health</b><small>Buyable or suppressed, with Amazon’s own issue messages.</small></div><span class="az-track" aria-hidden="true"><i></i></span></li>
+      <li class="az-lane is-in"><span class="az-dir">In</span><div><b>Competitor prices</b><small>Needs the Pricing role on your app.</small></div><span class="az-track" aria-hidden="true"><i></i></span></li>
+      <li class="az-lane is-out"><span class="az-dir">Out</span><div><b>Stock</b><small>Merchant-fulfilled SKUs, once you switch it on. Amazon keeps FBA stock.</small></div><span class="az-track" aria-hidden="true"><i></i></span></li>
+      <li class="az-lane is-out"><span class="az-dir">Out</span><div><b>Prices and sale prices</b><small>Your price and an optional discounted price.</small></div><span class="az-track" aria-hidden="true"><i></i></span></li>
+      <li class="az-lane is-out"><span class="az-dir">Out</span><div><b>Tracking</b><small>Confirms shipment on merchant-fulfilled orders, partial shipments too.</small></div><span class="az-track" aria-hidden="true"><i></i></span></li>
+      <li class="az-lane is-out"><span class="az-dir">Out</span><div><b>New listings</b><small>Publish products, variation families included. Amazon checks them.</small></div><span class="az-track" aria-hidden="true"><i></i></span></li>
+    </ol>
+    <div class="az-node az-node--fc"><span class="az-logo az-logo--lg az-logo--fc"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 18.5H11.5a2 2 0 0 0-2 2V46.5M54.5 46.5V20.5a2 2 0 0 0-2-2h-4.5"/><path d="M5 46.5h54v2.5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M17 12.5h28l-3.5 13h-21z"/><path d="M31 12.5v13"/><circle cx="25" cy="33.5" r="2.6"/><circle cx="38" cy="33.5" r="2.6"/></svg></span><b>FraterCorp</b><small>Lands in</small>
+      <ul class="az-lands"><li>Orders and pick lists</li><li>Inventory</li><li>Shipping labels</li><li>Live Excel workbook</li><li>Profit and reports</li></ul></div>
+  </div>
+  <p class="pr-more">Read straight from our Amazon connector, so this list can’t promise more than the code does.</p>
+</div></section>
+
+<section class="fc-sec" id="fba" aria-labelledby="fbaH"><div class="container">
+  <div class="fc-head"><span class="fc-eyebrow">FBA or merchant-fulfilled</span><h2 class="fc-h2" id="fbaH">Amazon ships it, or you do.<br><span>FraterCorp knows the difference.</span></h2></div>
+  <div class="az-split">
+    <article class="fc-panel az-side"><span class="fc-val az-tag">Fulfilled by Amazon</span><h3>FBA</h3>
+      <ul class="az-list">
+        <li><b>Orders</b> arrive marked “Fulfilled by Amazon”, so you can tell them from the ones you ship.</li>
+        <li><b>Stock</b> stays Amazon’s. FraterCorp never pushes counts to FBA SKUs.</li>
+        <li><b>Tracking</b> comes from Amazon, so there’s nothing to confirm.</li>
+        <li><b>Reports</b> you can pull: FBA inventory, fee preview, reimbursements, customer returns, removals, stranded and aged stock.</li>
+      </ul></article>
+    <article class="fc-panel az-side"><span class="fc-val az-tag">Merchant-fulfilled</span><h3>You ship</h3>
+      <ul class="az-list">
+        <li><b>Orders</b> join every other channel’s orders in one pick and pack queue.</li>
+        <li><b>Stock</b> goes out to Amazon on every sync, once you turn on stock sync.</li>
+        <li><b>Tracking</b> goes back with one click, or on its own when you ship if you turn that on. UPS, USPS, FedEx, DHL or any other carrier.</li>
+        <li><b>Partial shipments</b> confirm only the items in that box.</li>
+      </ul></article>
+  </div>
+</div></section>
+
+<section class="fc-sec" id="screen" aria-labelledby="scrH"><div class="container">
+  <div class="pr-when az-when">
+    <div><span class="fc-eyebrow">In the app</span><h2 class="fc-h2" id="scrH">One page for Amazon.<br><span>Every other channel next to it.</span></h2>
+      <p class="fc-sub">Revenue, orders, share of all your sales, what still needs shipping, top and bottom sellers, and when the last sync ran. Export any of it to Excel.</p>
+      <ul class="az-checks">
+        <li>Pick 7 days, 30 days, 90 days or 12 months and compare with the period before</li>
+        <li>See which products sell slowest on Amazon</li>
+        <li>Check the last sync time and the account it came from</li>
+      </ul></div>
+    <figure class="pr-shot"><div class="fc-panel pr-shot-frame"><img src="img/screens/amazon-v4.webp" srcset="img/screens/amazon-v4-720.webp 720w, img/screens/amazon-v4.webp 1440w" sizes="(min-width: 64rem) 55vw, 100vw" width="1440" height="900" alt="The FraterCorp Amazon page: 30-day revenue, orders, share of all sales, a daily revenue chart, and the Amazon account's last sync time" loading="lazy" decoding="async"></div>
+      <figcaption>The Amazon page in the app, using demo workspace data.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="fc-sec" id="connect-amazon" aria-labelledby="conH"><div class="container">
+  <div class="fc-panel az-connect">
+    <div><span class="fc-eyebrow">Connect your account</span><h2 class="fc-h2" id="conH">Your own Amazon app.<br><span>Your keys, kept encrypted.</span></h2>
+      <p class="fc-sub">You make a private app in Seller Central, so Amazon’s access stays in your account and you can switch it off there any time.</p>
+      <p class="az-mk-h">Amazon countries you can pick</p>
+      <ul class="fc-chips az-mk"><li class="fc-chip">United States</li><li class="fc-chip">Canada</li><li class="fc-chip">Mexico</li><li class="fc-chip">Brazil</li><li class="fc-chip">United Kingdom</li><li class="fc-chip">Germany</li><li class="fc-chip">France</li><li class="fc-chip">Italy</li><li class="fc-chip">Spain</li><li class="fc-chip">Netherlands</li><li class="fc-chip">India</li><li class="fc-chip">Japan</li><li class="fc-chip">Australia</li></ul></div>
+    <ol class="pr-steps az-steps">
+      <li><span class="pr-dot">1</span><div><small>Seller Central</small><b>Create a private app</b><p>Apps and Services → Develop Apps. Give it the Inventory and Order Tracking and Product Listing roles.</p></div></li>
+      <li><span class="pr-dot">2</span><div><small>Seller Central</small><b>Authorize it for your account</b><p>Amazon gives you a refresh token. Add the Pricing role too if you want competitor prices.</p></div></li>
+      <li><span class="pr-dot">3</span><div><small>FraterCorp</small><b>Paste four things</b><p>Your LWA client ID and secret, the refresh token, and your Seller ID (the Merchant token under Account Info). Then pick the country.</p></div></li>
+      <li><span class="pr-dot">4</span><div><small>FraterCorp</small><b>First sync</b><p>We test the connection, show which marketplaces you sell on, and pull the last 7 days of orders. After that, every 15 minutes.</p></div></li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="fc-sec" aria-labelledby="ctaH"><div class="container">
+  <div class="fc-panel az-cta"><h2 class="fc-h2" id="ctaH">Bring Amazon in.<br><span>Add Shopify, eBay and Walmart when you’re ready.</span></h2>
+    <p class="fc-sub">14-day free trial, no credit card. Every plan includes Amazon.</p>
+    <div class="fc-hero-actions"><a href="index.html#early" class="fc-primary fc-pill--lg">Start 14-day free trial</a><a href="pricing.html" class="fc-pill fc-pill--lg">See pricing</a><a href="index.html#connect" class="fc-pill fc-pill--lg">All marketplaces</a></div></div>
+</div></section>
+</main>
+
+<footer class="fw-foot fc-foot"><div class="container">
+  <div class="fw-foot-brand"><a class="logo" href="index.html"><svg class="logo-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.5 18.5H11.5a2 2 0 0 0-2 2V46.5M54.5 46.5V20.5a2 2 0 0 0-2-2h-4.5"/><path d="M5 46.5h54v2.5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M17 12.5h28l-3.5 13h-21z"/><path d="M31 12.5v13"/><path d="M45 12.5l2.3-5.5h4.2"/><circle cx="25" cy="33.5" r="2.6"/><circle cx="38" cy="33.5" r="2.6"/></svg>FraterCorp</a><p>Every marketplace. One back office.</p></div>
+  <nav aria-label="Product"><h4>Product</h4><a href="index.html#how">How it works</a><a href="index.html#features">Features</a><a href="index.html#departments">Departments</a><a href="pricing.html">Pricing</a><a href="profit-calculator.html">Profit calculator</a><a href="index.html#faq">FAQ</a></nav>
+  <nav aria-label="Integrations"><h4>Integrations</h4><a href="index.html#connect">Marketplaces</a><a href="index.html#connect">Shipping &amp; freight</a><a href="index.html#connect">Accounting</a><a href="index.html#connect">Email, calendar &amp; Excel</a></nav>
+  <nav aria-label="Account"><h4>Account</h4><a href="index.html#early">Start free trial</a><a href="index.html#early">Sign in</a><a href="index.html#film">Live demo</a></nav>
+  <nav aria-label="Legal and support"><h4>Company</h4><a href="support.html">Support</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><span class="fw-soon">iPhone app: coming soon on the App Store</span></nav>
+  <div class="fw-foot-base"><span>© 2026 FraterCorp</span><span>Encrypted credentials · Isolated workspaces · Stripe billing</span></div>
+</div></footer>
+
+</div>
+<script>
+document.body.classList.add('mkt');
+/* FraterCorp marketing site (Glass Lab v4): hero lab, how-it-works tabs, integration globe.
+   No dependencies. Every animation pauses offscreen / in hidden tabs and respects prefers-reduced-motion. */(() => {
+  'use strict';
+
+  const RM = matchMedia('(prefers-reduced-motion: reduce)');
+  let reduced = RM.matches;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, p) => a + (b - a) * p;
+  const ease = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+  const easeOut = (p) => 1 - Math.pow(1 - p, 3);
+  const lin = (p) => p;
+  const seg = (t, a, b, f = ease) => f(clamp((t - a) / (b - a)));
+  const fmt = (n) => Math.round(n).toLocaleString('en-US');
+  const money = (n, d = 0) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const mmss = (s) => { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  const visHooks = [];
+  document.addEventListener('visibilitychange', () => visHooks.forEach((f) => f()));
+  const motionHooks = [];
+  RM.addEventListener('change', (e) => { reduced = e.matches; motionHooks.forEach((f) => f()); });
+
+  // rAF loop that only runs while started; dt is clamped so a backgrounded frame never jumps.
+  function Loop(step) {
+    let raf = 0, last = 0, on = false;
+    const tick = (now) => { if (!on) return; const dt = Math.min(0.05, (now - last) / 1000); last = now; step(dt); if (on) raf = requestAnimationFrame(tick); };
+    return {
+      start() { if (on) return; on = true; last = performance.now(); raf = requestAnimationFrame(tick); },
+      stop() { on = false; cancelAnimationFrame(raf); },
+      get on() { return on; },
+    };
+  }
+  function inView(el, cb, threshold = 0.1) {
+    if (!('IntersectionObserver' in window)) { cb(true); return; }
+    new IntersectionObserver((es) => es.forEach((e) => cb(e.isIntersecting)), { threshold }).observe(el);
+  }
+
+  /* =====================================================================
+     0. PHOTOS + HEADER
+     Photo slots ([data-photo]) show /img/<name>.jpg only when the name is listed in
+     /img/manifest.json, so a missing file never causes a 404. Until then the CSS fallback scene shows.
+     ===================================================================== */
+  function photos() {
+    const slots = $$('[data-photo]'); if (!slots.length || !window.fetch) return;
+    fetch('img/manifest.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((m) => {
+      const list = new Set((m && Array.isArray(m.photos) ? m.photos : []).map(String));
+      slots.forEach((el) => {
+        const name = el.dataset.photo; if (!list.has(name)) return;
+        const img = new Image();
+        img.onload = () => el.classList.add('has-photo');
+        img.src = 'img/' + name + '.jpg';
+      });
+    }).catch(() => {});
+  }
+  function header() {
+    const nav = $('#siteNav'); if (!nav) return;
+    let raf = 0;
+    const set = () => { raf = 0; nav.classList.toggle('at-top', window.scrollY < 24); };
+    window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(set); }, { passive: true });
+    set();
+  }
+
+  /* =====================================================================
+     3. INTEGRATION HUB: rotating wireframe globe on canvas
+     ===================================================================== */
+  function hub() {
+    const cv = $('#hubCanvas'); if (!cv || !cv.getContext) return;
+    const ctx = cv.getContext('2d');
+    const D2R = Math.PI / 180;
+    const nodes = [
+      { n: 'Amazon', l: 'a', lat: 28, lon: 10 },
+      { n: 'Shopify', l: 'S', lat: -22, lon: 55 },
+      { n: 'eBay', l: 'e', lat: 42, lon: 100 },
+      { n: 'Walmart', l: 'W', lat: -38, lon: 145 },
+      { n: 'WooCommerce', l: 'W', lat: 14, lon: 190 },
+      { n: 'Etsy', l: 'E', lat: -12, lon: 235 },
+      { n: 'TikTok Shop', l: 'T', lat: 46, lon: 280 },
+      { n: 'Mercado Libre', l: 'M', lat: -42, lon: 325 },
+    ].map((o) => {
+      const la = o.lat * D2R, lo = o.lon * D2R;
+      const v = [Math.cos(la) * Math.cos(lo), Math.sin(la), Math.cos(la) * Math.sin(lo)];
+      // tangent for a curved link: cross(v, up) normalised
+      let tg = [-v[2], 0, v[0]]; const m = Math.hypot(...tg) || 1; tg = tg.map((x) => x / m);
+      const ctrl = v.map((x, i) => x * 0.55 + tg[i] * 0.32);
+      return { ...o, v, ctrl, pulse: 0 };
+    });
+    const rings = [];
+    for (const lat of [-60, -30, 0, 30, 60]) { const pts = []; for (let i = 0; i <= 72; i++) { const lo = (i / 72) * Math.PI * 2, la = lat * D2R; pts.push([Math.cos(la) * Math.cos(lo), Math.sin(la), Math.cos(la) * Math.sin(lo)]); } rings.push(pts); }
+    for (let k = 0; k < 6; k++) { const lo = k * 30 * D2R, pts = []; for (let i = 0; i <= 48; i++) { const la = -Math.PI / 2 + (i / 48) * Math.PI; pts.push([Math.cos(la) * Math.cos(lo), Math.sin(la), Math.cos(la) * Math.sin(lo)]); } rings.push(pts); }
+    const bez = (nd, u) => nd.v.map((x, i) => 2 * (1 - u) * u * nd.ctrl[i] + u * u * x);
+
+    let col = {}, W = 0, H = 0, dpr = 1, yaw = 0.6, pitch = 0.32, pitchT = 0.32, BASE = 0.22, vel = BASE;
+    let packets = [], acc = 0, nextSpawn = 0.2, corePulse = 0, time = 0, dragging = false, lastX = 0, lastT = 0, visible = false;
+    const readColors = () => {
+      const cs = getComputedStyle(cv), g = (n) => cs.getPropertyValue(n).trim();
+      col = { a: g('--accent-a') || '#7c6cff', b: g('--accent-b') || '#6fb6ff', text: g('--text') || '#fff', disc: g('--solid-panel') || '#161b3a', ink: g('--on-accent') || '#0b1024' };
+      col.inC = col.a; col.outC = col.b; /* same tokens as the .hub-legend dots */
+    };
+    const resize = () => {
+      dpr = Math.min(2, window.devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    };
+    const seedStatic = () => { packets = nodes.flatMap((_, i) => [{ i, out: i % 2 === 1, u: 0.35 + (i % 3) * 0.18, sp: 0 }]); };
+
+    function draw(dt) {
+      if (!W || !H) return;
+      time += dt;
+      if (!dragging) vel += (BASE - vel) * Math.min(1, dt * 1.2);
+      yaw += vel * dt; pitch += (pitchT - pitch) * Math.min(1, dt * 3);
+      corePulse = Math.max(0, corePulse - dt * 2.2);
+      const cyw = Math.cos(yaw), syw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+      const R = Math.min(W, H) * 0.34, cx = W / 2, cy = H / 2 - H * 0.02, DST = 3.4;
+      const P = (p) => { const x1 = p[0] * cyw - p[2] * syw, z1 = p[0] * syw + p[2] * cyw; const y2 = p[1] * cp - z1 * sp, z2 = p[1] * sp + z1 * cp; const s = DST / (DST - z2); return [cx + x1 * R * s, cy - y2 * R * s, z2, s]; };
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+
+      // halo
+      const halo = ctx.createRadialGradient(cx, cy, R * 0.1, cx, cy, R * 1.35);
+      halo.addColorStop(0, col.a); halo.addColorStop(1, 'transparent');
+      ctx.globalAlpha = 0.12; ctx.fillStyle = halo; ctx.fillRect(0, 0, W, H);
+
+      // wireframe, back then front
+      const back = new Path2D(), front = new Path2D();
+      for (const ring of rings) {
+        let prev = P(ring[0]);
+        for (let i = 1; i < ring.length; i++) { const p = P(ring[i]); const path = prev[2] + p[2] > 0 ? front : back; path.moveTo(prev[0], prev[1]); path.lineTo(p[0], p[1]); prev = p; }
+      }
+      ctx.lineWidth = 1; ctx.strokeStyle = '#fff';
+      ctx.globalAlpha = 0.08; ctx.stroke(back); ctx.globalAlpha = 0.2; ctx.stroke(front);
+
+      // links
+      const np = nodes.map((nd) => P(nd.v));
+      nodes.forEach((nd, i) => {
+        ctx.beginPath();
+        for (let k = 0; k <= 20; k++) { const q = P(bez(nd, k / 20)); k ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }
+        ctx.globalAlpha = 0.18 + 0.22 * ((np[i][2] + 1) / 2); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.2; ctx.stroke();
+      });
+
+      // packets
+      if (!reduced) {
+        acc += dt;
+        if (acc > nextSpawn && packets.length < 40) { acc = 0; nextSpawn = 0.14 + Math.random() * 0.28; packets.push({ i: (Math.random() * nodes.length) | 0, out: Math.random() < 0.42, u: 0, sp: 0.42 + Math.random() * 0.3 }); }
+        packets.forEach((pk) => { pk.u += pk.sp * dt; });
+        packets = packets.filter((pk) => { if (pk.u < 1) return true; if (pk.out) nodes[pk.i].pulse = 1; else corePulse = 1; return false; });
+      }
+      const drawPackets = (wantFront) => {
+        for (const pk of packets) {
+          const nd = nodes[pk.i];
+          for (let k = 5; k >= 0; k--) {
+            const u = clamp(pk.u - k * 0.03); const ue = pk.out ? u : 1 - u;
+            const q = P(bez(nd, ue)); if ((q[2] > 0) !== wantFront) continue;
+            ctx.globalAlpha = (k ? (1 - k / 6) * 0.45 : 1) * (0.55 + 0.45 * ((q[2] + 1) / 2));
+            ctx.fillStyle = pk.out ? col.outC : col.inC;
+            ctx.beginPath(); ctx.arc(q[0], q[1], (k ? 2.2 : 3.4) * q[3], 0, Math.PI * 2); ctx.fill();
+          }
+        }
+      };
+      const fs = W < 420 ? 10.5 : 12;
+      const drawNode = (i) => {
+        const nd = nodes[i], q = np[i], depth = (q[2] + 1) / 2, r = Math.max(9, R * 0.075) * q[3];
+        nd.pulse = Math.max(0, nd.pulse - dt * 1.8);
+        if (nd.pulse > 0) { ctx.globalAlpha = nd.pulse * 0.7; ctx.strokeStyle = col.outC; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(q[0], q[1], r + (1 - nd.pulse) * 14, 0, Math.PI * 2); ctx.stroke(); }
+        ctx.globalAlpha = 0.45 + 0.55 * depth;
+        ctx.fillStyle = col.disc; ctx.beginPath(); ctx.arc(q[0], q[1], r, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,.10)'; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 1; ctx.stroke();
+        ctx.fillStyle = '#fff'; ctx.font = `800 ${Math.round(r * 1.05)}px 'Plus Jakarta Sans', Inter, system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(nd.l, q[0], q[1] + 0.5);
+        ctx.globalAlpha = 0.3 + 0.7 * depth; ctx.fillStyle = col.text; ctx.font = `600 ${fs}px 'Plus Jakarta Sans', Inter, system-ui, sans-serif`;
+        ctx.fillText(nd.n, q[0], q[1] + r + fs * 0.95);
+      };
+      const order = np.map((q, i) => [q[2], i]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+      drawPackets(false);
+      order.filter((i) => np[i][2] <= 0).forEach(drawNode);
+
+      // core
+      const cr = R * 0.17;
+      const glow = ctx.createRadialGradient(cx, cy, cr * 0.5, cx, cy, cr * (2.3 + corePulse * 0.6));
+      glow.addColorStop(0, col.a); glow.addColorStop(1, 'transparent');
+      ctx.globalAlpha = 0.35 + corePulse * 0.25; ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(cx, cy, cr * 3, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = 0.6; ctx.strokeStyle = col.b; ctx.lineWidth = 1.5; ctx.setLineDash([4, 6]); ctx.lineDashOffset = -time * 18;
+      ctx.beginPath(); ctx.arc(cx, cy, cr * 1.4, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+      const lg = ctx.createLinearGradient(cx - cr, cy - cr, cx + cr, cy + cr); lg.addColorStop(0, col.a); lg.addColorStop(1, col.b);
+      ctx.globalAlpha = 1; ctx.fillStyle = lg; ctx.beginPath(); ctx.arc(cx, cy, cr * (1 + corePulse * 0.06), 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = col.ink; ctx.font = `800 ${Math.round(cr * 1.05)}px 'Plus Jakarta Sans', Inter, system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('F', cx, cy + 1);
+
+      drawPackets(true);
+      order.filter((i) => np[i][2] > 0).forEach(drawNode);
+      ctx.globalAlpha = 1;
+    }
+
+    const loop = Loop(draw);
+    const sync = () => { if (!reduced && visible && !document.hidden) loop.start(); else { loop.stop(); if (reduced) { seedStatic(); draw(0); } } };
+    cv.addEventListener('pointerdown', (e) => { if (reduced) return; dragging = true; lastX = e.clientX; lastT = performance.now(); cv.setPointerCapture(e.pointerId); cv.classList.add('drag'); });
+    cv.addEventListener('pointermove', (e) => {
+      const r = cv.getBoundingClientRect(); pitchT = 0.32 + ((e.clientY - r.top) / r.height - 0.5) * 0.35;
+      if (!dragging) return;
+      const now = performance.now(), dx = e.clientX - lastX, dts = Math.max(0.008, (now - lastT) / 1000);
+      yaw += dx * 0.009; vel = clamp((dx * 0.009) / dts, -5, 5); lastX = e.clientX; lastT = now;
+    });
+    const end = () => { dragging = false; cv.classList.remove('drag'); };
+    cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+    cv.addEventListener('pointerleave', () => { pitchT = 0.32; });
+    readColors(); resize();
+    if ('ResizeObserver' in window) new ResizeObserver(() => { resize(); if (!loop.on) { if (reduced) seedStatic(); draw(0); } }).observe(cv);
+    const recolor = () => { readColors(); if (!loop.on) draw(0); };
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', recolor);
+    new MutationObserver(recolor).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
+    inView(cv, (v) => { visible = v; sync(); });
+    visHooks.push(sync); motionHooks.push(sync);
+    draw(0);
+  }
+
+  /* =====================================================================
+     1. TABS (shared): roving tabindex, arrows / Home / End, hidden panels
+     ===================================================================== */
+  function tabs(list, onSel) {
+    const ts = $$('[role="tab"]', list); list.hidden = false;
+    const sel = (i, focus) => {
+      ts.forEach((t, j) => {
+        const on = j === i, p = document.getElementById(t.getAttribute('aria-controls'));
+        t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
+        p.hidden = !on; p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', t.id);
+        if (!p.querySelector('button, a')) p.tabIndex = 0;
+      });
+      if (focus) ts[i].focus(); if (onSel) onSel(i);
+    };
+    ts.forEach((t, i) => {
+      t.addEventListener('click', () => sel(i));
+      t.addEventListener('keydown', (e) => {
+        const k = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: ts.length - 1 }[e.key];
+        if (k === undefined) return; e.preventDefault(); sel((k + ts.length) % ts.length, true);
+      });
+    });
+    sel(0);
+  }
+
+  /* =====================================================================
+     2. HERO LAB: rows swap the screen in the preview (crossfade), caption names the screen shown
+     ===================================================================== */
+  function lab() {
+    const root = $('#fcLab'); if (!root) return;
+    const fig = $('#fcPreview'), box = $('.fc-frame__in', fig), cap = $('#fcCap');
+    const info = {};
+    $$('img[src^="img/screens/"]').forEach((im) => {
+      const k = im.getAttribute('src').slice(12, -4); if (info[k]) return;
+      const c = fig.contains(im) ? null : im.closest('[data-cap]') || im.closest('figure');
+      info[k] = { alt: im.alt, cap: (c && (c.dataset.cap || (c.querySelector('figcaption') || {}).textContent)) || im.alt };
+    });
+    let front = $('img', box), cur = 'dashboard', tok = 0;
+    const back = front.cloneNode(); back.removeAttribute('fetchpriority'); back.alt = ''; back.setAttribute('aria-hidden', 'true'); back.classList.add('is-off'); box.appendChild(back);
+    const url = (k) => 'img/screens/' + k + '.jpg';
+    const show = (k) => {
+      if (!k || k === cur || !info[k]) return; cur = k; const t = ++tok;
+      const next = front === back ? $('img', box) : back; next.src = url(k);
+      const done = () => {
+        if (t !== tok) return;
+        next.alt = info[k].alt; next.removeAttribute('aria-hidden'); next.classList.remove('is-off');
+        front.alt = ''; front.setAttribute('aria-hidden', 'true'); front.classList.add('is-off'); front = next;
+        cap.textContent = info[k].cap;
+      };
+      (next.decode ? next.decode() : Promise.resolve()).then(done, done);
+    };
+    const rows = $$('button.fc-row[data-shot]', root);
+    rows.forEach((r) => {
+      r.addEventListener('click', () => { rows.forEach((x) => x.setAttribute('aria-pressed', String(x === r))); show(r.dataset.shot); });
+      const pre = () => { new Image().src = url(r.dataset.shot); };
+      r.addEventListener('pointerenter', pre, { once: true, passive: true }); r.addEventListener('focus', pre, { once: true });
+    });
+    tabs($('[role="tablist"]', root), (i) => {
+      const p = document.getElementById('fcL' + (i + 1));
+      if (p && p.dataset.shot) { rows.forEach((x) => x.setAttribute('aria-pressed', 'false')); show(p.dataset.shot); }
+    });
+  }
+
+  /* =====================================================================
+     3. HOW IT WORKS: six steps as tabs; counter "0N / 06"
+     ===================================================================== */
+  function how() {
+    const root = $('#fwGallery'); if (!root) return;
+    const n = $('#fcHowN'); root.classList.add('is-tabs');
+    tabs($('[role="tablist"]', root), (i) => { if (n) n.textContent = String(i + 1).padStart(2, '0'); });
+  }
+
+  const init = () => { header(); photos(); hub(); lab(); how(); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+
+/* ---------- Mega menu (desktop: hover/click panels; phone: burger + accordion) ---------- */
+(() => {
+  const menu = document.getElementById('fwMenu'); if (!menu) return;
+  const btns = [...menu.querySelectorAll('.mm-btn')]; const burger = document.getElementById('mmBurger');
+  const wide = () => window.matchMedia('(min-width: 961px)').matches;
+  const close = (except) => btns.forEach((b) => { if (b !== except) { b.setAttribute('aria-expanded', 'false'); document.getElementById(b.getAttribute('aria-controls')).hidden = true; } });
+  const open = (b) => { close(b); b.setAttribute('aria-expanded', 'true'); document.getElementById(b.getAttribute('aria-controls')).hidden = false; };
+  let t; let hoverAt = 0, hoverBtn = null; // a mouse click on a desktop button comes right after the hover that opened it: keep it open
+  btns.forEach((b) => {
+    const item = b.parentElement;
+    b.addEventListener('click', (e) => { e.stopPropagation(); if (hoverBtn === b && Date.now() - hoverAt < 600) { open(b); return; } b.getAttribute('aria-expanded') === 'true' ? close() : open(b); });
+    item.addEventListener('mouseenter', () => { if (!wide()) return; clearTimeout(t); if (b.getAttribute('aria-expanded') !== 'true') { hoverAt = Date.now(); hoverBtn = b; } open(b); });
+    item.addEventListener('mouseleave', () => { if (!wide()) return; t = setTimeout(() => close(), 160); });
+  });
+  menu.addEventListener('click', (e) => { const a = e.target.closest('a'); if (a) { close(); menu.classList.remove('mm-open'); burger && burger.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; } });
+  document.addEventListener('click', (e) => { if (!menu.contains(e.target) && e.target !== burger) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { const o = btns.find((b) => b.getAttribute('aria-expanded') === 'true'); close(); if (o) { o.focus(); return; } if (burger && menu.classList.contains('mm-open')) burger.click(), burger.focus(); } });
+  if (burger) burger.addEventListener('click', () => {
+    const on = !menu.classList.contains('mm-open'); menu.classList.toggle('mm-open', on); burger.setAttribute('aria-expanded', String(on));
+    burger.setAttribute('aria-label', on ? 'Close menu' : 'Open menu'); document.body.style.overflow = on ? 'hidden' : ''; if (!on) close();
+  });
+})();
+
+</script>
+<script>(()=>{const o=()=>{const t=location.hash&&document.getElementById(location.hash.slice(1));if(t&&t.tagName==="DETAILS")t.open=true};addEventListener("hashchange",o);o()})();</script>
+<script>/* ---------- Real liquid glass (2026-11-29): config + core. Kill switch: ?lg=0 or localStorage lg-off=1 ---------- */
+window.LG_CONFIG = {
+  cap: 6, maxArea: 90000, totalArea: 200000, minWidth: 961,
+  light: '.mkt :is(.fc-nav:not(.at-top) .container, .fc-pill, .fc-primary, .fc-chip)',
+  targets: [
+    { sel: '.mkt .site-nav:not(.at-top) .container', bezel: (w, h) => h * .34, scale: (w, h) => h * .62 },   /* no ca: sticky nav re-filters every scroll frame */
+    { sel: '.mkt .fc-hero-actions .fc-pill', bezel: (w, h) => h * .38, scale: (w, h) => h * .64 },
+    { sel: '.mkt .fw-channels .fc-chip', bezel: (w, h) => h * .4, scale: (w, h) => h * .5 }
+  ] };
+/* Liquid glass v1: pointer light (all browsers) + edge refraction (Chromium only). Safe no-op elsewhere. */
+(() => {
+  'use strict';
+  const C = Object.assign({ cap: 6, maxArea: 180000, totalArea: 420000, minWidth: 0, targets: [], light: '' }, window.LG_CONFIG || {});
+  const root = document.documentElement;
+  const mq = (q) => { try { return matchMedia(q).matches; } catch (e) { return false; } };
+  try { if (localStorage.getItem('lg-off') === '1' || /[?&]lg=0(&|$)/.test(location.search)) return; } catch (e) { /* storage blocked: carry on */ }
+
+  /* ---- pointer light ---- */
+  let raf = 0, ev = null, lit = null, lightOn = false;
+  const lightOK = () => !!C.light && mq('(hover: hover) and (pointer: fine)') && !mq('(prefers-reduced-motion: reduce)') && !mq('(prefers-reduced-transparency: reduce)') && !mq('(prefers-contrast: more)');
+  const unlit = () => { if (lit) { lit.style.removeProperty('--lg-o'); lit = null; } };
+  const paint = () => {
+    raf = 0; const t = ev && ev.target;
+    const host = t && t.closest ? t.closest(C.light) : null;
+    if (lit && lit !== host) unlit();
+    if (!host) return;
+    const r = host.getBoundingClientRect(); if (!r.width || !r.height) return;
+    host.style.setProperty('--lg-x', ((ev.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+    host.style.setProperty('--lg-y', ((ev.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+    host.style.setProperty('--lg-o', '1'); lit = host;
+  };
+  const onMove = (e) => { if (e.pointerType === 'touch') return; ev = e; if (!raf) raf = requestAnimationFrame(paint); };
+  const syncLight = () => {
+    const ok = lightOK(); if (ok === lightOn) return; lightOn = ok;
+    root.classList.toggle('lg-light', ok);
+    if (ok) { document.addEventListener('pointermove', onMove, { passive: true }); root.addEventListener('mouseleave', unlit); }
+    else { document.removeEventListener('pointermove', onMove); root.removeEventListener('mouseleave', unlit); unlit(); }
+  };
+
+  /* ---- refraction (Chromium only) ---- */
+  const brands = navigator.userAgentData && navigator.userAgentData.brands;
+  const chromium = Array.isArray(brands) && brands.some((b) => /Chromium/i.test(b.brand));
+  const canRefract = () => chromium && C.targets.length > 0 && CSS.supports('backdrop-filter', 'blur(1px)') && innerWidth >= C.minWidth
+    && (navigator.hardwareConcurrency || 8) >= 4 && (navigator.deviceMemory || 8) >= 4
+    && !mq('(prefers-reduced-transparency: reduce)') && !mq('(forced-colors: active)') && !mq('(prefers-contrast: more)');
+  const NS = 'http://www.w3.org/2000/svg', XL = 'http://www.w3.org/1999/xlink';
+  const attrs = (el, a) => { for (const k in a) el.setAttribute(k, a[k]); return el; };
+  let defs = null;
+  const getDefs = () => {
+    if (defs && defs.isConnected) return defs;
+    const svg = attrs(document.createElementNS(NS, 'svg'), { width: 0, height: 0, 'aria-hidden': 'true', focusable: 'false' });
+    svg.style.cssText = 'position:absolute;left:0;top:0;width:0;height:0;overflow:hidden;pointer-events:none'; /* never display:none */
+    defs = svg.appendChild(document.createElementNS(NS, 'defs')); document.body.appendChild(svg); return defs;
+  };
+
+  /* Displacement map: neutral centre, inward bend inside the bezel. R = x, G = y, 128 = no shift. */
+  const maps = new Map();
+  const mapURL = (w, h, r, bez) => {
+    const key = w + 'x' + h + 'r' + r + 'b' + bez;
+    if (maps.has(key)) return maps.get(key);
+    if (maps.size > 64) maps.clear();
+    const k = Math.min(1, 256 / Math.max(w, h));            /* one uniform factor keeps corner shapes true */
+    const W = Math.max(4, Math.round(w * k)), H = Math.max(4, Math.round(h * k));
+    const hw = W / 2, hh = H / 2, R = Math.min(r * k, hw, hh), B = Math.max(1, bez * k);
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const ctx = cv.getContext('2d'); const img = ctx.createImageData(W, H); const d = img.data;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const px = x + .5 - hw, py = y + .5 - hh;
+      const qx = Math.abs(px) - (hw - R), qy = Math.abs(py) - (hh - R);
+      let nx = 0, ny = 0, sd;
+      if (qx > 0 && qy > 0) { const l = Math.hypot(qx, qy) || 1; sd = l - R; nx = qx / l; ny = qy / l; }
+      else if (qx > qy) { sd = qx - R; nx = 1; } else { sd = qy - R; ny = 1; }
+      nx *= px < 0 ? -1 : 1; ny *= py < 0 ? -1 : 1;            /* outward normal */
+      const dist = -sd; let m = 0;                               /* px inside the edge */
+      if (dist >= 0 && dist < B) { const t = 1 - dist / B; m = t * t; }
+      const i = (y * W + x) * 4;
+      d[i] = Math.round(128 - 127 * m * nx);                     /* minus = sample inward */
+      d[i + 1] = Math.round(128 - 127 * m * ny);
+      d[i + 2] = 128; d[i + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+    const url = cv.toDataURL('image/png'); maps.set(key, url); return url;
+  };
+
+  const filters = new Map(); let fid = 0;
+  const filterFor = (w, h, r, o) => {
+    const bez = Math.max(2, Math.round(o.bezel(w, h, r))), scale = Math.round(o.scale(w, h, r));
+    const key = [w, h, r, bez, scale, o.ca ? 1 : 0].join('_');
+    if (filters.has(key)) return filters.get(key);
+    const id = 'lg-f' + (++fid);
+    const f = attrs(document.createElementNS(NS, 'filter'), { id, x: 0, y: 0, width: w, height: h,
+      filterUnits: 'userSpaceOnUse', primitiveUnits: 'userSpaceOnUse', 'color-interpolation-filters': 'sRGB' });
+    const fe = (tag, a) => f.appendChild(attrs(document.createElementNS(NS, tag), a));
+    const url = mapURL(w, h, r, bez);
+    const im = fe('feImage', { href: url, x: 0, y: 0, width: w, height: h, preserveAspectRatio: 'none', result: 'map' });
+    im.setAttributeNS(XL, 'xlink:href', url);
+    const dm = { in: 'SourceGraphic', in2: 'map', xChannelSelector: 'R', yChannelSelector: 'G', 'color-interpolation-filters': 'sRGB' };
+    if (!o.ca) fe('feDisplacementMap', Object.assign({ scale }, dm));
+    else {
+      [[1, '1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0', 'r'], [1.05, '0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0', 'g'], [1.1, '0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0', 'b']]
+        .forEach(([m, mat, n]) => {
+          fe('feDisplacementMap', Object.assign({ scale: Math.round(scale * m), result: 'd' + n }, dm));
+          fe('feColorMatrix', { in: 'd' + n, type: 'matrix', values: mat, result: 'c' + n });
+        });
+      fe('feBlend', { in: 'cr', in2: 'cg', mode: 'screen', result: 'rg' });
+      fe('feBlend', { in: 'rg', in2: 'cb', mode: 'screen' });
+    }
+    getDefs().appendChild(f); filters.set(key, id); return id;
+  };
+
+  const cands = new Set(), vis = new Set(), on = new Set();
+  let st = 0; const schedule = () => { clearTimeout(st); st = setTimeout(apply, 120); };
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? vis.add(e.target) : vis.delete(e.target))); schedule(); }, { rootMargin: '48px' }) : null;
+  const ro = 'ResizeObserver' in window ? new ResizeObserver(schedule) : null;
+  const collect = () => C.targets.forEach((o, i) => document.querySelectorAll(o.sel).forEach((el) => {
+    if (cands.has(el)) return; el.__lgT = i; cands.add(el); io.observe(el); ro.observe(el); }));
+  const blocked = (el) => {                                       /* backdrop-root ancestor: refraction would show only the parent fill */
+    for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+      const s = getComputedStyle(p);
+      if (s.backdropFilter !== 'none' || s.filter !== 'none' || s.opacity !== '1' || s.mixBlendMode !== 'normal'
+        || s.clipPath !== 'none' || (s.maskImage || 'none') !== 'none') return true;
+    }
+    return false;
+  };
+  const release = (el) => { if (el.classList.contains('lg-on')) el.classList.remove('lg-on'); el.style.removeProperty('--lg-filter'); };
+  const prune = () => {
+    const used = new Set([...on].map((el) => el.style.getPropertyValue('--lg-filter').replace(/^url\(#|\)$/g, '')));
+    filters.forEach((id, key) => { if (!used.has(id)) { const n = document.getElementById(id); if (n) n.remove(); filters.delete(key); } });
+  };
+  function apply() {
+    const ok = canRefract(); root.classList.toggle('lg-refract', ok);
+    const want = new Set(); let n = 0, area = 0;
+    if (ok) {
+      cands.forEach((el) => { if (!el.isConnected) { cands.delete(el); vis.delete(el); on.delete(el); io.unobserve(el); ro.unobserve(el); } });
+      const list = [...cands].filter((el) => vis.has(el)).sort((a, b) => a.__lgT - b.__lgT);
+      for (const el of list) {
+        if (n >= C.cap) break;
+        const o = C.targets[el.__lgT]; if (!el.matches(o.sel)) continue;
+        const w = el.offsetWidth, h = el.offsetHeight, a = w * h;     /* layout size: ignores hover transforms */
+        if (w < 8 || h < 8 || a > C.maxArea || area + a > C.totalArea || blocked(el)) continue;
+        const r = Math.round(Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, w / 2, h / 2));
+        el.style.setProperty('--lg-filter', 'url(#' + filterFor(w, h, r, o) + ')');
+        if (!el.classList.contains('lg-on')) el.classList.add('lg-on');
+        want.add(el); n++; area += a;
+      }
+    }
+    on.forEach((el) => { if (!want.has(el)) release(el); });
+    on.clear(); want.forEach((el) => on.add(el));
+    if (filters.size > 48) prune();
+  }
+  const strip = (s) => (s || '').replace(/\blg-(on|light|refract)\b/g, '').replace(/\s+/g, ' ').trim();
+  let mt = 0;
+  const mo = new MutationObserver((recs) => {
+    if (recs.every((r) => r.type === 'attributes' && r.attributeName === 'class' && strip(r.oldValue) === strip(r.target.getAttribute('class')))) return; /* our own toggles */
+    if (recs.some((r) => r.target.id === 'siteNav' && r.attributeName === 'class')) {   /* nav pill <-> at-top: drop refraction now, re-check soon */
+      const c = document.querySelector('#siteNav.at-top .container'); if (c) release(c); schedule(); }
+    clearTimeout(mt); mt = setTimeout(() => { collect(); schedule(); }, 250);
+  });
+
+  const start = () => {
+    syncLight();
+    ['(prefers-reduced-motion: reduce)', '(prefers-reduced-transparency: reduce)', '(hover: hover) and (pointer: fine)', '(forced-colors: active)', '(prefers-contrast: more)']
+      .forEach((q) => { try { matchMedia(q).addEventListener('change', () => { syncLight(); if (chromium) schedule(); }); } catch (e) { /* old engine */ } });
+    if (!chromium || !C.targets.length || !io || !ro) return;
+    collect(); schedule();
+    mo.observe(document.body, { subtree: true, childList: true, attributes: true, attributeOldValue: true, attributeFilter: ['class', 'aria-selected', 'hidden'] });
+    addEventListener('resize', schedule, { passive: true });
+    document.addEventListener('transitionend', schedule, { passive: true, capture: true });   /* data-reveal fades finish -> re-check opacity ancestors */
+    document.addEventListener('animationend', schedule, { passive: true, capture: true });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true }); else start();
+})();
+</script>
+</body>
+</html>
