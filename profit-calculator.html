@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-yLnSZhovICcYSjRdrL+Uw4bXHjczwki5A2EQX0PcwOc=' 'sha256-3QcTOhioCnXhXmRp66jyzvQEEQ9o9EOx2/r6GpBeqWQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Yc2ciEoPYXf0WNGzOj0tcnh4v7fDuZdxZouVf0H9zt4=' 'sha256-3QcTOhioCnXhXmRp66jyzvQEEQ9o9EOx2/r6GpBeqWQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Marketplace profit calculator — FraterCorp</title>
 <meta name="description" content="Free profit calculator for online sellers. Compare profit per unit, margin, break-even price and monthly profit on Amazon, eBay, Etsy, Walmart, Shopify, WooCommerce, TikTok Shop and Mercado Libre.">
@@ -25,7 +25,7 @@
 
 
 
-<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* Self-hosted variable fonts (Inter, Plus Jakarta Sans — SIL Open Font License, see /fonts/LICENSE-*.txt).
    Served from our own origin: no render-blocking request to Google Fonts, no third-party IP logging, and a strict CSP can say font-src 'self'.
@@ -79,7 +79,7 @@
   .pc-more { display: grid; }
   .pc-more .pc-field:first-child { border-top: 0; padding-top: .25rem; }
 
-  .pc-res { container-type: inline-size; min-width: 0; }
+  .pc-res { min-width: 0; }
   .pc-h { font: 600 1rem/1.3 var(--font); color: var(--text-2); }
   .pc-best { margin: 0 0 .75rem; font: 700 1.25rem/1.4 var(--font-display); letter-spacing: -.015em; min-height: 1.6em; color: var(--text); }
   .pc-best b { color: var(--text); }
@@ -93,10 +93,10 @@
   .pc-loss .pc-nums div:first-child dd { color: var(--loss); }
   .pc-nums { display: grid; grid-template-columns: repeat(4, 5.75rem); gap: .75rem; margin: 0; text-align: right; }
   .pc-nums dt { font-size: .8125rem; color: var(--muted); } .pc-nums dd { margin: 0; font: 600 1rem/1.3 var(--font); font-variant-numeric: tabular-nums; color: var(--text); }
-  @container (max-width: 44rem) {
-    .pc-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-    .pc-nums { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); text-align: left; gap: .5rem; }
-  }
+  /* Was @container (max-width: 44rem): the results pane is narrower than 44rem at nearly every width, so the two-row layout is the default
+     (the W3C checker does not know @container yet). */
+  .pc-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .pc-nums { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); text-align: left; gap: .5rem; }
   @media (max-width: 40rem) {
     .pc-row { grid-template-columns: minmax(0, 1fr); }
     .pc-nums { grid-template-columns: repeat(4, minmax(0, 1fr)); text-align: left; gap: .5rem; }
@@ -505,7 +505,7 @@
     });
     render();
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  start(); // every element it uses is above this script, so results render before the first paint (no layout shift under the panel)
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 <script>/* ---------- Real liquid glass (2026-11-29): config + core. Kill switch: ?lg=0 or localStorage lg-off=1 ---------- */
