@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BGV29oevjGCYxYv0Z8z2Fpb3GgLDzPIajiSxrEcaxpI=' 'sha256-hVjmp7Fe97lbO8p6IWAlJ1BnvpIm3dC/djvBQs40HRY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BGV29oevjGCYxYv0Z8z2Fpb3GgLDzPIajiSxrEcaxpI=' 'sha256-x5QzmjvJQlamlB+N4Qged4BKNyE7UgeGVkNyXKuyM2w='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Manufacturing — FraterCorp</title>
 <meta name="description" content="Bills of materials, work orders and real cost, for brands that make or assemble their own products.">
@@ -237,6 +237,47 @@ window.LG_CONFIG = {
       const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); if (!touched) play(ins[0]); } }, { threshold: 0.6 });
       io.observe(flow);
     }
+  }
+
+  /* ---- AI agents page: four desks as tabs; each example proposal drafts itself in, and Approve / Skip show the outcome ---- */
+  const desks = $('.ag-desks');
+  if (desks) {
+    const tabs = $$('[role=tab]', desks);
+    const draftIn = (panel) => {
+      const card = $('.ag-prop', panel); if (!card) return;
+      card.classList.remove('done', 'drafting'); void card.offsetWidth;
+      card.classList.add(calm() ? 'done' : 'drafting');
+      const st = $('.ag-state', card); st.textContent = ''; card.classList.remove('approved', 'skipped');
+      $$('footer .btn', card).forEach((b) => { b.disabled = false; });
+    };
+    const select = (t, focus) => {
+      tabs.forEach((x) => { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; $('#' + x.getAttribute('aria-controls')).hidden = !on; });
+      if (focus) t.focus();
+      draftIn($('#' + t.getAttribute('aria-controls')));
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t));
+      t.addEventListener('keydown', (e) => {
+        const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (k) { e.preventDefault(); select(tabs[(i + k + tabs.length) % tabs.length], true); }
+        else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); select(tabs[e.key === 'Home' ? 0 : tabs.length - 1], true); }
+      });
+    });
+    $$('.ag-prop', desks).forEach((card) => {
+      const st = $('.ag-state', card);
+      const settle = (cls, text) => { card.classList.add(cls); st.textContent = text; $$('footer .btn', card).forEach((b) => { b.disabled = true; }); };
+      $('.ag-ok', card).addEventListener('click', (e) => {
+        const now = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+        settle('approved', `Approved at ${now}. ${e.currentTarget.dataset.ok}, and logged.`);
+      });
+      $('.ag-skip', card).addEventListener('click', () => settle('skipped', 'Skipped. Nothing changes.'));
+    });
+    /* draft the first card in when the desks scroll into view */
+    const first = $('.ag-panel:not([hidden])', desks);
+    if ('IntersectionObserver' in window && !calm()) {
+      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); draftIn($('.ag-panel:not([hidden])', desks) || first); } }, { threshold: 0.35 });
+      io.observe(desks);
+    } else if (first) $('.ag-prop', first).classList.add('done');
   }
 
   /* ---- Overview: filter by menu column, and search ---- */

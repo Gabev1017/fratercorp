@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BGV29oevjGCYxYv0Z8z2Fpb3GgLDzPIajiSxrEcaxpI=' 'sha256-hVjmp7Fe97lbO8p6IWAlJ1BnvpIm3dC/djvBQs40HRY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BGV29oevjGCYxYv0Z8z2Fpb3GgLDzPIajiSxrEcaxpI=' 'sha256-x5QzmjvJQlamlB+N4Qged4BKNyE7UgeGVkNyXKuyM2w='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>AI agents — FraterCorp</title>
-<meta name="description" content="Scheduled AI helpers that draft replies, reorders, price changes and month-end steps for you to approve.">
+<title>AI agents for your seller business — FraterCorp</title>
+<meta name="description" content="Front desk, orders, restock, reviews: which FraterCorp agent does the legwork at each desk, and what you approve.">
 <meta name="theme-color" content="#eef1fb">
 <meta property="og:type" content="website"><meta property="og:site_name" content="FraterCorp">
-<meta property="og:title" content="AI agents — FraterCorp"><meta property="og:description" content="Scheduled AI helpers that draft replies, reorders, price changes and month-end steps for you to approve.">
+<meta property="og:title" content="AI agents for your seller business — FraterCorp"><meta property="og:description" content="Front desk, orders, restock, reviews: which FraterCorp agent does the legwork at each desk, and what you approve.">
 <meta property="og:image" content="https://fratercompany.com/img/brand/og-1200x630.png">
 <link rel="icon" href="../img/brand/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="../img/brand/favicon.svg" type="image/svg+xml">
@@ -239,6 +239,47 @@ window.LG_CONFIG = {
     }
   }
 
+  /* ---- AI agents page: four desks as tabs; each example proposal drafts itself in, and Approve / Skip show the outcome ---- */
+  const desks = $('.ag-desks');
+  if (desks) {
+    const tabs = $$('[role=tab]', desks);
+    const draftIn = (panel) => {
+      const card = $('.ag-prop', panel); if (!card) return;
+      card.classList.remove('done', 'drafting'); void card.offsetWidth;
+      card.classList.add(calm() ? 'done' : 'drafting');
+      const st = $('.ag-state', card); st.textContent = ''; card.classList.remove('approved', 'skipped');
+      $$('footer .btn', card).forEach((b) => { b.disabled = false; });
+    };
+    const select = (t, focus) => {
+      tabs.forEach((x) => { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; $('#' + x.getAttribute('aria-controls')).hidden = !on; });
+      if (focus) t.focus();
+      draftIn($('#' + t.getAttribute('aria-controls')));
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t));
+      t.addEventListener('keydown', (e) => {
+        const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (k) { e.preventDefault(); select(tabs[(i + k + tabs.length) % tabs.length], true); }
+        else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); select(tabs[e.key === 'Home' ? 0 : tabs.length - 1], true); }
+      });
+    });
+    $$('.ag-prop', desks).forEach((card) => {
+      const st = $('.ag-state', card);
+      const settle = (cls, text) => { card.classList.add(cls); st.textContent = text; $$('footer .btn', card).forEach((b) => { b.disabled = true; }); };
+      $('.ag-ok', card).addEventListener('click', (e) => {
+        const now = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+        settle('approved', `Approved at ${now}. ${e.currentTarget.dataset.ok}, and logged.`);
+      });
+      $('.ag-skip', card).addEventListener('click', () => settle('skipped', 'Skipped. Nothing changes.'));
+    });
+    /* draft the first card in when the desks scroll into view */
+    const first = $('.ag-panel:not([hidden])', desks);
+    if ('IntersectionObserver' in window && !calm()) {
+      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); draftIn($('.ag-panel:not([hidden])', desks) || first); } }, { threshold: 0.35 });
+      io.observe(desks);
+    } else if (first) $('.ag-prop', first).classList.add('done');
+  }
+
   /* ---- Overview: filter by menu column, and search ---- */
   const q = $('#ftQ'), count = $('#ftCount');
   if (q) {
@@ -297,24 +338,95 @@ window.LG_CONFIG = {
 <section class="ft-hero"><div class="container ft-hero-grid">
   <div class="ft-hero-copy">
     <nav class="ft-crumbs" aria-label="Breadcrumb"><a href="../index.html">FraterCorp</a><span aria-hidden="true">/</span><a href="index.html#productivity">Productivity</a></nav>
-    <h1>AI agents</h1>
-    <p class="ft-lede">Scheduled AI helpers that draft replies, reorders, price changes and month-end steps for you to approve.</p>
+    <h1>AI agents for your seller business</h1>
+    <p class="ft-lede">The front desk, orders, restock and reviews each get a helper that reads your live data on a schedule and drafts the work. You approve what goes out.</p>
     <div class="fw-cta ft-cta"><a href="../early-access.html" class="btn primary fw-btn-lg">Get early access</a><a href="../docs/ai-agents.html" class="btn fw-btn-glass fw-btn-lg">Read the guide</a></div>
   </div>
   <figure class="ft-shot fw-window"><div class="fw-chrome"><i></i><i></i><i></i><span>app.fratercorp.com</span></div><picture><source type="image/webp" srcset="../img/screens/ai-assistant-640.webp 640w, ../img/screens/ai-assistant-960.webp 960w, ../img/screens/ai-assistant.webp 1440w, ../img/screens/ai-assistant-2880.webp 2880w" sizes="(min-width: 1180px) 680px, 94vw"><img src="../img/screens/ai-assistant-960.jpg" srcset="../img/screens/ai-assistant-960.jpg 960w, ../img/screens/ai-assistant.jpg 1440w" sizes="(min-width: 1180px) 680px, 94vw" width="1440" height="900" fetchpriority="high" decoding="async" alt="AI agents in FraterCorp"></picture></figure>
 </div></section>
 
-<section class="ft-sec" aria-labelledby="flowTitle"><div class="container">
-  <div class="fw-head"><span class="fw-kicker">How it connects</span><h2 id="flowTitle">What goes in.<br><span>What comes out.</span></h2></div>
-  <div class="ft-flow" data-title="AI agents">
-    <ul class="ft-node ft-in" aria-label="Goes in"><li><button type="button" class="ft-chip" data-side="in" data-i="0">Your live data</button></li><li><button type="button" class="ft-chip" data-side="in" data-i="1">Your rules</button></li><li><button type="button" class="ft-chip" data-side="in" data-i="2">Schedules</button></li></ul>
-    <div class="ft-wire" aria-hidden="true"><i></i></div>
-    <div class="ft-core" aria-hidden="true"><b>FraterCorp</b><span>AI agents</span></div>
-    <div class="ft-wire" aria-hidden="true"><i></i></div>
-    <ul class="ft-node ft-out" aria-label="Comes out"><li><button type="button" class="ft-chip" data-side="out" data-i="0">Drafts to approve</button></li><li><button type="button" class="ft-chip" data-side="out" data-i="1">Approved actions</button></li><li><button type="button" class="ft-chip" data-side="out" data-i="2">Activity log</button></li></ul>
+<section class="ft-sec ag-desks" aria-labelledby="desksTitle"><div class="container">
+  <div class="fw-head"><span class="fw-kicker">Four desks</span><h2 id="desksTitle">Every seller staffs the same four desks.<br><span>Give each one an agent.</span></h2><p>Pick a desk to see who does the legwork there and the kind of draft it hands you.</p></div>
+  <div class="ag-tabs" role="tablist" aria-label="Desks"><button type="button" role="tab" class="ag-tab" id="agt-front" aria-controls="agp-front" aria-selected="true" tabindex="0"><b>Front desk</b><small>Inbox triage agent</small></button><button type="button" role="tab" class="ag-tab" id="agt-orders" aria-controls="agp-orders" aria-selected="false" tabindex="-1"><b>Orders desk</b><small>Routing rules + Anomaly watch</small></button><button type="button" role="tab" class="ag-tab" id="agt-restock" aria-controls="agp-restock" aria-selected="false" tabindex="-1"><b>Restock</b><small>Daily reorder agent</small></button><button type="button" role="tab" class="ag-tab" id="agt-reviews" aria-controls="agp-reviews" aria-selected="false" tabindex="-1"><b>Reviews &amp; listings</b><small>Listing quality agent</small></button></div>
+  <div class="ag-panel" role="tabpanel" id="agp-front" aria-labelledby="agt-front">
+    <div class="ag-copy">
+      <p class="ag-when"><span class="ag-dot" aria-hidden="true"></span>Every hour</p>
+      <h3>Front desk: Inbox triage agent</h3>
+      <p>Reads new customer messages from Gmail, Outlook and the marketplace inboxes, sorts each one (where is my order, return, damaged, pre-sale, spam), suggests tags and who should answer, and drafts a reply from the order facts.</p>
+      <p class="ag-you"><b>Your part.</b> You read the draft and press Send. Marketplace replies stay inside each channel’s messaging rules: no links, no coupons, no review requests.</p>
+      <ul class="ag-links"><li><a href="messages-inbox.html">Messages inbox</a></li><li><a href="helpdesk.html">Helpdesk</a></li><li><a href="customer-portal.html">Customer portal</a></li><li><a href="gmail-outlook.html">Gmail &amp; Outlook</a></li></ul>
+    </div>
+    <article class="ag-prop" aria-label="Example proposal">
+      <header><span class="ag-prop-k">Example proposal</span><span class="ag-conf" style="--c:92">92% sure</span></header>
+      <h4>Where is my order: SO-00085 from Isabella Moore</h4>
+      <dl><div><dt>Category</dt><dd>Where is my order</dd></div><div><dt>Tags</dt><dd>wismo, amazon</dd></div><div><dt>Answer by</dt><dd>Demo Owner</dd></div></dl>
+      <p class="ag-draft">Hi Isabella, your order SO-00085 shipped on Nov 27 with UPS and is due on Dec 2. The tracking number is on the order page in your Amazon account.</p>
+      <p class="ag-why"><b>Why</b> Shipped 3 days ago. Tracking shows it in transit with no delay events.</p>
+      <footer><button type="button" class="btn primary ag-ok" data-ok="Reply sent from your Amazon inbox">Approve</button><button type="button" class="btn fw-btn-glass ag-skip">Skip</button><span class="ag-state" aria-live="polite"></span></footer>
+    </article>
   </div>
-  <p class="ft-flow-say" aria-live="polite">Tap anything above to follow it through FraterCorp.</p>
-  <p class="ft-flow-note">Orders and stock sync every 15 minutes by default. AI suggestions only take effect after you approve them.</p>
+  <div class="ag-panel" role="tabpanel" id="agp-orders" aria-labelledby="agt-orders" hidden>
+    <div class="ag-copy">
+      <p class="ag-when"><span class="ag-dot" aria-hidden="true"></span>Rules on every order, Anomaly watch daily at 7 AM</p>
+      <h3>Orders desk: Routing rules + Anomaly watch</h3>
+      <p>Rules send each order to the right warehouse, carrier or dropship supplier the moment it arrives, and tag or hold the odd ones. Anomaly watch compares the last 7 days with the 4 weeks before and explains unusual drops or spikes in orders, returns and ad spend.</p>
+      <p class="ag-you"><b>Your part.</b> You write and test the rules. Anomaly findings come with likely causes and a suggested task you can accept or skip.</p>
+      <ul class="ag-links"><li><a href="order-routing.html">Order routing</a></li><li><a href="automations.html">Automations</a></li><li><a href="pick-and-pack.html">Pick &amp; pack</a></li><li><a href="shipping-labels.html">Shipping labels</a></li></ul>
+    </div>
+    <article class="ag-prop" aria-label="Example proposal">
+      <header><span class="ag-prop-k">Example proposal</span><span class="ag-conf" style="--c:78">78% sure</span></header>
+      <h4>Walmart orders down 44% vs the 4 weeks before</h4>
+      <dl><div><dt>This week</dt><dd>18 orders</dd></div><div><dt>Usual week</dt><dd>32 orders</dd></div><div><dt>Alert at</dt><dd>40% change</dd></div></dl>
+      <p class="ag-draft">Likely causes: WM-TOWEL-GRY went out of stock on Walmart on Nov 24, and the Buy Box on WM-SHEET-Q moved to another seller. Suggested task: restock WM-TOWEL-GRY and check the WM-SHEET-Q price.</p>
+      <p class="ag-why"><b>Why</b> Amazon and Shopify orders are flat over the same days, so the drop is specific to Walmart.</p>
+      <footer><button type="button" class="btn primary ag-ok" data-ok="Task added to your list">Approve</button><button type="button" class="btn fw-btn-glass ag-skip">Skip</button><span class="ag-state" aria-live="polite"></span></footer>
+    </article>
+  </div>
+  <div class="ag-panel" role="tabpanel" id="agp-restock" aria-labelledby="agt-restock" hidden>
+    <div class="ag-copy">
+      <p class="ag-when"><span class="ag-dot" aria-hidden="true"></span>Daily at 7 AM</p>
+      <h3>Restock: Daily reorder agent</h3>
+      <p>Turns the demand forecast into draft purchase orders, one per supplier. By default it plans for a 14-day supplier lead time and 30 days of cover, and writes a reason on every line.</p>
+      <p class="ag-you"><b>Your part.</b> Change any quantity, then approve. The purchase order is created with your permissions and lands in the audit log.</p>
+      <ul class="ag-links"><li><a href="inventory.html">Inventory</a></li><li><a href="purchasing.html">Purchase</a></li><li><a href="supplier-portal.html">Supplier portal</a></li><li><a href="amazon-fba.html">Amazon FBA</a></li></ul>
+    </div>
+    <article class="ag-prop" aria-label="Example proposal">
+      <header><span class="ag-prop-k">Example proposal</span><span class="ag-conf" style="--c:86">86% sure</span></header>
+      <h4>Draft PO to Pacific Packaging: 3 SKUs, 840 units</h4>
+      <dl><div><dt>BOX-12x9</dt><dd>400 units</dd></div><div><dt>MAILER-10</dt><dd>300 units</dd></div><div><dt>TAPE-48</dt><dd>140 units</dd></div></dl>
+      <p class="ag-draft">BOX-12x9 has 11 days of stock left against a 14-day lead time. MAILER-10 sells 9 a day and has 120 on hand. TAPE-48 tops up to 30 days of cover.</p>
+      <p class="ag-why"><b>Why</b> Forecast from the last 90 days of orders, with the holiday weeks weighted.</p>
+      <footer><button type="button" class="btn primary ag-ok" data-ok="PO-00112 created, waiting to send">Approve</button><button type="button" class="btn fw-btn-glass ag-skip">Skip</button><span class="ag-state" aria-live="polite"></span></footer>
+    </article>
+  </div>
+  <div class="ag-panel" role="tabpanel" id="agp-reviews" aria-labelledby="agt-reviews" hidden>
+    <div class="ag-copy">
+      <p class="ag-when"><span class="ag-dot" aria-hidden="true"></span>Weekly, Monday 9 AM</p>
+      <h3>Reviews &amp; listings: Listing quality agent</h3>
+      <p>Finds listings that score under 85 on a channel’s content rules and drafts title and bullet fixes that pass them. Reviews from every channel sit in one list, and every reply is checked against the marketplace’s rules before it goes out.</p>
+      <p class="ag-you"><b>Your part.</b> Approve a fix and FraterCorp updates the listing on each channel. Review replies are yours to write; the check catches a coupon-for-rating slip before a marketplace does.</p>
+      <ul class="ag-links"><li><a href="reviews.html">Reviews</a></li><li><a href="listings.html">Listings &amp; prices</a></li><li><a href="competitor-research.html">Competitor research</a></li><li><a href="repricing.html">Repricing</a></li></ul>
+    </div>
+    <article class="ag-prop" aria-label="Example proposal">
+      <header><span class="ag-prop-k">Example proposal</span><span class="ag-conf" style="--c:88">88% sure</span></header>
+      <h4>LINEN-WRAP-M: fix title and bullets</h4>
+      <dl><div><dt>Amazon score</dt><dd>71 → 92</dd></div><div><dt>Walmart score</dt><dd>78 → 90</dd></div><div><dt>Bullets</dt><dd>5, one rewritten</dd></div></dl>
+      <p class="ag-draft">New title: Women’s Linen Wrap Dress, Midi Length, Tie Waist, Natural Beige, Size M</p>
+      <p class="ag-why"><b>Why</b> The title was missing size and colour, and one bullet used a claim Amazon does not allow (“best on the market”).</p>
+      <footer><button type="button" class="btn primary ag-ok" data-ok="Listing updated on Amazon and Walmart">Approve</button><button type="button" class="btn fw-btn-glass ag-skip">Skip</button><span class="ag-state" aria-live="polite"></span></footer>
+    </article>
+  </div>
+  <p class="ag-note">Proposals above use demo data. Approving here only shows what happens; nothing is sent.</p>
+</div></section>
+
+<section class="ft-sec ft-sec-tight ag-loop" aria-labelledby="loopTitle"><div class="container">
+  <div class="fw-head"><span class="fw-kicker">How an agent works</span><h2 id="loopTitle">It drafts. You decide.</h2></div>
+  <ol class="ag-steps">
+    <li><b>Reads on a schedule</b><span>Each agent looks at your live orders, stock, messages and listings at its set time, and only at the data its job needs.</span></li>
+    <li><b>Drafts with reasons</b><span>Every proposal shows its reasoning, a before and after, a confidence score and links to the source rows.</span></li>
+    <li><b>Waits for you</b><span>Approved changes run with your team’s permissions and land in the audit log. Runs stop at the daily AI budget you set.</span></li>
+  </ol>
+  <p class="ag-more">Two more on the team: <a href="repricing.html">Pricing watch</a>, daily at 8 AM, proposes prices that stay above your cost floor, and <a href="bank-reconciliation.html">Month-end close</a> suggests bank matches and bills. <a href="../index.html#agents">See all six on the map <span aria-hidden="true">&rarr;</span></a></p>
 </div></section>
 
 <section class="ft-sec ft-sec-tight" aria-labelledby="doTitle"><div class="container ft-split">
