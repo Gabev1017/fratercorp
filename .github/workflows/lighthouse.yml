@@ -1,0 +1,26 @@
+# Speed bot (fratercompany.com): Lighthouse on every page, phone settings, every Monday and on demand.
+# Fails when accessibility or SEO drops under 95; warns when performance drops under 90. Reports are attached to the run.
+name: Speed bot (Lighthouse)
+on:
+  schedule:
+    - cron: '23 7 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: treosh/lighthouse-ci-action@v12
+        with:
+          urls: |
+            https://fratercompany.com/
+            https://fratercompany.com/profit-calculator.html
+            https://fratercompany.com/support.html
+            https://fratercompany.com/privacy.html
+            https://fratercompany.com/terms.html
+          configPath: ./.github/lighthouserc.json
+          uploadArtifacts: true
+          temporaryPublicStorage: true

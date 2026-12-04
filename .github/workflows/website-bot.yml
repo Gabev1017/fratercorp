@@ -1,0 +1,55 @@
+# Website bot (fratercompany.com): pages, links, files, SEO basics and the App Store pages (privacy, terms, support).
+#   Pull requests and pushes: checks the files in the repo before they go live (fails on a broken page, link or file).
+#   Every 6 hours: checks the live site and keeps ONE issue labelled "website-bot" open while something is broken; closes it when fixed.
+name: Website bot
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: website-bot-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check the files in this commit
+        if: github.event_name == 'pull_request' || github.event_name == 'push'
+        run: node .github/bots/site-health.mjs .
+      - name: Check the live site
+        id: live
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        run: node .github/bots/site-health.mjs https://fratercompany.com
+      - name: Open, update or close the website-bot issue
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const r = JSON.parse(fs.readFileSync('report.json', 'utf8'));
+            const label = 'website-bot';
+            try { await github.rest.issues.getLabel({ ...context.repo, name: label }); }
+            catch { await github.rest.issues.createLabel({ ...context.repo, name: label, color: 'c9a227', description: 'Opened by the website bot' }); }
+            const open = (await github.rest.issues.listForRepo({ ...context.repo, labels: label, state: 'open', per_page: 5 })).data;
+            const run = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const body = `${r.report}\n\n[Run log](${run}) · updated ${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC\n\n---\n_Opened by the FraterCorp website bot. It closes this issue by itself once the site is fixed._`;
+            if (r.blocking.length) {
+              const title = `Website bot: ${r.blocking.length} problem${r.blocking.length === 1 ? '' : 's'} on fratercompany.com`;
+              if (open[0]) await github.rest.issues.update({ ...context.repo, issue_number: open[0].number, title, body });
+              else await github.rest.issues.create({ ...context.repo, title, body, labels: [label] });
+            } else if (open[0]) {
+              await github.rest.issues.createComment({ ...context.repo, issue_number: open[0].number, body: `Fixed: the live site passed every check. [Run log](${run})` });
+              await github.rest.issues.update({ ...context.repo, issue_number: open[0].number, state: 'closed', state_reason: 'completed' });
+            }
