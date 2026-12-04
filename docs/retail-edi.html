@@ -21,7 +21,7 @@
 <header class="dc-top"><div class="dc-wrap dc-topin">
   <a class="dc-logo" href="../index.html"><svg class="logo-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.5 18.5H11.5a2 2 0 0 0-2 2V46.5M54.5 46.5V20.5a2 2 0 0 0-2-2h-4.5"/><path d="M5 46.5h54v2.5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M17 12.5h28l-3.5 13h-21z"/><path d="M31 12.5v13"/><path d="M45 12.5l2.3-5.5h4.2"/><circle cx="25" cy="33.5" r="2.6"/><circle cx="38" cy="33.5" r="2.6"/></svg>FraterCorp</a><a class="dc-hc" href="index.html">Help center</a>
   <form class="dc-search" role="search" action="index.html" method="get"><label class="dc-sr" for="dcQ">Search the Help center</label>
-    <input id="dcQ" name="q" type="search" placeholder="Search help — e.g. FBA, reviews, Excel" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="dcResults" aria-expanded="false">
+    <input id="dcQ" name="q" type="text" inputmode="search" enterkeyhint="search" placeholder="Search help — e.g. FBA, reviews, Excel" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="dcResults" aria-expanded="false">
     <div class="dc-results" id="dcResults" role="listbox" aria-label="Search results" hidden></div></form>
   <nav class="dc-toplinks" aria-label="Site"><a href="../index.html">FraterCorp website</a><a class="dc-btn" href="../early-access.html">Early access</a></nav>
 </div></header>
@@ -45,20 +45,20 @@
 
 <div class="dc-body">
 <p>The <strong>Retail EDI</strong> app is for suppliers that sell to big retailers who order by EDI. It starts off — turn it on in <a href="choose-your-apps.html">Apps</a>.</p>
-<h3 id="1-add-a-trading-partner">1. Add a trading partner</h3>
+<h2 id="1-add-a-trading-partner">1. Add a trading partner</h2>
 <p>Open <strong>Retail EDI</strong>, click <strong>Add retailer</strong> and start from the retailer&#39;s preset. Fill in the IDs and settings from <strong>that retailer&#39;s EDI guide</strong> — the guide always wins over the preset. Map their item numbers or UPCs to your SKUs, with case packs.</p>
-<h3 id="2-purchase-orders-in-850">2. Purchase orders in (850)</h3>
+<h2 id="2-purchase-orders-in-850">2. Purchase orders in (850)</h2>
 <p>Click <strong>Upload / paste X12</strong> for the file your EDI provider gives you, or have files dropped into your workspace&#39;s inbox folder. Each purchase order becomes a sales order with the retailer&#39;s PO number, ship window and distribution center.</p>
 <ul><li>Clean POs are confirmed automatically.</li><li>POs with a problem stay as drafts, with each problem listed (&quot;Line 30: no product for buyer part …&quot;). Fix the mapping and click <strong>Re-check item mapping</strong>.</li><li>Changes (860) update quantities, prices, lines or dates.</li></ul>
-<h3 id="3-acknowledge-855">3. Acknowledge (855)</h3>
+<h2 id="3-acknowledge-855">3. Acknowledge (855)</h2>
 <p>For each line, accept, reject, change the quantity or price, or backorder. The order follows what you promised.</p>
-<h3 id="4-cartons-and-labels">4. Cartons and labels</h3>
+<h2 id="4-cartons-and-labels">4. Cartons and labels</h2>
 <p>Auto-pack by case pack or enter your own carton list. Every carton gets an SSCC number from your GS1 company prefix, and FraterCorp prints 4×6 GS1-128 carton labels.</p>
-<h3 id="5-ship-notice-856-and-invoice-810">5. Ship notice (856) and invoice (810)</h3>
+<h2 id="5-ship-notice-856-and-invoice-810">5. Ship notice (856) and invoice (810)</h2>
 <p>After shipping, send the ASN with cartons, weights, carrier and tracking, then the invoice for what actually shipped.</p>
-<h3 id="6-send-the-files">6. Send the files</h3>
+<h2 id="6-send-the-files">6. Send the files</h2>
 <p>Everything waits in the <strong>Outbox</strong> (draft → ready → sent → acknowledged). Download files or <strong>Export ready files</strong> for your EDI provider.</p>
-<h3 id="stay-compliant">Stay compliant</h3>
+<h2 id="stay-compliant">Stay compliant</h2>
 <p>The <strong>compliance board</strong> shows what&#39;s due or late for each retailer — acknowledgments, ASNs, labels, invoices — worst first, with countdowns. Log every <strong>chargeback</strong> (retailer fine) to see what mistakes cost you.</p>
 <div class="dc-callout dc-important" role="note"><b>Important</b><p>FraterCorp prepares and checks the EDI files, but it doesn&#39;t connect to an AS2 or VAN network itself. You send the files through your EDI provider.</p></div>
 </div>

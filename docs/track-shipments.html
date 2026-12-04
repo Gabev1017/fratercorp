@@ -21,7 +21,7 @@
 <header class="dc-top"><div class="dc-wrap dc-topin">
   <a class="dc-logo" href="../index.html"><svg class="logo-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.5 18.5H11.5a2 2 0 0 0-2 2V46.5M54.5 46.5V20.5a2 2 0 0 0-2-2h-4.5"/><path d="M5 46.5h54v2.5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M17 12.5h28l-3.5 13h-21z"/><path d="M31 12.5v13"/><path d="M45 12.5l2.3-5.5h4.2"/><circle cx="25" cy="33.5" r="2.6"/><circle cx="38" cy="33.5" r="2.6"/></svg>FraterCorp</a><a class="dc-hc" href="index.html">Help center</a>
   <form class="dc-search" role="search" action="index.html" method="get"><label class="dc-sr" for="dcQ">Search the Help center</label>
-    <input id="dcQ" name="q" type="search" placeholder="Search help — e.g. FBA, reviews, Excel" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="dcResults" aria-expanded="false">
+    <input id="dcQ" name="q" type="text" inputmode="search" enterkeyhint="search" placeholder="Search help — e.g. FBA, reviews, Excel" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="dcResults" aria-expanded="false">
     <div class="dc-results" id="dcResults" role="listbox" aria-label="Search results" hidden></div></form>
   <nav class="dc-toplinks" aria-label="Site"><a href="../index.html">FraterCorp website</a><a class="dc-btn" href="../early-access.html">Early access</a></nav>
 </div></header>
@@ -46,13 +46,13 @@
 <div class="dc-body">
 <p><strong>Shipments</strong> shows every package and freight shipment with its status.</p>
 <figure class="dc-shot"><img src="img/studio-screens-shipments.jpg" alt="Shipments: parcels and freight in one list" fetchpriority="high" decoding="async"><figcaption>Shipments: parcels and freight in one list</figcaption></figure>
-<h3 id="add-tracking">Add tracking</h3>
+<h2 id="add-tracking">Add tracking</h2>
 <ul><li><strong>From an order:</strong> open it and click <strong>Add tracking / PRO</strong>. Parcel numbers are recognised automatically. For freight, pick the carrier and type the PRO number.</li><li><strong>From ShipStation:</strong> connect it once and labels you print there mark orders shipped by themselves (checked every 30 minutes).</li><li><strong>From your 3PL or broker:</strong> upload their CSV or Excel tracking file, or ask them to send tracking to your private 3PL link.</li></ul>
 <p>30 carriers are supported, including UPS, USPS, FedEx, DHL, OnTrac, Amazon Logistics, Canada Post and freight carriers like Estes, Old Dominion, Saia, XPO and R+L.</p>
 <figure class="dc-shot"><img src="../img/screens/shipment-freight.jpg" alt="A freight shipment with PRO number and scan history" loading="lazy" decoding="async"><figcaption>A freight shipment with PRO number and scan history</figcaption></figure>
-<h3 id="live-tracking">Live tracking</h3>
+<h2 id="live-tracking">Live tracking</h2>
 <p>When live tracking is set up for your workspace, FraterCorp shows the scan history and estimated delivery and moves orders to shipped and delivered by itself. Problems (exceptions) and freight deliveries can alert your Teams channel. Without it, carrier links still work and you can set statuses by hand.</p>
-<h3 id="send-tracking-to-the-marketplace">Send tracking to the marketplace</h3>
+<h2 id="send-tracking-to-the-marketplace">Send tracking to the marketplace</h2>
 <p>For Shopify and Amazon (your own fulfilled orders), FraterCorp sends the tracking number to the marketplace, so the marketplace can tell the buyer.</p>
 </div>
 </article>

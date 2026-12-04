@@ -21,7 +21,7 @@
 <header class="dc-top"><div class="dc-wrap dc-topin">
   <a class="dc-logo" href="../index.html"><svg class="logo-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.5 18.5H11.5a2 2 0 0 0-2 2V46.5M54.5 46.5V20.5a2 2 0 0 0-2-2h-4.5"/><path d="M5 46.5h54v2.5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M17 12.5h28l-3.5 13h-21z"/><path d="M31 12.5v13"/><path d="M45 12.5l2.3-5.5h4.2"/><circle cx="25" cy="33.5" r="2.6"/><circle cx="38" cy="33.5" r="2.6"/></svg>FraterCorp</a><a class="dc-hc" href="index.html">Help center</a>
   <form class="dc-search" role="search" action="index.html" method="get"><label class="dc-sr" for="dcQ">Search the Help center</label>
-    <input id="dcQ" name="q" type="search" placeholder="Search help — e.g. FBA, reviews, Excel" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="dcResults" aria-expanded="false">
+    <input id="dcQ" name="q" type="text" inputmode="search" enterkeyhint="search" placeholder="Search help — e.g. FBA, reviews, Excel" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="dcResults" aria-expanded="false">
     <div class="dc-results" id="dcResults" role="listbox" aria-label="Search results" hidden></div></form>
   <nav class="dc-toplinks" aria-label="Site"><a href="../index.html">FraterCorp website</a><a class="dc-btn" href="../early-access.html">Early access</a></nav>
 </div></header>
@@ -44,14 +44,14 @@
 <div class="dc-meta"><span class="dc-chip">Essentials (always on)</span><a class="dc-open" href="../early-access.html">Try it when FraterCorp opens →</a></div>
 
 <div class="dc-body">
-<h3 id="how-permissions-work">How permissions work</h3>
+<h2 id="how-permissions-work">How permissions work</h2>
 <p>FraterCorp has 14 areas: orders · products &amp; listings · inventory &amp; warehouse · purchasing &amp; suppliers · customers &amp; messages · marketing &amp; social · returns &amp; portal · shipping &amp; labels · finance, invoices &amp; ads · reports &amp; Excel · marketplaces &amp; integrations · automations · settings &amp; team · billing.</p>
 <p>Each role gets <strong>none</strong>, <strong>view</strong> or <strong>edit</strong> for each area. People only see the pages they can view, and pages they can only view are read-only.</p>
 <p><strong>Marketing &amp; social</strong> covers Social posts. Writing posts needs edit. Approving them needs at least view, and the member must be named under <strong>Social posts → Accounts → Approvers</strong> (owners and admins always can). New custom roles start at none, so add it for anyone who works on social posts.</p>
-<h3 id="make-a-custom-role">Make a custom role</h3>
+<h2 id="make-a-custom-role">Make a custom role</h2>
 <ol class="dc-steps"><li>Open <strong>Team &amp; security → Roles</strong>.</li><li>Click <strong>New role</strong> and start from a built-in role (Sales, Warehouse, Finance, Viewer…).</li><li>Change any area to none, view or edit, and save.</li><li>Give the role to members on the <strong>Members</strong> tab.</li></ol>
 <div class="dc-callout dc-note" role="note"><b>Note</b><p>Connecting integrations, saving keys and deleting things always stay with the owner and admins, whatever a custom role allows.</p></div>
-<h3 id="the-audit-log">The audit log</h3>
+<h2 id="the-audit-log">The audit log</h2>
 <p><strong>Team &amp; security → Audit log</strong> records every change: who, when, from which device, what changed (before and after), plus sign-ins, failed sign-ins, two-step changes, role changes and invites.</p>
 <ul><li>Filter by person, area, type, date or text.</li><li>Click a row for the full detail.</li><li><strong>Export CSV</strong>.</li></ul>
 <p>Passwords, keys and card numbers are never stored in the log. Entries are kept for a year by default.</p>

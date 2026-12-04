@@ -21,7 +21,7 @@
 <header class="dc-top"><div class="dc-wrap dc-topin">
   <a class="dc-logo" href="../index.html"><svg class="logo-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.5 18.5H11.5a2 2 0 0 0-2 2V46.5M54.5 46.5V20.5a2 2 0 0 0-2-2h-4.5"/><path d="M5 46.5h54v2.5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M17 12.5h28l-3.5 13h-21z"/><path d="M31 12.5v13"/><path d="M45 12.5l2.3-5.5h4.2"/><circle cx="25" cy="33.5" r="2.6"/><circle cx="38" cy="33.5" r="2.6"/></svg>FraterCorp</a><a class="dc-hc" href="index.html">Help center</a>
   <form class="dc-search" role="search" action="index.html" method="get"><label class="dc-sr" for="dcQ">Search the Help center</label>
-    <input id="dcQ" name="q" type="search" placeholder="Search help — e.g. FBA, reviews, Excel" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="dcResults" aria-expanded="false">
+    <input id="dcQ" name="q" type="text" inputmode="search" enterkeyhint="search" placeholder="Search help — e.g. FBA, reviews, Excel" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="dcResults" aria-expanded="false">
     <div class="dc-results" id="dcResults" role="listbox" aria-label="Search results" hidden></div></form>
   <nav class="dc-toplinks" aria-label="Site"><a href="../index.html">FraterCorp website</a><a class="dc-btn" href="../early-access.html">Early access</a></nav>
 </div></header>
@@ -46,29 +46,29 @@
 <div class="dc-body">
 <p><strong>Subscriptions</strong> makes the same order again on a schedule: every few days, weeks or months. Use it for customers of your own store and for wholesale buyers.</p>
 <p>If you don&#39;t see <strong>eCommerce → Subscriptions</strong>, an owner or admin can turn on the <strong>Subscriptions</strong> app under <strong>Apps</strong>.</p>
-<h3 id="start-a-subscription">Start a subscription</h3>
+<h2 id="start-a-subscription">Start a subscription</h2>
 <ol class="dc-steps"><li>Open <strong>eCommerce → Subscriptions</strong> and click <strong>New subscription</strong>.</li><li>Search for the customer.</li><li>Pick how often: for example every <strong>2 weeks</strong> or every <strong>1 month</strong>.</li><li>Pick the day of the first order.</li><li>Add the products. Leave the price empty to use the normal price (a wholesale buyer gets the price from their price list).</li><li>Choose when it ends: never, after a number of orders, or on a day.</li><li>Click <strong>Start subscription</strong>.</li></ol>
 <p>You can also start one from the customer: open the customer and click <strong>New subscription</strong> in the <strong>Subscriptions</strong> section.</p>
 <div class="dc-callout dc-important" role="note"><b>Important</b><p>Marketplace buyers can&#39;t have a subscription. Amazon, eBay, Walmart, Etsy and other marketplaces own their buyers, so FraterCorp refuses them. Subscriptions are for your own store and wholesale customers.</p></div>
-<h3 id="how-the-orders-are-made">How the orders are made</h3>
+<h2 id="how-the-orders-are-made">How the orders are made</h2>
 <p>On the day of each order, FraterCorp makes a normal sales order. It takes stock, follows your order routing and shows up in <strong>Books</strong> like any other sale.</p>
 <ul><li><strong>Out of stock?</strong> The order is still made. The missing units go on backorder, and the run is marked <strong>Backorder</strong>.</li><li><strong>Wholesale:</strong> a <strong>draft invoice</strong> is made with the buyer&#39;s payment terms. Check it and send it from <strong>Invoices</strong>. Wholesale buyers also see the order in their portal.</li><li><strong>Days and dates</strong> follow your workspace time zone.</li><li><strong>Monthly orders</strong> keep their day. A subscription that started on the 31st orders on Feb 28, Mar 31, Apr 30 and so on.</li></ul>
 <p>If an order can&#39;t be made (for example a product was deleted), the run shows <strong>Failed</strong>. Fix the products, then click <strong>Retry</strong> on that run, or skip it.</p>
 <p>You can also click <strong>Make order now</strong> to make the next order today.</p>
 <p>If FraterCorp was off on an order day, it makes one order when it is back and moves the next order past today. An order that was also due today is covered by that one.</p>
 <div class="dc-callout dc-note" role="note"><b>Note</b><p>Each day is made once. Clicking twice, or two people at the same time, never makes two orders for the same day.</p></div>
-<h3 id="change-skip-pause-or-cancel">Change, skip, pause or cancel</h3>
+<h2 id="change-skip-pause-or-cancel">Change, skip, pause or cancel</h2>
 <p>Open a subscription to manage it.</p>
 <div class="dc-table"><table><thead><tr><th>Action</th><th>What happens</th></tr></thead><tbody><tr><td><strong>Edit</strong></td><td>Change products, prices, quantities or how often. Price changes apply from the next order; orders already made don&#39;t change. Switching to monthly keeps the day of the next order.</td></tr><tr><td><strong>Skip next order</strong></td><td>The next order is not made. The one after it stays on schedule.</td></tr><tr><td><strong>Pause</strong></td><td>No orders until you resume. Pick a <strong>Resume on</strong> day to restart it by itself. Orders that would have fallen in the pause are not made.</td></tr><tr><td><strong>Cancel subscription</strong></td><td>Pick a reason. Orders already made stay as they are.</td></tr></tbody></table></div>
 <p>Wholesale buyers can skip and pause their own subscriptions on the <strong>Repeat orders</strong> page of the wholesale portal. They can resume only a pause they made themselves. If you paused it, only you can resume it.</p>
-<h3 id="shopify-subscriptions">Shopify subscriptions</h3>
+<h2 id="shopify-subscriptions">Shopify subscriptions</h2>
 <p>If your Shopify store already sells subscriptions, click <strong>Import from Shopify</strong>. FraterCorp shows them next to your own, marked <strong>Shopify</strong>.</p>
 <p>Shopify keeps billing them, and their orders come in through the normal Shopify order sync. So FraterCorp never makes orders for them, and you change them in Shopify. If you have a FraterCorp subscription for the same customer and product, it is paused, so the customer is never charged twice. It can&#39;t be resumed while the Shopify subscription is active.</p>
 <p>The Shopify connection needs the read_own_subscription_contracts permission.</p>
-<h3 id="the-numbers">The numbers</h3>
+<h2 id="the-numbers">The numbers</h2>
 <div class="dc-table"><table><thead><tr><th>Tile</th><th>What it shows</th></tr></thead><tbody><tr><td><strong>MRR</strong></td><td>Monthly recurring revenue: each active subscription&#39;s order value turned into a monthly amount. Every 2 weeks counts as 52 ÷ 12 ÷ 2 orders a month. Shopify subscriptions in another currency are converted with your exchange rates, and left out if there is no rate.</td></tr><tr><td><strong>New · 30 days</strong></td><td>Subscriptions started in the last 30 days</td></tr><tr><td><strong>Cancelled · 30 days</strong></td><td>Subscriptions cancelled in the last 30 days, and the churn rate: cancelled ÷ all subscriptions that were live in that time</td></tr><tr><td><strong>Runs · next 7 days</strong></td><td>Active FraterCorp subscriptions with an order due in the next 7 days. Shopify makes its own orders.</td></tr><tr><td><strong>Failed runs</strong></td><td>Orders that could not be made and wait for Retry or Skip</td></tr></tbody></table></div>
 <p>Click a tile to see those subscriptions in the list.</p>
-<h3 id="who-can-use-it">Who can use it</h3>
+<h2 id="who-can-use-it">Who can use it</h2>
 <p>Subscriptions are part of <strong>Orders</strong> in <strong>Team &amp; security</strong>. People with view access see subscriptions. People with edit access can start, change, skip, pause and cancel them. Searching for a customer when starting one also needs view access to <strong>Customers</strong>.</p>
 </div>
 </article>

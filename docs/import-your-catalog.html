@@ -21,7 +21,7 @@
 <header class="dc-top"><div class="dc-wrap dc-topin">
   <a class="dc-logo" href="../index.html"><svg class="logo-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.5 18.5H11.5a2 2 0 0 0-2 2V46.5M54.5 46.5V20.5a2 2 0 0 0-2-2h-4.5"/><path d="M5 46.5h54v2.5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M17 12.5h28l-3.5 13h-21z"/><path d="M31 12.5v13"/><path d="M45 12.5l2.3-5.5h4.2"/><circle cx="25" cy="33.5" r="2.6"/><circle cx="38" cy="33.5" r="2.6"/></svg>FraterCorp</a><a class="dc-hc" href="index.html">Help center</a>
   <form class="dc-search" role="search" action="index.html" method="get"><label class="dc-sr" for="dcQ">Search the Help center</label>
-    <input id="dcQ" name="q" type="search" placeholder="Search help — e.g. FBA, reviews, Excel" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="dcResults" aria-expanded="false">
+    <input id="dcQ" name="q" type="text" inputmode="search" enterkeyhint="search" placeholder="Search help — e.g. FBA, reviews, Excel" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="dcResults" aria-expanded="false">
     <div class="dc-results" id="dcResults" role="listbox" aria-label="Search results" hidden></div></form>
   <nav class="dc-toplinks" aria-label="Site"><a href="../index.html">FraterCorp website</a><a class="dc-btn" href="../early-access.html">Early access</a></nav>
 </div></header>
@@ -46,17 +46,17 @@
 <div class="dc-body">
 <p>You don&#39;t have to type your products in one by one. FraterCorp reads the files you already have.</p>
 <figure class="dc-shot"><img src="img/studio-screens-products.jpg" alt="The products list with SKU, ASIN, price, cost, margin and stock" fetchpriority="high" decoding="async"><figcaption>The products list with SKU, ASIN, price, cost, margin and stock</figcaption></figure>
-<h3 id="upload-your-catalog">Upload your catalog</h3>
+<h2 id="upload-your-catalog">Upload your catalog</h2>
 <ol class="dc-steps"><li>Open <strong>Products</strong> and click <strong>Upload</strong> (or press Ctrl+K and choose <strong>Import catalog</strong>).</li><li>Pick your file. Excel (.xlsx), CSV, tab-separated text, OpenDocument and JSON all work.</li><li>Check the preview. Columns are matched by their names, so Amazon, Shopify, WooCommerce and eBay exports work as they are.</li><li>Click <strong>Import</strong>. Products that already exist (same SKU) are updated, new ones are added.</li></ol>
 <div class="dc-callout dc-tip" role="note"><b>Tip</b><p>Amazon reports work as you download them: All Listings, Active and Inactive Listings, Open Listings, the Inventory Report and Amazon-fulfilled Inventory. Re-importing a report refreshes prices and stock.</p></div>
-<h3 id="update-stock-counts-from-a-file">Update stock counts from a file</h3>
+<h2 id="update-stock-counts-from-a-file">Update stock counts from a file</h2>
 <ol class="dc-steps"><li>Open <strong>Inventory</strong> and click <strong>Upload counts</strong>.</li><li>Choose whether each number <strong>sets</strong> the stock (a count) or <strong>adds</strong> to it (a delivery).</li><li>Import. Every change goes into the stock history, so you can see who changed what.</li></ol>
 <p>SKUs FraterCorp doesn&#39;t know are listed for you to check. They are never created by a count upload.</p>
-<h3 id="stock-at-several-locations">Stock at several locations</h3>
+<h2 id="stock-at-several-locations">Stock at several locations</h2>
 <p>File quantities are totals for the whole company. When a file lowers stock, units come off your default location first. If that runs out, the rest comes from the location with the most units, then the next. No location goes below zero. The import result lists every SKU that took units from another location. To change one location only, open <strong>Locations</strong>, pick it and adjust the SKU there.</p>
-<h3 id="templates">Templates</h3>
+<h2 id="templates">Templates</h2>
 <p>Not sure which columns to use? Download the catalog or inventory template from the upload window, fill it in and upload it again.</p>
-<h3 id="common-problems">Common problems</h3>
+<h2 id="common-problems">Common problems</h2>
 <ul><li><strong>&quot;Save as .xlsx&quot;</strong> — old .xls and Numbers files can&#39;t be read. Open them and save as .xlsx first.</li><li><strong>Title rows above the header</strong> are skipped automatically.</li><li><strong>Decimal commas</strong> (19,99) and semicolon-separated files are understood.</li><li><strong>Plan limits</strong> — if an import would go over the products your plan allows, nothing is imported and you are told why.</li></ul>
 </div>
 </article>

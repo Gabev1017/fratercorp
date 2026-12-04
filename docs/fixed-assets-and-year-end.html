@@ -21,7 +21,7 @@
 <header class="dc-top"><div class="dc-wrap dc-topin">
   <a class="dc-logo" href="../index.html"><svg class="logo-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.5 18.5H11.5a2 2 0 0 0-2 2V46.5M54.5 46.5V20.5a2 2 0 0 0-2-2h-4.5"/><path d="M5 46.5h54v2.5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M17 12.5h28l-3.5 13h-21z"/><path d="M31 12.5v13"/><path d="M45 12.5l2.3-5.5h4.2"/><circle cx="25" cy="33.5" r="2.6"/><circle cx="38" cy="33.5" r="2.6"/></svg>FraterCorp</a><a class="dc-hc" href="index.html">Help center</a>
   <form class="dc-search" role="search" action="index.html" method="get"><label class="dc-sr" for="dcQ">Search the Help center</label>
-    <input id="dcQ" name="q" type="search" placeholder="Search help — e.g. FBA, reviews, Excel" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="dcResults" aria-expanded="false">
+    <input id="dcQ" name="q" type="text" inputmode="search" enterkeyhint="search" placeholder="Search help — e.g. FBA, reviews, Excel" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="dcResults" aria-expanded="false">
     <div class="dc-results" id="dcResults" role="listbox" aria-label="Search results" hidden></div></form>
   <nav class="dc-toplinks" aria-label="Site"><a href="../index.html">FraterCorp website</a><a class="dc-btn" href="../early-access.html">Early access</a></nav>
 </div></header>
@@ -46,21 +46,21 @@
 <div class="dc-body">
 <p><strong>Books → Fixed assets</strong> keeps a register of the things you own for more than a year (computers, shelving, a van) and turns them into monthly depreciation. <strong>Books → Settings → Year-end close</strong> closes a fiscal year when you are done with it.</p>
 <figure class="dc-shot"><img src="img/studio-screens-books.jpg" alt="Books: income statement and the journal" fetchpriority="high" decoding="async"><figcaption>Books: income statement and the journal</figcaption></figure>
-<h3 id="add-an-asset">Add an asset</h3>
+<h2 id="add-an-asset">Add an asset</h2>
 <ol class="dc-steps"><li>Open <strong>Books → Fixed assets</strong> and click <strong>+ Fixed asset</strong>.</li><li>Enter the name, category, purchase date, <strong>cost</strong>, <strong>salvage value</strong> (what it is worth at the end) and <strong>useful life in months</strong>.</li><li>Pick the method: <strong>Straight-line</strong> (the same amount every month) or <strong>Declining balance</strong> (more at the start; factor 2 = double-declining).</li><li>The accounts are filled in for you: *Equipment*, *Accumulated depreciation* and *Depreciation*. Change them if you use other accounts.</li><li>If the purchase is not in your books yet, choose <strong>Record the purchase now → paid from</strong> your bank or card. If you already entered the bill or bank line, leave it on &quot;already in the books&quot;.</li></ol>
 <p>The schedule always adds up to exactly cost − salvage, to the cent. The purchase month is depreciated in full and the month you sell it not at all (full-month convention).</p>
-<h3 id="post-depreciation-every-month">Post depreciation every month</h3>
+<h2 id="post-depreciation-every-month">Post depreciation every month</h2>
 <p>Pick the month and click <strong>Post depreciation</strong>. Books creates one entry per asset per month (debit Depreciation, credit Accumulated depreciation), dated the last day of the month. Months already posted are skipped, so clicking twice never posts twice. <strong>Preview</strong> shows what will be posted first.</p>
 <p>If some months fall before your lock date, Books tells you which. Tick <strong>Catch up locked months</strong> to post them on the first open day instead.</p>
-<h3 id="sell-or-scrap-an-asset">Sell or scrap an asset</h3>
+<h2 id="sell-or-scrap-an-asset">Sell or scrap an asset</h2>
 <p>Open the asset and click <strong>Dispose / sell</strong>. Enter the date, the sale price (0 if scrapped) and where the money went. Books posts any missing months first, then removes the cost and accumulated depreciation and books the difference as a <strong>gain or loss on asset disposal</strong>.</p>
-<h3 id="close-the-year">Close the year</h3>
+<h2 id="close-the-year">Close the year</h2>
 <ol class="dc-steps"><li>In <strong>Books → Settings → Year-end close</strong>, pick a year that has ended and click <strong>Review close</strong>.</li><li>Check the net income and the accounts that will be closed into <strong>Retained earnings</strong>.</li><li>Tick the box to confirm and click <strong>Close</strong>.</li></ol>
 <p>The closing entry is dated the last day of the year, and the year is locked: nothing can be posted on or before that day — manual entries, depreciation, disposals and reversals are refused with a clear message. Sales or bills that arrive late for that year are posted on the first open day. Your income statement for the closed year still shows the year&#39;s activity.</p>
 <p>Years close in order. If your fiscal year does not start in January, set <strong>Fiscal year starts</strong> in Settings before you close your first year.</p>
-<h3 id="reopen-a-year">Reopen a year</h3>
+<h2 id="reopen-a-year">Reopen a year</h2>
 <p>Only an <strong>owner or admin</strong> can reopen, starting with the latest closed year. Reopening reverses the closing entry and puts the lock date back where it was. Both closing and reopening are recorded in the audit log (<strong>Team &amp; security → Audit log</strong>).</p>
-<h3 id="fba-shipments-in-transit">FBA shipments in transit</h3>
+<h2 id="fba-shipments-in-transit">FBA shipments in transit</h2>
 <p>When you mark an FBA shipment shipped, its units move from <strong>Inventory</strong> to <strong>Inventory in transit (FBA)</strong>. As Amazon checks units in, they move back to Inventory. When the shipment closes, whatever Amazon never received goes to <strong>Inventory adjustments</strong> — or to a claims account if you map *FBA inbound shortfall* to one in Settings → Account mapping. Turn this off under Settings → <strong>FBA shipments in transit</strong> if you prefer to keep everything in Inventory.</p>
 </div>
 </article>

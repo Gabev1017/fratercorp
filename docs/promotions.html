@@ -21,7 +21,7 @@
 <header class="dc-top"><div class="dc-wrap dc-topin">
   <a class="dc-logo" href="../index.html"><svg class="logo-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.5 18.5H11.5a2 2 0 0 0-2 2V46.5M54.5 46.5V20.5a2 2 0 0 0-2-2h-4.5"/><path d="M5 46.5h54v2.5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M17 12.5h28l-3.5 13h-21z"/><path d="M31 12.5v13"/><path d="M45 12.5l2.3-5.5h4.2"/><circle cx="25" cy="33.5" r="2.6"/><circle cx="38" cy="33.5" r="2.6"/></svg>FraterCorp</a><a class="dc-hc" href="index.html">Help center</a>
   <form class="dc-search" role="search" action="index.html" method="get"><label class="dc-sr" for="dcQ">Search the Help center</label>
-    <input id="dcQ" name="q" type="search" placeholder="Search help — e.g. FBA, reviews, Excel" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="dcResults" aria-expanded="false">
+    <input id="dcQ" name="q" type="text" inputmode="search" enterkeyhint="search" placeholder="Search help — e.g. FBA, reviews, Excel" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="dcResults" aria-expanded="false">
     <div class="dc-results" id="dcResults" role="listbox" aria-label="Search results" hidden></div></form>
   <nav class="dc-toplinks" aria-label="Site"><a href="../index.html">FraterCorp website</a><a class="dc-btn" href="../early-access.html">Early access</a></nav>
 </div></header>
@@ -46,25 +46,25 @@
 <div class="dc-body">
 <p><strong>Promotions</strong> puts every discount you run in one list: on your own store and on your marketplaces. Before you launch, it shows the profit on each product after the discount.</p>
 <p>If you don&#39;t see <strong>Marketing → Promotions</strong>, an owner or admin can turn on the <strong>Promotions</strong> app under <strong>Apps</strong>.</p>
-<h3 id="create-a-promotion">Create a promotion</h3>
+<h2 id="create-a-promotion">Create a promotion</h2>
 <ol class="dc-steps"><li>Click <strong>New promotion</strong>.</li><li>Give it a name and pick the type:<ul><li><strong>Percent off</strong> or <strong>Amount off</strong> each item.</li><li><strong>Buy X get Y</strong>: buy 2, get 1 at a discount. 100% means the extra item is free.</li><li><strong>Free shipping</strong>: type what you pay to ship an order, so the profit check counts it.</li><li><strong>Amazon coupon</strong> or <strong>eBay markdown</strong>: a percent or an amount off, for that marketplace only.</li></ul></li><li>Tick the channels. <strong>Own store</strong> is any sale you take yourself.</li><li>Pick the products, a category from <strong>Product content</strong>, or all products.</li><li>Set the start and end. Times are in your workspace time zone.</li><li>Add a code if buyers type one. Add a usage limit or a minimum order if you need them.</li><li>Click <strong>Check profit</strong> to see the numbers, then <strong>Save draft</strong>.</li></ol>
 <div class="dc-callout dc-tip" role="note"><b>Tip</b><p><strong>Extra cost per unit</strong> is for anything you pay per sale because of the promotion, like a coupon fee.</p></div>
-<h3 id="check-the-profit-before-you-launch">Check the profit before you launch</h3>
+<h2 id="check-the-profit-before-you-launch">Check the profit before you launch</h2>
 <p>Open a draft. <strong>Profit check</strong> lists each product on each channel:</p>
 <ul><li>the price after the discount,</li><li>the profit per unit after your product cost, landed cost and marketplace fees,</li><li>the margin.</li></ul>
 <p>Costs come from your products and FBA shipments. Fees come from your <strong>Marketplace fees</strong> settings, the same ones the <a href="profit-calculator.html">Profit calculator</a> uses. Check them first.</p>
 <p>A product is marked <strong>Below cost</strong> when it would lose money. It is marked <strong>Under floor</strong> when its margin is under your margin floor. The floor is 10% until an owner or admin changes it at the bottom of the page.</p>
 <p>The <strong>Below-margin SKUs</strong> tile counts every product that is below cost or under the floor in a promotion that has not ended. Click it to see them.</p>
-<h3 id="launch">Launch</h3>
+<h2 id="launch">Launch</h2>
 <ol class="dc-steps"><li>Open the draft and click <strong>Launch</strong>.</li><li>If a product would sell below cost, FraterCorp stops. Only an owner or admin can confirm and launch anyway.</li><li>If the discount is over your approval limit, you are asked to send it for approval. An approver decides under <strong>Approvals</strong>. To set the limit, add a <strong>Promotions over a discount percentage</strong> rule under <strong>Settings → Automation → Approvals</strong>. See <a href="approvals.html">Approvals</a>.</li></ol>
 <p>Launching needs edit access to <strong>Marketing &amp; social</strong>. Profit numbers need view access to <strong>Finance</strong>.</p>
 <p>A launched promotion keeps its terms. To change them, click <strong>End now</strong> and create a new one.</p>
-<h3 id="what-happens-on-each-channel">What happens on each channel</h3>
+<h2 id="what-happens-on-each-channel">What happens on each channel</h2>
 <div class="dc-table"><table><thead><tr><th>Channel</th><th>What FraterCorp does</th></tr></thead><tbody><tr><td>Shopify</td><td>Creates the discount code, or an automatic discount when there is no code. The Shopify connection needs the write_discounts scope.</td></tr><tr><td>eBay</td><td>Creates a markdown sale for the products (5% to 80% off in whole percents, or an amount off). Sign in to eBay again and allow sell.marketing if it asks. Buy X get Y and free shipping are set up in Seller Hub.</td></tr><tr><td>Amazon</td><td>Amazon has no way for apps to create coupons or promotions. Click <strong>Download draft</strong> and enter it in Seller Central under <strong>Advertising → Coupons</strong> or <strong>Promotions</strong>.</td></tr><tr><td>Other channels and Own store</td><td>Nothing is sent. Set the promotion up there yourself.</td></tr></tbody></table></div>
 <p>If a channel fails, the drawer shows why. Fix it and click <strong>Send again</strong>. <strong>End now</strong> also ends what was sent to Shopify and eBay. If a channel could not end it, click <strong>End on channels</strong> to try again.</p>
-<h3 id="stacking-warnings">Stacking warnings</h3>
+<h2 id="stacking-warnings">Stacking warnings</h2>
 <p>Two promotions stack when they run at the same time, on the same channel, for the same product. The drawer shows <strong>Stacks with</strong> and lists the products. You can still launch. Check the profit with both discounts in mind.</p>
-<h3 id="see-the-results">See the results</h3>
+<h2 id="see-the-results">See the results</h2>
 <p>Open a promotion to see <strong>Results</strong>: orders, units, revenue, the discount given and the profit after the discount.</p>
 <p>An order counts when it came in on one of the promotion&#39;s channels, during its dates, and used its code or the channel&#39;s promotion id. Shopify orders carry the code. eBay orders carry the markdown id. For Amazon, click <strong>Add Amazon promotion id</strong> and paste the id from Seller Central.</p>
 <div class="dc-callout dc-note" role="note"><b>Note</b><p>Orders are matched as they sync from your marketplaces. Orders you type in yourself are not matched to a promotion.</p></div>

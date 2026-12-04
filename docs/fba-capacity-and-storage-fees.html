@@ -21,7 +21,7 @@
 <header class="dc-top"><div class="dc-wrap dc-topin">
   <a class="dc-logo" href="../index.html"><svg class="logo-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.5 18.5H11.5a2 2 0 0 0-2 2V46.5M54.5 46.5V20.5a2 2 0 0 0-2-2h-4.5"/><path d="M5 46.5h54v2.5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M17 12.5h28l-3.5 13h-21z"/><path d="M31 12.5v13"/><path d="M45 12.5l2.3-5.5h4.2"/><circle cx="25" cy="33.5" r="2.6"/><circle cx="38" cy="33.5" r="2.6"/></svg>FraterCorp</a><a class="dc-hc" href="index.html">Help center</a>
   <form class="dc-search" role="search" action="index.html" method="get"><label class="dc-sr" for="dcQ">Search the Help center</label>
-    <input id="dcQ" name="q" type="search" placeholder="Search help — e.g. FBA, reviews, Excel" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="dcResults" aria-expanded="false">
+    <input id="dcQ" name="q" type="text" inputmode="search" enterkeyhint="search" placeholder="Search help — e.g. FBA, reviews, Excel" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="dcResults" aria-expanded="false">
     <div class="dc-results" id="dcResults" role="listbox" aria-label="Search results" hidden></div></form>
   <nav class="dc-toplinks" aria-label="Site"><a href="../index.html">FraterCorp website</a><a class="dc-btn" href="../early-access.html">Early access</a></nav>
 </div></header>
@@ -46,35 +46,35 @@
 <div class="dc-body">
 <p><strong>FBA capacity</strong> shows how much of Amazon&#39;s storage you use, what it costs and what to send next.</p>
 <p>If you don&#39;t see <strong>Warehouse → Amazon FBA → FBA capacity</strong>, an owner or admin can turn on the <strong>FBA capacity</strong> app under <strong>Apps</strong>. It is most useful once an Amazon channel is connected.</p>
-<h3 id="load-your-fba-inventory">Load your FBA inventory</h3>
+<h2 id="load-your-fba-inventory">Load your FBA inventory</h2>
 <ol class="dc-steps"><li>Click <strong>Update inventory</strong>.</li><li>Click <strong>Pull from Amazon</strong> if your Amazon channel is connected. FraterCorp asks Amazon for the FBA Inventory report.</li><li>Or download the report yourself: Seller Central → <strong>Reports → Fulfillment → FBA Inventory</strong>. Upload the file.</li></ol>
 <p>Each update replaces the last one. The report gives units by age, size and storage type.</p>
 <p>If a SKU has no size in the report, FraterCorp uses your <strong>Fee preview</strong> report from <strong>Reimbursements</strong>, or the box size on your FBA shipments.</p>
-<h3 id="set-your-capacity-limits">Set your capacity limits</h3>
+<h2 id="set-your-capacity-limits">Set your capacity limits</h2>
 <p>Amazon shows your limits in Seller Central under <strong>Warehouse → Capacity monitor</strong>.</p>
 <ol class="dc-steps"><li>Click <strong>Edit limits</strong>.</li><li>Pick the month and type the limit in cubic feet for each storage type: standard-size, oversize, apparel and footwear.</li><li>Click <strong>Save limits</strong>.</li></ol>
 <p>A month without its own limits uses the latest earlier month.</p>
-<h3 id="read-the-tiles">Read the tiles</h3>
+<h2 id="read-the-tiles">Read the tiles</h2>
 <div class="dc-table"><table><thead><tr><th>Tile</th><th>What it shows</th></tr></thead><tbody><tr><td>Capacity used</td><td>The fullest storage type, as a % of its limit</td></tr><tr><td>Aged 181+ units</td><td>Units older than 180 days, and how many SKUs</td></tr><tr><td>Fees this month</td><td>Storage, aged surcharge, low-inventory and overage fees (estimate)</td></tr><tr><td>At risk of stock-out</td><td>SKUs that sell out before your warning time</td></tr></tbody></table></div>
 <p>Click a tile to see the SKUs behind it. Click it again to show all.</p>
-<h3 id="plan-what-to-send">Plan what to send</h3>
+<h2 id="plan-what-to-send">Plan what to send</h2>
 <p>The <strong>Plan</strong> tab shows weeks of cover and how many units to send.</p>
 <ul><li>Demand comes from your <strong>Reorder forecast</strong> (Amazon orders).</li><li>Units already on the way in an FBA shipment count as inbound.</li><li><strong>Send</strong> fills up to your target weeks of cover.</li><li>It never sends more than sells within 180 days, so new units don&#39;t reach the aged surcharge.</li><li>When space is short, the SKUs with the least cover get it first.</li></ul>
 <p>To try a different limit, open <strong>What if the limit changes?</strong>, type a number and click <strong>Show plan</strong>. Nothing is saved.</p>
 <p>Change the target weeks under <strong>Plan settings</strong>.</p>
-<h3 id="aged-stock">Aged stock</h3>
+<h2 id="aged-stock">Aged stock</h2>
 <p>The <strong>Aged stock</strong> tab compares options over the next months against keeping the units:</p>
 <ul><li><strong>Remove (send back)</strong> — the removal fee. FraterCorp uses your own removal history when it has one.</li><li><strong>Liquidate</strong> — the fee, minus what Amazon pays, plus the units you give up.</li><li><strong>Run a promo</strong> — the discount you give.</li><li><strong>Ship less</strong> — when a planned FBA shipment would add more than you need.</li></ul>
 <p>The best saving is shown as the suggestion. Open a SKU to see every option.</p>
-<h3 id="removal-drafts">Removal drafts</h3>
+<h2 id="removal-drafts">Removal drafts</h2>
 <ol class="dc-steps"><li>Open an aged SKU and click <strong>Draft removal</strong>.</li><li>Pick the units and what happens to them, then click <strong>Save draft</strong>.</li><li>Under <strong>Removal drafts</strong>, click <strong>Download file</strong>.</li><li>In Seller Central, create the removal order with that file.</li></ol>
 <p>FraterCorp never sends a removal order to Amazon. You review and submit it in Seller Central.</p>
-<h3 id="fee-rates">Fee rates</h3>
+<h2 id="fee-rates">Fee rates</h2>
 <p>The <strong>Rates</strong> tab lists every rate with its source and the day it was checked.</p>
 <ul><li><strong>Secondary source</strong> — read on a third-party page or an Amazon forum post.</li><li><strong>Unverified</strong> — not confirmed on any page. Check it in Seller Central.</li><li><strong>Checked by you</strong> — a rate you edited.</li></ul>
 <p>To change a rate, click <strong>Edit</strong>, type the new rate, the date it starts and the source link. Older dates keep their old rate.</p>
 <p>Rates are in US dollars. Amounts show in your workspace currency at today&#39;s rate from <strong>Currencies</strong>. Without a rate they stay in dollars.</p>
-<h3 id="who-can-see-what">Who can see what</h3>
+<h2 id="who-can-see-what">Who can see what</h2>
 <ul><li><strong>Inventory: view</strong> opens the planner. <strong>Inventory: edit</strong> updates inventory, limits and removal drafts.</li><li>Fee amounts need <strong>Finance: view</strong>. Changing rates needs <strong>Finance: edit</strong>.</li></ul>
 </div>
 </article>

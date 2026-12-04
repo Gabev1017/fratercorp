@@ -21,7 +21,7 @@
 <header class="dc-top"><div class="dc-wrap dc-topin">
   <a class="dc-logo" href="../index.html"><svg class="logo-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.5 18.5H11.5a2 2 0 0 0-2 2V46.5M54.5 46.5V20.5a2 2 0 0 0-2-2h-4.5"/><path d="M5 46.5h54v2.5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M17 12.5h28l-3.5 13h-21z"/><path d="M31 12.5v13"/><path d="M45 12.5l2.3-5.5h4.2"/><circle cx="25" cy="33.5" r="2.6"/><circle cx="38" cy="33.5" r="2.6"/></svg>FraterCorp</a><a class="dc-hc" href="index.html">Help center</a>
   <form class="dc-search" role="search" action="index.html" method="get"><label class="dc-sr" for="dcQ">Search the Help center</label>
-    <input id="dcQ" name="q" type="search" placeholder="Search help — e.g. FBA, reviews, Excel" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="dcResults" aria-expanded="false">
+    <input id="dcQ" name="q" type="text" inputmode="search" enterkeyhint="search" placeholder="Search help — e.g. FBA, reviews, Excel" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="dcResults" aria-expanded="false">
     <div class="dc-results" id="dcResults" role="listbox" aria-label="Search results" hidden></div></form>
   <nav class="dc-toplinks" aria-label="Site"><a href="../index.html">FraterCorp website</a><a class="dc-btn" href="../early-access.html">Early access</a></nav>
 </div></header>
@@ -47,24 +47,24 @@
 <p><strong>Purchasing</strong> follows each order from the first request to the vendor&#39;s bill:</p>
 <p><strong>RFQ</strong> (a request for quotation you haven&#39;t sent) → <strong>RFQ sent</strong> → <strong>Purchase order</strong> (confirmed) → <strong>Partially received</strong> → <strong>Received</strong> → <strong>Billed</strong>. You can cancel an order, put a cancelled one back to RFQ, or duplicate any order.</p>
 <figure class="dc-shot"><img src="img/studio-screens-purchases.jpg" alt="Purchasing: requests for quotation" fetchpriority="high" decoding="async"><figcaption>Purchasing: requests for quotation</figcaption></figure>
-<h3 id="the-overview">The overview</h3>
+<h2 id="the-overview">The overview</h2>
 <p>At the top of <strong>Requests for quotation</strong> you see, for all RFQs and for your own:</p>
 <ul><li><strong>To send</strong> — RFQs you haven&#39;t emailed yet.</li><li><strong>Waiting</strong> — RFQs sent, waiting for the vendor&#39;s answer.</li><li><strong>Late</strong> — RFQs whose order deadline has passed.</li></ul>
 <p>Click a box to see exactly those orders. Next to them: average order value, what you bought in the last 7 days, <strong>lead time to purchase</strong> (the average number of days from confirming an order to receiving it) and how many RFQs you sent this week.</p>
 <p>The list shows the reference, vendor, buyer, order deadline (in words: &quot;Today&quot;, &quot;In 4 days&quot;, &quot;2 days ago · late&quot;), the next activity, where the order came from (replenishment, a sales order, dropship, an import or by hand), the total and the status. Switch to <strong>Kanban</strong> to see the orders as cards by status.</p>
-<h3 id="create-an-rfq">Create an RFQ</h3>
+<h2 id="create-an-rfq">Create an RFQ</h2>
 <ol class="dc-steps"><li>Click <strong>New</strong>, pick the vendor and add products.</li><li>Leave the price empty to use the vendor&#39;s price list (including price breaks), or type your own.</li><li>The order deadline and expected arrival are filled in for you; the arrival date uses the vendor&#39;s lead time.</li><li>Click <strong>Send by email</strong>, then <strong>Confirm order</strong> once the vendor agrees. Confirming turns the RFQ into a purchase order.</li></ol>
 <div class="dc-callout dc-note" role="note"><b>Note</b><p>If your workspace asks for approval above an amount, <strong>Confirm order</strong> asks you to send it for approval first and the order shows <strong>To approve</strong> until someone decides. Set the amount under <strong>Configuration → Approval</strong>.</p></div>
-<h3 id="vendors-and-their-departments">Vendors and their departments</h3>
+<h2 id="vendors-and-their-departments">Vendors and their departments</h2>
 <p>Open <strong>Vendors</strong> and click a vendor to:</p>
 <ul><li>Choose its type — <strong>Manufacturer</strong>, <strong>Authorized distributor</strong>, <strong>Wholesaler</strong> — and tick <strong>Authorized by the brand</strong> with the date your letter of authorization expires. You get a warning when it is about to expire.</li><li>Add the people you deal with, each in a department: <strong>Sales / Orders</strong>, <strong>Accounts payable / Billing</strong>, <strong>Shipping / Logistics</strong>, <strong>Quality</strong>, <strong>Customer service</strong>, or your own departments.</li><li>Keep the <strong>vendor catalog</strong>: their SKU, price, minimum quantity, pack size, lead time and price breaks, and which vendor you prefer for each product.</li></ul>
-<h3 id="reorder-in-one-click">Reorder in one click</h3>
+<h2 id="reorder-in-one-click">Reorder in one click</h2>
 <p><strong>Replenishment</strong> lists products below their reorder point or flagged by the forecast. Quantities are rounded up to each vendor&#39;s minimum and pack size, and prices follow their price breaks. Untick what you don&#39;t want, change a vendor or a quantity, then click <strong>Create RFQs</strong> — you get one RFQ per vendor.</p>
-<h3 id="activities">Activities</h3>
+<h2 id="activities">Activities</h2>
 <p>On any order, <strong>Schedule activity</strong>: a call, an email, a reminder, &quot;confirm order&quot; or a follow-up, with a due date and a teammate. Activities show in the list, on the order, in <strong>My tasks</strong> and on the calendar. Mark them done with a note; the note goes on the order&#39;s timeline.</p>
-<h3 id="receive-and-bill">Receive and bill</h3>
+<h2 id="receive-and-bill">Receive and bill</h2>
 <p>Use <a href="receive-goods.html">Goods in</a> to scan the delivery. The order shows how much has arrived. When the vendor&#39;s bill comes in, click <strong>Create bill</strong> to start the bill in Books, checked against what you ordered and received.</p>
-<h3 id="reporting">Reporting</h3>
+<h2 id="reporting">Reporting</h2>
 <p><strong>Reporting</strong> shows spend by vendor and by month, the share of orders delivered on time, lead time per vendor and price differences against each vendor&#39;s price list.</p>
 <div class="dc-callout dc-tip" role="note"><b>Tip</b><p>Everything in Purchasing is also in your <a href="live-excel-workbook.html">live Excel workbook</a>: purchase orders, order lines, vendors, vendor contacts and vendor prices.</p></div>
 </div>

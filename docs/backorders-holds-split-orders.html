@@ -21,7 +21,7 @@
 <header class="dc-top"><div class="dc-wrap dc-topin">
   <a class="dc-logo" href="../index.html"><svg class="logo-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.5 18.5H11.5a2 2 0 0 0-2 2V46.5M54.5 46.5V20.5a2 2 0 0 0-2-2h-4.5"/><path d="M5 46.5h54v2.5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M17 12.5h28l-3.5 13h-21z"/><path d="M31 12.5v13"/><path d="M45 12.5l2.3-5.5h4.2"/><circle cx="25" cy="33.5" r="2.6"/><circle cx="38" cy="33.5" r="2.6"/></svg>FraterCorp</a><a class="dc-hc" href="index.html">Help center</a>
   <form class="dc-search" role="search" action="index.html" method="get"><label class="dc-sr" for="dcQ">Search the Help center</label>
-    <input id="dcQ" name="q" type="search" placeholder="Search help — e.g. FBA, reviews, Excel" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="dcResults" aria-expanded="false">
+    <input id="dcQ" name="q" type="text" inputmode="search" enterkeyhint="search" placeholder="Search help — e.g. FBA, reviews, Excel" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="dcResults" aria-expanded="false">
     <div class="dc-results" id="dcResults" role="listbox" aria-label="Search results" hidden></div></form>
   <nav class="dc-toplinks" aria-label="Site"><a href="../index.html">FraterCorp website</a><a class="dc-btn" href="../early-access.html">Early access</a></nav>
 </div></header>
@@ -45,24 +45,24 @@
 
 <div class="dc-body">
 <p>When an order is confirmed it takes its stock right away. If there isn&#39;t enough, the missing units are <strong>backordered</strong>: the order waits, and FraterCorp gives it stock as soon as some arrives.</p>
-<h3 id="allocation-who-gets-the-stock">Allocation: who gets the stock</h3>
+<h2 id="allocation-who-gets-the-stock">Allocation: who gets the stock</h2>
 <p>Every confirmed order shows, line by line, how many units are <strong>allocated</strong> (set aside for it), <strong>waiting</strong> (backordered) and <strong>shipped</strong>. Open an order and look at the <strong>Fulfilment</strong> card.</p>
 <ul><li>Stock that arrives (goods in, a stock adjustment, a transfer received, a return put back on the shelf) goes to the <strong>oldest order first</strong>.</li><li>Change the order in <strong>Backorders → Allocation settings</strong>: by earliest <strong>ship-by date</strong>, or by <strong>channel</strong> (for example Amazon first, because of its shipping deadlines).</li><li>Give one order a higher <strong>priority</strong> from its Fulfilment card. A higher priority gets stock first, and can take units from lower-priority orders that are not being picked or packed yet.</li><li>If stock goes down (a count, a write-off), the lowest-priority order gives units back first. Lines that are already being picked or packed give units back last.</li><li>Bundles get stock from their parts. Dropship lines never wait, because the supplier ships them.</li></ul>
 <p><strong>Ready to ship</strong> means every line is allocated. Turn on <strong>Ship what&#39;s available</strong> for one order or for a whole channel to pick and ship the allocated units now and the rest later. Only allocated units appear in <strong>Pick &amp; pack</strong>.</p>
-<h3 id="the-backorders-page">The Backorders page</h3>
+<h2 id="the-backorders-page">The Backorders page</h2>
 <p><strong>Backorders</strong> shows what&#39;s waiting, per product and per order, and <strong>what arrives when</strong>. Each line gets an expected date from open purchase orders: the supplier&#39;s ETA from the supplier portal, an inbound shipment&#39;s ETA, or a transfer in transit.</p>
 <div class="dc-callout dc-note" role="note"><b>Note</b><p>Marketplaces expect every order shipped by its ship-by date or cancelled. A backorder there usually means a late shipment (which hurts account health) or a cancellation. In <strong>Allocation settings</strong> you can turn backorders off per channel. Short orders on that channel then go on an automatic <strong>Out of stock</strong> hold, and the hold is released by itself when the stock arrives.</p></div>
-<h3 id="ship-part-of-an-order">Ship part of an order</h3>
+<h2 id="ship-part-of-an-order">Ship part of an order</h2>
 <ol class="dc-steps"><li>Open the order and click <strong>📦 Ship part</strong>.</li><li>Choose the quantities (only allocated units can ship), the carrier and the tracking number.</li><li>The order shows <strong>partially shipped</strong> until the last unit leaves, then it becomes <strong>shipped</strong>.</li></ol>
 <p>Each parcel keeps its own tracking. On Shopify and Amazon connected through the API, FraterCorp sends the tracking for just those lines (a Shopify fulfillment per parcel, an Amazon package per parcel). eBay and Walmart accept per-line tracking too, but FraterCorp doesn&#39;t send it there yet: the parcel shows what to enter in Seller Hub or Seller Center. Etsy only takes tracking for a whole receipt. On your own channels, <strong>Customer updates</strong> emails the customer once per parcel.</p>
 <p>Stock isn&#39;t taken again when you ship: it already left at confirmation. Books records the sale once and the cost of goods once.</p>
-<h3 id="split-an-order">Split an order</h3>
+<h2 id="split-an-order">Split an order</h2>
 <p>Click <strong>✂ Split</strong> to move lines or quantities into a new order, for example one part from FBA and one from your warehouse. Choose <strong>By ship-from location</strong> to send the new part from another warehouse. The new orders are named after the original (SO-00012-A, -B…) and keep the customer, channel, marketplace order ID and date.</p>
 <p>Click <strong>Merge parts back</strong> to undo a split, as long as nothing has shipped.</p>
-<h3 id="combine-orders-in-one-parcel">Combine orders in one parcel</h3>
+<h2 id="combine-orders-in-one-parcel">Combine orders in one parcel</h2>
 <p>Click <strong>Combine with…</strong> to ship several open orders from the <strong>same customer at the same address</strong> with one label. The tracking number is written to every order.</p>
 <ul><li>Your own channels (Direct, Shopify, WooCommerce, B2B) can always share a parcel.</li><li>eBay orders from the same buyer can share one.</li><li>Amazon and Walmart orders each need their own tracking number, so FraterCorp refuses to combine them and says why.</li><li>Orders from different customers are never combined.</li></ul>
-<h3 id="hold-an-order">Hold an order</h3>
+<h2 id="hold-an-order">Hold an order</h2>
 <p>Click <strong>✋ Hold</strong> and pick a reason: address check, fraud review, payment, customer request, out of stock, or other. A held order:</p>
 <ul><li>gets no new stock</li><li>leaves its pick batch</li><li>can&#39;t be picked, labelled or shipped</li></ul>
 <p>Release it from the order or from <strong>Order holds</strong>. Each hold has its own <strong>Release</strong> button. Fraud and payment holds can only be released by the owner or an admin.</p>

@@ -21,7 +21,7 @@
 <header class="dc-top"><div class="dc-wrap dc-topin">
   <a class="dc-logo" href="../index.html"><svg class="logo-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.5 18.5H11.5a2 2 0 0 0-2 2V46.5M54.5 46.5V20.5a2 2 0 0 0-2-2h-4.5"/><path d="M5 46.5h54v2.5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M17 12.5h28l-3.5 13h-21z"/><path d="M31 12.5v13"/><path d="M45 12.5l2.3-5.5h4.2"/><circle cx="25" cy="33.5" r="2.6"/><circle cx="38" cy="33.5" r="2.6"/></svg>FraterCorp</a><a class="dc-hc" href="index.html">Help center</a>
   <form class="dc-search" role="search" action="index.html" method="get"><label class="dc-sr" for="dcQ">Search the Help center</label>
-    <input id="dcQ" name="q" type="search" placeholder="Search help — e.g. FBA, reviews, Excel" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="dcResults" aria-expanded="false">
+    <input id="dcQ" name="q" type="text" inputmode="search" enterkeyhint="search" placeholder="Search help — e.g. FBA, reviews, Excel" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="dcResults" aria-expanded="false">
     <div class="dc-results" id="dcResults" role="listbox" aria-label="Search results" hidden></div></form>
   <nav class="dc-toplinks" aria-label="Site"><a href="../index.html">FraterCorp website</a><a class="dc-btn" href="../early-access.html">Early access</a></nav>
 </div></header>
@@ -47,33 +47,33 @@
 <p><strong>Point of Sale</strong> turns a tablet or phone into a till. Sales take stock from the register&#39;s location, show up as orders (channel <strong>POS</strong>) and post to <strong>Books</strong>.</p>
 <p>If you don&#39;t see <strong>eCommerce → Point of Sale</strong>, an owner or admin can turn on the <strong>Point of Sale</strong> app under <strong>Apps</strong>.</p>
 <div class="dc-callout dc-note" role="note"><b>Note</b><p>Card payments are taken on <strong>your own card reader</strong>. FraterCorp only records that the card paid. You never type card numbers into FraterCorp.</p></div>
-<h3 id="add-a-register">Add a register</h3>
+<h2 id="add-a-register">Add a register</h2>
 <ol class="dc-steps"><li>Open <strong>eCommerce → Point of Sale → Registers</strong> and click <strong>Add register</strong>.</li><li>Give it a name, like <code>Market stall</code>.</li><li>Under <strong>Sells stock from</strong>, pick a stock location. Move stock there first with a transfer.</li><li>Leave <strong>Tax rate</strong> empty to use your <strong>Books</strong> tax rate for that location. Type a rate to override it.</li><li>Add a short <strong>Receipt footer</strong>, like your returns policy. Click <strong>Save</strong>.</li></ol>
-<h3 id="open-the-till">Open the till</h3>
+<h2 id="open-the-till">Open the till</h2>
 <ol class="dc-steps"><li>Click <strong>Open till</strong>. The till opens full screen. Add it to your home screen for one-tap access.</li><li>Count the cash in the drawer, type it as the <strong>Opening float</strong> and click <strong>Open register</strong>.</li></ol>
-<h3 id="sell">Sell</h3>
+<h2 id="sell">Sell</h2>
 <ol class="dc-steps"><li>Tap a product, or scan its barcode. A scanner types the code and presses Enter for you.</li><li>Use <strong>+</strong> and <strong>−</strong> to change the quantity. Tap <strong>Edit</strong> for a line discount.</li><li>Tap <strong>Discount</strong> for a discount on the whole sale.</li><li>Tap <strong>Customer</strong> to find or add a customer, if they want an e-mail receipt.</li><li>Tap <strong>Charge</strong>.</li><li>For cash, tap the amount given. The till shows the <strong>change due</strong>.</li><li>For card, take the payment on your reader first. Then tap <strong>Card paid</strong>.</li><li>You can mix cash and card on one sale. Tap <strong>Complete sale</strong>.</li><li>Print the receipt, or type an e-mail address and tap <strong>Send</strong>.</li></ol>
 <p>On a phone, the sale sits behind the <strong>Sale</strong> bar at the bottom.</p>
-<h3 id="selling-without-internet">Selling without internet</h3>
+<h2 id="selling-without-internet">Selling without internet</h2>
 <p>The till keeps selling when the connection drops. Each sale is kept on the device and sent, in order, when you are back online. The top of the till shows how many sales still need to sync.</p>
 <p>A sale that sends twice is saved once. If something went wrong while offline, the sale is still saved and marked <strong>Needs review</strong>. Examples: stock went below zero, a discount was over the cashier limit, or a price changed before the sale synced. The sale keeps the price the customer paid.</p>
 <p>Offline sales sync as the person who rang them up. If someone else signs in on the device, those sales wait. A sale the server refuses shows under <strong>Not synced</strong>, where you can <strong>Retry</strong> or discard it. If the app is turned off for a while, the sales wait and sync once it is back on.</p>
 <p>A sale only counts as offline when the server also lost contact with that till. A sale sent while the till was online follows the normal rules.</p>
 <p>If a sale made before the close syncs after its register was closed, its cash joins that register&#39;s count. The Z report and <strong>Books</strong> are corrected. Cash taken after the drawer was counted is not added to that count: the sale is marked <strong>Needs review</strong> so you can bank that cash separately.</p>
 <p>Refunds, closing the register and manager approvals need a connection.</p>
-<h3 id="refund-a-sale">Refund a sale</h3>
+<h2 id="refund-a-sale">Refund a sale</h2>
 <ol class="dc-steps"><li>In the till, tap <strong>Refund</strong> and type or scan the receipt number.</li><li>Pick how many of each item to refund.</li><li>Choose <strong>Cash from the drawer</strong> or <strong>To the card, on your reader</strong>.</li><li>Keep <strong>Put the items back in stock</strong> ticked to restock them at this register.</li></ol>
 <p>You can also open a receipt from <strong>Point of Sale → Sales</strong> and click <strong>Refund</strong>. Till sales are always refunded here, not in <strong>Returns</strong>.</p>
-<h3 id="needs-review">Needs review</h3>
+<h2 id="needs-review">Needs review</h2>
 <p>Sales with a problem show under <strong>Needs review</strong>. A manager opens the sale, checks it and clicks <strong>Mark reviewed</strong>. The note stays on the receipt with who reviewed it.</p>
-<h3 id="close-the-register">Close the register</h3>
+<h2 id="close-the-register">Close the register</h2>
 <ol class="dc-steps"><li>Tap <strong>Close register</strong> and type the cash you counted.</li><li>The <strong>Z report</strong> shows the cash expected, the cash counted and whether you are over or short.</li></ol>
-<h3 id="cashiers-and-managers">Cashiers and managers</h3>
+<h2 id="cashiers-and-managers">Cashiers and managers</h2>
 <ul><li>Give staff the <strong>Cashier</strong> role under <strong>Team &amp; security</strong>. They can sell and refund, and find or add a customer at the till. They do not see your messages or other customer records.</li><li>Cashiers can give discounts and refunds up to the limits in <strong>Point of Sale → Settings</strong>. The refund limit counts everything refunded on one receipt.</li><li>Above a limit, a manager enters their <strong>PIN</strong> on the till. Owners and admins are managers. Add more managers in <strong>Settings</strong>.</li><li>Each manager sets their own PIN under <strong>Point of Sale → Settings → My manager PIN</strong>.</li></ul>
-<h3 id="how-it-shows-in-books">How it shows in Books</h3>
+<h2 id="how-it-shows-in-books">How it shows in Books</h2>
 <div class="dc-table"><table><thead><tr><th>What happened</th><th>Books</th></tr></thead><tbody><tr><td>Cash sale</td><td>Cash in registers (POS)</td></tr><tr><td>Card sale</td><td>Card terminal clearing (POS)</td></tr><tr><td>Discount</td><td>Discounts &amp; promotions</td></tr><tr><td>Tax</td><td>Sales tax payable</td></tr><tr><td>Refund</td><td>Refunds &amp; returns</td></tr><tr><td>Rounding, over or short</td><td>Cash over / short (POS)</td></tr></tbody></table></div>
 <p>To move takings to the bank, add a manual entry from <strong>Cash in registers (POS)</strong> to your bank account.</p>
-<h3 id="good-to-know">Good to know</h3>
+<h2 id="good-to-know">Good to know</h2>
 <ul><li>Prices come from your product list. Change a price there, and the till picks it up.</li><li>To undo a till sale, refund it in Point of Sale. Its order can&#39;t be cancelled from <strong>Orders</strong>.</li><li>Card readers that connect to FraterCorp directly (Stripe Terminal) are a later step.</li><li>Turn on <strong>Cash rounding</strong> in <strong>Settings</strong> if your coins don&#39;t go down to one cent.</li></ul>
 </div>
 </article>
