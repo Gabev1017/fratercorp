@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ImlMQ6WfRqOf9FH8vSIPaCaIRZynrNfbdIZvdtIoiVU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Marketplace profit calculator — FraterCorp</title>
 <meta name="description" content="Free profit calculator for online sellers. Compare profit per unit, margin, break-even price and monthly profit on Amazon, eBay, Etsy, Walmart, Shopify, WooCommerce, TikTok Shop and Mercado Libre.">
 
@@ -20,8 +22,7 @@
 
 
 
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
 
 
 <style>
@@ -112,11 +113,20 @@
   .pc-foot { margin-top: 3rem; color: var(--muted); font-size: .8125rem; border-top: 1px solid var(--line); padding-top: 1rem; display: flex; gap: 1rem; flex-wrap: wrap; }
   .pc-foot a { color: var(--muted); }
 </style>
-<meta name="theme-color" content="#eef1fb">
+<meta name="theme-color" content="#0a0a0b">
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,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">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxNDE0MTYiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0IDMpIHNjYWxlKC44NzUpIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNC4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogIDxwYXRoIGQ9Ik0xNS41IDE4LjVIMTEuNWEyIDIgMCAwIDAtMiAyVjQ2LjVNNTQuNSA0Ni41VjIwLjVhMiAyIDAgMCAwLTItMmgtNC41Ii8+CiAgPHBhdGggZD0iTTUgNDYuNWg1NHYyLjVhMyAzIDAgMCAxLTMgM0g4YTMgMyAwIDAgMS0zLTN6Ii8+CiAgPHBhdGggZD0iTTE3IDEyLjVoMjhsLTMuNSAxM2gtMjF6Ii8+CiAgPHBhdGggZD0iTTMxIDEyLjV2MTMiLz4KICA8cGF0aCBkPSJNNDUgMTIuNWwyLjMtNS41aDQuMiIvPgogIDxjaXJjbGUgY3g9IjI1IiBjeT0iMzMuNSIgcj0iMi42Ii8+PGNpcmNsZSBjeD0iMzgiIGN5PSIzMy41IiByPSIyLjYiLz4KPC9nPjwvc3ZnPg==">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>:root { color-scheme: dark; } html, body { background: #06070d; }
+/* Self-hosted variable fonts (Inter, Plus Jakarta Sans — SIL Open Font License, see /fonts/LICENSE-*.txt).
+   Served from our own origin: no render-blocking request to Google Fonts, no third-party IP logging, and a strict CSP can say font-src 'self'.
+   Source: @fontsource-variable/inter 5.x and @fontsource-variable/plus-jakarta-sans 5.x (latin + latin-ext subsets). */
+@font-face { font-family: 'Inter'; font-style: normal; font-display: swap; font-weight: 100 900; src: url('fonts/inter-latin.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Inter'; font-style: normal; font-display: swap; font-weight: 100 900; src: url('fonts/inter-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-display: swap; font-weight: 200 800; src: url('fonts/jakarta-latin.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-display: swap; font-weight: 200 800; src: url('fonts/jakarta-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+
 :root {
   --bg: #f8f5f0; --surface: #ffffff; --surface-2: #f2ede5; --border: #e5ddd1; --text: #1a1611; --muted: #615850;
   --brand: #8a5a24; --brand-2: #74491a; --brand-soft: #f4eadb; --ok: #117b53; --ok-soft: #e3f5ec; --warn: #9e5e00; --warn-soft: #fdf1dc;
@@ -730,8 +740,12 @@ body.mkt { font-size: 16px; line-height: 1.6; text-rendering: optimizeLegibility
 /* ---------- Scroll reveal (only hidden once JS is running) ---------- */
 .fw-js [data-reveal] { opacity: 0; transform: translateY(22px); transition: opacity .9s cubic-bezier(.2, .7, .2, 1), transform .9s cubic-bezier(.2, .7, .2, 1); }
 .fw-js [data-reveal].is-in { opacity: 1; transform: none; }
-.fw-hero [data-reveal]:nth-child(2) { transition-delay: .06s; } .fw-hero [data-reveal]:nth-child(3) { transition-delay: .12s; }
-.fw-hero [data-reveal]:nth-child(4) { transition-delay: .18s; } .fw-hero [data-reveal]:nth-child(5) { transition-delay: .24s; }
+/* Hero: a CSS animation that starts with the first paint instead of waiting for site.js, so the headline and lede
+   count as painted right away (mobile Largest Contentful Paint was 4.1 s, almost all of it "render delay"). */
+@keyframes fwRise { from { opacity: .01; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.fw-js .fw-hero [data-reveal], .fw-hero [data-reveal] { opacity: 1; transform: none; transition: none; animation: fwRise .8s cubic-bezier(.2, .7, .2, 1) both; }
+.fw-hero [data-reveal]:nth-child(2) { animation-delay: .06s; } .fw-hero [data-reveal]:nth-child(3) { animation-delay: .12s; }
+.fw-hero [data-reveal]:nth-child(4) { animation-delay: .18s; } .fw-hero [data-reveal]:nth-child(5) { animation-delay: .24s; }
 
 /* ---------- Hero ---------- */
 .fw-hero { margin-top: -68px; padding: 168px 0 72px; overflow: hidden; text-align: center; }
@@ -866,6 +880,7 @@ body.mkt { font-size: 16px; line-height: 1.6; text-rendering: optimizeLegibility
     linear-gradient(170deg, #6b4a2c 0%, #3b2a1e 55%, #1d1612 100%);
   background-size: cover; background-position: center; }
 .fw-photo[data-photo="warehouse"].has-photo { --img: url('img/warehouse.jpg'); }
+@supports (background-image: image-set(url('img/warehouse.webp') type('image/webp'))) { .fw-photo[data-photo="warehouse"].has-photo { --img: image-set(url('img/warehouse.webp') type('image/webp'), url('img/warehouse.jpg') type('image/jpeg')); } }
 .fw-photo::after { content: ''; position: absolute; inset: 0; z-index: 0; background: linear-gradient(90deg, rgba(10, 10, 11, .85), rgba(10, 10, 11, .35) 70%, rgba(10, 10, 11, .2)); }
 .fw-photo > * { position: relative; z-index: 1; }
 .fw-photo-band { min-height: 460px; display: flex; align-items: center; }
@@ -913,7 +928,7 @@ body.mkt { font-size: 16px; line-height: 1.6; text-rendering: optimizeLegibility
 .fw-soon { font-size: 13px; color: var(--muted); border: 1px dashed var(--line); border-radius: 8px; padding: 6px 8px; } /* text only: Apple's badge may be used once the app is live */
 .fw-foot-brand p { margin: 14px 0 0; }
 .fw-foot nav { display: flex; flex-direction: column; gap: 10px; }
-.fw-foot h4 { margin: 0 0 4px; color: var(--text); font-size: 14px; font-weight: 700; }
+.fw-foot h4, .fw-foot .fw-foot-h { margin: 0 0 4px; color: var(--text); font: 700 14px/1.4 var(--font); letter-spacing: 0; } /* h2: footer columns follow the page outline (Lighthouse heading-order) */
 .fw-foot nav a { color: var(--muted); } .fw-foot nav a:hover { color: var(--text); }
 .fw-foot-base { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-top: 24px; margin-top: 16px; border-top: 1px solid var(--line); font-size: 13px; }
 
@@ -965,7 +980,7 @@ body.mkt { font-size: 16px; line-height: 1.6; text-rendering: optimizeLegibility
 
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .fw-js [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .fw-js [data-reveal] { opacity: 1; transform: none; transition: none; } .fw-hero [data-reveal] { animation: none; }
   .fw-scan::after { animation: none; display: none; }
   .fw-stage-shot, .fw-step, .fw-dots i { transition: none; }
   .fw-faq summary::after { transition: none; }
@@ -1033,7 +1048,7 @@ a:hover > .mm-ic, a:focus-visible > .mm-ic { color: var(--on-brand, #0a0a0b); ba
 /* ---------- Real marketplace logos (white, single-colour) ---------- */
 .mk-logo { width: 22px; height: 22px; flex: 0 0 auto; opacity: .92; }
 .mm-logo { width: 18px; height: 18px; margin-top: 2px; flex: 0 0 auto; opacity: .9; }
-.fw-tm { display: block; margin-top: 18px; color: var(--muted); font-size: 12px; opacity: .8; }
+.fw-tm { display: block; margin-top: 18px; color: var(--muted); font-size: 12px; } /* no opacity: it pushed the text under 4.5:1 contrast */
 .fw-chips li:has(.mk-logo) { padding-left: 14px; }
 .mk-word { height: 18px; width: auto; opacity: .92; display: block; }
 .mk-w-ebay { height: 20px; } .mk-w-walmart { height: 16px; } .mk-w-woocommerce { height: 15px; }
@@ -1083,64 +1098,208 @@ body.mkt { --bg: #f8f4ee; --surface: #ffffff; --surface-2: #f1ebe2; --border: #e
 @media (max-width: 960px) { .mm-grid8 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1.5rem; } }
 @media (max-width: 520px) { .mm-grid8 { grid-template-columns: minmax(0, 1fr); } }
 
-/* Front-End Bot 2026-11-28: 44px tap targets on phones */
+/* ---------- Clear glass (2026-11-28) ----------
+   Frosted, see-through surfaces over a soft caramel ambient light. Cards keep their solid look where the
+   browser can't blur, and for visitors who ask for less transparency (macOS/iOS "Reduce transparency").
+   Blur is limited to the large surfaces; the many small pills/tags are translucent only (blur on 60+ chips
+   costs scroll performance on phones). */
+.mkt {
+  --glass: color-mix(in srgb, var(--surface) 46%, transparent);
+  --glass-sheen: linear-gradient(155deg, rgba(255, 255, 255, .075), rgba(255, 255, 255, .012) 38%, rgba(255, 255, 255, 0) 60%, rgba(255, 255, 255, .03));
+  --glass-strong: color-mix(in srgb, var(--surface) 78%, transparent);
+  --glass-line: color-mix(in srgb, var(--text) 11%, transparent);
+  --glass-hi: inset 0 1px 0 rgba(255, 255, 255, .10), inset 0 0 0 1px rgba(255, 255, 255, .015);
+  --glass-blur: blur(20px) saturate(150%);
+}
+/* The ambient light sits behind everything (z-index -1), so the page colour moves to <html> and <body> turns see-through. */
+@supports selector(:has(a)) { html:has(> body.mkt) { background: var(--bg); } body.mkt { background: transparent; } }
+body.mkt::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(42% 36% at 12% 18%, color-mix(in srgb, var(--brand) 22%, transparent), transparent 70%),
+    radial-gradient(38% 34% at 88% 52%, color-mix(in srgb, var(--accent-2) 20%, transparent), transparent 70%),
+    radial-gradient(50% 40% at 50% 105%, color-mix(in srgb, var(--brand) 16%, transparent), transparent 70%); }
+.fw-tile, .fw-plan, .fw-tool, .fw-cmp {
+  background: var(--glass-sheen), var(--glass); border-color: var(--glass-line);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-hi), var(--sh-md); }
+.fw-plan-top { -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-hi), 0 30px 70px -30px rgba(212, 178, 106, .45); }
+.fw-tile, .fw-tool { transition: transform .35s cubic-bezier(.2, .7, .2, 1), border-color .35s, box-shadow .35s; }
+@media (hover: hover) {
+  .fw-tile:hover, .fw-tool:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--brand) 38%, transparent);
+    box-shadow: var(--glass-hi), 0 24px 60px -28px color-mix(in srgb, var(--brand) 55%, transparent); }
+}
+.fw-pills li, .fw-tags li { background: var(--glass); border-color: var(--glass-line); box-shadow: var(--glass-hi); }
+.fw-chips li { border-color: var(--glass-line); box-shadow: var(--glass-hi); } /* marketplace names keep their solid fill (text contrast) */
+.fw-badge { -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: var(--glass-hi); }
+.mm-panel { background: var(--glass-strong); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); border-bottom-color: var(--glass-line); }
+.fw-faq details { transition: background .25s; }
+.fw-faq details[open] { background: linear-gradient(90deg, transparent, var(--glass) 18%, var(--glass) 82%, transparent); }
+.fw-window { box-shadow: 0 0 0 1px rgba(255, 255, 255, .06), 0 50px 120px -40px rgba(0, 0, 0, .8); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .mkt { --glass: color-mix(in srgb, var(--surface) 92%, transparent); --glass-strong: var(--surface); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .mkt { --glass: var(--surface); --glass-strong: var(--surface); --glass-sheen: linear-gradient(transparent, transparent); --glass-blur: none; }
+  body.mkt::before { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .fw-tile, .fw-tool { transition: none; } .fw-tile:hover, .fw-tool:hover { transform: none; } }
+/* Dark theme: the always-dark bands drop their own fill so the ambient light runs through the page without hard edges. */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.mkt .fw-ink { background: transparent; } }
+:root[data-theme="dark"] body.mkt .fw-ink { background: transparent; }
+@media (prefers-reduced-transparency: reduce) { body.mkt .fw-ink { background: var(--bg) !important; } }
+
+/* ===== Synced from the live site (01 Website/Live site files, index.html inline CSS, 2026-11-29): the hand-added
+   delta (Front-End Bot "fewer boxes", Glass + elevated, Light glass 1-4, Real liquid glass) and the Clear glass v3 block,
+   copied verbatim so build-share reproduces the live CSS. Relative image paths rewritten to root paths. ===== */
+
+.mkt .container { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* Front-End Bot 2026-11-28: fewer boxes, steps on demand, 44px tap targets on phones */
+.fw-allfeat { max-width: 960px; margin: 24px auto 0; text-align: center; }
+.fw-allfeat > summary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; cursor: pointer; font-weight: 600; color: var(--brand); list-style: none; }
+.fw-allfeat > summary::-webkit-details-marker { display: none; }
+.fw-allfeat > summary::after { content: ""; width: 7px; height: 7px; margin-left: 10px; border: solid currentColor; border-width: 0 1.7px 1.7px 0; transform: rotate(45deg) translateY(-2px); }
+.fw-allfeat[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
+.fw-allfeat ul { list-style: none; margin: 16px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line); columns: 3 240px; column-gap: 32px; text-align: left; }
+.fw-allfeat li { break-inside: avoid; padding: 6px 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
+.fw-tool-how { margin: 0 0 1.4rem; }
+.fw-tool-how > summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: 600; color: var(--brand); list-style: none; }
+.fw-tool-how > summary::-webkit-details-marker { display: none; }
+.fw-tool-how > summary::after { content: ""; width: 7px; height: 7px; margin-left: 10px; border: solid currentColor; border-width: 0 1.7px 1.7px 0; transform: rotate(45deg) translateY(-2px); }
+.fw-tool-how[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
+.fw-tool-how .fw-tool-steps { margin: .5rem 0 0; }
+.mm-burger { width: 44px; height: 44px; }
 @media (max-width: 760px) {
-  .pc-top nav .btn, .pc-email .btn, .pc-actions .btn, .pc-in { min-height: 44px; }
-  .pc details > summary { min-height: 44px; }
-  .pc-how td a { display: inline-flex; align-items: center; min-height: 44px; }
-  .pc-foot { gap: 0 1.25rem; }
-  .pc-foot a { display: inline-flex; align-items: center; min-height: 44px; }
+  .mkt .site-nav .btn.primary { min-height: 44px; }
+  .fw-foot nav { gap: 0; }
+  .fw-foot nav a { display: flex; align-items: center; min-height: 44px; }
   a.logo { display: inline-flex; align-items: center; min-height: 44px; }
 }
 
-/* ===== Glass + elevated, same as the home page (Front-End Bot 2026-11-28) ===== */
-html, body { background: #0a0a0b; }
+/* ===== Glass + elevated (Front-End Bot 2026-11-28) =====
+   One dark canvas with a soft gold ambient light; every surface is the same frosted panel. */
 body.mkt, :root[data-theme="light"] body.mkt {
   --bg: #0a0a0b; --surface: #141311; --surface-2: #1c1a17; --border: rgba(255, 236, 210, .10); --text: #f4efe7; --muted: #aa9f92;
-  --brand: #d4b26a; --brand-2: #e3c78a; --brand-soft: rgba(212, 178, 106, .14); --accent-2: #c9894c; --on-brand: #0a0a0b; --line: rgba(255, 255, 255, .08);
+  --brand: #d4b26a; --brand-2: #e3c78a; --brand-soft: rgba(212, 178, 106, .14); --accent-2: #c9894c; --ice: #e8cd8a; --on-brand: #0a0a0b;
+  --ok: #3cc98d; --ok-soft: rgba(60, 201, 141, .14); --line: rgba(255, 255, 255, .08);
   --glass: linear-gradient(180deg, rgba(255, 255, 255, .065), rgba(255, 255, 255, .02));
   --glass-edge: rgba(255, 255, 255, .11);
   --glass-blur: blur(22px) saturate(150%);
   --elev: inset 0 1px 0 rgba(255, 255, 255, .09), 0 1px 2px rgba(0, 0, 0, .45), 0 30px 70px -30px rgba(0, 0, 0, .85);
-  color-scheme: dark; background: #0a0a0b; color: var(--text); }
+  --elev-hi: inset 0 1px 0 rgba(255, 255, 255, .12), 0 1px 2px rgba(0, 0, 0, .45), 0 40px 90px -30px rgba(0, 0, 0, .9), 0 0 60px -25px rgba(212, 178, 106, .35);
+  color-scheme: dark; background: #0a0a0b; color: var(--text);
+}
 body.mkt::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(60vw 50vh at 85% 6%, rgba(212, 178, 106, .10), transparent 70%),
-    radial-gradient(55vw 55vh at 6% 60%, rgba(201, 137, 76, .08), transparent 70%), #0a0a0b; }
-div.lg { display: block; width: auto; height: auto; border-radius: 0; margin: 0 auto; vertical-align: baseline; }
+  background:
+    radial-gradient(60vw 50vh at 85% 8%, rgba(212, 178, 106, .10), transparent 70%),
+    radial-gradient(55vw 55vh at 8% 55%, rgba(201, 137, 76, .08), transparent 70%),
+    radial-gradient(60vw 45vh at 70% 100%, rgba(212, 178, 106, .07), transparent 70%),
+    #0a0a0b; }
+.mkt .fw-ink:not(.fw-hero), .mkt .fw-sec { background: transparent; }
+.mkt .fw-sec { padding: 120px 0; }
+.mkt .fw-connect { border-top: 0; }
 
 /* the one glass surface */
-.mkt .pc-form, .mkt .pc-res, .mkt .pc-sec, .mkt .lg-box, .mkt .lg table {
+.mkt .fw-tile, .mkt .fw-plan, .mkt .fw-cmp, .mkt .fw-trust, .mkt .fw-faq-list, .mkt .fw-final-in, .mkt .fw-groups {
   background: var(--glass); border: 1px solid var(--glass-edge); box-shadow: var(--elev);
   -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
+.mkt .fw-tile, .mkt .fw-plan { border-radius: 24px; transition: transform .3s cubic-bezier(.2, .7, .2, 1), box-shadow .3s; }
+.mkt .fw-tile:hover, .mkt .fw-plan:hover { transform: translateY(-4px); box-shadow: var(--elev-hi); }
+.mkt .fw-tile-shot { border-radius: 14px 0 0 0; box-shadow: 0 0 0 1px rgba(255, 255, 255, .10), 0 -10px 40px -20px rgba(0, 0, 0, .8); }
+.mkt .fw-tile-shot::after { background: linear-gradient(transparent, rgba(10, 10, 11, .55)); }
+.mkt .fw-plan-top { background: linear-gradient(180deg, rgba(212, 178, 106, .10), rgba(255, 255, 255, .02)); border-color: rgba(212, 178, 106, .45); box-shadow: var(--elev-hi); }
+.mkt .fw-plan-top:hover { transform: translateY(-4px); }
 
-/* calculator */
-@media (min-width: 52.01rem) { .mkt .pc-grid { grid-template-columns: minmax(0, 25rem) minmax(0, 1fr); } }
-.mkt .pc-form, .mkt .pc-res { padding: 28px; border-radius: 24px; }
-.mkt .pc-sec { margin-top: 2.5rem; padding: 28px; border-radius: 24px; }
-.mkt .pc-list { border-top-color: var(--line); }
-.mkt .pc-in input, .mkt .pc-email input, .mkt .pc-seg label { background: rgba(255, 255, 255, .035); border-color: rgba(255, 255, 255, .10); border-radius: 10px; box-shadow: inset 0 1px 2px rgba(0, 0, 0, .35); }
-.mkt .pc-seg label:has(input:checked) { background: rgba(212, 178, 106, .12); border-color: rgba(212, 178, 106, .6); }
-.mkt .pc-bar { background: rgba(255, 255, 255, .06); }
-.mkt .pc-foot { border-top-color: var(--line); }
+/* navigation: floating glass bar */
+.mkt .mm-panel { background: linear-gradient(180deg, rgba(28, 26, 23, .97), rgba(16, 15, 14, .97)) !important; border: 1px solid var(--glass-edge); box-shadow: var(--elev-hi); }
+.mkt .site-nav { background: rgba(14, 13, 12, .55) !important; -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid rgba(255, 255, 255, .07); box-shadow: 0 10px 30px -20px rgba(0, 0, 0, .9); }
 
-/* legal + support */
-.mkt .lg h2 { font-size: 1.375rem; line-height: 1.3; margin: 2em 0 .5em; letter-spacing: -.01em; }
-.mkt .lg h3 { font-size: 1.0625rem; line-height: 1.35; }
-.mkt .lg-box h2 { margin-top: 0; }
-.mkt .lg-box { border-radius: 20px; padding: 22px 24px; }
-.mkt .lg table { border-collapse: separate; border-spacing: 0; border-radius: 16px; overflow: hidden; }
-.mkt .lg tr:last-child th, .mkt .lg tr:last-child td { border-bottom: 0; }
-.mkt .lg-top nav { padding: 4px 18px; border-radius: 999px; background: var(--glass); border: 1px solid var(--glass-edge); box-shadow: var(--elev);
-  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
+/* connect: lists in one glass panel */
+.mkt .fw-groups { padding: 28px; border-radius: 24px; }
 
+/* trust: one quiet glass bar under the plans */
+.fw-trust { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 36px; margin: 40px auto 0; padding: 18px 28px; border-radius: 999px; max-width: max-content; font-size: 14.5px; font-weight: 500; color: var(--muted); }
+.fw-trust li { display: inline-flex; align-items: center; gap: 10px; }
+.fw-trust .fw-ic { width: 18px; height: 18px; color: var(--brand); flex: none; }
+
+/* compare: tucked behind one link */
+.fw-cmp-wrap { margin: 28px 0 0; text-align: center; }
+.fw-cmp-wrap > summary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; cursor: pointer; font-weight: 600; color: var(--brand); list-style: none; }
+.fw-cmp-wrap > summary::-webkit-details-marker { display: none; }
+.fw-cmp-wrap > summary::after { content: ""; width: 7px; height: 7px; margin-left: 10px; border: solid currentColor; border-width: 0 1.7px 1.7px 0; transform: rotate(45deg) translateY(-2px); }
+.fw-cmp-wrap[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
+.fw-cmp-wrap .fw-cmp { margin-top: 20px; text-align: left; border-radius: 20px; }
+.mkt .fw-cmp thead th:nth-child(2), .mkt .fw-cmp td:nth-child(2) { background: rgba(212, 178, 106, .08); }
+
+/* FAQ: one glass panel, hairlines inside */
+.mkt .fw-faq-list { border-radius: 24px; padding: 4px 28px; }
+.mkt .fw-faq summary { color: var(--text); }
+.mkt .fw-faq details { border-top: 1px solid var(--line); } .mkt .fw-faq details:first-of-type { border-top: 0; } .mkt .fw-faq details:last-of-type { border-bottom: 0; }
+
+/* final call: centred glass card */
+.mkt .fw-final-in { max-width: 860px; margin: 0 auto; padding: 72px 40px; border-radius: 32px; text-align: center; box-shadow: var(--elev-hi); }
+
+/* small glass bits */
+.mkt .fw-pills li { background: rgba(255, 255, 255, .04); border-color: rgba(255, 255, 255, .10); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.mkt .fw-film-frame { border: 1px solid var(--glass-edge); box-shadow: var(--elev-hi); border-radius: 28px; }
+.mkt .fw-allfeat ul { border-top-color: var(--line); }
+
+/* phones/tablets: a blurred nav would trap the full-screen menu, so use a near-solid bar */
+@media (max-width: 960px) { .mkt .site-nav { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(12, 11, 10, .94) !important; } }
 @media (max-width: 760px) {
-  .mkt .pc-form, .mkt .pc-res, .mkt .pc-sec { padding: 20px; border-radius: 20px; }
-  .mkt .lg-top nav { border-radius: 18px; margin-left: 0; }
-  .mkt .lg-box { padding: 18px; }
+  .mkt .fw-sec { padding: 88px 0; }
+  .mkt .fw-groups, .mkt .fw-faq-list { padding-inline: 20px; }
+  .mkt .fw-final-in { padding: 48px 22px; border-radius: 24px; }
+  .fw-trust { border-radius: 20px; flex-direction: column; align-items: flex-start; gap: 14px; max-width: none; padding: 20px; }
 }
+@media (prefers-reduced-motion: reduce) { .mkt .fw-tile, .mkt .fw-plan { transition: none; } .mkt .fw-tile:hover, .mkt .fw-plan:hover { transform: none; } }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .mkt .pc-form, .mkt .pc-res, .mkt .pc-sec, .mkt .lg-box, .mkt .lg table, .mkt .lg-top nav { background: #161412; }
+  .mkt .fw-tile, .mkt .fw-plan, .mkt .fw-cmp, .mkt .fw-trust, .mkt .fw-faq-list, .mkt .fw-final-in, .mkt .fw-groups { background: #161412; }
 }
+
+/* ---------- Glass: see-through panels (How it works + product windows) ---------- */
+.fw-how { isolation: isolate; }
+.fw-how::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(26% 20% at 20% 36%, rgba(212, 178, 106, .30), transparent 70%),
+    radial-gradient(30% 24% at 80% 56%, rgba(192, 131, 71, .28), transparent 70%),
+    radial-gradient(22% 16% at 50% 86%, rgba(236, 210, 150, .16), transparent 70%);
+  filter: blur(24px); animation: fw-drift 24s ease-in-out infinite alternate; }
+@keyframes fw-drift { to { transform: translate3d(3%, -4%, 0) scale(1.06); } }
+.fw-glass, .fw-window, .fw-step-shot, .fw-step-ic {
+  -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%); }
+.fw-glass { padding: 32px 34px; border-radius: 22px;
+  background: linear-gradient(150deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .025) 45%, rgba(212, 178, 106, .06));
+  border: 1px solid rgba(255, 255, 255, .13);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 30px 80px -30px rgba(0, 0, 0, .7); }
+.fw-step-ic { color: var(--ice); background: linear-gradient(140deg, rgba(212, 178, 106, .38), rgba(154, 106, 53, .14));
+  border: 1px solid rgba(236, 210, 150, .38); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 10px 30px -12px rgba(212, 178, 106, .7); }
+.fw-window { padding: 0 10px 10px; background: linear-gradient(160deg, rgba(255, 255, 255, .10), rgba(255, 255, 255, .03) 40%, rgba(212, 178, 106, .07)); }
+.fw-chrome { background: transparent; border-bottom-color: rgba(255, 255, 255, .1); margin: 0 -10px 10px; }
+.fw-chrome i { background: rgba(255, 255, 255, .22); }
+.fw-window img, .fw-stage-shots { border-radius: 10px; }
+.fw-stage-shots::after, .fw-window > img + .fw-scan::before { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1; border-radius: inherit;
+  background: linear-gradient(125deg, rgba(255, 255, 255, .10), transparent 32%, transparent 70%, rgba(236, 210, 150, .06)); }
+.fw-scan { inset: 48px 10px 10px; border-radius: 10px; }
+@media (max-width: 640px) { .fw-scan { inset: 40px 10px 10px; } .fw-glass { padding: 24px 20px; border-radius: 18px; } }
+@media (max-width: 960px) { .fw-step-shot { background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .12); } }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .fw-glass, .fw-window, .fw-step-shot { background: rgba(20, 17, 14, .94); } }
+@media (prefers-reduced-motion: reduce) { .fw-how::after { animation: none; } }
+
+/* ---------- Liquid glass: floating nav pill + buttons ---------- */
+.mkt .site-nav:not(.at-top) { background: transparent; border-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.mkt .site-nav:not(.at-top) .container { margin-top: 10px; height: 58px; padding-inline: 22px 10px; border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .10), rgba(255, 255, 255, .02) 60%), rgba(20, 17, 14, .55);
+  border: 1px solid rgba(255, 255, 255, .13); box-shadow: inset 0 1px 1px rgba(255, 255, 255, .22), 0 18px 40px -18px rgba(0, 0, 0, .8);
+  -webkit-backdrop-filter: blur(20px) saturate(170%); backdrop-filter: blur(20px) saturate(170%); }
+.mkt .btn.primary { background: linear-gradient(180deg, rgba(255, 246, 225, .6), transparent 52%), linear-gradient(160deg, #ecd296, #c9894c); border: 1px solid rgba(255, 240, 210, .55);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, .75), inset 0 -3px 8px rgba(120, 70, 20, .35), 0 10px 30px -10px rgba(212, 178, 106, .9); }
+.mkt .fw-btn-glass { background: linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .03) 55%), rgba(255, 255, 255, .04);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, .3), inset 0 -2px 6px rgba(0, 0, 0, .25), 0 8px 22px -10px rgba(0, 0, 0, .7);
+  -webkit-backdrop-filter: blur(12px) saturate(170%); backdrop-filter: blur(12px) saturate(170%); }
+@media (max-width: 640px) { .mkt .site-nav:not(.at-top) .container { margin-top: 8px; height: 54px; padding-inline: 16px 8px; } }
+
 /* ---------- Light glass (owner 2026-11-28: no black) — pearl ground, frosted white glass, caramel + gold ---------- */
 body.mkt, .mkt .fw-ink { --bg: #f5f0e8; --surface: #ffffff; --surface-2: #f1eadf; --border: rgba(70, 45, 15, .13); --text: #17130e; --muted: #5f554a; --brand: #8a5a24; --brand-2: #a0692c; --accent-2: #b06f33; --ice: #8a5a24; --brand-soft: rgba(212, 178, 106, .22); --ok: #117b53; --ok-soft: #e3f5ec; --line: rgba(70, 45, 15, .10); --on-brand: #1a1206; color-scheme: light; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.mkt, :root:not([data-theme="light"]) .mkt .fw-ink { --bg: #f5f0e8; --surface: #ffffff; --surface-2: #f1eadf; --border: rgba(70, 45, 15, .13); --text: #17130e; --muted: #5f554a; --brand: #8a5a24; --brand-2: #a0692c; --accent-2: #b06f33; --ice: #8a5a24; --brand-soft: rgba(212, 178, 106, .22); --ok: #117b53; --ok-soft: #e3f5ec; --line: rgba(70, 45, 15, .10); --on-brand: #1a1206; color-scheme: light; } }
@@ -1274,7 +1433,6 @@ html.lg-refract .mkt .lg-on:not(.site-nav .container), html.lg-refract .mkt .sit
   --wp-sky: rgb(110 180 240 / .75); --wp-violet: rgb(160 140 238 / .60); --wp-lilac: rgb(200 150 235 / .50);
   /* tinted near-opaque fill (wallpaper colours) for surfaces that cannot blur: mega menu, phone bar, no-blur browsers */
   --wp-tint: linear-gradient(120deg, rgb(250 222 182 / .90), rgb(246 210 228 / .90) 50%, rgb(212 227 250 / .90));
-  --wp-tint-solid: linear-gradient(120deg, rgb(250 222 182 / .96), rgb(246 210 228 / .96) 50%, rgb(212 227 250 / .96));
   --bg: #f4bcd8; --surface: rgb(255 255 255 / .16); --surface-2: rgb(255 255 255 / .10); --surface-solid: #f7f8fd; --surface-float: rgb(255 255 255 / .42);
   --border: rgb(30 24 60 / .16); --line: rgb(30 24 60 / .10);
   --text: #16131c; --muted: #3f3747; --brand: #5e3a0e; --brand-2: #4a2d08; --accent-2: #8f3c06; --ice: #5e3a0e; --on-brand: #ffffff;
@@ -1293,7 +1451,7 @@ html.lg-refract .mkt .lg-on:not(.site-nav .container), html.lg-refract .mkt .sit
   --elev: var(--lg-rim-box), var(--lg-thick), var(--lg-fringe), 0 1px 2px rgb(40 30 90 / .06), 0 30px 60px -34px rgb(40 30 90 / .40);
   --elev-hi: var(--lg-rim-box), var(--lg-thick), var(--lg-fringe), 0 1px 2px rgb(40 30 90 / .08), 0 40px 80px -34px rgb(40 30 90 / .48), 0 0 60px -25px rgb(242 197 92 / .45);
   /* categorical: gold, sky, violet, rose, teal, navy, orchid, terracotta. Every pair >= dE 20 under protan, deutan and tritan simulation;
-     all >= 3:1 against a pale pane (#f0eef8); bars also carry a text label and number. Red stays for --bad only. */
+     all >= 3:1 on the light glass. Red stays for --bad only. */
   --c-1: #b47e0e; --c-2: #1e8ae6; --c-3: #531fcb; --c-4: #e0107f; --c-5: #0f6259; --c-6: #1c2f63; --c-7: #ad10a9; --c-8: #b24a34;
   color-scheme: light; color: var(--text); }
 
@@ -1373,11 +1531,11 @@ body.mkt::after { content: ''; position: fixed; inset: 0; z-index: -1; pointer-e
   -webkit-backdrop-filter: blur(36px) saturate(190%); backdrop-filter: blur(36px) saturate(190%); box-shadow: var(--lg-thick), var(--lg-fringe), var(--lg-contact); }
 /* mega menu: it lives inside the pill's backdrop root, so a blur of its own could only sample the pill; it uses a tinted near-opaque
    fill in the wallpaper colours instead, so the hero copy behind cannot show through the links */
-.mkt .mm-panel { background: var(--glass-sheen), var(--wp-tint-solid) !important; color: var(--text); border: 1px solid var(--glass-edge); box-shadow: var(--elev-hi); }
+.mkt .mm-panel { background: var(--glass-sheen), var(--wp-tint) !important; color: var(--text); border: 1px solid var(--glass-edge); box-shadow: var(--elev-hi); }
 /* phones: the full-screen menu is position:fixed inside the nav, so no backdrop-filter on any ancestor; the bar is the tinted fill */
 @media (max-width: 960px) {
   .mkt .site-nav { background: transparent !important; }
-  .mkt .site-nav .container, .mkt .site-nav:not(.at-top) .container { background: var(--glass-sheen), var(--wp-tint-solid) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .mkt .site-nav .container, .mkt .site-nav:not(.at-top) .container { background: var(--glass-sheen), var(--wp-tint) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
   .mkt .fw-menu.mm-open { background: linear-gradient(135deg, #f9d39e, #f4bcd8 50%, #c4dbfa); } }
 
 /* E. Liquid glass v2: clear refraction fill. Shorthand (see small pills); these controls sit on the open wallpaper, so a light fill keeps AA. */
@@ -1437,6 +1595,7 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
   /* backgrounds do not print by default, so clipped-gradient text would vanish */
   .mkt .fw-hero h1 span { background: none !important; -webkit-text-fill-color: currentColor; color: #000; }
 }
+
 /* ---------- Clear liquid glass v4 (2026-12-01) ----------
    Owner reference: docs/look-references/liquid (clear slabs, thick bright bevels, glass bubbles, glowing capsule bars, thin rings).
    Additive: retunes the v3 tokens (same selector, later in the file) and adds an edge band, bubble buttons, background bubbles,
@@ -1870,8 +2029,7 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
     const scale = Math.max(...rows.map((r) => Math.abs(r.net_profit)), 0.01);
     out.innerHTML = rows.map((r) => {
       const w = Math.round(Math.abs(r.net_profit) / scale * 100); const loss = r.net_profit < 0;
-      const mi = Math.max(0, fees.marketplaces.findIndex((m) => m.name === r.marketplace)); // colour follows the marketplace, not its rank
-      return `<li class="pc-row${loss ? ' pc-loss' : ''}" style="--bar:var(--c-${mi % 8 + 1});--m:${Math.max(0, Math.min(100, Number(r.margin_pct) || 0))}">
+      return `<li class="pc-row${loss ? ' pc-loss' : ''}" style="--m:${Math.max(0, Math.min(100, Number(r.margin_pct) || 0))}">
         <div class="pc-name">${esc(r.marketplace)}<span>${feeText(r)} fee</span></div>
         <div class="pc-bar" aria-hidden="true"><i style="width:${w}%"></i></div>
         <dl class="pc-nums">
@@ -1916,180 +2074,6 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })(typeof window !== 'undefined' ? window : globalThis);
-</script>
-<script>/* ---------- Real liquid glass (2026-11-29): config + core. Kill switch: ?lg=0 or localStorage lg-off=1 ---------- */
-window.LG_CONFIG = {
-  cap: 6, maxArea: 90000, totalArea: 200000, minWidth: 961,
-  light: '.mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-badge, .fw-pills li, .fw-chips li, .btn.primary)',
-  targets: [
-    { sel: '.mkt .site-nav:not(.at-top) .container', bezel: (w, h) => h * .34, scale: (w, h) => h * .62 },   /* no ca: sticky nav re-filters every scroll frame */
-    { sel: '.mkt .fw-badge', bezel: (w, h) => h * .4, scale: (w, h) => h * .6 },
-    { sel: '.mkt .fw-btn-glass', bezel: (w, h) => h * .38, scale: (w, h) => h * .64 },
-    { sel: '.mkt :is(.fw-pills, .fw-chips) li', bezel: (w, h) => h * .4, scale: (w, h) => h * .5 }
-  ] };
-/* Liquid glass v1: pointer light (all browsers) + edge refraction (Chromium only). Safe no-op elsewhere. */
-(() => {
-  'use strict';
-  const C = Object.assign({ cap: 6, maxArea: 180000, totalArea: 420000, minWidth: 0, targets: [], light: '' }, window.LG_CONFIG || {});
-  const root = document.documentElement;
-  const mq = (q) => { try { return matchMedia(q).matches; } catch (e) { return false; } };
-  try { if (localStorage.getItem('lg-off') === '1' || /[?&]lg=0(&|$)/.test(location.search)) return; } catch (e) { /* storage blocked: carry on */ }
-
-  /* ---- pointer light ---- */
-  let raf = 0, ev = null, lit = null, lightOn = false;
-  const lightOK = () => !!C.light && mq('(hover: hover) and (pointer: fine)') && !mq('(prefers-reduced-motion: reduce)') && !mq('(prefers-reduced-transparency: reduce)') && !mq('(prefers-contrast: more)');
-  const unlit = () => { if (lit) { lit.style.removeProperty('--lg-o'); lit = null; } };
-  const paint = () => {
-    raf = 0; const t = ev && ev.target;
-    const host = t && t.closest ? t.closest(C.light) : null;
-    if (lit && lit !== host) unlit();
-    if (!host) return;
-    const r = host.getBoundingClientRect(); if (!r.width || !r.height) return;
-    host.style.setProperty('--lg-x', ((ev.clientX - r.left) / r.width * 100).toFixed(1) + '%');
-    host.style.setProperty('--lg-y', ((ev.clientY - r.top) / r.height * 100).toFixed(1) + '%');
-    host.style.setProperty('--lg-o', '1'); lit = host;
-  };
-  const onMove = (e) => { if (e.pointerType === 'touch') return; ev = e; if (!raf) raf = requestAnimationFrame(paint); };
-  const syncLight = () => {
-    const ok = lightOK(); if (ok === lightOn) return; lightOn = ok;
-    root.classList.toggle('lg-light', ok);
-    if (ok) { document.addEventListener('pointermove', onMove, { passive: true }); root.addEventListener('mouseleave', unlit); }
-    else { document.removeEventListener('pointermove', onMove); root.removeEventListener('mouseleave', unlit); unlit(); }
-  };
-
-  /* ---- refraction (Chromium only) ---- */
-  const brands = navigator.userAgentData && navigator.userAgentData.brands;
-  const chromium = Array.isArray(brands) && brands.some((b) => /Chromium/i.test(b.brand));
-  const canRefract = () => chromium && C.targets.length > 0 && CSS.supports('backdrop-filter', 'blur(1px)') && innerWidth >= C.minWidth
-    && (navigator.hardwareConcurrency || 8) >= 4 && (navigator.deviceMemory || 8) >= 4
-    && !mq('(prefers-reduced-transparency: reduce)') && !mq('(forced-colors: active)') && !mq('(prefers-contrast: more)');
-  const NS = 'http://www.w3.org/2000/svg', XL = 'http://www.w3.org/1999/xlink';
-  const attrs = (el, a) => { for (const k in a) el.setAttribute(k, a[k]); return el; };
-  let defs = null;
-  const getDefs = () => {
-    if (defs && defs.isConnected) return defs;
-    const svg = attrs(document.createElementNS(NS, 'svg'), { width: 0, height: 0, 'aria-hidden': 'true', focusable: 'false' });
-    svg.style.cssText = 'position:absolute;left:0;top:0;width:0;height:0;overflow:hidden;pointer-events:none'; /* never display:none */
-    defs = svg.appendChild(document.createElementNS(NS, 'defs')); document.body.appendChild(svg); return defs;
-  };
-
-  /* Displacement map: neutral centre, inward bend inside the bezel. R = x, G = y, 128 = no shift. */
-  const maps = new Map();
-  const mapURL = (w, h, r, bez) => {
-    const key = w + 'x' + h + 'r' + r + 'b' + bez;
-    if (maps.has(key)) return maps.get(key);
-    if (maps.size > 64) maps.clear();
-    const k = Math.min(1, 256 / Math.max(w, h));            /* one uniform factor keeps corner shapes true */
-    const W = Math.max(4, Math.round(w * k)), H = Math.max(4, Math.round(h * k));
-    const hw = W / 2, hh = H / 2, R = Math.min(r * k, hw, hh), B = Math.max(1, bez * k);
-    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
-    const ctx = cv.getContext('2d'); const img = ctx.createImageData(W, H); const d = img.data;
-    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-      const px = x + .5 - hw, py = y + .5 - hh;
-      const qx = Math.abs(px) - (hw - R), qy = Math.abs(py) - (hh - R);
-      let nx = 0, ny = 0, sd;
-      if (qx > 0 && qy > 0) { const l = Math.hypot(qx, qy) || 1; sd = l - R; nx = qx / l; ny = qy / l; }
-      else if (qx > qy) { sd = qx - R; nx = 1; } else { sd = qy - R; ny = 1; }
-      nx *= px < 0 ? -1 : 1; ny *= py < 0 ? -1 : 1;            /* outward normal */
-      const dist = -sd; let m = 0;                               /* px inside the edge */
-      if (dist >= 0 && dist < B) { const t = 1 - dist / B; m = t * t; }
-      const i = (y * W + x) * 4;
-      d[i] = Math.round(128 - 127 * m * nx);                     /* minus = sample inward */
-      d[i + 1] = Math.round(128 - 127 * m * ny);
-      d[i + 2] = 128; d[i + 3] = 255;
-    }
-    ctx.putImageData(img, 0, 0);
-    const url = cv.toDataURL('image/png'); maps.set(key, url); return url;
-  };
-
-  const filters = new Map(); let fid = 0;
-  const filterFor = (w, h, r, o) => {
-    const bez = Math.max(2, Math.round(o.bezel(w, h, r))), scale = Math.round(o.scale(w, h, r));
-    const key = [w, h, r, bez, scale, o.ca ? 1 : 0].join('_');
-    if (filters.has(key)) return filters.get(key);
-    const id = 'lg-f' + (++fid);
-    const f = attrs(document.createElementNS(NS, 'filter'), { id, x: 0, y: 0, width: w, height: h,
-      filterUnits: 'userSpaceOnUse', primitiveUnits: 'userSpaceOnUse', 'color-interpolation-filters': 'sRGB' });
-    const fe = (tag, a) => f.appendChild(attrs(document.createElementNS(NS, tag), a));
-    const url = mapURL(w, h, r, bez);
-    const im = fe('feImage', { href: url, x: 0, y: 0, width: w, height: h, preserveAspectRatio: 'none', result: 'map' });
-    im.setAttributeNS(XL, 'xlink:href', url);
-    const dm = { in: 'SourceGraphic', in2: 'map', xChannelSelector: 'R', yChannelSelector: 'G', 'color-interpolation-filters': 'sRGB' };
-    if (!o.ca) fe('feDisplacementMap', Object.assign({ scale }, dm));
-    else {
-      [[1, '1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0', 'r'], [1.05, '0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0', 'g'], [1.1, '0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0', 'b']]
-        .forEach(([m, mat, n]) => {
-          fe('feDisplacementMap', Object.assign({ scale: Math.round(scale * m), result: 'd' + n }, dm));
-          fe('feColorMatrix', { in: 'd' + n, type: 'matrix', values: mat, result: 'c' + n });
-        });
-      fe('feBlend', { in: 'cr', in2: 'cg', mode: 'screen', result: 'rg' });
-      fe('feBlend', { in: 'rg', in2: 'cb', mode: 'screen' });
-    }
-    getDefs().appendChild(f); filters.set(key, id); return id;
-  };
-
-  const cands = new Set(), vis = new Set(), on = new Set();
-  let st = 0; const schedule = () => { clearTimeout(st); st = setTimeout(apply, 120); };
-  const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? vis.add(e.target) : vis.delete(e.target))); schedule(); }, { rootMargin: '48px' }) : null;
-  const ro = 'ResizeObserver' in window ? new ResizeObserver(schedule) : null;
-  const collect = () => C.targets.forEach((o, i) => document.querySelectorAll(o.sel).forEach((el) => {
-    if (cands.has(el)) return; el.__lgT = i; cands.add(el); io.observe(el); ro.observe(el); }));
-  const blocked = (el) => {                                       /* backdrop-root ancestor: refraction would show only the parent fill */
-    for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
-      const s = getComputedStyle(p);
-      if (s.backdropFilter !== 'none' || s.filter !== 'none' || s.opacity !== '1' || s.mixBlendMode !== 'normal'
-        || s.clipPath !== 'none' || (s.maskImage || 'none') !== 'none') return true;
-    }
-    return false;
-  };
-  const release = (el) => { if (el.classList.contains('lg-on')) el.classList.remove('lg-on'); el.style.removeProperty('--lg-filter'); };
-  const prune = () => {
-    const used = new Set([...on].map((el) => el.style.getPropertyValue('--lg-filter').replace(/^url\(#|\)$/g, '')));
-    filters.forEach((id, key) => { if (!used.has(id)) { const n = document.getElementById(id); if (n) n.remove(); filters.delete(key); } });
-  };
-  function apply() {
-    const ok = canRefract(); root.classList.toggle('lg-refract', ok);
-    const want = new Set(); let n = 0, area = 0;
-    if (ok) {
-      cands.forEach((el) => { if (!el.isConnected) { cands.delete(el); vis.delete(el); on.delete(el); io.unobserve(el); ro.unobserve(el); } });
-      const list = [...cands].filter((el) => vis.has(el)).sort((a, b) => a.__lgT - b.__lgT);
-      for (const el of list) {
-        if (n >= C.cap) break;
-        const o = C.targets[el.__lgT]; if (!el.matches(o.sel)) continue;
-        const w = el.offsetWidth, h = el.offsetHeight, a = w * h;     /* layout size: ignores hover transforms */
-        if (w < 8 || h < 8 || a > C.maxArea || area + a > C.totalArea || blocked(el)) continue;
-        const r = Math.round(Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, w / 2, h / 2));
-        el.style.setProperty('--lg-filter', 'url(#' + filterFor(w, h, r, o) + ')');
-        if (!el.classList.contains('lg-on')) el.classList.add('lg-on');
-        want.add(el); n++; area += a;
-      }
-    }
-    on.forEach((el) => { if (!want.has(el)) release(el); });
-    on.clear(); want.forEach((el) => on.add(el));
-    if (filters.size > 48) prune();
-  }
-  const strip = (s) => (s || '').replace(/\blg-(on|light|refract)\b/g, '').replace(/\s+/g, ' ').trim();
-  let mt = 0;
-  const mo = new MutationObserver((recs) => {
-    if (recs.every((r) => r.type === 'attributes' && r.attributeName === 'class' && strip(r.oldValue) === strip(r.target.getAttribute('class')))) return; /* our own toggles */
-    if (recs.some((r) => r.target.id === 'siteNav' && r.attributeName === 'class')) {   /* nav pill <-> at-top: drop refraction now, re-check soon */
-      const c = document.querySelector('#siteNav.at-top .container'); if (c) release(c); schedule(); }
-    clearTimeout(mt); mt = setTimeout(() => { collect(); schedule(); }, 250);
-  });
-
-  const start = () => {
-    syncLight();
-    ['(prefers-reduced-motion: reduce)', '(prefers-reduced-transparency: reduce)', '(hover: hover) and (pointer: fine)', '(forced-colors: active)', '(prefers-contrast: more)']
-      .forEach((q) => { try { matchMedia(q).addEventListener('change', () => { syncLight(); if (chromium) schedule(); }); } catch (e) { /* old engine */ } });
-    if (!chromium || !C.targets.length || !io || !ro) return;
-    collect(); schedule();
-    mo.observe(document.body, { subtree: true, childList: true, attributes: true, attributeOldValue: true, attributeFilter: ['class', 'aria-selected', 'hidden'] });
-    addEventListener('resize', schedule, { passive: true });
-    document.addEventListener('transitionend', schedule, { passive: true, capture: true });   /* data-reveal fades finish -> re-check opacity ancestors */
-    document.addEventListener('animationend', schedule, { passive: true, capture: true });
-  };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true }); else start();
-})();
 </script>
 </body>
 </html>
