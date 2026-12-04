@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; upgrade-insecure-requests">
-<meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="generator" content="fratercorp-app build-share sha256-d0c6752a740410c8fafd078a041856e321f76bb90c5b722ada7a3ef697034db9"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Connect Gmail, Outlook, calendar, tasks and Excel in about 10 minutes</title>
 <meta name="description" content="Simple steps to connect Gmail or Outlook, Google or Outlook Calendar, Google Tasks or Microsoft To Do, and Excel. About 10 minutes in total.">
 <meta property="og:type" content="website">
@@ -95,7 +96,6 @@ label.check input { width: auto; margin: 0; }
 @keyframes aiFloat { 50% { transform: translateY(-6px) scale(1.03); } }
 .up { color: var(--ok); }
 .down { color: var(--bad); }
-.archive { max-height: 320px; overflow-y: auto; }
 [data-dates][hidden] { display: none; }
 .inbox { display: grid; grid-template-columns: minmax(260px, 360px) 1fr; gap: 14px; min-height: 70vh; }
 .reply { border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
@@ -141,25 +141,15 @@ details > summary { cursor: pointer; color: var(--brand); font-weight: 600; font
 @media (max-width: 1023px){.sidebar.open ~ .main::after { content: ''; position: fixed; inset: 0; z-index: 29; background: var(--scrim, rgba(10, 8, 6, .45)); }}
 @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/fonts/inter-latin.woff2') format('woff2'); unicode-range: U+0020-007E, U+00A0-00AC, U+00AE-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+215D, U+2190-2193, U+2212, U+2318, U+2606, U+2713, U+2913; }
 @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 600 800; font-display: swap; src: url('/fonts/plus-jakarta-sans-latin.woff2') format('woff2'); unicode-range: U+0020-007E, U+00A0-00AC, U+00AE-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2190-2193, U+2212, U+2215; }
-:root {
---accent-2: #a8692f; --ice: #8a5a24;
---r-sm: 10px; --r-md: 14px; --r-lg: 20px; --r-xl: 28px;
---sh-md: 0 2px 4px rgba(16, 20, 40, .04), 0 14px 34px -10px rgba(16, 20, 40, .14);
---line: color-mix(in srgb, var(--border) 85%, transparent);
-}
 html { scroll-behavior: smooth; scroll-padding-top: 76px; }
 body { overflow-x: hidden; }
 @supports (overflow: clip){body { overflow-x: clip; }}
 @media (prefers-reduced-motion: reduce){html { scroll-behavior: auto; }}
-@keyframes fw-scan { to { transform: translateY(440%); } }
-@keyframes mmIn { from { opacity: 0; transform: translateY(-6px); } }
+html:has(> body.mkt) { background: #0b1024; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; color-scheme: dark; }
+@keyframes fc-pulse { 50% { opacity: .45; } }
 @media (max-width: 760px){a.logo { display: inline-flex; align-items: center; min-height: 44px; }}
-@keyframes fw-drift { to { transform: translate3d(3%, -4%, 0) scale(1.06); } }
-html:not(.dc-root), body.mkt { background: #f5f0e8; }
-html:not(.dc-root) { background: linear-gradient(135deg, #f9d39e, #f4bcd8 50%, #c4dbfa) fixed !important; color-scheme: light; }
-html:has(> body.mkt) { background: linear-gradient(135deg, #f9d39e, #f4bcd8 50%, #c4dbfa) fixed !important; color-scheme: light; }
-@keyframes fc-wp-drift { to { transform: translate3d(2.5%, -2%, 0) scale(1.05); } }
-@media print{html:not(.dc-root), html:has(> body.mkt), body.mkt { background: #fff !important; }}
+@keyframes fc-rise { from { opacity: 0; transform: translateY(.5rem); } to { opacity: 1; transform: none; } }
+@media print{html:has(> body.mkt), body.mkt { background: #fff !important; color: #000; }}
 :root.dc-root {
 --bg: #06070d; --surface: #0e1020; --surface-2: #151829; --border: rgba(255, 255, 255, .10); --text: #eef0fb; --muted: #a2a9c0;
 --brand: #d4b26a; --brand-2: #e3c78a; --brand-soft: rgba(212, 178, 106, .14); --on-brand: #0d0c0b;  --ok: #3cc98d; --ok-soft: rgba(60, 201, 141, .14);
@@ -331,7 +321,7 @@ color-scheme: dark; scroll-padding-top: 0;
 <ul><li>Have your Google or Microsoft email and password ready.</li><li>If you see <strong>Setup needed</strong> instead of a sign-in button, the Google or Microsoft connection has not been switched on yet. Email <a href="mailto:cs@fratercompany.com">cs@fratercompany.com</a> and say which one you need.</li></ul>
 <h2 id="s-1-gmail-or-outlook-about-2-minutes">1. Gmail or Outlook (about 2 minutes)</h2>
 <ol class="dc-steps"><li>Open <strong>Inbox</strong> and click <strong>Connect Gmail / Outlook</strong>.</li><li>Click <strong>Sign in with Google</strong> or <strong>Sign in with Microsoft</strong>. On their page, choose your account and click <strong>Allow</strong>.</li><li>You are back in FraterCorp. Your customer emails from the last 14 days come in, and new mail is checked every 5 minutes.</li></ol>
-<figure class="dc-shot"><picture><source type="image/webp" srcset="/docs/img/img-screens-inbox.webp"><img src="/docs/img/img-screens-inbox.jpg" alt="The inbox with a customer email next to the order" width="1200" height="750" loading="lazy" decoding="async"></picture><figcaption>The inbox with a customer email next to the order</figcaption></figure>
+<figure class="dc-shot"><picture><source type="image/webp" srcset="/docs/img/img-screens-inbox.webp"><img src="/docs/img/img-screens-inbox.jpg" alt="The inbox with customer conversations and the Connect Gmail / Outlook button" width="1200" height="750" loading="lazy" decoding="async"></picture><figcaption>The inbox with customer conversations and the Connect Gmail / Outlook button</figcaption></figure>
 <p>What you get:</p>
 <ul><li>Each email is matched to the <strong>customer</strong> and the <strong>order</strong>.</li><li>Replies go from <strong>your own</strong> mailbox. FraterCorp only sends when you press <strong>Send</strong>.</li><li>The same mailbox can send order updates and newsletters to customers who opted in.</li></ul>
 <p>You can also connect from <strong>Connections</strong>: the Gmail and Outlook cards have the same sign-in button.</p>
@@ -346,7 +336,7 @@ color-scheme: dark; scroll-padding-top: 0;
 <p>It works both ways. Create a task, rename it or mark it complete, in FraterCorp or in your tasks app, and the other side follows.</p>
 <h2 id="s-4-excel-about-3-minutes">4. Excel (about 3 minutes)</h2>
 <ol class="dc-steps"><li>Open <strong>Excel &amp; downloads</strong> in the sidebar.</li><li>Under <strong>Live workbook</strong>, open <strong>How to connect Excel</strong> and click <strong>Copy link</strong> next to <strong>Daily orders workbook (30 days)</strong>.</li><li>In Excel, choose <strong>Data → From Web</strong>, paste the link, pick the sheets and click <strong>Load</strong>. Then, in <strong>Queries &amp; Connections → Properties</strong>, tick <strong>Refresh every 60 minutes</strong> and <strong>Refresh data when opening the file</strong>.</li></ol>
-<figure class="dc-shot"><picture><source type="image/webp" srcset="/docs/img/img-screens-excel.webp"><img src="/docs/img/img-screens-excel.jpg" alt="The Excel page with the live workbook, daily archive and reports" width="1200" height="750" loading="lazy" decoding="async"></picture><figcaption>The Excel page with the live workbook, daily archive and reports</figcaption></figure>
+<figure class="dc-shot"><picture><source type="image/webp" srcset="/docs/img/img-screens-excel.webp"><img src="/docs/img/img-screens-excel.jpg" alt="The Excel page: one-click exports and report downloads, with the daily order output marked Live" width="1200" height="750" loading="lazy" decoding="async"></picture><figcaption>The Excel page: one-click exports and report downloads, with the daily order output marked Live</figcaption></figure>
 <p>You get a <strong>Daily by platform</strong> sheet (orders, units and revenue per marketplace per day) and one sheet of order lines for each platform.</p>
 <p><strong>Use Google Sheets?</strong> Copy the formula shown on the Excel page and paste it into cell A1 of an empty sheet. Google refreshes it about once an hour.</p>
 <div class="dc-callout dc-warning" role="note"><b>Warning</b><p>The workbook link is private to your workspace. If it is shared by mistake, click <strong>Reset private links</strong> on the Excel page. The old link stops working at once.</p></div>

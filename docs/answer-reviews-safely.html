@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; upgrade-insecure-requests">
-<meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="generator" content="fratercorp-app build-share sha256-c48b5dd2d97582a27c420beba40601243b4053d319305403c6ca8f768c959a63"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to answer reviews with rule-checked replies · FraterCorp Help</title>
 <meta name="description" content="Read every review in one list and send replies that FraterCorp checks against each marketplace&#39;s rules first.">
 <meta property="og:type" content="website">
@@ -100,6 +101,10 @@ h1, h2, h3, .topbar h1, .kpi .value, .value-md, .logo, .empty-hero h3 { font-fam
 h3 { font-size: .9688rem; font-weight: 700; letter-spacing: -.01em; }
 .t td, .t th, .mp-stats, .value-md { font-variant-numeric: tabular-nums; }
 .card { transition: box-shadow .2s; }
+.stars { color: #b87400; letter-spacing: 1px; white-space: nowrap; }
+.stars i { color: var(--muted); font-style: normal; }
+:root[data-theme="dark"] .stars { color: #f5a524; }
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .stars { color: #f5a524; }}
 :focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
 #pageTitle:focus, #content:focus, .drawer:focus { outline: none; }
 select, input, textarea { max-width: 100%; }
@@ -141,25 +146,15 @@ details > summary { cursor: pointer; color: var(--brand); font-weight: 600; font
 .t td > b:first-child { white-space: nowrap; }
 @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/fonts/inter-latin.woff2') format('woff2'); unicode-range: U+0020-007E, U+00A0-00AC, U+00AE-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+215D, U+2190-2193, U+2212, U+2318, U+2606, U+2713, U+2913; }
 @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 600 800; font-display: swap; src: url('/fonts/plus-jakarta-sans-latin.woff2') format('woff2'); unicode-range: U+0020-007E, U+00A0-00AC, U+00AE-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2190-2193, U+2212, U+2215; }
-:root {
---accent-2: #a8692f; --ice: #8a5a24;
---r-sm: 10px; --r-md: 14px; --r-lg: 20px; --r-xl: 28px;
---sh-md: 0 2px 4px rgba(16, 20, 40, .04), 0 14px 34px -10px rgba(16, 20, 40, .14);
---line: color-mix(in srgb, var(--border) 85%, transparent);
-}
 html { scroll-behavior: smooth; scroll-padding-top: 76px; }
 body { overflow-x: hidden; }
 @supports (overflow: clip){body { overflow-x: clip; }}
 @media (prefers-reduced-motion: reduce){html { scroll-behavior: auto; }}
-@keyframes fw-scan { to { transform: translateY(440%); } }
-@keyframes mmIn { from { opacity: 0; transform: translateY(-6px); } }
+html:has(> body.mkt) { background: #0b1024; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; color-scheme: dark; }
+@keyframes fc-pulse { 50% { opacity: .45; } }
 @media (max-width: 760px){a.logo { display: inline-flex; align-items: center; min-height: 44px; }}
-@keyframes fw-drift { to { transform: translate3d(3%, -4%, 0) scale(1.06); } }
-html:not(.dc-root), body.mkt { background: #f5f0e8; }
-html:not(.dc-root) { background: linear-gradient(135deg, #f9d39e, #f4bcd8 50%, #c4dbfa) fixed !important; color-scheme: light; }
-html:has(> body.mkt) { background: linear-gradient(135deg, #f9d39e, #f4bcd8 50%, #c4dbfa) fixed !important; color-scheme: light; }
-@keyframes fc-wp-drift { to { transform: translate3d(2.5%, -2%, 0) scale(1.05); } }
-@media print{html:not(.dc-root), html:has(> body.mkt), body.mkt { background: #fff !important; }}
+@keyframes fc-rise { from { opacity: 0; transform: translateY(.5rem); } to { opacity: 1; transform: none; } }
+@media print{html:has(> body.mkt), body.mkt { background: #fff !important; color: #000; }}
 :root.dc-root {
 --bg: #06070d; --surface: #0e1020; --surface-2: #151829; --border: rgba(255, 255, 255, .10); --text: #eef0fb; --muted: #a2a9c0;
 --brand: #d4b26a; --brand-2: #e3c78a; --brand-soft: rgba(212, 178, 106, .14); --on-brand: #0d0c0b;  --ok: #3cc98d; --ok-soft: rgba(60, 201, 141, .14);
@@ -316,7 +311,7 @@ color-scheme: dark; scroll-padding-top: 0;
 <figure class="dc-shot"><picture><source type="image/webp" srcset="/docs/img/studio-screens-reviews.webp"><img src="/docs/img/studio-screens-reviews.jpg" alt="Every review in one list" width="1200" height="750" fetchpriority="high" decoding="async"></picture><figcaption>Every review in one list</figcaption></figure>
 <h2 id="reply-to-a-review">Reply to a review</h2>
 <ol class="dc-steps"><li>Open <strong>Reviews</strong> and click a review.</li><li>Write your reply (or start from a suggested draft).</li><li>FraterCorp checks the reply against that marketplace&#39;s rules as you type. If something isn&#39;t allowed, it tells you which rule and why, and the reply can&#39;t be sent until it&#39;s fixed.</li><li>Send it. The reply goes the way that marketplace allows: straight through eBay or Mercado Libre, through Amazon&#39;s buyer messaging for Amazon, or as text to copy and post with a link to the right page.</li></ol>
-<figure class="dc-shot"><picture><source type="image/webp" srcset="/docs/img/img-screens-review-compliance.webp"><img src="/docs/img/img-screens-review-compliance.jpg" alt="A reply blocked because it offers a refund for changing the review" width="1200" height="750" loading="lazy" decoding="async"></picture><figcaption>A reply blocked because it offers a refund for changing the review</figcaption></figure>
+<figure class="dc-shot"><picture><source type="image/webp" srcset="/docs/img/img-screens-review-compliance.webp"><img src="/docs/img/img-screens-review-compliance.jpg" alt="A reply blocked because it offers a $10 coupon for changing the review to 5 stars" width="1200" height="750" loading="lazy" decoding="async"></picture><figcaption>A reply blocked because it offers a $10 coupon for changing the review to 5 stars</figcaption></figure>
 <h2 id="what-the-rules-block">What the rules block</h2>
 <ul><li>Offering anything (refunds, discounts, gifts) in return for a review or a changed review.</li><li>Asking someone to change or remove their review.</li><li>Asking only happy customers for reviews (&quot;review gating&quot;).</li><li>Links, email addresses or phone numbers that take the buyer off the marketplace.</li><li>Marketing or promotions.</li></ul>
 <p>Open <strong>Platform rules</strong> to see each rule with a link to the marketplace&#39;s own policy page.</p>
