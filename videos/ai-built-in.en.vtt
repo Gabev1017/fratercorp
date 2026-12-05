@@ -1,0 +1,160 @@
+WEBVTT
+
+NOTE
+FraterCorp film "AI is built in" (80 s). There is no voice-over: the
+soundtrack is music plus two click sounds, and every message is on-screen
+text. These cues repeat that text. Timings were checked against frames of
+public/videos/ai-built-in.mp4 (the share encode has the same timeline).
+
+1
+00:00:00.000 --> 00:00:01.400
+[upbeat music]
+You sell on…
+
+2
+00:00:01.400 --> 00:00:05.200
+You sell on… Amazon · Shopify · eBay · Walmart ·
+TikTok Shop · Etsy · WooCommerce · Mercado Libre
+
+3
+00:00:05.200 --> 00:00:06.200
+You sell on every marketplace.
+
+4
+00:00:06.200 --> 00:00:08.600
+You sell on every marketplace.
+FraterCorp runs the back office.
+
+5
+00:00:08.800 --> 00:00:11.000
+With FraterCorp, AI is built in
+
+6
+00:00:11.000 --> 00:00:13.800
+Claude-powered assistant · checks every marketplace rule ·
+never changes anything without your OK
+
+7
+00:00:14.000 --> 00:00:16.800
+Ask your business
+Plain questions, answers from your real orders and stock
+
+8
+00:00:16.900 --> 00:00:18.400
+Dashboard · Demo workspace · sample data
+
+9
+00:00:18.400 --> 00:00:19.800
+FraterCorp AI
+Answers from your own data
+
+10
+00:00:19.800 --> 00:00:23.600
+Which SKUs will run out before Black Friday?
+
+11
+00:00:23.600 --> 00:00:25.000
+1 SKU needs ordering now:
+FH-1006 Running Socks 6-Pack
+
+12
+00:00:25.000 --> 00:00:26.400
+14 in stock · 0.69/day · +25% trend
+Runs out Dec 7 — lead time 14 days
+Order 16 by Nov 20 to stay in stock.
+
+13
+00:00:26.400 --> 00:00:28.100
+Create draft PO for 16 units
+Nothing changes until you confirm.
+
+14
+00:00:28.100 --> 00:00:31.200
+[click]
+Draft PO-00031 created · Pacific Textile
+
+15
+00:00:31.400 --> 00:00:34.200
+Replies that follow the rules
+Every review reply is checked against the marketplace’s policy
+
+16
+00:00:34.400 --> 00:00:36.800
+Reviews · 2-star Amazon review from M. Gomez:
+“Package arrived a week late and the box was crushed.”
+
+17
+00:00:36.800 --> 00:00:38.600
+AI draft · Amazon reply:
+“Hi M. Gomez, we’re sorry your package arrived late
+and the box was crushed.
+
+18
+00:00:38.600 --> 00:00:40.600
+We’ve sent a replacement at no cost — reply here
+if anything is damaged and we’ll make it right.”
+
+19
+00:00:40.600 --> 00:00:42.400
+Follows Amazon’s review rules
+
+20
+00:00:42.400 --> 00:00:44.000
+Edited draft: “Hi M. Gomez, sorry about the delay! We’ll send you
+a $10 coupon if you update your review to 5 stars.”
+
+21
+00:00:44.000 --> 00:00:46.600
+Blocked: offers a reward for a review change
+Amazon prohibits incentives for reviews — FraterCorp won’t send it.
+
+22
+00:00:46.800 --> 00:00:49.600
+Reorder before you run out
+Forecasts by SKU, a purchase order in one click
+
+23
+00:00:49.800 --> 00:00:52.600
+Forecast · Revenue forecast · Holt-Winters (weekly seasonality)
+
+24
+00:00:52.600 --> 00:00:54.800
+Forecast → (highlighted on the revenue chart)
+
+25
+00:00:54.800 --> 00:00:56.600
+Demand &amp; reorder plan · Running Socks 6-Pack · Order Soon
+
+26
+00:00:56.600 --> 00:00:59.400
+[click] Create PO for selected
+PO-00031 drafted for Pacific Textile — 16 units
+
+27
+00:00:59.600 --> 00:01:02.400
+Live Excel, every morning
+Daily orders per platform, already in your workbook
+
+28
+00:01:03.000 --> 00:01:10.200
+Real Microsoft Excel · one tab per marketplace,
+refreshed automatically
+
+29
+00:01:10.300 --> 00:01:11.600
+Amazon · Shopify · eBay · Walmart ·
+TikTok Shop · Etsy · WooCommerce · Mercado Libre
+
+30
+00:01:11.600 --> 00:01:13.400
+Every marketplace.
+One back office.
+
+31
+00:01:13.400 --> 00:01:17.500
+FraterCorp
+Start your 14-day free trial
+
+32
+00:01:17.500 --> 00:01:20.000
+[music fades out]
