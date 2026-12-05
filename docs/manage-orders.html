@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="generator" content="fratercorp-app build-share sha256-077822f91e18f36fd4ed96771290cd3b81cbecf13c277ec9d6a61ce1ae34cebc"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="fratercorp-app build-share sha256-653517cf1783d0b7fc989e1ba7d667659dfe097536bf449ee6df42174c70eed5"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to manage your orders · FraterCorp Help</title>
 <meta name="description" content="Every order from every channel in one list — what each status means, how stock moves, and what you can do from an order.">
 <meta property="og:type" content="website">
@@ -266,7 +266,7 @@ color-scheme: dark; scroll-padding-top: 0;
 .dc-pn b { color: var(--text); display: block; overflow-wrap: anywhere; }
 .dc-next { text-align: right; }
 .dc-foot { border-top: 1px solid var(--line); padding: 22px 0 30px; font-size: 14px; color: var(--muted); }
-.dc-foot .dc-wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.dc-foot .dc-wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
 .dc-foot a { color: var(--muted) !important; }
 .dc-hc, .dc-foot a, .dc-catcard li a, .dc-crumbs a { display: inline-flex; align-items: center; min-height: 24px; min-width: 24px; }
 @media (max-width: 900px){.dc-layout { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-top: 16px; }
@@ -282,6 +282,8 @@ color-scheme: dark; scroll-padding-top: 0;
 .dc-cat li a { display: flex; align-items: center; min-height: 44px; }
 .dc-catcard li, .dc-toc li { margin: 0; }
 .dc-catcard li a, .dc-toc li a, .dc-crumbs a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+.dc-cat li a { padding-block: calc((44px - 1.35em) / 2); }
+.dc-catcard li a, .dc-toc li a { padding-block: calc((44px - 1.65em) / 2); }
 .dc-hc { display: inline-flex; align-items: center; min-height: 44px; border-left: 0; background: linear-gradient(var(--border), var(--border)) left center / 1px 23px no-repeat; }
 .dc-crumbs ol { align-items: center; margin-bottom: 6px; }}
 @media (max-width: 560px){.dc-hc { display: none; }
@@ -326,7 +328,7 @@ color-scheme: dark; scroll-padding-top: 0;
 <nav class="dc-toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#what-the-statuses-mean">What the statuses mean</a></li><li><a href="#open-an-order">Open an order</a></li><li><a href="#make-an-order-by-hand">Make an order by hand</a></li></ul></nav>
 <div class="dc-body">
 <p><strong>Sales orders</strong> lists every order from every marketplace, your own store and manual entry.</p>
-<figure class="dc-shot"><picture><source type="image/webp" srcset="/docs/img/img-screens-orders.webp"><img src="/docs/img/img-screens-orders.jpg" alt="Sales orders from every channel" width="1200" height="750" fetchpriority="high" decoding="async"></picture><figcaption>Sales orders from every channel</figcaption></figure>
+<figure class="dc-shot"><picture><source type="image/webp" srcset="/docs/img/img-screens-orders.webp"><img src="/docs/img/img-screens-orders.jpg" alt="Sales orders from Walmart, eBay, Shopify, Amazon and POS" width="1200" height="750" fetchpriority="high" decoding="async"></picture><figcaption>Sales orders from Walmart, eBay, Shopify, Amazon and POS</figcaption></figure>
 <h2 id="what-the-statuses-mean">What the statuses mean</h2>
 <section class="dc-table" tabindex="0" aria-label="Table: What the statuses mean"><table><thead><tr><th>Status</th><th>What it means</th><th>Stock</th></tr></thead><tbody><tr><td>Draft</td><td>Not final yet</td><td>Not taken</td></tr><tr><td>Confirmed</td><td>Accepted, waiting to ship</td><td>Taken from stock</td></tr><tr><td>Shipped</td><td>On its way</td><td>—</td></tr><tr><td>Delivered</td><td>Arrived</td><td>—</td></tr><tr><td>Cancelled</td><td>Won&#39;t ship</td><td>Put back</td></tr></tbody></table></section>
 <p>Marketplace orders move along by themselves as the marketplace updates them. You can also click a status in the list to change it.</p>

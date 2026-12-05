@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="generator" content="fratercorp-app build-share sha256-183d4a3b5d3d89d23f4784ba74c6a0f440985b5a743d9ef0618744147baf1975"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="fratercorp-app build-share sha256-1ccd2e7424cf7f52fb5d572189278119476953d1e6fb96392e2d0a2dda7c18aa"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Connect Gmail, Outlook, calendar, tasks and Excel in about 10 minutes</title>
 <meta name="description" content="Simple steps to connect Gmail or Outlook, Google or Outlook Calendar, Google Tasks or Microsoft To Do, and Excel. About 10 minutes in total.">
 <meta property="og:type" content="website">
@@ -272,7 +272,7 @@ color-scheme: dark; scroll-padding-top: 0;
 .dc-pn b { color: var(--text); display: block; overflow-wrap: anywhere; }
 .dc-next { text-align: right; }
 .dc-foot { border-top: 1px solid var(--line); padding: 22px 0 30px; font-size: 14px; color: var(--muted); }
-.dc-foot .dc-wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.dc-foot .dc-wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
 .dc-foot a { color: var(--muted) !important; }
 .dc-hc, .dc-foot a, .dc-catcard li a, .dc-crumbs a { display: inline-flex; align-items: center; min-height: 24px; min-width: 24px; }
 @media (max-width: 900px){.dc-layout { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-top: 16px; }
@@ -288,6 +288,8 @@ color-scheme: dark; scroll-padding-top: 0;
 .dc-cat li a { display: flex; align-items: center; min-height: 44px; }
 .dc-catcard li, .dc-toc li { margin: 0; }
 .dc-catcard li a, .dc-toc li a, .dc-crumbs a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+.dc-cat li a { padding-block: calc((44px - 1.35em) / 2); }
+.dc-catcard li a, .dc-toc li a { padding-block: calc((44px - 1.65em) / 2); }
 .dc-hc { display: inline-flex; align-items: center; min-height: 44px; border-left: 0; background: linear-gradient(var(--border), var(--border)) left center / 1px 23px no-repeat; }
 .dc-crumbs ol { align-items: center; margin-bottom: 6px; }}
 @media (max-width: 560px){.dc-hc { display: none; }
@@ -332,7 +334,7 @@ color-scheme: dark; scroll-padding-top: 0;
 <nav class="dc-toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#before-you-start">Before you start</a></li><li><a href="#s-1-gmail-or-outlook-about-2-minutes">1. Gmail or Outlook (about 2 minutes)</a></li><li><a href="#s-2-google-calendar-or-outlook-calendar-about-1-minute">2. Google Calendar or Outlook Calendar (about 1 minute)</a></li><li><a href="#s-3-google-tasks-or-microsoft-to-do-about-1-minute">3. Google Tasks or Microsoft To Do (about 1 minute)</a></li><li><a href="#s-4-excel-about-3-minutes">4. Excel (about 3 minutes)</a></li><li><a href="#quick-check">Quick check</a></li><li><a href="#something-not-working">Something not working?</a></li></ul></nav>
 <div class="dc-body">
 <p>FraterCorp works with the tools you already use. Each one takes <strong>3 short steps</strong>. All of them together take <strong>about 10 minutes</strong>.</p>
-<figure class="dc-shot"><picture><source type="image/webp" srcset="/docs/img/img-screens-connections.webp"><img src="/docs/img/img-screens-connections.jpg" alt="The Connections page lists every tool you can connect" width="1200" height="750" fetchpriority="high" decoding="async"></picture><figcaption>The Connections page lists every tool you can connect</figcaption></figure>
+<figure class="dc-shot"><picture><source type="image/webp" srcset="/docs/img/img-screens-connections.webp"><img src="/docs/img/img-screens-connections.jpg" alt="The Connections page: marketplaces, carriers, Excel, QuickBooks, email, calendars and Teams" width="1200" height="750" fetchpriority="high" decoding="async"></picture><figcaption>The Connections page: marketplaces, carriers, Excel, QuickBooks, email, calendars and Teams</figcaption></figure>
 <div class="dc-callout dc-note" role="note"><b>Note</b><p>You sign in on <strong>Google&#39;s or Microsoft&#39;s own page</strong>. FraterCorp never sees your password. You can remove access at any time in your Google or Microsoft account settings.</p></div>
 <h2 id="before-you-start">Before you start</h2>
 <ul><li>Have your Google or Microsoft email and password ready.</li><li>If you see <strong>Setup needed</strong> instead of a sign-in button, the Google or Microsoft connection has not been switched on yet. Email <a href="mailto:cs@fratercompany.com">cs@fratercompany.com</a> and say which one you need.</li></ul>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="generator" content="fratercorp-app build-share sha256-e605a16dd6da0993ec57a9c9a3e81ea1c6463b7418ed7db11b756c685cbd5616"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="fratercorp-app build-share sha256-103adeda6e22bcb6c3331c4436c06682b500e1663e1da9db9616bb0c73dac78c"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to answer reviews with rule-checked replies · FraterCorp Help</title>
 <meta name="description" content="Read every review in one list and send replies that FraterCorp checks against each marketplace&#39;s rules first.">
 <meta property="og:type" content="website">
@@ -265,7 +265,7 @@ color-scheme: dark; scroll-padding-top: 0;
 .dc-pn b { color: var(--text); display: block; overflow-wrap: anywhere; }
 .dc-next { text-align: right; }
 .dc-foot { border-top: 1px solid var(--line); padding: 22px 0 30px; font-size: 14px; color: var(--muted); }
-.dc-foot .dc-wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.dc-foot .dc-wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
 .dc-foot a { color: var(--muted) !important; }
 .dc-hc, .dc-foot a, .dc-catcard li a, .dc-crumbs a { display: inline-flex; align-items: center; min-height: 24px; min-width: 24px; }
 @media (max-width: 900px){.dc-layout { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-top: 16px; }
@@ -281,6 +281,8 @@ color-scheme: dark; scroll-padding-top: 0;
 .dc-cat li a { display: flex; align-items: center; min-height: 44px; }
 .dc-catcard li, .dc-toc li { margin: 0; }
 .dc-catcard li a, .dc-toc li a, .dc-crumbs a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+.dc-cat li a { padding-block: calc((44px - 1.35em) / 2); }
+.dc-catcard li a, .dc-toc li a { padding-block: calc((44px - 1.65em) / 2); }
 .dc-hc { display: inline-flex; align-items: center; min-height: 44px; border-left: 0; background: linear-gradient(var(--border), var(--border)) left center / 1px 23px no-repeat; }
 .dc-crumbs ol { align-items: center; margin-bottom: 6px; }}
 @media (max-width: 560px){.dc-hc { display: none; }
@@ -325,7 +327,7 @@ color-scheme: dark; scroll-padding-top: 0;
 <nav class="dc-toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#reply-to-a-review">Reply to a review</a></li><li><a href="#what-the-rules-block">What the rules block</a></li><li><a href="#ask-for-reviews-the-safe-way-amazon">Ask for reviews the safe way (Amazon)</a></li><li><a href="#where-reviews-come-from">Where reviews come from</a></li></ul></nav>
 <div class="dc-body">
 <p><strong>Reviews</strong> brings seller feedback and product reviews from Amazon, eBay, Etsy and Mercado Libre, plus review files you upload from other channels, into one list, with averages per platform and the unanswered negative ones on top.</p>
-<figure class="dc-shot"><picture><source type="image/webp" srcset="/docs/img/studio-screens-reviews.webp"><img src="/docs/img/studio-screens-reviews.jpg" alt="Every review in one list" width="1200" height="750" fetchpriority="high" decoding="async"></picture><figcaption>Every review in one list</figcaption></figure>
+<figure class="dc-shot"><picture><source type="image/webp" srcset="/docs/img/studio-screens-reviews.webp"><img src="/docs/img/studio-screens-reviews.jpg" alt="Reviews broken down by marketplace, star rating and account" width="1200" height="750" fetchpriority="high" decoding="async"></picture><figcaption>Reviews broken down by marketplace, star rating and account</figcaption></figure>
 <h2 id="reply-to-a-review">Reply to a review</h2>
 <ol class="dc-steps"><li>Open <strong>Reviews</strong> and click a review.</li><li>Write your reply (or start from a suggested draft).</li><li>FraterCorp checks the reply against that marketplace&#39;s rules as you type. If something isn&#39;t allowed, it tells you which rule and why, and the reply can&#39;t be sent until it&#39;s fixed.</li><li>Send it. The reply goes the way that marketplace allows: straight through eBay or Mercado Libre, through Amazon&#39;s buyer messaging for Amazon, or as text to copy and post with a link to the right page.</li></ol>
 <figure class="dc-shot"><picture><source type="image/webp" srcset="/docs/img/img-screens-review-compliance.webp"><img src="/docs/img/img-screens-review-compliance.jpg" alt="A reply blocked because it offers a $10 coupon for changing the review to 5 stars" width="1200" height="750" loading="lazy" decoding="async"></picture><figcaption>A reply blocked because it offers a $10 coupon for changing the review to 5 stars</figcaption></figure>

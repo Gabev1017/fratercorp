@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="generator" content="fratercorp-app build-share sha256-0ad31027e4cdb1789b40e719788c4d287828d1d1abdf6245146950a2ffd28c5c"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="fratercorp-app build-share sha256-6ec805dbbf6ab75c120cc4beb961aec7fb55e31d0346a4a1edfb9880fdc9628c"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to make products with bills of materials and manufacturing orders</title>
 <meta name="description" content="Write the recipe for each product you make, set up work centers and routings, plan manufacturing orders and compare planned against actual cost.">
 <meta property="og:type" content="website">
@@ -257,7 +257,7 @@ color-scheme: dark; scroll-padding-top: 0;
 .dc-pn b { color: var(--text); display: block; overflow-wrap: anywhere; }
 .dc-next { text-align: right; }
 .dc-foot { border-top: 1px solid var(--line); padding: 22px 0 30px; font-size: 14px; color: var(--muted); }
-.dc-foot .dc-wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.dc-foot .dc-wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
 .dc-foot a { color: var(--muted) !important; }
 .dc-hc, .dc-foot a, .dc-catcard li a, .dc-crumbs a { display: inline-flex; align-items: center; min-height: 24px; min-width: 24px; }
 @media (max-width: 900px){.dc-layout { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-top: 16px; }
@@ -273,6 +273,8 @@ color-scheme: dark; scroll-padding-top: 0;
 .dc-cat li a { display: flex; align-items: center; min-height: 44px; }
 .dc-catcard li, .dc-toc li { margin: 0; }
 .dc-catcard li a, .dc-toc li a, .dc-crumbs a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+.dc-cat li a { padding-block: calc((44px - 1.35em) / 2); }
+.dc-catcard li a, .dc-toc li a { padding-block: calc((44px - 1.65em) / 2); }
 .dc-hc { display: inline-flex; align-items: center; min-height: 44px; border-left: 0; background: linear-gradient(var(--border), var(--border)) left center / 1px 23px no-repeat; }
 .dc-crumbs ol { align-items: center; margin-bottom: 6px; }}
 @media (max-width: 560px){.dc-hc { display: none; }

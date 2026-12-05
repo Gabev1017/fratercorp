@@ -2,9 +2,9 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-lpzl7q0sKgIU7p15AOW342rIs2lIvGI/tV17mWnJjMM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-iUeCPdu1kinhnh5r3NADZivrUSMgNxNFkmS9p0I3O7g='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="generator" content="fratercorp-app build-share sha256-5c0dd0a999c33373f319337dcd9a43fb6a50045fc3dbc9004f85219cea3bc328"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="generator" content="fratercorp-app build-share sha256-12545a94597b66d8db7b2b0f3c2ed32432911971e4688f834f4def7193b0d269"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Marketplace profit calculator — FraterCorp</title>
 <meta name="description" content="Free profit calculator. Compare profit, margin and break-even price on Amazon, eBay, Etsy, Walmart, Shopify, WooCommerce, TikTok Shop and Mercado Libre.">
 
@@ -476,8 +476,13 @@ filter: drop-shadow(0 0 3px rgb(255 255 255 / .9)); }
   .pc-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent-2), var(--brand)); }
   .pc-loss .pc-bar i { background: var(--muted); opacity: .55; }
   .pc-loss .pc-nums div:first-child dd { color: var(--muted); }
-  .pc-nums { display: grid; grid-template-columns: repeat(4, 5.75rem); gap: .75rem; margin: 0; text-align: right; }
+  /* wide stacked pane (over 44rem, about 779-832 px): four columns of at least 5.75rem that grow for a long figure (a month of
+     $1,435,800, a margin of -1,825% or -102.2% with its ring) instead of spilling past the card; normal figures keep 5.75rem */
+  .pc-nums { display: grid; grid-template-columns: repeat(4, minmax(5.75rem, max-content)); gap: .75rem; margin: 0; text-align: right; }
   .pc-nums dt { font-size: .8125rem; color: var(--muted); } .pc-nums dd { margin: 0; font: 600 1rem/1.3 var(--font); font-variant-numeric: tabular-nums; }
+  /* last resort: a figure longer than its cell breaks inside the cell, never over Break-even or past the card (the script keeps every
+     figure to 10 characters, so this only ever wraps the screen-reader copy of a full figure inside its 1 px box) */
+  .pc-nums dd { overflow-wrap: anywhere; }
   .pc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .pc-res { container-type: inline-size; min-width: 0; }
   @container (max-width: 44rem) {
@@ -488,6 +493,10 @@ filter: drop-shadow(0 0 3px rgb(255 255 255 / .9)); }
     .pc-row { grid-template-columns: minmax(0, 1fr); }
     .pc-nums { grid-template-columns: repeat(4, minmax(0, 1fr)); text-align: left; gap: .5rem; }
   }
+  /* narrow result pane (.pc-res is the container: phones up to 488 px, and 833-946 px where the results sit beside the form):
+     the four figures in two rows of two, so a margin with its ring never runs into Break-even and Per month stays inside the
+     card. From 961 px the pane is 431 px or more, so the desktop site keeps its one row of four */
+  @container (max-width: 26rem) { .pc-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: .625rem; } }
   .pc-actions { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-top: 1.25rem; }
   .pc-actions .btn { display: inline-flex; align-items: center; gap: .5rem; }
   .pc-actions .btn:disabled { opacity: .5; cursor: not-allowed; }
@@ -762,8 +771,20 @@ filter: drop-shadow(0 0 3px rgb(255 255 255 / .9)); }
 
   // ---------- page ----------
   const $ = (id) => document.getElementById(id);
-  const money = (n) => (n == null ? '—' : (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
-  const pct = (n, d = 1) => (n == null ? '—' : n.toLocaleString('en-US', { maximumFractionDigits: d }) + '%');
+  // $100,000 or more without cents ($1,435,800) and margins past ±1,000 % to the whole percent (-1,825%): long figures still fit
+  // a column when the four sit in one row (431 px result pane at 961 px). Display only: the math keeps its cents.
+  const money = (n) => { if (n == null) return '—'; const c = Math.abs(n) >= 1e5 ? 0 : 2; return (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: c, maximumFractionDigits: c }); };
+  const pct = (n, d = 1) => { if (n == null) return '—'; if (Math.abs(n) >= 1000) d = 0; return n.toLocaleString('en-US', { maximumFractionDigits: d }) + '%'; };
+  // Result cells: at their narrowest (four in a row on a 417 px pane) a column is 98 px, 10 characters of a figure (Inter's tabular
+  // digits, $, comma, dot and minus are all about 10.4 px) or 7 beside the margin ring. A longer figure goes whole-dollar
+  // (-$12,346), then compact ($86.57M, $9.6B, -$100.31M, -100K%); the full one is screen-reader text first in the cell (it wraps
+  // a character a line inside its 1 px box, so it never reaches past the cell) and the short one's tooltip.
+  const usdShort = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', notation: 'compact', minimumFractionDigits: 0, maximumFractionDigits: 2 });
+  const numShort = new Intl.NumberFormat('en-US', { notation: 'compact' });
+  const short = (s, full) => `<span class="pc-sr">${full}</span><span aria-hidden="true" title="${full}">${s}</span>`;
+  const moneyCell = (n) => { const full = money(n); if (n == null || full.length <= 10) return full;
+    const whole = (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US', { maximumFractionDigits: 0 }); return short(whole.length <= 10 ? whole : usdShort.format(n), full); };
+  const pctCell = (n) => { const full = pct(n); return n == null || full.length <= 7 ? full : short(numShort.format(n) + '%', full); };
   const feeText = (m) => pct(m.referral_pct, 2) + (m.fixed_fee ? ' + ' + money(m.fixed_fee) : ''); // 13.25%, never rounded to 13.3%
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const bestNames = (rows) => { const n = bestTied(rows).map((x) => `<b>${esc(x)}</b>`); return n.length > 1 ? n.slice(0, -1).join(', ') + ' and ' + n[n.length - 1] : n[0]; };
@@ -834,10 +855,10 @@ filter: drop-shadow(0 0 3px rgb(255 255 255 / .9)); }
         <div class="pc-name">${esc(r.marketplace)}<span>${feeText(r)} fee</span></div>
         <div class="pc-bar" aria-hidden="true"><i data-w="${w}"></i></div>
         <dl class="pc-nums">
-          <div><dt>Profit / unit</dt><dd>${money(r.net_profit)}</dd></div>
-          <div><dt>Margin</dt><dd>${ring}${pct(r.margin_pct)}</dd></div>
-          <div><dt>Break-even</dt><dd>${r.break_even_price == null ? 'None' : money(r.break_even_price)}</dd></div>
-          <div><dt>Per month</dt><dd>${units ? money(r.monthly_profit) : '—'}</dd></div>
+          <div><dt>Profit / unit</dt><dd>${moneyCell(r.net_profit)}</dd></div>
+          <div><dt>Margin</dt><dd>${ring}${pctCell(r.margin_pct)}</dd></div>
+          <div><dt>Break-even</dt><dd>${r.break_even_price == null ? 'None' : moneyCell(r.break_even_price)}</dd></div>
+          <div><dt>Per month</dt><dd>${units ? moneyCell(r.monthly_profit) : '—'}</dd></div>
         </dl>${loss ? '<span class="pc-sr">Loss</span>' : ''}</li>`;
     }).join('');
     out.querySelectorAll('.pc-bar i[data-w]').forEach((i) => { i.style.width = i.dataset.w + '%'; }); // CSSOM write: no inline style attribute in the markup (strict CSP)

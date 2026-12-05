@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="generator" content="fratercorp-app build-share sha256-4c4d6873d50ed700a58c458a604948cff94f571906519d2fd507750f9cb98992"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="fratercorp-app build-share sha256-d47b954b2a718cfb84d3f869a34895c8dc45cdf7ab339d82aab13c6f539459b2"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to automate routine work with "when … then …" rules</title>
 <meta name="description" content="Plain-English rules that send emails, create tasks, draft POs, tag orders or alert Teams when something happens.">
 <meta property="og:type" content="website">
@@ -248,7 +248,7 @@ color-scheme: dark; scroll-padding-top: 0;
 .dc-pn b { color: var(--text); display: block; overflow-wrap: anywhere; }
 .dc-next { text-align: right; }
 .dc-foot { border-top: 1px solid var(--line); padding: 22px 0 30px; font-size: 14px; color: var(--muted); }
-.dc-foot .dc-wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.dc-foot .dc-wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
 .dc-foot a { color: var(--muted) !important; }
 .dc-hc, .dc-foot a, .dc-catcard li a, .dc-crumbs a { display: inline-flex; align-items: center; min-height: 24px; min-width: 24px; }
 @media (max-width: 900px){.dc-layout { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-top: 16px; }
@@ -264,6 +264,8 @@ color-scheme: dark; scroll-padding-top: 0;
 .dc-cat li a { display: flex; align-items: center; min-height: 44px; }
 .dc-catcard li, .dc-toc li { margin: 0; }
 .dc-catcard li a, .dc-toc li a, .dc-crumbs a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+.dc-cat li a { padding-block: calc((44px - 1.35em) / 2); }
+.dc-catcard li a, .dc-toc li a { padding-block: calc((44px - 1.65em) / 2); }
 .dc-hc { display: inline-flex; align-items: center; min-height: 44px; border-left: 0; background: linear-gradient(var(--border), var(--border)) left center / 1px 23px no-repeat; }
 .dc-crumbs ol { align-items: center; margin-bottom: 6px; }}
 @media (max-width: 560px){.dc-hc { display: none; }
@@ -308,7 +310,7 @@ color-scheme: dark; scroll-padding-top: 0;
 <nav class="dc-toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#make-a-rule">Make a rule</a></li><li><a href="#email-templates">Email templates</a></li><li><a href="#safety-limits">Safety limits</a></li></ul></nav>
 <div class="dc-body">
 <p><strong>Automations</strong> are rules like &quot;<strong>when</strong> a product runs low <strong>then</strong> draft a PO for its supplier&quot;.</p>
-<figure class="dc-shot"><picture><source type="image/webp" srcset="/docs/img/studio-screens-automations.webp"><img src="/docs/img/studio-screens-automations.jpg" alt="Automations with recipes and the run log" width="1200" height="750" fetchpriority="high" decoding="async"></picture><figcaption>Automations with recipes and the run log</figcaption></figure>
+<figure class="dc-shot"><picture><source type="image/webp" srcset="/docs/img/studio-screens-automations.webp"><img src="/docs/img/studio-screens-automations.jpg" alt="Automation recipes ready to switch on" width="1200" height="750" fetchpriority="high" decoding="async"></picture><figcaption>Automation recipes ready to switch on</figcaption></figure>
 <h2 id="make-a-rule">Make a rule</h2>
 <ol class="dc-steps"><li>Open <strong>Automations</strong>. Start from one of the six <strong>recipes</strong>, or click <strong>New rule</strong>.</li><li>Pick the <strong>when</strong>: a new order, shipped, delivered, low stock, a return, a customer message, a shipment problem, a deal stage, a listing alert, a claim deadline, or every day.</li><li>Add conditions if you need them (a channel, an amount…).</li><li>Pick the <strong>then</strong>: email from a template, auto-reply in the conversation, tag or assign, create a task, draft a PO, post a Teams alert or change the order status.</li><li>Click <strong>Test this rule</strong> to see what it would do, without doing it.</li><li>Save and switch it on. The <strong>run log</strong> shows every time it ran.</li></ol>
 <h2 id="email-templates">Email templates</h2>

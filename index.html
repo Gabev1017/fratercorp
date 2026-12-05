@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-kw4tkG4cLtrUJRdIYDGn/d09EvQounjMJ68I5qZCye0=' 'sha256-Qff1tRhdRNNU+bCfHxJCTyXWH/xVtfh9wS4p/6WI4Yg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="generator" content="fratercorp-app build-share sha256-4bf0eeb5c83c7a1d99c7206d1ae48c6132882687dac0c73d4e37f652f1395755"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="fratercorp-app build-share sha256-1ddd0892fb57ae9fc52f10f219d4a4a14be6df15b25b04541175344eb9470b0d"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FraterCorp — ERP + CRM for online sellers</title>
 <meta name="description" content="One back office for Amazon, Shopify, eBay, Walmart, WooCommerce, Etsy, TikTok Shop and Mercado Libre sellers: orders, stock, Excel and customers.">
 <meta property="og:type" content="website">
@@ -923,6 +923,7 @@ body.mkt::before { animation: none; }
 @media (min-width: 961px){.mkt .site-nav:not(.at-top) .container, html.lg-refract .mkt .site-nav:not(.at-top) .container.lg-on {
 background: var(--glints), var(--glass-sheen), linear-gradient(90deg, rgb(249 211 158 / .16), rgb(244 188 216 / .12), rgb(196 219 250 / .16)), rgb(255 255 255 / .62) !important; }
 .mkt .site-nav:not(.at-top) :is(.nav-links > a, .mm-btn) { color: var(--text); }}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more){.mkt .site-nav:not(.at-top) .container, html.lg-refract .mkt .site-nav:not(.at-top) .container.lg-on, .mkt .mm-panel { background: #fffdf9 !important; }}
 @media (min-width: 961px){.mkt .mm-panel { box-shadow: var(--lg-rim-box), var(--lg-thick), 0 1px 2px rgb(40 30 90 / .08), 0 16px 32px -26px rgb(40 30 90 / .24); }}
 :root:not(#fc) body.mkt, :root:not(#fc) body.mkt .fw-ink {
 --glass-fill: rgb(255 255 255 / .08); --glass-fill-text: rgb(255 255 255 / .14);
@@ -1000,7 +1001,7 @@ animation: v4-rise var(--d, 4s) cubic-bezier(.33, 0, .2, 1) 1 both; }
 .mkt :is(.fw-tile, .fw-plan, .fw-glass, .fw-groups, .fw-faq-list, .fw-final-in, .pc-form, .pc-res, .pc-sec, .lg-box)::before { display: none; }
 .mkt .fw-plan.fw-plan-top { background: #fbfbff !important; }}
 @media (forced-colors: active){.v4-bubbles { display: none; }
-:root:not(#fc) .mkt .site-nav, :root:not(#fc) .mkt .site-nav .container, :root:not(#fc) .mkt .fw-menu.mm-open { background: Canvas !important; }
+:root:not(#fc) .mkt .site-nav, :root:not(#fc) .mkt .site-nav .container, :root:not(#fc) .mkt .fw-menu.mm-open, :root:not(#fc) .mkt .mm-panel { background: Canvas !important; }
 .mkt :is(.fw-tile, .fw-plan, .fw-glass, .fw-groups, .fw-faq-list, .fw-final-in, .pc-form, .pc-res, .pc-sec, .lg-box)::before { display: none; }
 .mkt .fw-plan.fw-plan-top { background: Canvas !important; }}
 @media print{.v4-bubbles { display: none; }
@@ -1085,22 +1086,22 @@ animation: v4-rise var(--d, 4s) cubic-bezier(.33, 0, .2, 1) 1 both; }
   <div class="fw-head" data-reveal><span class="fw-kicker">How it works</span><h2>Six screens.<br><span>From first order to Black Friday.</span></h2></div>
   <div class="fw-gallery" id="fwGallery">
     <div class="fw-steps">
-      <article class="fw-step" data-cap="Connections · one screen for every channel and tool">
+      <article class="fw-step" data-cap="Connections · marketplaces, carriers, Excel, QuickBooks and email">
         <div class="fw-glass">
         <span class="fw-step-n">01<i>/ 06</i></span>
         <span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7H7a5 5 0 0 0 0 10h2v-2H7a3 3 0 0 1 0-6h2V7Zm6 0h-2v2h2a3 3 0 0 1 0 6h-2v2h2a5 5 0 0 0 0-10Zm-7 4h8v2H8v-2Z"/></svg></span>
         <h3>Connect your marketplaces.</h3>
         <p>Paste the keys from each marketplace once; the form shows where to find them. Credentials are encrypted before they are stored.</p>
-        <figure class="fw-step-shot fw-frame"><img src="img/screens/connections-1440.webp" srcset="img/screens/connections-640.webp 640w, img/screens/connections-960.webp 960w, img/screens/connections-1440.webp 1440w" sizes="(min-width: 961px) 1px, 92vw" width="1440" height="900" loading="lazy" decoding="async" alt="The Connections screen showing marketplaces, shipping, Excel, QuickBooks and email integrations"><figcaption>Connections · one screen for every channel and tool</figcaption></figure>
+        <figure class="fw-step-shot fw-frame"><img src="img/screens/connections-1440.webp" srcset="img/screens/connections-640.webp 640w, img/screens/connections-960.webp 960w, img/screens/connections-1440.webp 1440w" sizes="(min-width: 961px) 1px, 92vw" width="1440" height="900" loading="lazy" decoding="async" alt="The Connections screen showing marketplaces, shipping, Excel, QuickBooks and email integrations"><figcaption>Connections · marketplaces, carriers, Excel, QuickBooks and email</figcaption></figure>
         </div>
       </article>
-      <article class="fw-step" data-cap="Orders · every channel in one queue">
+      <article class="fw-step" data-cap="Orders · Walmart, eBay, Shopify, Amazon and POS in one list">
         <div class="fw-glass">
         <span class="fw-step-n">02<i>/ 06</i></span>
         <span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V1L8 5l4 4V6a6 6 0 0 1 6 6c0 1-.25 1.95-.7 2.8l1.5 1.5A8 8 0 0 0 12 4Zm0 14a6 6 0 0 1-6-6c0-1 .25-1.95.7-2.8L5.2 7.7A8 8 0 0 0 12 20v3l4-4-4-4v3Z"/></svg></span>
         <h3>Orders in. Stock out.</h3>
         <p>New orders arrive on their own, every 15 minutes by default. Once you switch on stock push for a channel, stock levels go back out to Amazon, Shopify, eBay, Walmart, WooCommerce and Mercado Libre, so overselling becomes rare.</p>
-        <figure class="fw-step-shot fw-frame"><img src="img/screens/orders-1440.webp" srcset="img/screens/orders-640.webp 640w, img/screens/orders-960.webp 960w, img/screens/orders-1440.webp 1440w" sizes="(min-width: 961px) 1px, 92vw" width="1440" height="900" loading="lazy" decoding="async" alt="The Orders screen listing sales from several marketplaces"><figcaption>Orders · every channel in one queue</figcaption></figure>
+        <figure class="fw-step-shot fw-frame"><img src="img/screens/orders-1440.webp" srcset="img/screens/orders-640.webp 640w, img/screens/orders-960.webp 960w, img/screens/orders-1440.webp 1440w" sizes="(min-width: 961px) 1px, 92vw" width="1440" height="900" loading="lazy" decoding="async" alt="The Orders screen listing sales from several marketplaces"><figcaption>Orders · Walmart, eBay, Shopify, Amazon and POS in one list</figcaption></figure>
         </div>
       </article>
       <article class="fw-step" id="how-excel" data-cap="Excel &amp; reports · exports and the live daily order output">
@@ -1112,13 +1113,13 @@ animation: v4-rise var(--d, 4s) cubic-bezier(.33, 0, .2, 1) 1 both; }
         <figure class="fw-step-shot fw-frame"><img src="img/screens/excel-1440.webp" srcset="img/screens/excel-640.webp 640w, img/screens/excel-960.webp 960w, img/screens/excel-1440.webp 1440w" sizes="(min-width: 961px) 1px, 92vw" width="1440" height="900" loading="lazy" decoding="async" alt="The Excel and reports screen: one-click CSV exports and report downloads, with the daily order output marked Live"><figcaption>Excel &amp; reports · exports and the live daily order output</figcaption></figure>
         </div>
       </article>
-      <article class="fw-step" id="how-shipping" data-cap="Shipments · parcel and LTL freight">
+      <article class="fw-step" id="how-shipping" data-cap="Shipments · LTL freight tracking">
         <div class="fw-glass">
         <span class="fw-step-n">04<i>/ 06</i></span>
         <span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h11v3h4l3 4v5h-2a3 3 0 0 1-6 0H9a3 3 0 0 1-6 0H1V7a2 2 0 0 1 2-2Zm11 5v3h5l-1.6-3H14ZM6 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/></svg></span>
         <h3>Parcels and pallets, tracked.</h3>
         <p>UPS, FedEx and USPS parcels next to LTL freight PROs. Send tracking back to Shopify or Amazon in one click.</p>
-        <figure class="fw-step-shot fw-frame"><img src="img/screens/shipment-freight-1440.webp" srcset="img/screens/shipment-freight-640.webp 640w, img/screens/shipment-freight-960.webp 960w, img/screens/shipment-freight-1440.webp 1440w" sizes="(min-width: 961px) 1px, 92vw" width="1440" height="900" loading="lazy" decoding="async" alt="A freight shipment with carrier, PRO number and tracking history"><figcaption>Shipments · parcel and LTL freight</figcaption></figure>
+        <figure class="fw-step-shot fw-frame"><img src="img/screens/shipment-freight-1440.webp" srcset="img/screens/shipment-freight-640.webp 640w, img/screens/shipment-freight-960.webp 960w, img/screens/shipment-freight-1440.webp 1440w" sizes="(min-width: 961px) 1px, 92vw" width="1440" height="900" loading="lazy" decoding="async" alt="A freight shipment with carrier, PRO number and tracking history"><figcaption>Shipments · LTL freight tracking</figcaption></figure>
         </div>
       </article>
       <article class="fw-step" id="how-reviews" data-cap="Reviews · policy check before you send">
@@ -1155,7 +1156,7 @@ animation: v4-rise var(--d, 4s) cubic-bezier(.33, 0, .2, 1) 1 both; }
           </div>
           <span class="fw-scan"></span>
         </div>
-        <p class="fw-stage-cap">Connections · one screen for every channel and tool</p>
+        <p class="fw-stage-cap">Connections · marketplaces, carriers, Excel, QuickBooks and email</p>
       </div>
     </div>
   </div>

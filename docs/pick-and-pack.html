@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="generator" content="fratercorp-app build-share sha256-d53699838cf681d3f0cd4567c4d9e51c3722134419648d2ee59be6b47d483f3c"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="fratercorp-app build-share sha256-6c4724fa02e48cd300e5d80137a2c6d98a750cc95b0d4030a234d7e20ef71a50"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to pick and pack orders with a scanner or phone · FraterCorp Help</title>
 <meta name="description" content="Group orders into pick batches, walk the warehouse in bin order, scan every item and verify each order at the packing station.">
 <meta property="og:type" content="website">
@@ -260,7 +260,7 @@ color-scheme: dark; scroll-padding-top: 0;
 .dc-pn b { color: var(--text); display: block; overflow-wrap: anywhere; }
 .dc-next { text-align: right; }
 .dc-foot { border-top: 1px solid var(--line); padding: 22px 0 30px; font-size: 14px; color: var(--muted); }
-.dc-foot .dc-wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.dc-foot .dc-wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
 .dc-foot a { color: var(--muted) !important; }
 .dc-hc, .dc-foot a, .dc-catcard li a, .dc-crumbs a { display: inline-flex; align-items: center; min-height: 24px; min-width: 24px; }
 @media (max-width: 900px){.dc-layout { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-top: 16px; }
@@ -276,6 +276,8 @@ color-scheme: dark; scroll-padding-top: 0;
 .dc-cat li a { display: flex; align-items: center; min-height: 44px; }
 .dc-catcard li, .dc-toc li { margin: 0; }
 .dc-catcard li a, .dc-toc li a, .dc-crumbs a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+.dc-cat li a { padding-block: calc((44px - 1.35em) / 2); }
+.dc-catcard li a, .dc-toc li a { padding-block: calc((44px - 1.65em) / 2); }
 .dc-hc { display: inline-flex; align-items: center; min-height: 44px; border-left: 0; background: linear-gradient(var(--border), var(--border)) left center / 1px 23px no-repeat; }
 .dc-crumbs ol { align-items: center; margin-bottom: 6px; }}
 @media (max-width: 560px){.dc-hc { display: none; }
@@ -320,7 +322,7 @@ color-scheme: dark; scroll-padding-top: 0;
 <nav class="dc-toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#s-1-set-up-your-bins-once">1. Set up your bins (once)</a></li><li><a href="#s-2-make-a-pick-batch">2. Make a pick batch</a></li><li><a href="#s-3-pick">3. Pick</a></li><li><a href="#s-4-pack">4. Pack</a></li><li><a href="#stats">Stats</a></li></ul></nav>
 <div class="dc-body">
 <p><strong>Pick &amp; pack</strong> is made for phones and USB or Bluetooth barcode scanners. Good scans beep; wrong ones buzz and flash red.</p>
-<figure class="dc-shot"><picture><source type="image/webp" srcset="/docs/img/studio-screens-picking.webp"><img src="/docs/img/studio-screens-picking.jpg" alt="Pick &amp; pack: ready to pick, batches and the packing station" width="1200" height="750" fetchpriority="high" decoding="async"></picture><figcaption>Pick &amp; pack: ready to pick, batches and the packing station</figcaption></figure>
+<figure class="dc-shot"><picture><source type="image/webp" srcset="/docs/img/studio-screens-picking.webp"><img src="/docs/img/studio-screens-picking.jpg" alt="Pick &amp; pack: confirmed orders ready to pick, with channel, ship-by date and items" width="1200" height="750" fetchpriority="high" decoding="async"></picture><figcaption>Pick &amp; pack: confirmed orders ready to pick, with channel, ship-by date and items</figcaption></figure>
 <h2 id="s-1-set-up-your-bins-once">1. Set up your bins (once)</h2>
 <p>Add bin codes for each location (like A-01-03 or SHELF-2) and put products in them. You can import a CSV of bins. The pick list walks bins in a natural order (A-2 before A-10).</p>
 <h2 id="s-2-make-a-pick-batch">2. Make a pick batch</h2>
