@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="generator" content="fratercorp-app build-share sha256-7cfa33ed823f9829728c2766c283b0933e096b0ebe087a737eb2744ece05604a"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="fratercorp-app build-share sha256-a31ee14763b613822c0f0dee254f4e9ec6c69bdb8e7038688f0b0d778fff0dab"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to sell in person with Point of Sale · FraterCorp Help</title>
 <meta name="description" content="A till in your browser for pop-ups, markets and trade shows. It sells from the same stock, keeps working offline and posts to Books.">
 <meta property="og:type" content="website">
@@ -147,15 +147,24 @@ details > summary { cursor: pointer; color: var(--brand); font-weight: 600; font
 .t td > b:first-child { white-space: nowrap; }
 @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/fonts/inter-latin.woff2') format('woff2'); unicode-range: U+0020-007E, U+00A0-00AC, U+00AE-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+215D, U+2190-2193, U+2212, U+2318, U+2606, U+2713, U+2913; }
 @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 600 800; font-display: swap; src: url('/fonts/plus-jakarta-sans-latin.woff2') format('woff2'); unicode-range: U+0020-007E, U+00A0-00AC, U+00AE-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2190-2193, U+2212, U+2215; }
+:root {
+--accent-2: #a8692f; --ice: #8a5a24;
+--r-sm: 10px; --r-md: 14px; --r-lg: 20px; --r-xl: 28px;
+--sh-md: 0 2px 4px rgba(16, 20, 40, .04), 0 14px 34px -10px rgba(16, 20, 40, .14);
+--line: color-mix(in srgb, var(--border) 85%, transparent);
+}
 html { scroll-behavior: smooth; scroll-padding-top: 76px; }
 body { overflow-x: hidden; }
 @supports (overflow: clip){body { overflow-x: clip; }}
 @media (prefers-reduced-motion: reduce){html { scroll-behavior: auto; }}
-html:has(> body.mkt) { background: #0b1024; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; color-scheme: dark; }
-@keyframes fc-pulse { 50% { opacity: .45; } }
+@keyframes fw-scan { to { transform: translateY(440%); } }
+@keyframes mmIn { from { opacity: 0; transform: translateY(-6px); } }
 @media (max-width: 760px){a.logo { display: inline-flex; align-items: center; min-height: 44px; }}
-@keyframes fc-rise { from { opacity: 0; transform: translateY(.5rem); } to { opacity: 1; transform: none; } }
-@media print{html:has(> body.mkt), body.mkt { background: #fff !important; color: #000; }}
+html:not(.dc-root), body.mkt { background: #f5f0e8; }
+html:not(.dc-root) { background: linear-gradient(135deg, #f9d39e, #f4bcd8 50%, #c4dbfa) fixed !important; color-scheme: light; }
+html:has(> body.mkt) { background: linear-gradient(135deg, #f9d39e, #f4bcd8 50%, #c4dbfa) fixed !important; color-scheme: light; }
+@media print{html:not(.dc-root), html:has(> body.mkt), body.mkt { background: #fff !important; }}
+@keyframes v4-rise { from { transform: translate3d(0, 26px, 0); } }
 :root.dc-root {
 --bg: #06070d; --surface: #0e1020; --surface-2: #151829; --border: rgba(255, 255, 255, .10); --text: #eef0fb; --muted: #a2a9c0;
 --brand: #d4b26a; --brand-2: #e3c78a; --brand-soft: rgba(212, 178, 106, .14); --on-brand: #0d0c0b;  --ok: #3cc98d; --ok-soft: rgba(60, 201, 141, .14);
@@ -164,8 +173,7 @@ html:has(> body.mkt) { background: #0b1024; -webkit-text-size-adjust: 100%; text
 color-scheme: dark; scroll-padding-top: 0; 
 }
 #dcMain, .dc-main [id], .dc-main a, .dc-main button, .dc-main summary, .dc-main [tabindex], .dc-foot a { scroll-margin-top: 84px; }
-@media (max-width: 900px){.dc-side a, .dc-side summary { scroll-margin-top: 84px; }}
-@media (max-width: 560px){#dcMain, .dc-main [id], .dc-main a, .dc-main button, .dc-main summary, .dc-main [tabindex], .dc-side a, .dc-side summary, .dc-foot a { scroll-margin-top: 122px; }}
+@media (max-width: 900px){#dcMain, .dc-main [id], .dc-main a, .dc-main button, .dc-main summary, .dc-main [tabindex], .dc-side a, .dc-side summary, .dc-foot a { scroll-margin-top: 12px; }}
 .dc { background: var(--bg); color: var(--text); font: 16px/1.65 var(--font); overflow-x: hidden; margin: 0; }
 @supports (overflow: clip){.dc { overflow-x: clip; }}
 .dc a { color: var(--brand-2); }
@@ -196,7 +204,7 @@ color-scheme: dark; scroll-padding-top: 0;
 .dc-btn:hover { background: var(--brand-2); }
 .dc-layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 40px; padding-top: 28px; padding-bottom: 56px; align-items: start; }
 .dc-main { min-width: 0; outline: none; }
-.dc-side { position: sticky; top: 84px; max-height: calc(100vh - 100px); overflow: auto; font-size: 14px; padding-right: 4px; }
+.dc-side { position: sticky; top: 84px; max-height: max(160px, calc(100vh - 230px)); overflow: auto; font-size: 14px; padding-right: 4px; }
 .dc-sidebox > summary { display: none; }
 .dc-cat { border-bottom: 1px solid var(--line); padding: 6px 0; }
 .dc-cat > summary { cursor: pointer; list-style: none; display: flex; gap: 8px; align-items: center; font-weight: 700; color: var(--text); padding: 6px 4px; border-radius: 8px; }
@@ -272,7 +280,8 @@ color-scheme: dark; scroll-padding-top: 0;
 .dc-main { order: 1; }
 .dc-sidebox { border: 1px solid var(--border); border-radius: 12px; background: var(--surface); padding: 4px 12px; }
 .dc-sidebox > summary { display: block; cursor: pointer; font-weight: 700; padding: 10px 2px; }
-.dc-toplinks a:not(.dc-btn) { display: none; }}
+.dc-toplinks a:not(.dc-btn) { display: none; }
+.dc-top { position: relative; }}
 @media (max-width: 560px){.dc-hc { display: none; }
 .dc-search { order: 3; flex-basis: 100%; max-width: none; margin-left: 0; }
 .dc-toplinks { margin-left: auto; }
