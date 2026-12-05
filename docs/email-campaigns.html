@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="generator" content="fratercorp-app build-share sha256-f9c1238a83a9b28f73f7975993e3cd4249a3024082a9e030003c089a88cfe38a"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="fratercorp-app build-share sha256-62b0ad21bde7eb50620d10f89a0e06068f7014b3cb10be88a79330e49051a646"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to send newsletters and automatic emails to your own customers</title>
 <meta name="description" content="Email customers who opted in on your own store — never marketplace buyers — with segments, a visual editor, flows and one-click unsubscribe.">
 <meta property="og:type" content="website">
@@ -164,8 +164,7 @@ html:has(> body.mkt) { background: linear-gradient(135deg, #f9d39e, #f4bcd8 50%,
 --line: rgba(255, 255, 255, .08);
 color-scheme: dark; scroll-padding-top: 0; 
 }
-#dcMain, .dc-main [id], .dc-main a, .dc-main button, .dc-main summary, .dc-main [tabindex], .dc-foot a { scroll-margin-top: 84px; }
-@media (max-width: 900px){#dcMain, .dc-main [id], .dc-main a, .dc-main button, .dc-main summary, .dc-main [tabindex], .dc-side a, .dc-side summary, .dc-foot a { scroll-margin-top: 12px; }}
+#dcMain, .dc-main [id], .dc-main a, .dc-main button, .dc-main summary, .dc-main [tabindex], .dc-side a, .dc-side summary, .dc-foot a { scroll-margin-top: 12px; }
 .dc { background: var(--bg); color: var(--text); font: 16px/1.65 var(--font); overflow-x: hidden; margin: 0; }
 @supports (overflow: clip){.dc { overflow-x: clip; }}
 .dc a { color: var(--brand-2); }
@@ -175,7 +174,7 @@ color-scheme: dark; scroll-padding-top: 0;
 .dc-skip { position: absolute; left: -999px; top: 8px; z-index: 50; background: var(--brand); color: var(--on-brand) !important; padding: 8px 14px; border-radius: 8px; }
 .dc-skip:focus { left: 12px; }
 .dc-wrap { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
-.dc-top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.dc-top { position: relative; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
 .dc-topin { display: flex; align-items: center; gap: 14px; min-height: 64px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
 .dc-logo { display: inline-flex; align-items: center; gap: 9px; font: 800 18px/1 var(--font-display); color: var(--text) !important; text-decoration: none !important; }
 .dc-logo .logo-icon { width: 1.75rem; height: 1.75rem; }
@@ -196,7 +195,7 @@ color-scheme: dark; scroll-padding-top: 0;
 .dc-btn:hover { background: var(--brand-2); }
 .dc-layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 40px; padding-top: 28px; padding-bottom: 56px; align-items: start; }
 .dc-main { min-width: 0; outline: none; }
-.dc-side { position: sticky; top: 84px; max-height: max(160px, calc(100vh - 230px)); overflow: auto; font-size: 14px; padding-right: 4px; }
+.dc-side { position: sticky; top: 16px; max-height: max(160px, calc(100vh - 162px)); overflow: auto; font-size: 14px; padding-right: 4px; }
 .dc-sidebox > summary { display: none; }
 .dc-cat { border-bottom: 1px solid var(--line); padding: 6px 0; }
 .dc-cat > summary { cursor: pointer; list-style: none; display: flex; gap: 8px; align-items: center; font-weight: 700; color: var(--text); padding: 6px 4px; border-radius: 8px; }
@@ -260,13 +259,22 @@ color-scheme: dark; scroll-padding-top: 0;
 .dc-foot { border-top: 1px solid var(--line); padding: 22px 0 30px; font-size: 14px; color: var(--muted); }
 .dc-foot .dc-wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 .dc-foot a { color: var(--muted) !important; }
+.dc-hc, .dc-foot a, .dc-catcard li a, .dc-crumbs a { display: inline-flex; align-items: center; min-height: 24px; min-width: 24px; }
 @media (max-width: 900px){.dc-layout { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-top: 16px; }
 .dc-side { position: static; max-height: none; overflow: visible; order: 2; }
 .dc-main { order: 1; }
 .dc-sidebox { border: 1px solid var(--border); border-radius: 12px; background: var(--surface); padding: 4px 12px; }
 .dc-sidebox > summary { display: block; cursor: pointer; font-weight: 700; padding: 10px 2px; }
 .dc-toplinks a:not(.dc-btn) { display: none; }
-.dc-top { position: relative; }}
+.dc-skip, .dc-btn, .dc-popular a, .dc-foot a { display: inline-flex; align-items: center; min-height: 44px; }
+.dc-logo, .dc-sidebox > summary, .dc-cat > summary, .dc-thumbs button { min-height: 44px; }
+.dc-search input { height: 44px; }
+.dc-results { top: 50px; }
+.dc-cat li a { display: flex; align-items: center; min-height: 44px; }
+.dc-catcard li, .dc-toc li { margin: 0; }
+.dc-catcard li a, .dc-toc li a, .dc-crumbs a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+.dc-hc { display: inline-flex; align-items: center; min-height: 44px; border-left: 0; background: linear-gradient(var(--border), var(--border)) left center / 1px 23px no-repeat; }
+.dc-crumbs ol { align-items: center; margin-bottom: 6px; }}
 @media (max-width: 560px){.dc-hc { display: none; }
 .dc-search { order: 3; flex-basis: 100%; max-width: none; margin-left: 0; }
 .dc-toplinks { margin-left: auto; }
