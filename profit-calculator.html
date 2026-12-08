@@ -1617,8 +1617,8 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
 
       <form class="pc-email" aria-label="Email me my results">
         <label for="in-email">Email me my results</label>
-        <div class="pc-erow"><input id="in-email" type="email" autocomplete="email" placeholder="Email address" disabled aria-describedby="email-note"><button type="submit" class="btn ghost" disabled>Send</button></div>
-        <p class="pc-hint" id="email-note">Email results open when the app goes live.</p>
+        <div class="pc-erow"><input id="in-email" type="email" autocomplete="email" placeholder="Email address" required aria-describedby="email-note"><button type="submit" class="btn ghost">Send</button></div>
+        <p class="pc-hint" id="email-note">Opens your email app with your results and a link back to them. We get a copy so we can help you price it.</p>
       </form>
     </div>
   </main>
@@ -1906,7 +1906,15 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
     $('calc').addEventListener('change', (e) => { touched = true; normalize(e.target); render(); });
     $('calc').addEventListener('submit', (e) => e.preventDefault());
     window.addEventListener('hashchange', () => { if (fillFromHash()) render(); }); // a shared link pasted into this tab (replaceState never fires this)
-    document.querySelector('.pc-email')?.addEventListener('submit', (e) => e.preventDefault()); // no backend yet: the form stays disabled
+    document.querySelector('.pc-email')?.addEventListener('submit', (e) => { // no backend yet: email the results through the visitor's own mail app, copy to FraterCorp
+      e.preventDefault();
+      const to = $('in-email').value.trim(); if (!to) return;
+      const f = read(); writeHash(f);
+      const url = location.href.split('#')[0] + '#' + toHash(f);
+      const body = ($('best')?.innerText || '').trim() + '\n\nOpen your numbers again: ' + url + '\n\nStart a FraterCorp free trial: https://fratercompany.com/#early';
+      location.href = 'mailto:' + encodeURIComponent(to) + '?cc=cs@fratercompany.com&subject=' + encodeURIComponent('My FraterCorp profit results') + '&body=' + encodeURIComponent(body);
+      say('Your email app opened with your results.');
+    });
     $('share').addEventListener('click', async () => {
       const f = read(); touched = true; writeHash(f);
       const url = location.href.split('#')[0] + '#' + toHash(f);
