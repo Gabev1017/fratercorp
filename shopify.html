@@ -1731,6 +1731,12 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
 .mkt .mm-markets .mm-word.mk-w-walmart { background: #0071dc; height: 13px; }
 .mkt .mm-markets .mm-word.mk-w-woocommerce { background: #7f54b3; height: 12px; }
 .mkt .mm-markets a { align-items: center; }
+
+  /* Readability + tap targets (Dec 11): no text under 12px, breadcrumb links 24px tall (WCAG 2.2 target size) */
+  .pr-crumbs a { display: inline-block; padding: 5px 0; margin: -5px 0; border-radius: 6px; }
+  .pr-crumbs a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .az-dir, .eb-way-tag, .wm-price-tag, .tt-map-h span, .az-logo.ml-logo, .ml-msg small, .ml-rules li > em { font-size: 12px; }
+  .pc-how td small { font-size: 12px; line-height: 1.4; }
 </style>
 </head>
 <body class="mkt">
