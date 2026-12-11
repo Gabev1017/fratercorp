@@ -1651,8 +1651,8 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
 
       <form class="pc-email" aria-label="Email me my results">
         <label for="in-email">Email me my results</label>
-        <div class="pc-erow"><input id="in-email" type="email" autocomplete="email" placeholder="Email address" disabled aria-describedby="email-note"><button type="submit" class="btn ghost" disabled>Send</button></div>
-        <p class="pc-hint" id="email-note">Email results open when the app goes live.</p>
+        <div class="pc-erow"><input id="in-email" type="email" autocomplete="email" placeholder="you@yourstore.com" required disabled aria-describedby="email-note"><button type="submit" class="btn ghost" id="email-send" disabled>Send</button></div>
+        <p class="pc-hint" id="email-note">Opens your email app with the comparison addressed to you. We never see or store your address.</p>
       </form>
     </div>
   </main>
@@ -1853,6 +1853,7 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
   const bestNames = (rows) => { const n = bestTied(rows).map((x) => `<b>${esc(x)}</b>`); return n.length > 1 ? n.slice(0, -1).join(', ') + ' and ' + n[n.length - 1] : n[0]; };
   const FIELDS = ['price', 'cost', 'ship', 'units', 'ffee', 'acos', 'pack', 'other'];
   let fees = null;
+  let lastRows = null; // last rendered comparison, for the email form
   let touched = false; // the URL hash is only written once a link came in or the visitor edited something
   let msgTimer = 0;
 
@@ -1902,7 +1903,7 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
     const f = read(); const out = $('results'); const best = $('best'); const be = $('be-note');
     if (!fees) return;
     if (touched) writeHash(f);
-    const stop = (text) => { best.textContent = text; out.innerHTML = ''; be.hidden = true; $('share').disabled = true; };
+    const stop = (text) => { best.textContent = text; out.innerHTML = ''; be.hidden = true; lastRows = null; setSendable(false); };
     if (!(f.price > 0)) return stop('Enter a price to compare.');
     if (f.mode === 'fba' && !(f.ffee > 0)) return stop('Add your fulfilment fee per unit.');
     const rows = compare(f, fees); const top = rows[0]; const units = f.units;
@@ -1924,7 +1925,14 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
         </dl>${loss ? '<span class="pc-sr">Loss</span>' : ''}</li>`;
     }).join('');
     be.hidden = !rows.some((r) => r.break_even_price == null);
-    $('share').disabled = false;
+    lastRows = rows; setSendable(true);
+  }
+
+  function setSendable(on) { $('share').disabled = !on; $('in-email').disabled = !on; $('email-send').disabled = !on; }
+  function resultsText(f, rows) { // plain text for a mailto body: same numbers the page shows
+    const lines = [`Selling price: ${money(f.price)}${f.units ? ` · ${f.units} units a month` : ''} · ${f.mode === 'fba' ? 'Fulfilled by marketplace' : 'You ship'}`, ''];
+    rows.forEach((r, i) => lines.push(`${i + 1}. ${r.marketplace}: ${money(r.net_profit)} profit per unit, ${pct(r.margin_pct)} margin, break-even ${r.break_even_price == null ? 'none' : money(r.break_even_price)}${f.units ? `, ${money(r.monthly_profit)} a month` : ''}`));
+    return lines.join('\n');
   }
 
   function feeTable() {
@@ -1948,7 +1956,16 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
     $('calc').addEventListener('change', (e) => { touched = true; normalize(e.target); render(); });
     $('calc').addEventListener('submit', (e) => e.preventDefault());
     window.addEventListener('hashchange', () => { if (fillFromHash()) render(); }); // a shared link pasted into this tab (replaceState never fires this)
-    document.querySelector('.pc-email')?.addEventListener('submit', (e) => e.preventDefault()); // no backend yet: the form stays disabled
+    document.querySelector('.pc-email')?.addEventListener('submit', (e) => { // no backend: hand the results to the visitor's own mail app
+      e.preventDefault(); const to = $('in-email');
+      if (!lastRows || !to.checkValidity()) { to.reportValidity(); return; }
+      const f = read(); touched = true; writeHash(f);
+      const link = location.href.split('#')[0] + '#' + toHash(f);
+      const home = new URL('index.html#early', location.href).href;
+      const body = `${resultsText(f, lastRows)}\n\nOpen this comparison again: ${link}\n\nFees are public rate cards; check your own account for exact rates.\nTrack real profit per order across every channel with FraterCorp: ${home}`;
+      location.href = `mailto:${encodeURIComponent(to.value.trim())}?subject=${encodeURIComponent('Your marketplace profit comparison')}&body=${encodeURIComponent(body)}`;
+      say('Opening your email app…');
+    });
     $('share').addEventListener('click', async () => {
       const f = read(); touched = true; writeHash(f);
       const url = location.href.split('#')[0] + '#' + toHash(f);
