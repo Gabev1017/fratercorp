@@ -1555,6 +1555,23 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
   .v4-bubbles { display: none; }
   .mkt :is(.fw-tile, .fw-plan, .fw-glass, .fw-groups, .fw-faq-list, .fw-final-in, .pc-form, .pc-res, .pc-sec, .lg-box)::before { display: none; }
   .mkt .fw-plan.fw-plan-top { background: #fff !important; } }
+
+/* ---------- Mega menu: marketplace logos on brand-colour tiles (white logos were invisible on the light panel) ---------- */
+.mkt .mm-markets .mm-logo { box-sizing: content-box; width: 14px; height: 14px; padding: 5px; margin-top: 0; border-radius: 7px; opacity: 1;
+  background: #2b2118; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18), 0 2px 6px -2px rgba(43, 33, 24, .35); }
+.mkt .mm-markets .mm-logo[src$="amazon.svg"] { background: #232f3e; }
+.mkt .mm-markets .mm-logo[src$="shopify.svg"] { background: #5e8e3e; }
+.mkt .mm-markets .mm-logo[src$="tiktok.svg"] { background: #121212; }
+.mkt .mm-markets .mm-logo[src$="etsy.svg"] { background: #f1641e; }
+.mkt .mm-markets .mm-dot { width: 24px; height: 24px; margin: 0; border-radius: 7px; flex: 0 0 auto; position: relative;
+  box-shadow: inset 0 0 0 1px rgba(43, 33, 24, .12), 0 2px 6px -2px rgba(43, 33, 24, .35); }
+.mkt .mm-markets .mm-dot::after { content: "ML"; position: absolute; inset: 0; display: grid; place-items: center; font: 800 10px/1 system-ui, sans-serif; color: #2d3277; letter-spacing: -.02em; }
+.mkt .mm-markets .mm-word { filter: none; opacity: 1; box-sizing: content-box; padding: 5px 8px; margin: 0; border-radius: 7px; background: #2b2118;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18), 0 2px 6px -2px rgba(43, 33, 24, .35); }
+.mkt .mm-markets .mm-word.mk-w-ebay { height: 14px; }
+.mkt .mm-markets .mm-word.mk-w-walmart { background: #0071dc; height: 13px; }
+.mkt .mm-markets .mm-word.mk-w-woocommerce { background: #7f54b3; height: 12px; }
+.mkt .mm-markets a { align-items: center; }
 </style>
 </head>
 <body class="mkt">
