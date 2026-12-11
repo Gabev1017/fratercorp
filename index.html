@@ -1126,7 +1126,7 @@ body.mkt::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-
 .fw-chrome { background: transparent; border-bottom-color: rgba(255, 255, 255, .1); margin: 0 -10px 10px; }
 .fw-chrome i { background: rgba(255, 255, 255, .22); }
 .fw-window img, .fw-stage-shots { border-radius: 10px; }
-.fw-stage-shots::after, .fw-window > img + .fw-scan::before { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1; border-radius: inherit;
+.fw-stage-shots::after, .fw-window > :is(img, picture) + .fw-scan::before { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1; border-radius: inherit;
   background: linear-gradient(125deg, rgba(255, 255, 255, .10), transparent 32%, transparent 70%, rgba(236, 210, 150, .06)); }
 .fw-scan { inset: 48px 10px 10px; border-radius: 10px; }
 @media (max-width: 640px) { .fw-scan { inset: 40px 10px 10px; } .fw-glass { padding: 24px 20px; border-radius: 18px; } }
@@ -1599,6 +1599,8 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
 .mkt .mm-markets .mm-word.mk-w-walmart { background: #0071dc; height: 13px; }
 .mkt .mm-markets .mm-word.mk-w-woocommerce { background: #7f54b3; height: 12px; }
 .mkt .mm-markets a { align-items: center; }
+/* WebP screens (Dec 11): <picture> must not change layout */
+.fw-window picture, .fw-step-shot picture, .fw-stage-shot picture, .fw-tile-shot picture { display: contents; }
 </style>
 </head>
 <body class="mkt">
@@ -1644,7 +1646,7 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
     <div class="fw-window-wrap">
       <div class="fw-window fw-frame">
         <div class="fw-chrome" aria-hidden="true"><i></i><i></i><i></i><span>app.fratercorp.com/dashboard</span></div>
-        <img src="img/screens/dashboard.jpg" width="1440" height="900" loading="eager" decoding="async" fetchpriority="high" alt="FraterCorp dashboard with revenue, orders, revenue by channel and recent orders">
+        <picture><source type="image/webp" srcset="img/screens/dashboard-720.webp 720w, img/screens/dashboard.webp 1440w" sizes="(max-width: 1200px) 92vw, 1066px"><img src="img/screens/dashboard.jpg" width="1440" height="900" loading="eager" decoding="async" fetchpriority="high" alt="FraterCorp dashboard with revenue, orders, revenue by channel and recent orders"></picture>
         <span class="fw-scan" aria-hidden="true"></span>
       </div>
     </div>
@@ -1672,42 +1674,42 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
         <span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7H7a5 5 0 0 0 0 10h2v-2H7a3 3 0 0 1 0-6h2V7Zm6 0h-2v2h2a3 3 0 0 1 0 6h-2v2h2a5 5 0 0 0 0-10Zm-7 4h8v2H8v-2Z"/></svg></span>
         <h3>Connect your marketplaces.</h3>
         <p>Sign in or paste an API key for each channel, once. Credentials are encrypted before they are stored.</p>
-        <figure class="fw-step-shot fw-frame"><img src="img/screens/connections.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Connections screen showing marketplaces, shipping, Excel, QuickBooks and email integrations"><figcaption>Connections · one screen for every channel and tool</figcaption></figure>
+        <figure class="fw-step-shot fw-frame"><picture><source type="image/webp" srcset="img/screens/connections-720.webp 720w, img/screens/connections.webp 1440w" sizes="(max-width: 760px) 86vw, 645px"><img src="img/screens/connections.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Connections screen showing marketplaces, shipping, Excel, QuickBooks and email integrations"></picture><figcaption>Connections · one screen for every channel and tool</figcaption></figure>
       </div></article>
       <article class="fw-step" data-cap="Orders · every channel in one queue"><div class="fw-glass">
         <span class="fw-step-n">02<i>/ 06</i></span>
         <span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V1L8 5l4 4V6a6 6 0 0 1 6 6c0 1-.25 1.95-.7 2.8l1.5 1.5A8 8 0 0 0 12 4Zm0 14a6 6 0 0 1-6-6c0-1 .25-1.95.7-2.8L5.2 7.7A8 8 0 0 0 12 20v3l4-4-4-4v3Z"/></svg></span>
         <h3>Orders in. Stock out.</h3>
         <p>New orders arrive on their own, every 15 minutes by default. Stock levels go back to every channel, so overselling becomes rare.</p>
-        <figure class="fw-step-shot fw-frame"><img src="img/screens/orders.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Orders screen listing sales from several marketplaces"><figcaption>Orders · every channel in one queue</figcaption></figure>
+        <figure class="fw-step-shot fw-frame"><picture><source type="image/webp" srcset="img/screens/orders-720.webp 720w, img/screens/orders.webp 1440w" sizes="(max-width: 760px) 86vw, 645px"><img src="img/screens/orders.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Orders screen listing sales from several marketplaces"></picture><figcaption>Orders · every channel in one queue</figcaption></figure>
       </div></article>
       <article class="fw-step" data-cap="Excel & reports · live workbook and daily archive"><div class="fw-glass">
         <span class="fw-step-n">03<i>/ 06</i></span>
         <span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3V3Zm2 2v4h4V5H5Zm8-2h8v8h-8V3Zm2 2v4h4V5h-4ZM3 13h8v8H3v-8Zm2 2v4h4v-4H5Zm8-2h8v8h-8v-8Zm2 2v4h4v-4h-4Z"/></svg></span>
         <h3>Excel that fills itself.</h3>
         <p>A live workbook of daily orders per platform, plus a dated copy saved every day. Upload catalogs and stock from .xlsx, .csv, .txt, .ods or .json.</p>
-        <figure class="fw-step-shot fw-frame"><img src="img/screens/excel.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Excel and reports screen with live workbook links and a daily archive"><figcaption>Excel & reports · live workbook and daily archive</figcaption></figure>
+        <figure class="fw-step-shot fw-frame"><picture><source type="image/webp" srcset="img/screens/excel-720.webp 720w, img/screens/excel.webp 1440w" sizes="(max-width: 760px) 86vw, 645px"><img src="img/screens/excel.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Excel and reports screen with live workbook links and a daily archive"></picture><figcaption>Excel & reports · live workbook and daily archive</figcaption></figure>
       </div></article>
       <article class="fw-step" data-cap="Shipments · parcel and LTL freight"><div class="fw-glass">
         <span class="fw-step-n">04<i>/ 06</i></span>
         <span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h11v3h4l3 4v5h-2a3 3 0 0 1-6 0H9a3 3 0 0 1-6 0H1V7a2 2 0 0 1 2-2Zm11 5v3h5l-1.6-3H14ZM6 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/></svg></span>
         <h3>Parcels and pallets, tracked.</h3>
         <p>UPS, FedEx and USPS parcels next to LTL freight PROs. Send tracking back to the marketplace in one click.</p>
-        <figure class="fw-step-shot fw-frame"><img src="img/screens/shipment-freight.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="A freight shipment with carrier, PRO number and tracking history"><figcaption>Shipments · parcel and LTL freight</figcaption></figure>
+        <figure class="fw-step-shot fw-frame"><picture><source type="image/webp" srcset="img/screens/shipment-freight-720.webp 720w, img/screens/shipment-freight.webp 1440w" sizes="(max-width: 760px) 86vw, 645px"><img src="img/screens/shipment-freight.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="A freight shipment with carrier, PRO number and tracking history"></picture><figcaption>Shipments · parcel and LTL freight</figcaption></figure>
       </div></article>
       <article class="fw-step" data-cap="Reviews · policy check before you send"><div class="fw-glass">
         <span class="fw-step-n">05<i>/ 06</i></span>
         <span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7L12 3Z"/></svg></span>
         <h3>Replies that follow the rules.</h3>
         <p>Every review reply is checked against the platform's policy before it goes out, so a well-meant reply never offers a coupon for a better rating.</p>
-        <figure class="fw-step-shot fw-frame"><img src="img/screens/review-compliance.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="A review reply blocked because it offers a coupon, with the platform rules it would break"><figcaption>Reviews · policy check before you send</figcaption></figure>
+        <figure class="fw-step-shot fw-frame"><picture><source type="image/webp" srcset="img/screens/review-compliance-720.webp 720w, img/screens/review-compliance.webp 1440w" sizes="(max-width: 760px) 86vw, 645px"><img src="img/screens/review-compliance.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="A review reply blocked because it offers a coupon, with the platform rules it would break"></picture><figcaption>Reviews · policy check before you send</figcaption></figure>
       </div></article>
       <article class="fw-step" data-cap="Seasons · Black Friday plan and checklist"><div class="fw-glass">
         <span class="fw-step-n">06<i>/ 06</i></span>
         <span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.6 9.4 11l4 4 6.2-6.2V12h2V5.5h-6.5v2h3.2L13.4 12.4l-4-4L1.6 16.2 3 17.6Z"/></svg></span>
         <h3>Ready before the rush.</h3>
         <p>Forecasts use your sales, weekly patterns and supplier lead times. Prime Day, Black Friday and Cyber Monday come with a prep checklist.</p>
-        <figure class="fw-step-shot fw-frame"><img src="img/screens/season-blackfriday.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Black Friday plan with expected demand and a dated prep checklist"><figcaption>Seasons · Black Friday plan and checklist</figcaption></figure>
+        <figure class="fw-step-shot fw-frame"><picture><source type="image/webp" srcset="img/screens/season-blackfriday-720.webp 720w, img/screens/season-blackfriday.webp 1440w" sizes="(max-width: 760px) 86vw, 645px"><img src="img/screens/season-blackfriday.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Black Friday plan with expected demand and a dated prep checklist"></picture><figcaption>Seasons · Black Friday plan and checklist</figcaption></figure>
       </div></article>
     </div>
     <div class="fw-stage" aria-hidden="true">
@@ -1716,12 +1718,12 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
         <div class="fw-window fw-frame fw-stage-win">
           <div class="fw-chrome"><i></i><i></i><i></i><span>app.fratercorp.com</span></div>
           <div class="fw-stage-shots">
-          <div class="fw-stage-shot is-active"><img src="img/screens/connections.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Connections screen showing marketplaces, shipping, Excel, QuickBooks and email integrations"></div>
-          <div class="fw-stage-shot"><img src="img/screens/orders.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Orders screen listing sales from several marketplaces"></div>
-          <div class="fw-stage-shot"><img src="img/screens/excel.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Excel and reports screen with live workbook links and a daily archive"></div>
-          <div class="fw-stage-shot"><img src="img/screens/shipment-freight.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="A freight shipment with carrier, PRO number and tracking history"></div>
-          <div class="fw-stage-shot"><img src="img/screens/review-compliance.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="A review reply blocked because it offers a coupon, with the platform rules it would break"></div>
-          <div class="fw-stage-shot"><img src="img/screens/season-blackfriday.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Black Friday plan with expected demand and a dated prep checklist"></div>
+          <div class="fw-stage-shot is-active"><picture><source type="image/webp" srcset="img/screens/connections-720.webp 720w, img/screens/connections.webp 1440w" sizes="(max-width: 760px) 86vw, 645px"><img src="img/screens/connections.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Connections screen showing marketplaces, shipping, Excel, QuickBooks and email integrations"></picture></div>
+          <div class="fw-stage-shot"><picture><source type="image/webp" srcset="img/screens/orders-720.webp 720w, img/screens/orders.webp 1440w" sizes="(max-width: 760px) 86vw, 645px"><img src="img/screens/orders.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Orders screen listing sales from several marketplaces"></picture></div>
+          <div class="fw-stage-shot"><picture><source type="image/webp" srcset="img/screens/excel-720.webp 720w, img/screens/excel.webp 1440w" sizes="(max-width: 760px) 86vw, 645px"><img src="img/screens/excel.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Excel and reports screen with live workbook links and a daily archive"></picture></div>
+          <div class="fw-stage-shot"><picture><source type="image/webp" srcset="img/screens/shipment-freight-720.webp 720w, img/screens/shipment-freight.webp 1440w" sizes="(max-width: 760px) 86vw, 645px"><img src="img/screens/shipment-freight.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="A freight shipment with carrier, PRO number and tracking history"></picture></div>
+          <div class="fw-stage-shot"><picture><source type="image/webp" srcset="img/screens/review-compliance-720.webp 720w, img/screens/review-compliance.webp 1440w" sizes="(max-width: 760px) 86vw, 645px"><img src="img/screens/review-compliance.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="A review reply blocked because it offers a coupon, with the platform rules it would break"></picture></div>
+          <div class="fw-stage-shot"><picture><source type="image/webp" srcset="img/screens/season-blackfriday-720.webp 720w, img/screens/season-blackfriday.webp 1440w" sizes="(max-width: 760px) 86vw, 645px"><img src="img/screens/season-blackfriday.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Black Friday plan with expected demand and a dated prep checklist"></picture></div>
           </div>
           <span class="fw-scan"></span>
         </div>
@@ -1759,23 +1761,23 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
   <div class="fw-bento">
     <article class="fw-tile fw-tile-wide" id="feat-forecast" data-reveal>
       <div class="fw-tile-copy"><span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.6 9.4 11l4 4 6.2-6.2V12h2V5.5h-6.5v2h3.2L13.4 12.4l-4-4L1.6 16.2 3 17.6Z"/></svg></span><h3>Forecasts per SKU.</h3><p>Days of stock left, stock-out dates and how much to reorder.</p></div>
-      <div class="fw-tile-shot"><img src="img/screens/forecast.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="Demand forecast with days of stock left per product"></div>
+      <div class="fw-tile-shot"><picture><source type="image/webp" srcset="img/screens/forecast-720.webp 720w, img/screens/forecast.webp 1440w" sizes="(max-width: 760px) 86vw, 690px"><img src="img/screens/forecast.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="Demand forecast with days of stock left per product"></picture></div>
     </article>
     <article class="fw-tile" id="feat-inbox" data-reveal>
       <div class="fw-tile-copy"><span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 3.2V17h16V8.2l-8 5-8-5ZM5.2 7 12 11.2 18.8 7H5.2Z"/></svg></span><h3>One inbox.</h3><p>Gmail and Outlook, next to each customer's orders.</p></div>
-      <div class="fw-tile-shot"><img src="img/screens/inbox.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="Shared customer inbox connected to Gmail and Outlook"></div>
+      <div class="fw-tile-shot"><picture><source type="image/webp" srcset="img/screens/inbox-720.webp 720w, img/screens/inbox.webp 1440w" sizes="(max-width: 760px) 86vw, 320px"><img src="img/screens/inbox.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="Shared customer inbox connected to Gmail and Outlook"></picture></div>
     </article>
     <article class="fw-tile" id="feat-ai" data-reveal>
       <div class="fw-tile-copy"><span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.5 4.6 3.4 7.5 8 8-4.6.5-7.5 3.4-8 8-.5-4.6-3.4-7.5-8-8 4.6-.5 7.5-3.4 8-8Zm7 12c.2 1.8 1.2 2.8 3 3-1.8.2-2.8 1.2-3 3-.2-1.8-1.2-2.8-3-3 1.8-.2 2.8-1.2 3-3Z"/></svg></span><h3>Ask, then approve.</h3><p>The AI assistant answers from your data and only acts after you confirm.</p></div>
-      <div class="fw-tile-shot"><img src="img/screens/ai-assistant.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="AI assistant answering a question about reorders"></div>
+      <div class="fw-tile-shot"><picture><source type="image/webp" srcset="img/screens/ai-assistant-720.webp 720w, img/screens/ai-assistant.webp 1440w" sizes="(max-width: 760px) 86vw, 320px"><img src="img/screens/ai-assistant.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="AI assistant answering a question about reorders"></picture></div>
     </article>
     <article class="fw-tile" id="feat-returns" data-reveal>
       <div class="fw-tile-copy"><span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 9V5L3 12l7 7v-4.1c5 0 8.5 1.6 11 5.1-1-5-4-10-11-11Z"/></svg></span><h3>Returns, restocked.</h3><p>Approve, receive, refund. Resellable units go back to stock.</p></div>
-      <div class="fw-tile-shot"><img src="img/screens/returns.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="Returns list with statuses from requested to refunded"></div>
+      <div class="fw-tile-shot"><picture><source type="image/webp" srcset="img/screens/returns-720.webp 720w, img/screens/returns.webp 1440w" sizes="(max-width: 760px) 86vw, 320px"><img src="img/screens/returns.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="Returns list with statuses from requested to refunded"></picture></div>
     </article>
     <article class="fw-tile" id="feat-calendar" data-reveal>
       <div class="fw-tile-copy"><span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3V2ZM5 9v10h14V9H5Zm2 2h4v4H7v-4Z"/></svg></span><h3>A calendar that syncs.</h3><p>Google or Outlook, with sales events and deadlines.</p></div>
-      <div class="fw-tile-shot"><img src="img/screens/calendar.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="Calendar synced with Google and Outlook"></div>
+      <div class="fw-tile-shot"><picture><source type="image/webp" srcset="img/screens/calendar-720.webp 720w, img/screens/calendar.webp 1440w" sizes="(max-width: 760px) 86vw, 320px"><img src="img/screens/calendar.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="Calendar synced with Google and Outlook"></picture></div>
     </article>
   </div>
   <ul class="fw-pills fw-pills-center" aria-label="Also included" data-reveal>
