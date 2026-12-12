@@ -814,6 +814,13 @@ body.mkt { font-size: 16px; line-height: 1.6; text-rendering: optimizeLegibility
 .fw-final { padding: 150px 0; text-align: center; overflow: hidden; }
 .fw-final::before { content: ''; position: absolute; left: 50%; top: 55%; width: 900px; height: 500px; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(212, 178, 106, .4), rgba(192, 131, 71, .12) 60%, transparent); filter: blur(30px); pointer-events: none; }
 .fw-final-in { position: relative; }
+.fw-ea { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 760px; margin: 0 auto 14px; text-align: left; }
+.fw-ea label { display: grid; gap: 6px; font-size: 13px; font-weight: 600; }
+.fw-ea input, .fw-ea select { font: inherit; font-size: 15px; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(138, 90, 36, .28); background: rgba(255, 255, 255, .72); color: #1d1a16; min-height: 46px; }
+.fw-ea input:focus-visible, .fw-ea select:focus-visible { outline: 2px solid #8a5a24; outline-offset: 2px; }
+.fw-ea .btn { grid-column: 1 / -1; justify-self: center; }
+.fw-ea-note { font-size: 14px !important; margin: 0 0 18px !important; }
+@media (max-width: 720px) { .fw-ea { grid-template-columns: 1fr; } }
 .fw-final h2 { font-size: clamp(38px, 6vw, 84px); color: #fff; }
 .fw-final p { color: var(--muted); font-size: 18px; margin: 0 0 34px; }
 
@@ -1119,7 +1126,7 @@ body.mkt::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-
 .fw-chrome { background: transparent; border-bottom-color: rgba(255, 255, 255, .1); margin: 0 -10px 10px; }
 .fw-chrome i { background: rgba(255, 255, 255, .22); }
 .fw-window img, .fw-stage-shots { border-radius: 10px; }
-.fw-stage-shots::after, .fw-window > img + .fw-scan::before { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1; border-radius: inherit;
+.fw-stage-shots::after, .fw-window > :is(img, picture) + .fw-scan::before { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1; border-radius: inherit;
   background: linear-gradient(125deg, rgba(255, 255, 255, .10), transparent 32%, transparent 70%, rgba(236, 210, 150, .06)); }
 .fw-scan { inset: 48px 10px 10px; border-radius: 10px; }
 @media (max-width: 640px) { .fw-scan { inset: 40px 10px 10px; } .fw-glass { padding: 24px 20px; border-radius: 18px; } }
@@ -1565,6 +1572,35 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
   .v4-bubbles { display: none; }
   .mkt :is(.fw-tile, .fw-plan, .fw-glass, .fw-groups, .fw-faq-list, .fw-final-in, .pc-form, .pc-res, .pc-sec, .lg-box)::before { display: none; }
   .mkt .fw-plan.fw-plan-top { background: #fff !important; } }
+
+/* Deep links from the Apps menu and footer (front-end bot, Dec 8): show which card you landed on */
+.fw-plan:target, .fw-tile:target, .fw-groups > div:target { scroll-margin-top: 96px; outline: 2px solid rgba(138,90,36,.55); outline-offset: 6px; border-radius: 22px; animation: fwTargetGlow 2.4s ease-out 1; }
+@keyframes fwTargetGlow { 0% { box-shadow: 0 0 0 0 rgba(138,90,36,.45); } 60% { box-shadow: 0 0 0 14px rgba(138,90,36,0); } 100% { box-shadow: none; } }
+@media (prefers-reduced-motion: reduce) { .fw-plan:target, .fw-tile:target, .fw-groups > div:target { animation: none; } }
+
+/* Integrations menu: one link per marketplace (self-check Dec 8) */
+.mm-col .mm-multi { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .4rem; padding: .3rem 0; margin: 0 -10px; font-size: .95rem; color: var(--muted); }
+.mm-col .mm-multi a { display: inline; padding: 0; margin: 0; font-size: inherit; color: var(--text); text-decoration: none; border-radius: .25rem; }
+.mm-col .mm-multi a:hover, .mm-col .mm-multi a:focus-visible { color: var(--brand); background: none; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Mega menu: marketplace logos on brand-colour tiles (white logos were invisible on the light panel) ---------- */
+.mkt .mm-markets .mm-logo { box-sizing: content-box; width: 14px; height: 14px; padding: 5px; margin-top: 0; border-radius: 7px; opacity: 1;
+  background: #2b2118; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18), 0 2px 6px -2px rgba(43, 33, 24, .35); }
+.mkt .mm-markets .mm-logo[src$="amazon.svg"] { background: #232f3e; }
+.mkt .mm-markets .mm-logo[src$="shopify.svg"] { background: #5e8e3e; }
+.mkt .mm-markets .mm-logo[src$="tiktok.svg"] { background: #121212; }
+.mkt .mm-markets .mm-logo[src$="etsy.svg"] { background: #f1641e; }
+.mkt .mm-markets .mm-dot { width: 24px; height: 24px; margin: 0; border-radius: 7px; flex: 0 0 auto; position: relative;
+  box-shadow: inset 0 0 0 1px rgba(43, 33, 24, .12), 0 2px 6px -2px rgba(43, 33, 24, .35); }
+.mkt .mm-markets .mm-dot::after { content: "ML"; position: absolute; inset: 0; display: grid; place-items: center; font: 800 10px/1 system-ui, sans-serif; color: #2d3277; letter-spacing: -.02em; }
+.mkt .mm-markets .mm-word { filter: none; opacity: 1; box-sizing: content-box; padding: 5px 8px; margin: 0; border-radius: 7px; background: #2b2118;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18), 0 2px 6px -2px rgba(43, 33, 24, .35); }
+.mkt .mm-markets .mm-word.mk-w-ebay { height: 14px; }
+.mkt .mm-markets .mm-word.mk-w-walmart { background: #0071dc; height: 13px; }
+.mkt .mm-markets .mm-word.mk-w-woocommerce { background: #7f54b3; height: 12px; }
+.mkt .mm-markets a { align-items: center; }
+/* WebP screens (Dec 11): <picture> must not change layout */
+.fw-window picture, .fw-step-shot picture, .fw-stage-shot picture, .fw-tile-shot picture { display: contents; }
 </style>
 </head>
 <body class="mkt">
@@ -1577,20 +1613,20 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
   <a class="logo" href="#main"><svg class="logo-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.5 18.5H11.5a2 2 0 0 0-2 2V46.5M54.5 46.5V20.5a2 2 0 0 0-2-2h-4.5"/><path d="M5 46.5h54v2.5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M17 12.5h28l-3.5 13h-21z"/><path d="M31 12.5v13"/><path d="M45 12.5l2.3-5.5h4.2"/><circle cx="25" cy="33.5" r="2.6"/><circle cx="38" cy="33.5" r="2.6"/></svg>FraterCorp</a>
   <div class="nav-links fw-menu" id="fwMenu">
     <div class="mm-item"><button type="button" class="mm-btn" aria-expanded="false" aria-controls="mmApps">Apps</button>
-      <div class="mm-panel" id="mmApps" hidden><div class="mm-inner mm-grid8"><div class="mm-col"><p class="mm-h mm-c1">Finance</p><a href="#early">Accounting &amp; ledger</a><a href="#early">Invoices &amp; bills</a><a href="#early">Bank reconciliation</a><a href="#early">Fixed assets &amp; year-end</a><a href="#early">Multi-currency</a><a href="#early">Profit calculator</a></div><div class="mm-col"><p class="mm-h mm-c2">Sales</p><a href="#early">Marketplaces</a><a href="#early">Listings &amp; prices</a><a href="#early">Repricing</a><a href="#early">CRM pipeline</a><a href="#early">B2B wholesale</a><a href="#early">Retail EDI</a></div><div class="mm-col"><p class="mm-h mm-c3">Marketing</p><a href="#early">Email campaigns</a><a href="#early">Ads analytics</a><a href="#early">Competitor research</a><a href="#early">Reviews</a><a href="#early">Sales events planner</a><a href="#early">Order updates</a></div><div class="mm-col"><p class="mm-h mm-c4">Supply chain</p><a href="#early">Inventory</a><a href="#early">Purchase</a><a href="#early">Manufacturing</a><a href="#early">Lots &amp; serials</a><a href="#early">Stock counts</a><a href="#early">Supplier portal</a></div><div class="mm-col"><p class="mm-h mm-c2">Shipping</p><a href="#early">Pick &amp; pack</a><a href="#early">Shipping labels</a><a href="#early">Order routing</a><a href="#early">Amazon FBA</a><a href="#early">Dropshipping</a><a href="#early">Returns</a></div><div class="mm-col"><p class="mm-h mm-c1">Service</p><a href="#early">Helpdesk</a><a href="#early">Messages inbox</a><a href="#early">Customer portal</a><a href="#early">Calendar</a><a href="#early">Task sync</a><a href="#early">Customer list</a></div><div class="mm-col"><p class="mm-h mm-c4">Productivity</p><a href="#early">Command Center</a><a href="#early">AI agents</a><a href="#early">AI assistant</a><a href="#early">Live Excel</a><a href="#early">Automations</a><a href="#early">Custom dashboards</a></div><div class="mm-col"><p class="mm-h mm-c3">Integrations</p><a href="#early">Amazon &amp; Walmart</a><a href="#early">Shopify &amp; WooCommerce</a><a href="#early">eBay, Etsy &amp; TikTok Shop</a><a href="#early">Gmail &amp; Outlook</a><a href="#early">Google &amp; Outlook calendar</a><a href="#early">QuickBooks</a></div><div class="mm-foot mm-foot-c"><a href="#departments"><svg class="mm-fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>All 8 departments</a><a href="#early" class="mm-cta"><svg class="mm-fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="m3 7.5 9 4.5 9-4.5"/><path d="M12 12v9"/></svg>Choose your apps</a><a href="#features"><svg class="mm-fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg>iPhone &amp; Android app</a><a href="#early"><svg class="mm-fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/></svg>Help center</a><a href="#film"><svg class="mm-fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5.5 3.5-5.5 3.5z"/></svg>Watch the 80-second film</a></div></div></div></div>
+      <div class="mm-panel" id="mmApps" hidden><div class="mm-inner mm-grid8"><div class="mm-col"><p class="mm-h mm-c1">Finance</p><a href="#dept-accounting">Accounting &amp; ledger</a><a href="#dept-accounting">Invoices &amp; bills</a><a href="#dept-accounting">Bank reconciliation</a><a href="#dept-accounting">Fixed assets &amp; year-end</a><a href="#dept-accounting">Multi-currency</a><a href="profit-calculator.html">Profit calculator</a></div><div class="mm-col"><p class="mm-h mm-c2">Sales</p><a href="#connect-marketplaces">Marketplaces</a><a href="#dept-ecommerce">Listings &amp; prices</a><a href="#dept-ecommerce">Repricing</a><a href="#dept-crm">CRM pipeline</a><a href="#dept-ecommerce">B2B wholesale</a><a href="#dept-ecommerce">Retail EDI</a></div><div class="mm-col"><p class="mm-h mm-c3">Marketing</p><a href="#dept-marketing">Email campaigns</a><a href="#dept-marketing">Ads analytics</a><a href="#dept-marketing">Competitor research</a><a href="#dept-crm">Reviews</a><a href="#dept-marketing">Sales events planner</a><a href="#dept-crm">Order updates</a></div><div class="mm-col"><p class="mm-h mm-c4">Supply chain</p><a href="#feat-forecast">Inventory</a><a href="#feat-forecast">Purchase</a><a href="#dept-manufacturing">Manufacturing</a><a href="#dept-warehouse">Lots &amp; serials</a><a href="#dept-warehouse">Stock counts</a><a href="#dept-warehouse">Supplier portal</a></div><div class="mm-col"><p class="mm-h mm-c2">Shipping</p><a href="#dept-warehouse">Pick &amp; pack</a><a href="#connect-shipping">Shipping labels</a><a href="#connect-shipping">Order routing</a><a href="amazon.html">Amazon FBA</a><a href="#dept-warehouse">Dropshipping</a><a href="#feat-returns">Returns</a></div><div class="mm-col"><p class="mm-h mm-c1">Service</p><a href="#dept-crm">Helpdesk</a><a href="#feat-inbox">Messages inbox</a><a href="#dept-crm">Customer portal</a><a href="#feat-calendar">Calendar</a><a href="#feat-calendar">Task sync</a><a href="#dept-crm">Customer list</a></div><div class="mm-col"><p class="mm-h mm-c4">Productivity</p><a href="#feat-ai">Command Center</a><a href="#feat-ai">AI agents</a><a href="#feat-ai">AI assistant</a><a href="#how">Live Excel</a><a href="#feat-ai">Automations</a><a href="#features">Custom dashboards</a></div><div class="mm-col"><p class="mm-h mm-c3">Integrations</p><span class="mm-multi"><a href="amazon.html">Amazon</a><span aria-hidden="true">·</span><a href="walmart.html">Walmart</a></span><span class="mm-multi"><a href="shopify.html">Shopify</a><span aria-hidden="true">·</span><a href="woocommerce.html">WooCommerce</a></span><span class="mm-multi"><a href="ebay.html">eBay</a><span aria-hidden="true">·</span><a href="etsy.html">Etsy</a><span aria-hidden="true">·</span><a href="tiktok-shop.html">TikTok Shop</a></span><a href="#feat-inbox">Gmail &amp; Outlook</a><a href="#feat-calendar">Google &amp; Outlook calendar</a><a href="#connect-accounting">QuickBooks</a></div><div class="mm-foot mm-foot-c"><a href="#departments"><svg class="mm-fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>All 8 departments</a><a href="#departments" class="mm-cta"><svg class="mm-fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="m3 7.5 9 4.5 9-4.5"/><path d="M12 12v9"/></svg>Choose your apps</a><a href="support.html#phone-app"><svg class="mm-fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg>iPhone &amp; Android app</a><a href="support.html"><svg class="mm-fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/></svg>Support</a><a href="#film"><svg class="mm-fic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5.5 3.5-5.5 3.5z"/></svg>Watch the 80-second film</a></div></div></div></div>
     <div class="mm-item"><button type="button" class="mm-btn" aria-expanded="false" aria-controls="mmMarkets">Marketplaces</button>
-      <div class="mm-panel" id="mmMarkets" hidden><div class="mm-inner mm-two"><div class="mm-col"><p class="mm-h mm-c1">Connected out of the box</p><div class="mm-markets"><a href="#connect"><img class="mm-logo" src="img/logos/marketplaces/amazon.svg" alt="" width="18" height="18">Amazon</a><a href="#connect"><img class="mm-logo" src="img/logos/marketplaces/shopify.svg" alt="" width="18" height="18">Shopify</a><a href="#connect"><img class="mm-word mk-w-ebay" src="img/logos/marketplaces/ebay.svg" alt="eBay"></a><a href="#connect"><img class="mm-word mk-w-walmart" src="img/logos/marketplaces/walmart.svg" alt="Walmart"></a><a href="#connect"><img class="mm-logo" src="img/logos/marketplaces/tiktok.svg" alt="" width="18" height="18">TikTok Shop</a><a href="#connect"><img class="mm-logo" src="img/logos/marketplaces/etsy.svg" alt="" width="18" height="18">Etsy</a><a href="#connect"><img class="mm-word mk-w-woocommerce" src="img/logos/marketplaces/woocommerce.svg" alt="WooCommerce"></a><a href="#connect"><span class="mm-dot" style="background:#ffe600" aria-hidden="true"></span>Mercado Libre</a></div></div>
-        <div class="mm-col"><p class="mm-h mm-c2">What syncs</p><a href="#connect">Orders in every 15 minutes</a><a href="#connect">Stock out to every channel</a><a href="#how">Tracking back to the marketplace</a><a href="#how">A live Excel workbook per platform</a><a href="#features">Reviews and marketplace news</a></div></div></div></div>
+      <div class="mm-panel" id="mmMarkets" hidden><div class="mm-inner mm-two"><div class="mm-col"><p class="mm-h mm-c1">Connected out of the box</p><div class="mm-markets"><a href="amazon.html"><img class="mm-logo" src="img/logos/marketplaces/amazon.svg" alt="" width="18" height="18">Amazon</a><a href="shopify.html"><img class="mm-logo" src="img/logos/marketplaces/shopify.svg" alt="" width="18" height="18">Shopify</a><a href="ebay.html"><img class="mm-word mk-w-ebay" src="img/logos/marketplaces/ebay.svg" alt="eBay"></a><a href="walmart.html"><img class="mm-word mk-w-walmart" src="img/logos/marketplaces/walmart.svg" alt="Walmart"></a><a href="tiktok-shop.html"><img class="mm-logo" src="img/logos/marketplaces/tiktok.svg" alt="" width="18" height="18">TikTok Shop</a><a href="etsy.html"><img class="mm-logo" src="img/logos/marketplaces/etsy.svg" alt="" width="18" height="18">Etsy</a><a href="woocommerce.html"><img class="mm-word mk-w-woocommerce" src="img/logos/marketplaces/woocommerce.svg" alt="WooCommerce"></a><a href="mercadolibre.html"><span class="mm-dot" style="background:#ffe600" aria-hidden="true"></span>Mercado Libre</a></div></div>
+        <div class="mm-col"><p class="mm-h mm-c2">What syncs</p><a href="#connect">Orders in every 15 minutes</a><a href="#connect">Stock out to every channel</a><a href="how-it-works.html">Tracking back to the marketplace</a><a href="how-it-works.html">A live Excel workbook per platform</a><a href="#features">Reviews and marketplace news</a></div></div></div></div>
     <div class="mm-item"><button type="button" class="mm-btn" aria-expanded="false" aria-controls="mmRes">Resources</button>
       <div class="mm-panel" id="mmRes" hidden><div class="mm-inner mm-three">
-        <div class="mm-col"><p class="mm-h mm-c1">Learn</p><a href="#how">How it works</a><a href="#film">Watch the film</a><a href="#compare">Compare FraterCorp</a><a href="#faq">Questions and answers</a><a href="profit-calculator.html">Profit calculator</a><a href="#early">Help center</a></div>
-        <div class="mm-col"><p class="mm-h mm-c3">Get started</p><a href="#early">Choose your apps</a><a href="#pricing">Pricing</a><a href="#early">Start a free trial</a><a href="#early">Sign in</a></div>
-        <div class="mm-col"><p class="mm-h mm-c4">Trust</p><a href="#security">Security and privacy</a><a href="#features">Marketplace rules we follow</a><a href="#security">You approve every AI change</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><a href="support.html">Support</a></div></div>
-        <div class="mm-foot"><a href="#film">▶ Get a demo</a><span>14-day free trial · no credit card</span></div></div></div>
-    <a href="#pricing">Pricing</a>
+        <div class="mm-col"><p class="mm-h mm-c1">Learn</p><a href="how-it-works.html">How it works</a><a href="#film">Watch the film</a><a href="#compare">Compare FraterCorp</a><a href="faq.html">Questions and answers</a><a href="profit-calculator.html">Profit calculator</a></div>
+        <div class="mm-col"><p class="mm-h mm-c3">Get started</p><a href="#departments">Choose your apps</a><a href="pricing.html">Pricing</a><a href="#early">Start a free trial</a><a href="#signin">Sign in</a></div>
+        <div class="mm-col"><p class="mm-h mm-c4">Trust</p><a href="#security">Security and privacy</a><a href="#compare">Marketplace rules we follow</a><a href="#security">You approve every AI change</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><a href="support.html">Support</a></div></div>
+        <div class="mm-foot"><a href="#film">▶ Watch the 80-second film</a><span>14-day free trial · no credit card</span></div></div></div>
+    <a href="pricing.html">Pricing</a>
   </div>
   <button type="button" class="mm-burger" id="mmBurger" aria-expanded="false" aria-controls="fwMenu" aria-label="Open menu"><span></span><span></span><span></span></button>
-  <a href="#early" class="btn ghost">Sign in</a><a href="#early" class="btn primary">Start free trial</a>
+  <a href="#signin" class="btn ghost">Sign in</a><a href="#early" class="btn primary">Start free trial</a>
 </div></nav>
 
 <main id="main">
@@ -1601,7 +1637,7 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
     <span class="fw-badge" data-reveal><i></i>ERP + CRM for multichannel sellers</span>
     <h1 data-reveal>Every marketplace.<br><span>One back office.</span></h1>
     <p class="fw-lede" data-reveal>Amazon, Shopify, eBay, Walmart and four more channels in one workspace. Orders, stock, Excel and customers stay in sync.</p>
-    <div class="fw-cta" data-reveal><a href="#early" class="btn primary fw-btn-lg">Start 14-day free trial</a><a href="#film" class="btn fw-btn-glass fw-btn-lg">Open the live demo <span aria-hidden="true">→</span></a></div>
+    <div class="fw-cta" data-reveal><a href="#early" class="btn primary fw-btn-lg">Start 14-day free trial</a><a href="#film" class="btn fw-btn-glass fw-btn-lg">Watch the demo <span aria-hidden="true">→</span></a></div>
     <ul class="fw-pills" aria-label="Highlights" data-reveal>
       <li><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V1L8 5l4 4V6a6 6 0 0 1 6 6c0 1-.25 1.95-.7 2.8l1.5 1.5A8 8 0 0 0 12 4Zm0 14a6 6 0 0 1-6-6c0-1 .25-1.95.7-2.8L5.2 7.7A8 8 0 0 0 12 20v3l4-4-4-4v3Z"/></svg>8 marketplaces</li><li><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3V3Zm2 2v4h4V5H5Zm8-2h8v8h-8V3Zm2 2v4h4V5h-4ZM3 13h8v8H3v-8Zm2 2v4h4v-4H5Zm8-2h8v8h-8v-8Zm2 2v4h4v-4h-4Z"/></svg>Live Excel</li><li><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h11v3h4l3 4v5h-2a3 3 0 0 1-6 0H9a3 3 0 0 1-6 0H1V7a2 2 0 0 1 2-2Zm11 5v3h5l-1.6-3H14ZM6 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/></svg>Parcel + LTL freight</li><li><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7L12 3Z"/></svg>Review rules</li><li><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.5 4.6 3.4 7.5 8 8-4.6.5-7.5 3.4-8 8-.5-4.6-3.4-7.5-8-8 4.6-.5 7.5-3.4 8-8Zm7 12c.2 1.8 1.2 2.8 3 3-1.8.2-2.8 1.2-3 3-.2-1.8-1.2-2.8-3-3 1.8-.2 2.8-1.2 3-3Z"/></svg>AI assistant</li>
     </ul>
@@ -1610,7 +1646,7 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
     <div class="fw-window-wrap">
       <div class="fw-window fw-frame">
         <div class="fw-chrome" aria-hidden="true"><i></i><i></i><i></i><span>app.fratercorp.com/dashboard</span></div>
-        <img src="img/screens/dashboard.jpg" width="1440" height="900" loading="eager" decoding="async" fetchpriority="high" alt="FraterCorp dashboard with revenue, orders, revenue by channel and recent orders">
+        <picture><source type="image/webp" srcset="img/screens/dashboard-720.webp 720w, img/screens/dashboard.webp 1440w" sizes="(max-width: 1200px) 92vw, 1066px"><img src="img/screens/dashboard.jpg" width="1440" height="900" loading="eager" decoding="async" fetchpriority="high" alt="FraterCorp dashboard with revenue, orders, revenue by channel and recent orders"></picture>
         <span class="fw-scan" aria-hidden="true"></span>
       </div>
     </div>
@@ -1638,42 +1674,42 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
         <span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7H7a5 5 0 0 0 0 10h2v-2H7a3 3 0 0 1 0-6h2V7Zm6 0h-2v2h2a3 3 0 0 1 0 6h-2v2h2a5 5 0 0 0 0-10Zm-7 4h8v2H8v-2Z"/></svg></span>
         <h3>Connect your marketplaces.</h3>
         <p>Sign in or paste an API key for each channel, once. Credentials are encrypted before they are stored.</p>
-        <figure class="fw-step-shot fw-frame"><img src="img/screens/connections.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Connections screen showing marketplaces, shipping, Excel, QuickBooks and email integrations"><figcaption>Connections · one screen for every channel and tool</figcaption></figure>
+        <figure class="fw-step-shot fw-frame"><picture><source type="image/webp" srcset="img/screens/connections-720.webp 720w, img/screens/connections.webp 1440w" sizes="(max-width: 760px) 86vw, 645px"><img src="img/screens/connections.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Connections screen showing marketplaces, shipping, Excel, QuickBooks and email integrations"></picture><figcaption>Connections · one screen for every channel and tool</figcaption></figure>
       </div></article>
       <article class="fw-step" data-cap="Orders · every channel in one queue"><div class="fw-glass">
         <span class="fw-step-n">02<i>/ 06</i></span>
         <span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V1L8 5l4 4V6a6 6 0 0 1 6 6c0 1-.25 1.95-.7 2.8l1.5 1.5A8 8 0 0 0 12 4Zm0 14a6 6 0 0 1-6-6c0-1 .25-1.95.7-2.8L5.2 7.7A8 8 0 0 0 12 20v3l4-4-4-4v3Z"/></svg></span>
         <h3>Orders in. Stock out.</h3>
         <p>New orders arrive on their own, every 15 minutes by default. Stock levels go back to every channel, so overselling becomes rare.</p>
-        <figure class="fw-step-shot fw-frame"><img src="img/screens/orders.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Orders screen listing sales from several marketplaces"><figcaption>Orders · every channel in one queue</figcaption></figure>
+        <figure class="fw-step-shot fw-frame"><picture><source type="image/webp" srcset="img/screens/orders-720.webp 720w, img/screens/orders.webp 1440w" sizes="(max-width: 760px) 86vw, 645px"><img src="img/screens/orders.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Orders screen listing sales from several marketplaces"></picture><figcaption>Orders · every channel in one queue</figcaption></figure>
       </div></article>
       <article class="fw-step" data-cap="Excel & reports · live workbook and daily archive"><div class="fw-glass">
         <span class="fw-step-n">03<i>/ 06</i></span>
         <span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3V3Zm2 2v4h4V5H5Zm8-2h8v8h-8V3Zm2 2v4h4V5h-4ZM3 13h8v8H3v-8Zm2 2v4h4v-4H5Zm8-2h8v8h-8v-8Zm2 2v4h4v-4h-4Z"/></svg></span>
         <h3>Excel that fills itself.</h3>
         <p>A live workbook of daily orders per platform, plus a dated copy saved every day. Upload catalogs and stock from .xlsx, .csv, .txt, .ods or .json.</p>
-        <figure class="fw-step-shot fw-frame"><img src="img/screens/excel.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Excel and reports screen with live workbook links and a daily archive"><figcaption>Excel & reports · live workbook and daily archive</figcaption></figure>
+        <figure class="fw-step-shot fw-frame"><picture><source type="image/webp" srcset="img/screens/excel-720.webp 720w, img/screens/excel.webp 1440w" sizes="(max-width: 760px) 86vw, 645px"><img src="img/screens/excel.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Excel and reports screen with live workbook links and a daily archive"></picture><figcaption>Excel & reports · live workbook and daily archive</figcaption></figure>
       </div></article>
       <article class="fw-step" data-cap="Shipments · parcel and LTL freight"><div class="fw-glass">
         <span class="fw-step-n">04<i>/ 06</i></span>
         <span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h11v3h4l3 4v5h-2a3 3 0 0 1-6 0H9a3 3 0 0 1-6 0H1V7a2 2 0 0 1 2-2Zm11 5v3h5l-1.6-3H14ZM6 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/></svg></span>
         <h3>Parcels and pallets, tracked.</h3>
         <p>UPS, FedEx and USPS parcels next to LTL freight PROs. Send tracking back to the marketplace in one click.</p>
-        <figure class="fw-step-shot fw-frame"><img src="img/screens/shipment-freight.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="A freight shipment with carrier, PRO number and tracking history"><figcaption>Shipments · parcel and LTL freight</figcaption></figure>
+        <figure class="fw-step-shot fw-frame"><picture><source type="image/webp" srcset="img/screens/shipment-freight-720.webp 720w, img/screens/shipment-freight.webp 1440w" sizes="(max-width: 760px) 86vw, 645px"><img src="img/screens/shipment-freight.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="A freight shipment with carrier, PRO number and tracking history"></picture><figcaption>Shipments · parcel and LTL freight</figcaption></figure>
       </div></article>
       <article class="fw-step" data-cap="Reviews · policy check before you send"><div class="fw-glass">
         <span class="fw-step-n">05<i>/ 06</i></span>
         <span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7L12 3Z"/></svg></span>
         <h3>Replies that follow the rules.</h3>
         <p>Every review reply is checked against the platform's policy before it goes out, so a well-meant reply never offers a coupon for a better rating.</p>
-        <figure class="fw-step-shot fw-frame"><img src="img/screens/review-compliance.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="A review reply blocked because it offers a coupon, with the platform rules it would break"><figcaption>Reviews · policy check before you send</figcaption></figure>
+        <figure class="fw-step-shot fw-frame"><picture><source type="image/webp" srcset="img/screens/review-compliance-720.webp 720w, img/screens/review-compliance.webp 1440w" sizes="(max-width: 760px) 86vw, 645px"><img src="img/screens/review-compliance.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="A review reply blocked because it offers a coupon, with the platform rules it would break"></picture><figcaption>Reviews · policy check before you send</figcaption></figure>
       </div></article>
       <article class="fw-step" data-cap="Seasons · Black Friday plan and checklist"><div class="fw-glass">
         <span class="fw-step-n">06<i>/ 06</i></span>
         <span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.6 9.4 11l4 4 6.2-6.2V12h2V5.5h-6.5v2h3.2L13.4 12.4l-4-4L1.6 16.2 3 17.6Z"/></svg></span>
         <h3>Ready before the rush.</h3>
         <p>Forecasts use your sales, weekly patterns and supplier lead times. Prime Day, Black Friday and Cyber Monday come with a prep checklist.</p>
-        <figure class="fw-step-shot fw-frame"><img src="img/screens/season-blackfriday.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Black Friday plan with expected demand and a dated prep checklist"><figcaption>Seasons · Black Friday plan and checklist</figcaption></figure>
+        <figure class="fw-step-shot fw-frame"><picture><source type="image/webp" srcset="img/screens/season-blackfriday-720.webp 720w, img/screens/season-blackfriday.webp 1440w" sizes="(max-width: 760px) 86vw, 645px"><img src="img/screens/season-blackfriday.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Black Friday plan with expected demand and a dated prep checklist"></picture><figcaption>Seasons · Black Friday plan and checklist</figcaption></figure>
       </div></article>
     </div>
     <div class="fw-stage" aria-hidden="true">
@@ -1682,12 +1718,12 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
         <div class="fw-window fw-frame fw-stage-win">
           <div class="fw-chrome"><i></i><i></i><i></i><span>app.fratercorp.com</span></div>
           <div class="fw-stage-shots">
-          <div class="fw-stage-shot is-active"><img src="img/screens/connections.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Connections screen showing marketplaces, shipping, Excel, QuickBooks and email integrations"></div>
-          <div class="fw-stage-shot"><img src="img/screens/orders.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Orders screen listing sales from several marketplaces"></div>
-          <div class="fw-stage-shot"><img src="img/screens/excel.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Excel and reports screen with live workbook links and a daily archive"></div>
-          <div class="fw-stage-shot"><img src="img/screens/shipment-freight.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="A freight shipment with carrier, PRO number and tracking history"></div>
-          <div class="fw-stage-shot"><img src="img/screens/review-compliance.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="A review reply blocked because it offers a coupon, with the platform rules it would break"></div>
-          <div class="fw-stage-shot"><img src="img/screens/season-blackfriday.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Black Friday plan with expected demand and a dated prep checklist"></div>
+          <div class="fw-stage-shot is-active"><picture><source type="image/webp" srcset="img/screens/connections-720.webp 720w, img/screens/connections.webp 1440w" sizes="(max-width: 760px) 86vw, 645px"><img src="img/screens/connections.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Connections screen showing marketplaces, shipping, Excel, QuickBooks and email integrations"></picture></div>
+          <div class="fw-stage-shot"><picture><source type="image/webp" srcset="img/screens/orders-720.webp 720w, img/screens/orders.webp 1440w" sizes="(max-width: 760px) 86vw, 645px"><img src="img/screens/orders.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Orders screen listing sales from several marketplaces"></picture></div>
+          <div class="fw-stage-shot"><picture><source type="image/webp" srcset="img/screens/excel-720.webp 720w, img/screens/excel.webp 1440w" sizes="(max-width: 760px) 86vw, 645px"><img src="img/screens/excel.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Excel and reports screen with live workbook links and a daily archive"></picture></div>
+          <div class="fw-stage-shot"><picture><source type="image/webp" srcset="img/screens/shipment-freight-720.webp 720w, img/screens/shipment-freight.webp 1440w" sizes="(max-width: 760px) 86vw, 645px"><img src="img/screens/shipment-freight.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="A freight shipment with carrier, PRO number and tracking history"></picture></div>
+          <div class="fw-stage-shot"><picture><source type="image/webp" srcset="img/screens/review-compliance-720.webp 720w, img/screens/review-compliance.webp 1440w" sizes="(max-width: 760px) 86vw, 645px"><img src="img/screens/review-compliance.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="A review reply blocked because it offers a coupon, with the platform rules it would break"></picture></div>
+          <div class="fw-stage-shot"><picture><source type="image/webp" srcset="img/screens/season-blackfriday-720.webp 720w, img/screens/season-blackfriday.webp 1440w" sizes="(max-width: 760px) 86vw, 645px"><img src="img/screens/season-blackfriday.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="The Black Friday plan with expected demand and a dated prep checklist"></picture></div>
           </div>
           <span class="fw-scan"></span>
         </div>
@@ -1705,10 +1741,10 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
       <h2>One core.<br><span>Every channel.</span></h2>
       <p>Each channel talks to your FraterCorp workspace. Your workspace keeps everything else in step.</p>
       <div class="fw-groups">
-        <div><h3>Marketplaces</h3><p>Orders in, stock out, tracking back.</p><ul class="fw-tags"><li>Amazon</li><li>Shopify</li><li>eBay</li><li>Walmart</li><li>WooCommerce</li><li>Etsy</li><li>TikTok Shop</li><li>Mercado Libre</li></ul></div>
-        <div><h3>Shipping &amp; freight</h3><p>Tracking numbers and freight PROs update each order.</p><ul class="fw-tags"><li>ShipStation</li><li>UPS</li><li>FedEx</li><li>USPS</li><li>LTL freight</li></ul></div>
-        <div><h3>Accounting &amp; spreadsheets</h3><p>Daily sales to your books. A workbook that refreshes itself.</p><ul class="fw-tags"><li>QuickBooks Online</li><li>Excel</li><li>Google Sheets</li><li>OneDrive</li></ul></div>
-        <div><h3>Email, calendar &amp; chat</h3><p>Customer mail, alerts and dates where your team already works.</p><ul class="fw-tags"><li>Gmail</li><li>Outlook</li><li>Google Calendar</li><li>Microsoft Teams</li></ul></div>
+        <div id="connect-marketplaces"><h3>Marketplaces</h3><p>Orders in, stock out, tracking back.</p><ul class="fw-tags"><li>Amazon</li><li>Shopify</li><li>eBay</li><li>Walmart</li><li>WooCommerce</li><li>Etsy</li><li>TikTok Shop</li><li>Mercado Libre</li></ul></div>
+        <div id="connect-shipping"><h3>Shipping &amp; freight</h3><p>Tracking numbers and freight PROs update each order.</p><ul class="fw-tags"><li>ShipStation</li><li>UPS</li><li>FedEx</li><li>USPS</li><li>LTL freight</li></ul></div>
+        <div id="connect-accounting"><h3>Accounting &amp; spreadsheets</h3><p>Daily sales to your books. A workbook that refreshes itself.</p><ul class="fw-tags"><li>QuickBooks Online</li><li>Excel</li><li>Google Sheets</li><li>OneDrive</li></ul></div>
+        <div id="connect-email"><h3>Email, calendar &amp; chat</h3><p>Customer mail, alerts and dates where your team already works.</p><ul class="fw-tags"><li>Gmail</li><li>Outlook</li><li>Google Calendar</li><li>Microsoft Teams</li></ul></div>
       </div>
     </div>
     <div class="fw-globe" data-reveal>
@@ -1723,25 +1759,25 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
 <section class="fw-sec" id="features"><div class="container">
   <div class="fw-head" data-reveal><span class="fw-kicker">Everything included</span><h2>The rest of the back office.<br><span>Already there.</span></h2></div>
   <div class="fw-bento">
-    <article class="fw-tile fw-tile-wide" data-reveal>
+    <article class="fw-tile fw-tile-wide" id="feat-forecast" data-reveal>
       <div class="fw-tile-copy"><span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.6 9.4 11l4 4 6.2-6.2V12h2V5.5h-6.5v2h3.2L13.4 12.4l-4-4L1.6 16.2 3 17.6Z"/></svg></span><h3>Forecasts per SKU.</h3><p>Days of stock left, stock-out dates and how much to reorder.</p></div>
-      <div class="fw-tile-shot"><img src="img/screens/forecast.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="Demand forecast with days of stock left per product"></div>
+      <div class="fw-tile-shot"><picture><source type="image/webp" srcset="img/screens/forecast-720.webp 720w, img/screens/forecast.webp 1440w" sizes="(max-width: 760px) 86vw, 690px"><img src="img/screens/forecast.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="Demand forecast with days of stock left per product"></picture></div>
     </article>
-    <article class="fw-tile" data-reveal>
+    <article class="fw-tile" id="feat-inbox" data-reveal>
       <div class="fw-tile-copy"><span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 3.2V17h16V8.2l-8 5-8-5ZM5.2 7 12 11.2 18.8 7H5.2Z"/></svg></span><h3>One inbox.</h3><p>Gmail and Outlook, next to each customer's orders.</p></div>
-      <div class="fw-tile-shot"><img src="img/screens/inbox.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="Shared customer inbox connected to Gmail and Outlook"></div>
+      <div class="fw-tile-shot"><picture><source type="image/webp" srcset="img/screens/inbox-720.webp 720w, img/screens/inbox.webp 1440w" sizes="(max-width: 760px) 86vw, 320px"><img src="img/screens/inbox.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="Shared customer inbox connected to Gmail and Outlook"></picture></div>
     </article>
-    <article class="fw-tile" data-reveal>
+    <article class="fw-tile" id="feat-ai" data-reveal>
       <div class="fw-tile-copy"><span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.5 4.6 3.4 7.5 8 8-4.6.5-7.5 3.4-8 8-.5-4.6-3.4-7.5-8-8 4.6-.5 7.5-3.4 8-8Zm7 12c.2 1.8 1.2 2.8 3 3-1.8.2-2.8 1.2-3 3-.2-1.8-1.2-2.8-3-3 1.8-.2 2.8-1.2 3-3Z"/></svg></span><h3>Ask, then approve.</h3><p>The AI assistant answers from your data and only acts after you confirm.</p></div>
-      <div class="fw-tile-shot"><img src="img/screens/ai-assistant.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="AI assistant answering a question about reorders"></div>
+      <div class="fw-tile-shot"><picture><source type="image/webp" srcset="img/screens/ai-assistant-720.webp 720w, img/screens/ai-assistant.webp 1440w" sizes="(max-width: 760px) 86vw, 320px"><img src="img/screens/ai-assistant.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="AI assistant answering a question about reorders"></picture></div>
     </article>
-    <article class="fw-tile" data-reveal>
+    <article class="fw-tile" id="feat-returns" data-reveal>
       <div class="fw-tile-copy"><span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 9V5L3 12l7 7v-4.1c5 0 8.5 1.6 11 5.1-1-5-4-10-11-11Z"/></svg></span><h3>Returns, restocked.</h3><p>Approve, receive, refund. Resellable units go back to stock.</p></div>
-      <div class="fw-tile-shot"><img src="img/screens/returns.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="Returns list with statuses from requested to refunded"></div>
+      <div class="fw-tile-shot"><picture><source type="image/webp" srcset="img/screens/returns-720.webp 720w, img/screens/returns.webp 1440w" sizes="(max-width: 760px) 86vw, 320px"><img src="img/screens/returns.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="Returns list with statuses from requested to refunded"></picture></div>
     </article>
-    <article class="fw-tile" data-reveal>
+    <article class="fw-tile" id="feat-calendar" data-reveal>
       <div class="fw-tile-copy"><span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3V2ZM5 9v10h14V9H5Zm2 2h4v4H7v-4Z"/></svg></span><h3>A calendar that syncs.</h3><p>Google or Outlook, with sales events and deadlines.</p></div>
-      <div class="fw-tile-shot"><img src="img/screens/calendar.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="Calendar synced with Google and Outlook"></div>
+      <div class="fw-tile-shot"><picture><source type="image/webp" srcset="img/screens/calendar-720.webp 720w, img/screens/calendar.webp 1440w" sizes="(max-width: 760px) 86vw, 320px"><img src="img/screens/calendar.jpg" width="1440" height="900" loading="lazy" decoding="async" alt="Calendar synced with Google and Outlook"></picture></div>
     </article>
   </div>
   <ul class="fw-pills fw-pills-center" aria-label="Also included" data-reveal>
@@ -1756,14 +1792,14 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
 <section class="fw-sec" id="departments" aria-labelledby="departments-h"><div class="container">
   <div class="fw-head" data-reveal><span class="fw-kicker">Departments</span><h2 id="departments-h">Every department.<br><span>One app.</span></h2></div>
   <div class="fw-depts">
-    <article class="fw-plan" data-reveal><span class="fw-step-ic"><svg class="fw-dic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.5l2.2 10.5h10.6L20.5 7H7"/><circle cx="9.5" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg></span><h3>eCommerce</h3><p>All eight marketplaces in one place.</p><ul><li>Amazon, Shopify, eBay, Walmart, WooCommerce, Etsy, TikTok Shop, Mercado Libre</li><li>Listings and prices</li><li>Point of Sale and B2B wholesale portal</li></ul></article>
-    <article class="fw-plan" data-reveal><span class="fw-step-ic"><svg class="fw-dic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18.5 14.5a6.5 6.5 0 0 1 3 5.5"/></svg></span><h3>CRM</h3><p>Every customer and deal in one view.</p><ul><li>Customers and sales pipeline</li><li>Helpdesk and live chat</li><li>Reviews</li></ul></article>
-    <article class="fw-plan" data-reveal><span class="fw-step-ic"><svg class="fw-dic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2"/><path d="M8 7h8"/><path d="M8 11.5h2M12 11.5h2M16 11.5h0M8 15.5h2M12 15.5h2M8 19h0"/></svg></span><h3>Accounting</h3><p>Books built for sellers.</p><ul><li>Books, bank reconcile and sales tax</li><li>Invoices, bills and expenses</li><li>Profit per product, QuickBooks connector</li></ul></article>
-    <article class="fw-plan" data-reveal><span class="fw-step-ic"><svg class="fw-dic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="10" rx="1.5"/><rect x="17" y="4" width="4" height="13" rx="1.5"/></svg></span><h3>Project Management</h3><p>Plan the work, track the time.</p><ul><li>Projects and Kanban tasks</li><li>Timesheets</li><li>Milestones</li></ul><span class="fw-soon">Coming soon</span></article>
-    <article class="fw-plan" data-reveal><span class="fw-step-ic"><svg class="fw-dic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5V20H3z"/><path d="M7 20v-6h10v6"/><path d="M7 17h10"/></svg></span><h3>Warehouse Management</h3><p>Stock you can trust, in every location.</p><ul><li>Locations, transfers and counts</li><li>Lots and serials</li><li>Pick and pack, labels, Amazon FBA</li></ul></article>
-    <article class="fw-plan" data-reveal><span class="fw-step-ic"><svg class="fw-dic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V10l5 3V10l5 3V10l5 3V5h3v15z"/><path d="M7 17h2M12 17h2M17 17h1"/></svg></span><h3>Manufacturing</h3><p>From bill of materials to finished goods.</p><ul><li>Bills of materials and work centres</li><li>Manufacturing orders and shop floor</li><li>Quality checks</li></ul></article>
-    <article class="fw-plan" data-reveal><span class="fw-step-ic"><svg class="fw-dic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="9" cy="11" r="2.3"/><path d="M5.5 17a3.5 3.5 0 0 1 7 0"/><path d="M15 10h3M15 13.5h3"/></svg></span><h3>Human Resources</h3><p>Your team, organized.</p><ul><li>Employee directory and org chart</li><li>Time off and attendance</li><li>Recruitment and onboarding</li></ul><span class="fw-soon">Coming soon</span></article>
-    <article class="fw-plan" data-reveal><span class="fw-step-ic"><svg class="fw-dic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4a1 1 0 0 0 1 1h3l6 4V5L7 9H4a1 1 0 0 0-1 1z"/><path d="M17 9a4 4 0 0 1 0 6"/><path d="M19.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></span><h3>Marketing</h3><p>Reach your own customers.</p><ul><li>Email campaigns to opted-in customers of your own store</li><li>Social posts and promotions</li><li>Ads results</li></ul></article>
+    <article class="fw-plan" id="dept-ecommerce" data-reveal><span class="fw-step-ic"><svg class="fw-dic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.5l2.2 10.5h10.6L20.5 7H7"/><circle cx="9.5" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg></span><h3>eCommerce</h3><p>All eight marketplaces in one place.</p><ul><li>Amazon, Shopify, eBay, Walmart, WooCommerce, Etsy, TikTok Shop, Mercado Libre</li><li>Listings and prices</li><li>Point of Sale and B2B wholesale portal</li></ul></article>
+    <article class="fw-plan" id="dept-crm" data-reveal><span class="fw-step-ic"><svg class="fw-dic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18.5 14.5a6.5 6.5 0 0 1 3 5.5"/></svg></span><h3>CRM</h3><p>Every customer and deal in one view.</p><ul><li>Customers and sales pipeline</li><li>Helpdesk and live chat</li><li>Reviews</li></ul></article>
+    <article class="fw-plan" id="dept-accounting" data-reveal><span class="fw-step-ic"><svg class="fw-dic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2"/><path d="M8 7h8"/><path d="M8 11.5h2M12 11.5h2M16 11.5h0M8 15.5h2M12 15.5h2M8 19h0"/></svg></span><h3>Accounting</h3><p>Books built for sellers.</p><ul><li>Books, bank reconcile and sales tax</li><li>Invoices, bills and expenses</li><li>Profit per product, QuickBooks connector</li></ul></article>
+    <article class="fw-plan" id="dept-projects" data-reveal><span class="fw-step-ic"><svg class="fw-dic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="10" rx="1.5"/><rect x="17" y="4" width="4" height="13" rx="1.5"/></svg></span><h3>Project Management</h3><p>Plan the work, track the time.</p><ul><li>Projects and Kanban tasks</li><li>Timesheets</li><li>Milestones</li></ul><span class="fw-soon">Coming soon</span></article>
+    <article class="fw-plan" id="dept-warehouse" data-reveal><span class="fw-step-ic"><svg class="fw-dic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5V20H3z"/><path d="M7 20v-6h10v6"/><path d="M7 17h10"/></svg></span><h3>Warehouse Management</h3><p>Stock you can trust, in every location.</p><ul><li>Locations, transfers and counts</li><li>Lots and serials</li><li>Pick and pack, labels, Amazon FBA</li></ul></article>
+    <article class="fw-plan" id="dept-manufacturing" data-reveal><span class="fw-step-ic"><svg class="fw-dic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V10l5 3V10l5 3V10l5 3V5h3v15z"/><path d="M7 17h2M12 17h2M17 17h1"/></svg></span><h3>Manufacturing</h3><p>From bill of materials to finished goods.</p><ul><li>Bills of materials and work centres</li><li>Manufacturing orders and shop floor</li><li>Quality checks</li></ul></article>
+    <article class="fw-plan" id="dept-hr" data-reveal><span class="fw-step-ic"><svg class="fw-dic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="9" cy="11" r="2.3"/><path d="M5.5 17a3.5 3.5 0 0 1 7 0"/><path d="M15 10h3M15 13.5h3"/></svg></span><h3>Human Resources</h3><p>Your team, organized.</p><ul><li>Employee directory and org chart</li><li>Time off and attendance</li><li>Recruitment and onboarding</li></ul><span class="fw-soon">Coming soon</span></article>
+    <article class="fw-plan" id="dept-marketing" data-reveal><span class="fw-step-ic"><svg class="fw-dic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4a1 1 0 0 0 1 1h3l6 4V5L7 9H4a1 1 0 0 0-1 1z"/><path d="M17 9a4 4 0 0 1 0 6"/><path d="M19.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></span><h3>Marketing</h3><p>Reach your own customers.</p><ul><li>Email campaigns to opted-in customers of your own store</li><li>Social posts and promotions</li><li>Ads results</li></ul></article>
   </div>
 </div></section>
 
@@ -1778,13 +1814,13 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
   <div class="fw-head" data-reveal><span class="fw-kicker">Pricing</span><h2>Every module.<br><span>Every plan.</span></h2><p>14-day free trial, no credit card. Billed through Stripe.</p></div>
   <div class="fw-pricing">
     <div class="fw-plan" data-reveal><h3>Starter</h3><p>For sellers getting organized</p><div class="fw-price">$29<small>/month</small></div>
-      <a href="#early" class="btn fw-btn-block">Start free trial</a>
+      <a href="#early" data-plan="starter" class="btn fw-btn-block">Start free trial</a>
       <ul><li>2 sales channels</li><li>Up to 1,000 SKUs</li><li>500 orders / month</li><li>2 team members</li><li>Email support</li></ul></div>
     <div class="fw-plan fw-plan-top" data-reveal><span class="fw-flag">Most popular</span><h3>Growth</h3><p>For multichannel brands</p><div class="fw-price">$79<small>/month</small></div>
-      <a href="#early" class="btn primary fw-btn-block">Start free trial</a>
+      <a href="#early" data-plan="growth" class="btn primary fw-btn-block">Start free trial</a>
       <ul><li>Unlimited channels</li><li>Up to 25,000 SKUs</li><li>5,000 orders / month</li><li>10 team members</li><li>Webhooks &amp; API access</li><li>Priority support</li></ul></div>
     <div class="fw-plan" data-reveal><h3>Scale</h3><p>For high-volume operations</p><div class="fw-price">$199<small>/month</small></div>
-      <a href="#early" class="btn fw-btn-block">Start free trial</a>
+      <a href="#early" data-plan="scale" class="btn fw-btn-block">Start free trial</a>
       <ul><li>Unlimited everything</li><li>Multi-warehouse, Books &amp; multi-currency</li><li>Dedicated onboarding</li><li>Custom integrations</li><li>SLA &amp; phone support</li></ul></div>
   </div>
   <ul class="fw-trust" id="security" aria-label="Security" data-reveal><li><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Zm-1.2 13.4-3.5-3.5 1.4-1.4 2.1 2.1 4.9-4.9 1.4 1.4-6.3 6.3Z"/></svg>Encrypted credentials</li><li><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3V3Zm2 2v4h4V5H5Zm8-2h8v8h-8V3Zm2 2v4h4V5h-4ZM3 13h8v8H3v-8Zm2 2v4h4v-4H5Zm8-2h8v8h-8v-8Zm2 2v4h4v-4h-4Z"/></svg>Isolated workspaces</li><li><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v2H2V6Zm0 4h20v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8Zm3 4v2h5v-2H5Z"/></svg>Stripe billing</li><li><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.5 4.6 3.4 7.5 8 8-4.6.5-7.5 3.4-8 8-.5-4.6-3.4-7.5-8-8 4.6-.5 7.5-3.4 8-8Zm7 12c.2 1.8 1.2 2.8 3 3-1.8.2-2.8 1.2-3 3-.2-1.8-1.2-2.8-3-3 1.8-.2 2.8-1.2 3-3Z"/></svg>You approve changes</li></ul>
@@ -1813,16 +1849,24 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
   <div class="fw-final-in" data-reveal>
     <h2>Run every marketplace<br><span>from one place.</span></h2>
     <p>Free 14-day trials open at launch. Ask us for an early look.</p>
-    <div class="fw-cta"><a href="#early" class="btn primary fw-btn-lg">Create your workspace</a><a href="#film" class="btn fw-btn-glass fw-btn-lg">Open the live demo</a></div>
+    <form class="fw-ea" id="eaForm" action="mailto:cs@fratercompany.com?subject=FraterCorp%20early%20access" method="post" enctype="text/plain">
+      <label><span>Work email</span><input type="email" name="email" required autocomplete="email" placeholder="you@yourstore.com"></label>
+      <label><span>Store or company</span><input type="text" name="company" autocomplete="organization" placeholder="Your store"></label>
+      <label><span>Plan</span><select name="plan" id="eaPlan"><option value="starter">Starter, $29/month</option><option value="growth" selected>Growth, $79/month</option><option value="scale">Scale, $199/month</option></select></label>
+      <button type="submit" class="btn primary fw-btn-lg">Create your workspace</button>
+    </form>
+    <p class="fw-ea-note" id="signin">Already on the early list? Sign-in links go out by email when your workspace opens. Questions: <a href="mailto:cs@fratercompany.com">cs@fratercompany.com</a></p>
+    <p class="fw-ea-note" id="eaDone" hidden role="status">Your email app opened with the request. Send it and we will reply within one business day.</p>
+    <div class="fw-cta"><a href="#film" class="btn fw-btn-glass fw-btn-lg">Watch the demo</a></div>
   </div>
 </div></section>
 </main>
 
 <footer class="fw-foot"><div class="container">
   <div class="fw-foot-brand"><a class="logo" href="#main"><svg class="logo-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.5 18.5H11.5a2 2 0 0 0-2 2V46.5M54.5 46.5V20.5a2 2 0 0 0-2-2h-4.5"/><path d="M5 46.5h54v2.5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M17 12.5h28l-3.5 13h-21z"/><path d="M31 12.5v13"/><path d="M45 12.5l2.3-5.5h4.2"/><circle cx="25" cy="33.5" r="2.6"/><circle cx="38" cy="33.5" r="2.6"/></svg>FraterCorp</a><p>Every marketplace. One back office.</p></div>
-  <nav aria-label="Product"><h4>Product</h4><a href="#how">How it works</a><a href="#features">Features</a><a href="#departments">Departments</a><a href="#pricing">Pricing</a><a href="profit-calculator.html">Profit calculator</a><a href="#faq">FAQ</a></nav>
-  <nav aria-label="Integrations"><h4>Integrations</h4><a href="#connect">Marketplaces</a><a href="#connect">Shipping &amp; freight</a><a href="#connect">Accounting</a><a href="#connect">Email, calendar &amp; Excel</a></nav>
-  <nav aria-label="Account"><h4>Account</h4><a href="#early">Start free trial</a><a href="#early">Sign in</a><a href="#film">Live demo</a></nav>
+  <nav aria-label="Product"><h4>Product</h4><a href="how-it-works.html">How it works</a><a href="#features">Features</a><a href="#departments">Departments</a><a href="pricing.html">Pricing</a><a href="profit-calculator.html">Profit calculator</a><a href="faq.html">FAQ</a></nav>
+  <nav aria-label="Integrations"><h4>Integrations</h4><a href="#connect-marketplaces">Marketplaces</a><a href="#connect-shipping">Shipping &amp; freight</a><a href="#connect-accounting">Accounting</a><a href="#connect-email">Email, calendar &amp; Excel</a></nav>
+  <nav aria-label="Account"><h4>Account</h4><a href="#early">Start free trial</a><a href="#signin">Sign in</a><a href="#film">Watch the demo</a></nav>
   <nav aria-label="Legal and support"><h4>Company</h4><a href="support.html">Support</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><span class="fw-soon">iPhone app: coming soon on the App Store</span></nav>
   <div class="fw-foot-base"><span>© 2026 FraterCorp</span><span>Encrypted credentials · Isolated workspaces · Stripe billing</span></div>
 </div></footer>
@@ -2304,6 +2348,22 @@ window.LG_CONFIG = {
     document.addEventListener('animationend', schedule, { passive: true, capture: true });
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true }); else start();
+})();
+</script>
+<script>
+(() => {
+  const f = document.getElementById('eaForm'); if (!f) return;
+  const sel = document.getElementById('eaPlan');
+  const qp = new URLSearchParams(location.search).get('plan');
+  if (qp && [...sel.options].some((o) => o.value === qp)) sel.value = qp;
+  document.querySelectorAll('a[data-plan]').forEach((a) => a.addEventListener('click', () => { sel.value = a.dataset.plan; setTimeout(() => f.querySelector('input').focus({ preventScroll: true }), 400); }));
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(f);
+    const body = `Email: ${d.get('email')}\nCompany: ${d.get('company') || ''}\nPlan: ${sel.options[sel.selectedIndex].text}\n\nPlease set up my FraterCorp workspace and 14-day free trial.`;
+    location.href = 'mailto:cs@fratercompany.com?subject=' + encodeURIComponent('FraterCorp early access: ' + sel.value) + '&body=' + encodeURIComponent(body);
+    document.getElementById('eaDone').hidden = false;
+  });
 })();
 </script>
 </body>
