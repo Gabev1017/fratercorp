@@ -824,7 +824,8 @@ body.mkt { font-size: 16px; line-height: 1.6; text-rendering: optimizeLegibility
 .fw-soon { font-size: 13px; color: var(--muted); border: 1px dashed var(--line); border-radius: 8px; padding: 6px 8px; } /* text only: Apple's badge may be used once the app is live */
 .fw-foot-brand p { margin: 14px 0 0; }
 .fw-foot nav { display: flex; flex-direction: column; gap: 10px; }
-.fw-foot h4 { margin: 0 0 4px; color: var(--text); font-size: 14px; font-weight: 700; }
+.fw-foot h4, .fw-foot .fw-foot-h { margin: 0 0 4px; color: var(--text); font-size: 14px; font-weight: 700; }
+.fw-foot .fw-foot-h { font-family: var(--font-display); line-height: 1.2; letter-spacing: -.01em; }
 .fw-foot nav a { color: var(--muted); } .fw-foot nav a:hover { color: var(--text); }
 .fw-foot-base { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-top: 24px; margin-top: 16px; border-top: 1px solid var(--line); font-size: 13px; }
 
@@ -1901,10 +1902,10 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
 
 <footer class="fw-foot"><div class="container">
   <div class="fw-foot-brand"><a class="logo" href="index.html"><svg class="logo-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.5 18.5H11.5a2 2 0 0 0-2 2V46.5M54.5 46.5V20.5a2 2 0 0 0-2-2h-4.5"/><path d="M5 46.5h54v2.5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M17 12.5h28l-3.5 13h-21z"/><path d="M31 12.5v13"/><path d="M45 12.5l2.3-5.5h4.2"/><circle cx="25" cy="33.5" r="2.6"/><circle cx="38" cy="33.5" r="2.6"/></svg>FraterCorp</a><p>Every marketplace. One back office.</p></div>
-  <nav aria-label="Product"><h4>Product</h4><a href="how-it-works.html">How it works</a><a href="index.html#features">Features</a><a href="index.html#departments">Departments</a><a href="pricing.html">Pricing</a><a href="profit-calculator.html">Profit calculator</a><a href="faq.html">FAQ</a></nav>
-  <nav aria-label="Integrations"><h4>Integrations</h4><a href="index.html#connect-marketplaces">Marketplaces</a><a href="index.html#connect-shipping">Shipping &amp; freight</a><a href="index.html#connect-accounting">Accounting</a><a href="index.html#connect-email">Email, calendar &amp; Excel</a></nav>
-  <nav aria-label="Account"><h4>Account</h4><a href="index.html#early">Start free trial</a><a href="index.html#signin">Sign in</a><a href="index.html#film">Watch the demo</a></nav>
-  <nav aria-label="Legal and support"><h4>Company</h4><a href="support.html">Support</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><span class="fw-soon">iPhone app: coming soon on the App Store</span></nav>
+  <nav aria-label="Product"><p class="fw-foot-h">Product</p><a href="how-it-works.html">How it works</a><a href="index.html#features">Features</a><a href="index.html#departments">Departments</a><a href="pricing.html">Pricing</a><a href="profit-calculator.html">Profit calculator</a><a href="faq.html">FAQ</a></nav>
+  <nav aria-label="Integrations"><p class="fw-foot-h">Integrations</p><a href="index.html#connect-marketplaces">Marketplaces</a><a href="index.html#connect-shipping">Shipping &amp; freight</a><a href="index.html#connect-accounting">Accounting</a><a href="index.html#connect-email">Email, calendar &amp; Excel</a></nav>
+  <nav aria-label="Account"><p class="fw-foot-h">Account</p><a href="index.html#early">Start free trial</a><a href="index.html#signin">Sign in</a><a href="index.html#film">Watch the demo</a></nav>
+  <nav aria-label="Legal and support"><p class="fw-foot-h">Company</p><a href="support.html">Support</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><span class="fw-soon">iPhone app: coming soon on the App Store</span></nav>
   <div class="fw-foot-base"><span>© 2026 FraterCorp</span><span>Encrypted credentials · Isolated workspaces · Stripe billing</span></div>
 </div></footer>
 
