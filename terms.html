@@ -1495,6 +1495,52 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
 .mkt .mm-markets .mm-word.mk-w-walmart { background: #0071dc; height: 13px; }
 .mkt .mm-markets .mm-word.mk-w-woocommerce { background: #7f54b3; height: 12px; }
 .mkt .mm-markets a { align-items: center; }
+
+/* Legal reading layout: light glass (2026-12-13) */
+.lg:has(.rd) { max-width: 1160px; }
+.mkt .rd-hero { padding: 12px 0 26px; max-width: 760px; }
+.mkt .rd-hero h1 { margin: 6px 0 10px; font-size: clamp(40px, 6vw, 64px); line-height: 1.02; }
+.mkt .rd-hero .lg-meta { margin: 0; }
+.mkt .rd-switch { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+.mkt .rd-switch a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; font-size: .9375rem; font-weight: 600; color: var(--text); text-decoration: none;
+  background: rgba(255, 255, 255, .55); border: 1px solid rgba(138, 90, 36, .18); }
+.mkt .rd-switch a:hover { border-color: rgba(138, 90, 36, .45); }
+.mkt .rd-switch a[aria-current="page"] { background: #8a5a24; border-color: #8a5a24; color: #fff; }
+.mkt .rd-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: start; }
+.mkt .rd-toc { border-radius: 20px; padding: 0; }
+.mkt .rd-toc summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 18px; font-weight: 700; font-size: .9375rem; }
+.mkt .rd-toc summary::-webkit-details-marker { display: none; }
+.mkt .rd-toc summary::after { content: ""; width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-3px); transition: transform .2s; }
+.mkt .rd-toc[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
+.mkt .rd-toc ol { margin: 0; padding: 0 10px 12px; list-style: none; counter-reset: none; }
+.mkt .rd-toc li { margin: 0; font-size: .9375rem; line-height: 1.35; }
+.mkt .rd-toc a { display: flex; align-items: center; min-height: 36px; padding: 6px 10px; border-radius: 10px; color: var(--muted); text-decoration: none; border-left: 2px solid transparent; }
+.mkt .rd-toc a:hover { color: var(--text); background: rgba(255, 255, 255, .5); }
+.mkt .rd-toc a.is-on { color: #8a5a24; font-weight: 600; border-left-color: #8a5a24; background: rgba(138, 90, 36, .07); border-radius: 0 10px 10px 0; }
+.mkt .rd-doc { border-radius: 24px; padding: 30px clamp(20px, 4vw, 52px) 34px; }
+.mkt .rd-doc > :first-child { margin-top: 0; }
+.mkt .rd-doc.fw-glass { background: linear-gradient(180deg, rgba(255, 253, 249, .92), rgba(255, 253, 249, .84)) !important; }
+.mkt .rd-doc h2 { scroll-margin-top: 96px; padding-top: 1.4em; margin-top: 1.4em; border-top: 1px solid rgba(138, 90, 36, .14); }
+.mkt .rd-doc > h2:first-of-type { border-top: 0; padding-top: 0; }
+.mkt .rd-doc p, .mkt .rd-doc li { max-width: 68ch; }
+.mkt .rd-doc .lg-box { background: rgba(138, 90, 36, .06) !important; border: 1px solid rgba(138, 90, 36, .18); box-shadow: none; }
+.mkt .rd-doc .lg-box::before { display: none; }
+.mkt .rd-doc table { background: rgba(255, 255, 255, .6) !important; }
+.mkt .rd-doc th { font-size: .8125rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.mkt .rd-top { display: inline-flex; align-items: center; min-height: 44px; margin-top: 22px; font-weight: 600; color: #8a5a24; }
+.rd-bar { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 60; pointer-events: none; }
+.rd-bar i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #c9934f, #8a5a24); transform-origin: 0 50%; transform: scaleX(0); }
+@media (min-width: 60rem) {
+  .mkt .rd-grid { grid-template-columns: 250px minmax(0, 1fr); gap: 28px; }
+  .mkt .rd-toc { position: sticky; top: 92px; max-height: calc(100vh - 116px); overflow: auto; padding-top: 8px; }
+  .mkt .rd-toc summary { pointer-events: none; min-height: 40px; color: var(--muted); font-size: .8125rem; text-transform: uppercase; letter-spacing: .06em; }
+  .mkt .rd-toc summary::after { display: none; }
+}
+@media (max-width: 40rem) {
+  .mkt .rd-doc { padding: 22px 18px 26px; border-radius: 20px; }
+  .mkt .rd-doc table { display: block; overflow-x: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .mkt .rd-toc summary::after { transition: none; } }
 </style>
 </head>
 <body class="mkt">
@@ -1519,50 +1565,61 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
   <button type="button" class="mm-burger" id="mmBurger" aria-expanded="false" aria-controls="fwMenu" aria-label="Open menu"><span></span><span></span><span></span></button>
   <a href="index.html#signin" class="btn ghost">Sign in</a><a href="index.html#early" class="btn primary">Start free trial</a>
 </div></nav>
+<div class="rd-bar" aria-hidden="true"><i></i></div>
 <div class="lg">
-  <main id="main">
+  <main id="main" class="rd">
 
+<header class="rd-hero">
+<p class="fw-kicker">Legal</p>
 <h1>Terms of service</h1>
 <p class="lg-meta">Effective November 17, 2026 · Between you (or the business you sign up for) and <mark class="lg-ph" title="To be filled in by the business owner">[[LEGAL ENTITY NAME]]</mark>.</p>
+<ul class="rd-switch" aria-label="Legal pages"><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html" aria-current="page">Terms of service</a></li><li><a href="support.html">Support</a></li></ul>
+</header>
 
-<h2>1. The service</h2>
+<div class="rd-grid">
+<details class="rd-toc fw-glass" id="rdToc"><summary>On this page</summary><nav aria-label="On this page"><ol><li><a href="#the-service">1. The service</a></li><li><a href="#your-account">2. Your account</a></li><li><a href="#trials-plans-and-payment">3. Trials, plans and payment</a></li><li><a href="#your-data">4. Your data</a></li><li><a href="#connected-services">5. Connected services</a></li><li><a href="#ai-features">6. AI features</a></li><li><a href="#acceptable-use">7. Acceptable use</a></li><li><a href="#availability-and-support">8. Availability and support</a></li><li><a href="#liability">9. Liability</a></li><li><a href="#ending-the-agreement">10. Ending the agreement</a></li><li><a href="#apple-app-store">11. Apple App Store</a></li><li><a href="#law-and-changes">12. Law and changes</a></li><li><a href="#contact">Contact</a></li></ol></nav></details>
+<article class="rd-doc fw-glass">
+<h2 id="the-service">1. The service</h2>
 <p>FraterCorp is online software for managing an online selling business: orders, inventory, warehouse work, customers, marketplaces and reports. It is available on the web and as iPhone and Android apps that open the same workspace. Features change over time; we will not remove a core feature you pay for without notice.</p>
 
-<h2>2. Your account</h2>
+<h2 id="your-account">2. Your account</h2>
 <p>You must give accurate details and keep your password safe. You are responsible for what happens in your workspace, including what your team members do. The person who creates a workspace is its owner and controls who has access. You must be old enough to form a binding contract and use FraterCorp for business purposes.</p>
 
-<h2>3. Trials, plans and payment</h2>
+<h2 id="trials-plans-and-payment">3. Trials, plans and payment</h2>
 <p>New workspaces start with a free trial. After it, a paid plan is needed to keep editing; your data is not deleted when a trial ends (the workspace becomes read-only). Plans are billed monthly in advance through Stripe on our website and renew until cancelled; you can cancel any time and keep access until the end of the paid period. Prices are shown on our website and may change with 30 days’ notice. Plans can’t be bought or changed inside the iPhone app.</p>
 
-<h2>4. Your data</h2>
+<h2 id="your-data">4. Your data</h2>
 <p>Your business data is yours. You give us permission to store and process it only to run the service for you, as described in our <a href="privacy.html">Privacy policy</a>. You can export it at any time and delete your account in the app. You are responsible for having the right to store your customers’ data and for following the marketplaces’ rules for contacting buyers.</p>
 
-<h2>5. Connected services</h2>
+<h2 id="connected-services">5. Connected services</h2>
 <p>When you connect a marketplace, mailbox, carrier, payment or accounting service, your use of it is also governed by that provider’s terms. We are not responsible for their availability, changes to their APIs, or decisions they make about your account.</p>
 
-<h2>6. AI features</h2>
+<h2 id="ai-features">6. AI features</h2>
 <p>AI suggestions and agent proposals can be wrong. Review them before you approve; FraterCorp does not apply an AI change to your listings or customers without someone in your team approving it.</p>
 
-<h2>7. Acceptable use</h2>
+<h2 id="acceptable-use">7. Acceptable use</h2>
 <p>Don’t use FraterCorp to break the law, send spam, infringe others’ rights, attack or overload the service, or try to access other workspaces. We may suspend accounts that do.</p>
 
-<h2>8. Availability and support</h2>
+<h2 id="availability-and-support">8. Availability and support</h2>
 <p>We work to keep FraterCorp available and to back up data daily, but the service is provided “as is” without guaranteed uptime. Support is available as described on the <a href="support.html">Support</a> page.</p>
 
-<h2>9. Liability</h2>
+<h2 id="liability">9. Liability</h2>
 <p>To the extent the law allows, we are not liable for indirect or consequential losses (such as lost profits or marketplace penalties), and our total liability is limited to the amount you paid us in the 12 months before the claim. Nothing here limits liability that can’t be limited by law.</p>
 
-<h2>10. Ending the agreement</h2>
+<h2 id="ending-the-agreement">10. Ending the agreement</h2>
 <p>You can stop at any time by cancelling your plan and deleting your account. We may end the service for you with 30 days’ notice, or immediately for serious breaches of these terms; we will give you a chance to export your data unless the law prevents it.</p>
 
-<h2>11. Apple App Store</h2>
+<h2 id="apple-app-store">11. Apple App Store</h2>
 <p>If you use the iPhone app, these terms are between you and <mark class="lg-ph" title="To be filled in by the business owner">[[LEGAL ENTITY NAME]]</mark>, not Apple. Apple is not responsible for the app or its support, has no obligation to provide maintenance, and is not liable for claims about it; Apple and its subsidiaries are third-party beneficiaries of these terms for the iPhone app. Your use of the app must also follow the App Store’s usage rules.</p>
 
-<h2>12. Law and changes</h2>
+<h2 id="law-and-changes">12. Law and changes</h2>
 <p>These terms are governed by the laws of <mark class="lg-ph" title="To be filled in by the business owner">[[GOVERNING LAW — STATE / COUNTRY]]</mark>. We may update them; we will post the new version here and tell workspace owners about material changes at least 30 days before they apply.</p>
 
-<h2>Contact</h2>
+<h2 id="contact">Contact</h2>
 <p><mark class="lg-ph" title="To be filled in by the business owner">[[LEGAL ENTITY NAME]]</mark>, <mark class="lg-ph" title="To be filled in by the business owner">[[REGISTERED POSTAL ADDRESS]]</mark> · <mark class="lg-ph" title="To be filled in by the business owner">[[CONTACT EMAIL]]</mark></p>
+<a class="rd-top" href="#main">Back to top ↑</a>
+</article>
+</div>
 
   </main>
 </div>
@@ -1779,6 +1836,29 @@ window.LG_CONFIG = {
     const on = !menu.classList.contains('mm-open'); menu.classList.toggle('mm-open', on); burger.setAttribute('aria-expanded', String(on));
     burger.setAttribute('aria-label', on ? 'Close menu' : 'Open menu'); document.body.style.overflow = on ? 'hidden' : ''; if (!on) close();
   });
+})();
+</script>
+<script>/* Legal reading layout (2026-12-13): open the contents rail on desktop, highlight the current section, reading progress. */
+(() => {
+  const toc = document.getElementById('rdToc'); if (!toc) return;
+  const wide = matchMedia('(min-width: 60rem)');
+  const sync = () => { if (wide.matches) toc.open = true; };
+  sync(); wide.addEventListener ? wide.addEventListener('change', sync) : wide.addListener(sync);
+  toc.addEventListener('toggle', () => { if (wide.matches && !toc.open) toc.open = true; });
+  const links = [...toc.querySelectorAll('a[href^="#"]')];
+  links.forEach(a => a.addEventListener('click', () => { if (!wide.matches) toc.open = false; }));
+  const heads = links.map(a => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+  const bar = document.querySelector('.rd-bar i');
+  let raf = 0;
+  const tick = () => {
+    raf = 0;
+    const y = scrollY + 120; let cur = heads[0];
+    for (const h of heads) { if (h.getBoundingClientRect().top + scrollY <= y) cur = h; else break; }
+    links.forEach(a => { const on = cur && a.getAttribute('href') === '#' + cur.id; a.classList.toggle('is-on', on); on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
+    if (bar) { const max = document.documentElement.scrollHeight - innerHeight; bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, scrollY / max) : 0) + ')'; }
+  };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
+  addEventListener('resize', tick); tick();
 })();
 </script>
 </body>
