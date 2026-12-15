@@ -10,6 +10,8 @@
         "http://localhost/support.html",
         "http://localhost/docs/index.html",
         "http://localhost/docs/ai-agents.html",
+        "http://localhost/blog/index.html",
+        "http://localhost/blog/amazon-fba-fees-2026/index.html",
         "http://localhost/404.html"
       ],
       "numberOfRuns": 3

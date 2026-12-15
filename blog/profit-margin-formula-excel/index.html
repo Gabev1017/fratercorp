@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="generator" content="fratercorp-app build-share sha256-a7c6b895f62765df683eca2e30b94beb2d631c893f0034d435ac7ff0c6a5bb9b">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Profit Margin Formula in Excel: Gross, Net and Per-SKU | FraterCorp</title>
+<meta name="description" content="The profit margin formula in Excel is =(Price-Cost)/Price. Avoid the 2 common mistakes and get gross, net and per-SKU margin after Amazon fees and ads.">
+<link rel="canonical" href="https://fratercompany.com/blog/profit-margin-formula-excel/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FraterCorp">
+<meta property="og:title" content="Profit Margin Formula in Excel: Gross, Net and Per-SKU | FraterCorp">
+<meta property="og:description" content="The profit margin formula in Excel is =(Price-Cost)/Price. Avoid the 2 common mistakes and get gross, net and per-SKU margin after Amazon fees and ads.">
+<meta property="og:url" content="https://fratercompany.com/blog/profit-margin-formula-excel/">
+<meta property="og:image" content="https://fratercompany.com/img/brand/og-1200x630.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Profit Margin Formula in Excel: Gross, Net and Per-SKU | FraterCorp">
+<meta name="twitter:description" content="The profit margin formula in Excel is =(Price-Cost)/Price. Avoid the 2 common mistakes and get gross, net and per-SKU margin after Amazon fees and ads.">
+<meta name="theme-color" content="#f4bcd8">
+<meta property="article:published_time" content="2026-12-14">
+<meta property="article:modified_time" content="2026-12-14">
+<meta property="article:section" content="Excel">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxNDE0MTYiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0IDMpIHNjYWxlKC44NzUpIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNC4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogIDxwYXRoIGQ9Ik0xNS41IDE4LjVIMTEuNWEyIDIgMCAwIDAtMiAyVjQ2LjVNNTQuNSA0Ni41VjIwLjVhMiAyIDAgMCAwLTItMmgtNC41Ii8+CiAgPHBhdGggZD0iTTUgNDYuNWg1NHYyLjVhMyAzIDAgMCAxLTMgM0g4YTMgMyAwIDAgMS0zLTN6Ii8+CiAgPHBhdGggZD0iTTE3IDEyLjVoMjhsLTMuNSAxM2gtMjF6Ii8+CiAgPHBhdGggZD0iTTMxIDEyLjV2MTMiLz4KICA8cGF0aCBkPSJNNDUgMTIuNWwyLjMtNS41aDQuMiIvPgogIDxjaXJjbGUgY3g9IjI1IiBjeT0iMzMuNSIgcj0iMi42Ii8+PGNpcmNsZSBjeD0iMzgiIGN5PSIzMy41IiByPSIyLjYiLz4KPC9nPjwvc3ZnPg==">
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="FraterCorp blog" href="https://fratercompany.com/blog/feed.xml">
+<link rel="preload" href="../../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../blog/assets/blog.css?v=b12cd83212">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Profit Margin Formula in Excel: Gross, Net and Per-Product Margin (with Free Calculator)","description":"The profit margin formula in Excel is =(Price-Cost)/Price. Avoid the 2 common mistakes and get gross, net and per-SKU margin after Amazon fees and ads.","image":["https://fratercompany.com/img/brand/og-1200x630.png"],"datePublished":"2026-12-14","dateModified":"2026-12-14","author":{"@type":"Organization","name":"FraterCorp Research","url":"https://fratercompany.com/blog/"},"publisher":{"@type":"Organization","name":"FraterCorp","url":"https://fratercompany.com/","logo":{"@type":"ImageObject","url":"https://fratercompany.com/icons/apple-touch-icon.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://fratercompany.com/blog/profit-margin-formula-excel/"},"url":"https://fratercompany.com/blog/profit-margin-formula-excel/","wordCount":1090,"keywords":"profit margin formula excel, how to calculate profit margin in excel, how to calculate profit margin percentage, gross margin formula excel, profit percentage formula excel, how to calculate profit margin for a product, markup vs margin, profit margin calculator excel template","articleSection":"Excel","inLanguage":"en-US","citation":[{"@type":"CreativeWork","name":"Get profit margin percentage","url":"https://exceljet.net/formula/get-profit-margin-percentage","publisher":"Exceljet"},{"@type":"CreativeWork","name":"Calculate percentages","url":"https://support.microsoft.com/en-us/excel/calculate-percentages","publisher":"Microsoft Support"},{"@type":"CreativeWork","name":"Format numbers as percentages in Excel","url":"https://support.microsoft.com/en-us/excel/format-numbers-as-percentages-in-excel","publisher":"Microsoft Support"},{"@type":"CreativeWork","name":"Profit Margin Formula in Excel","url":"https://excel-easy.com/examples/profit-margin.html","publisher":"Excel Easy"},{"@type":"CreativeWork","name":"LET function","url":"https://support.microsoft.com/en-us/office/let-function-34842dd8-b92b-4d3f-b325-b8b8f9908999","publisher":"Microsoft Support"},{"@type":"CreativeWork","name":"IFERROR function","url":"https://support.microsoft.com/en-us/office/iferror-function-c526fd07-caeb-47b8-8bb6-63f3e417f611","publisher":"Microsoft Support"},{"@type":"CreativeWork","name":"Pricing: selling plans and referral fees","url":"https://sell.amazon.com/pricing","publisher":"Amazon (sell.amazon.com)"},{"@type":"CreativeWork","name":"Update to U.S. Referral and Fulfillment by Amazon fees for 2026","url":"https://sellingpartners.aboutamazon.com/update-to-u-s-referral-and-fulfillment-by-amazon-fees-for-2026","publisher":"Amazon"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://fratercompany.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fratercompany.com/blog/"},{"@type":"ListItem","position":3,"name":"Profit Margin Formula in Excel: Gross, Net and Per-Product Margin (with Free Calculator)","item":"https://fratercompany.com/blog/profit-margin-formula-excel/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the formula for profit margin in Excel?","acceptedAnswer":{"@type":"Answer","text":"Use =(Price-Cost)/Price, for example =(B2-C2)/B2, then format the cell with Percent Style. A $24.99 item that costs $6.20 returns 75.2%."}},{"@type":"Question","name":"How do I calculate profit margin percentage?","acceptedAnswer":{"@type":"Answer","text":"Subtract cost from selling price to get profit, then divide profit by selling price. Multiply by 100 only if you are not using Excel's percentage format."}},{"@type":"Question","name":"What is the difference between markup and margin?","acceptedAnswer":{"@type":"Answer","text":"Margin divides profit by price; markup divides profit by cost. A 100% markup equals a 50% margin, and margin can never reach 100%."}},{"@type":"Question","name":"How do I calculate gross margin vs net profit margin in Excel?","acceptedAnswer":{"@type":"Answer","text":"Gross margin is =(Revenue-COGS)/Revenue. Net margin also subtracts operating expenses, interest and taxes before dividing by revenue."}},{"@type":"Question","name":"How do I calculate profit margin on Amazon FBA?","acceptedAnswer":{"@type":"Answer","text":"Subtract the unit cost, the referral fee (a percentage of price or a minimum, whichever is greater), the FBA fulfillment fee, ad spend and returns from the price, then divide by price. Get exact FBA fees from Amazon's Revenue Calculator."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Profit Margin Formula in Excel: Gross, Net and Per-Product Margin (with Free Calculator)","step":[{"@type":"HowToStep","position":1,"name":"Enter price and cost","text":"Put the selling price in column B and the unit cost in column C, one product per row."},{"@type":"HowToStep","position":2,"name":"Type the margin formula","text":"In D2, type =(B2-C2)/B2 and press Enter. Excel shows a decimal such as 0.7519."},{"@type":"HowToStep","position":3,"name":"Format as a percentage","text":"Select the column and choose Home > Number > Percent Style, or press Ctrl+Shift+%."},{"@type":"HowToStep","position":4,"name":"Copy the formula down","text":"Drag the fill handle down so every product row gets its margin."},{"@type":"HowToStep","position":5,"name":"Add marketplace costs","text":"Add columns for referral %, FBA or shipping fee, ad spend per unit and returns per unit."},{"@type":"HowToStep","position":6,"name":"Calculate net margin per SKU","text":"Use =B2-C2-MAX(B2*D2,0.3)-E2-F2-G2 for net profit and =IFERROR(H2/B2,0) for net margin."}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap"><div class="bar-in">
+  <a class="logo" href="../../"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.5 18.5H11.5a2 2 0 0 0-2 2V46.5M54.5 46.5V20.5a2 2 0 0 0-2-2h-4.5"/><path d="M5 46.5h54v2.5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M17 12.5h28l-3.5 13h-21z"/><path d="M31 12.5v13"/><path d="M45 12.5l2.3-5.5h4.2"/><circle cx="25" cy="33.5" r="2.6"/><circle cx="38" cy="33.5" r="2.6"/></svg>FraterCorp</a>
+  <nav aria-label="Main"><a class="keep" href="../../blog/">Blog</a><a href="../../profit-calculator.html">Profit calculator</a><a href="../../#pricing">Pricing</a><a href="../../support.html">Support</a></nav>
+  <a class="btn gold" href="../../#early">Early access</a>
+</div></div></header>
+<main id="main" class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../blog/">Blog</a></li><li aria-current="page">Excel</li></ol></nav>
+<article>
+<header>
+  <div class="chips"><a class="chip gold" href="../../blog/#excel">Excel</a><span class="chip">Quick how-to</span></div>
+  <h1>Profit Margin Formula in Excel: Gross, Net and Per-Product Margin (with Free Calculator)</h1>
+  <p class="dek">One formula, two mistakes to avoid, and a per-SKU sheet that shows your real margin after marketplace fees, ads and returns.</p>
+  <p class="meta"><span>By FraterCorp Research</span><span>Updated <time datetime="2026-12-14">December 14, 2026</time></span><span>6 min read</span><span>8 sources</span></p>
+</header>
+<div class="post-grid">
+<div>
+  <section class="tldr glass" aria-labelledby="tldr-h"><h2 id="tldr-h">Quick answer</h2><ul><li>Profit margin in Excel: =(B2-C2)/B2, where B is price and C is cost, then apply Percent Style.</li><li>Dividing by cost instead of price gives markup, not margin.</li><li>Do not multiply by 100 and also apply % format, or 75% shows as 7519%.</li><li>Gross, operating and net margin all divide by revenue; only the costs you subtract change.</li><li>For Amazon or Shopify products, subtract referral fees, fulfillment fees, ad spend and returns per unit to get your real margin.</li></ul></section>
+  <section class="clip glass" aria-labelledby="clip-title">
+  <div class="clip-head"><h2 id="clip-title"><span>Watch</span>Profit margin in Excel, from basic formula to per-SKU net margin</h2>
+    <div class="clip-ctrl"><button type="button" data-prev aria-label="Previous step">‹</button><button type="button" data-play aria-pressed="false">Pause</button><button type="button" data-next aria-label="Next step">›</button></div></div>
+  <div class="clip-stage"></div>
+  <ol class="clip-steps"><li>Type the margin formula in D2 <code>=(B2-C2)/B2</code></li><li>Apply Percent Style to the Margin column</li><li>Convert a markup into a margin <code>=A2/(1+A2)</code></li><li>Subtract referral, FBA, ads and returns per SKU <code>=(B2-C2-MAX(B2*D2,0.3)-E2)/B2</code></li><li>Compare net margin by SKU</li><li>Compare gross margin by SKU</li></ol>
+  <script type="application/json" class="clip-data">{"title":"Profit margin in Excel, from basic formula to per-SKU net margin","steps":[{"kind":"sheet","caption":"Type the margin formula in D2","app":"Excel","headers":["Product","Price","Cost","Margin"],"rows":[["Ceramic mug",24.99,6.2,""],["Water bottle",18.99,5.4,""],["Bluetooth speaker",39.99,14.8,""],["Label pack",7.99,1.1,""]],"active":"D2","formula":"=(B2-C2)/B2","result":"0.7519"},{"kind":"click","caption":"Apply Percent Style to the Margin column","app":"Excel","path":["Home","Number"],"button":"Percent Style"},{"kind":"sheet","caption":"Convert a markup into a margin","app":"Excel","headers":["Markup","Margin"],"rows":[["25%",""],["50%",""],["100%",""],["200%",""]],"active":"B2","formula":"=A2/(1+A2)","result":"20.0%"},{"kind":"sheet","caption":"Subtract referral, FBA, ads and returns per SKU","app":"Excel","headers":["SKU","Price","Unit cost","Referral %","FBA+ads+returns","Net margin"],"rows":[["MUG-01",24.99,6.2,"15%",7.85,""],["BOT-02",18.99,5.4,"15%",6.55,""],["SPK-03",39.99,14.8,"8%",11.7,""],["LBL-04",7.99,1.1,"15%",4.4,""]],"active":"F2","formula":"=(B2-C2-MAX(B2*D2,0.3)-E2)/B2","result":"28.8%"},{"kind":"chart","caption":"Compare net margin by SKU","app":"Excel","labels":["MUG-01","BOT-02","SPK-03","LBL-04"],"values":[28.8,22.1,25.7,16.2],"unit":"%"},{"kind":"chart","caption":"Compare gross margin by SKU","app":"Excel","labels":["MUG-01","BOT-02","SPK-03","LBL-04"],"values":[75.2,71.6,63,86.2],"unit":"%"}]}</script>
+</section>
+  <details class="toc-inline glass"><summary>In this article</summary><ol><li><a href="#profit-margin-formula-excel">The profit margin formula in Excel, step by step</a></li><li><a href="#two-mistakes">Two mistakes that give the wrong margin percentage</a></li><li><a href="#markup-vs-margin">Markup vs margin: formula and conversion chart</a></li><li><a href="#gross-operating-net-margin">Gross margin vs operating vs net profit margin in Excel</a></li><li><a href="#per-product-ecommerce-margin">How to calculate profit margin for a product on Amazon or Shopify</a></li><li><a href="#profit-margin-calculator-template">Free profit margin calculator (no Excel needed)</a></li><li><a href="#key-takeaways">Key takeaways</a></li></ol></details>
+  <div class="prose glass">
+<p>The profit margin formula in Excel is <code>=(Price-Cost)/Price</code>, formatted as a percentage. With the price in B2 and the cost in C2, type <code>=(B2-C2)/B2</code> in D2, then press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>%</kbd>.<sup><a href="#ref-1">1</a></sup><sup><a href="#ref-3">3</a></sup></p>
+<p>That is the whole formula. Most wrong margins come from two small slips, though. And for online sellers, the real number sits further down the sheet, after marketplace fees, ads and returns. This guide covers all three.</p>
+
+<h2 id="profit-margin-formula-excel">The profit margin formula in Excel, step by step</h2>
+<p>Here is how to calculate profit margin in Excel for one product with a cost and selling price.</p>
+<ol>
+<li>Put the selling price in column B and the unit cost in column C.</li>
+<li>In D2, type <code>=(B2-C2)/B2</code> and press <kbd>Enter</kbd>.</li>
+<li>Excel shows a decimal, such as 0.7519. Percent Style turns that decimal into a percentage.<sup><a href="#ref-2">2</a></sup></li>
+<li>Select the column and go to <strong>Home &gt; Number &gt; Percent Style</strong>. You now see 75.2%.</li>
+<li>Drag the fill handle down to copy the formula to every row.</li>
+</ol>
+<section class="table-wrap" tabindex="0" aria-label="Table: The profit margin formula in Excel, step by step"><table>
+<thead><tr><td></td><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Product</td><td>Price</td><td>Cost</td><td>Margin</td></tr>
+<tr><td>2</td><td>Ceramic mug</td><td>$24.99</td><td>$6.20</td><td>75.2%</td></tr>
+</tbody>
+</table></section>
+<p>The parentheses matter. Without them, Excel divides C2 by B2 first and returns a wrong answer.</p>
+
+<h2 id="two-mistakes">Two mistakes that give the wrong margin percentage</h2>
+<h3>Mistake 1: dividing by cost (that is markup)</h3>
+<p><code>=(B2-C2)/C2</code> looks almost the same. It returns 303.1% for the mug, not 75.2%. That number is markup, not margin.</p>
+<blockquote><p>“Margin divides the profit by the price, while markup divides it by the cost”</p><cite><a href="https://exceljet.net/formula/get-profit-margin-percentage" target="_blank" rel="noopener">Exceljet, Get profit margin percentage</a></cite></blockquote>
+<p>Quoting a markup as a margin makes a thin product look rich. It also breaks any pricing rule built on it.</p>
+<h3>Mistake 2: multiplying by 100 and also using % format</h3>
+<p>Some guides write <code>=(B2-C2)/B2*100</code>. That gives 75.19 as a plain number. If you then apply Percent Style, Excel multiplies by 100 again and shows 7519%.<sup><a href="#ref-3">3</a></sup> Pick one method. The clean choice is the decimal formula plus Percent Style, because the cell still works in later math.</p>
+
+<h2 id="markup-vs-margin">Markup vs margin: formula and conversion chart</h2>
+<p>Both use the same profit. Only the denominator changes. To convert between them in Excel:</p>
+<ul>
+<li>Margin from markup: <code>=A2/(1+A2)</code></li>
+<li>Markup from margin: <code>=A2/(1-A2)</code></li>
+<li>Price for a target margin: <code>=Cost/(1-TargetMargin)</code>, for example <code>=6.20/(1-0.6)</code> returns $15.50.</li>
+</ul>
+<section class="table-wrap" tabindex="0" aria-label="Table: Markup vs margin: formula and conversion chart"><table>
+<thead><tr><th>Markup</th><th>Equals margin</th></tr></thead>
+<tbody>
+<tr><td>25%</td><td>20.0%</td></tr>
+<tr><td>50%</td><td>33.3%</td></tr>
+<tr><td>100%</td><td>50.0%</td></tr>
+<tr><td>150%</td><td>60.0%</td></tr>
+<tr><td>200%</td><td>66.7%</td></tr>
+<tr><td>300%</td><td>75.0%</td></tr>
+</tbody>
+</table></section>
+<p>Margin can never reach 100%. Markup has no ceiling. That is the quickest way to spot which one someone means.</p>
+
+<h2 id="gross-operating-net-margin">Gross margin vs operating vs net profit margin in Excel</h2>
+<p>All three divide by revenue. They differ in which costs you subtract first.<sup><a href="#ref-4">4</a></sup></p>
+<ul>
+<li><strong>Gross margin</strong> = (Revenue − COGS) / Revenue</li>
+<li><strong>Operating margin</strong> = (Revenue − COGS − operating expenses) / Revenue</li>
+<li><strong>Net profit margin</strong> = (Revenue − COGS − operating expenses − interest − taxes) / Revenue</li>
+</ul>
+<p>Say B2 holds monthly revenue of $50,000, B3 COGS of $20,000, B4 operating expenses of $18,000, and B5 interest plus taxes of $4,000.</p>
+<pre tabindex="0"><code>Gross margin:     =(B2-B3)/B2          → 60.0%
+Operating margin: =(B2-B3-B4)/B2       → 24.0%
+Net margin:       =(B2-B3-B4-B5)/B2    → 16.0%</code></pre>
+<p>Gross profit percentage tells you if the product is priced well. Net margin tells you if the business is healthy. Your accountant may group some costs differently, so check their definitions before you report these numbers.</p>
+
+<h2 id="per-product-ecommerce-margin">How to calculate profit margin for a product on Amazon or Shopify</h2>
+<p>The mug above shows a 75.2% gross margin. That is not what lands in your bank account. On Amazon, every sale pays a referral fee. It is a percentage of the total price or a minimum amount, whichever is greater.<sup><a href="#ref-7">7</a></sup> Home and Kitchen is 15% with a $0.30 minimum per item.<sup><a href="#ref-7">7</a></sup> FBA adds a per-unit fulfillment fee. Ads and returns take their share too.</p>
+<p>The fix is to extend the same profit margin formula in Excel with one column per cost. Build a per-SKU sheet with these columns: A SKU, B Price, C Unit cost (landed), D Referral %, E FBA or shipping fee, F Ad spend per unit, G Returns per unit. Then:</p>
+<pre tabindex="0"><code>H2 (Net profit per unit): =B2-C2-MAX(B2*D2,0.3)-E2-F2-G2
+I2 (Net margin):          =IFERROR(H2/B2,0)</code></pre>
+<p><code>MAX</code> applies the $0.30 minimum. <code>IFERROR</code> returns 0 instead of <code>#DIV/0!</code> on rows with no price yet.<sup><a href="#ref-6">6</a></sup></p>
+<section class="table-wrap" tabindex="0" aria-label="Table: How to calculate profit margin for a product on Amazon or Shopify"><table>
+<thead><tr><th>SKU</th><th>Price</th><th>Cost</th><th>Ref %</th><th>FBA fee</th><th>Ads/unit</th><th>Returns/unit</th><th>Net profit</th><th>Net margin</th><th>Gross margin</th></tr></thead>
+<tbody>
+<tr><td>MUG-01</td><td>$24.99</td><td>$6.20</td><td>15%</td><td>$4.10</td><td>$3.00</td><td>$0.75</td><td>$7.19</td><td>28.8%</td><td>75.2%</td></tr>
+<tr><td>BOT-02</td><td>$18.99</td><td>$5.40</td><td>15%</td><td>$3.65</td><td>$2.50</td><td>$0.40</td><td>$4.19</td><td>22.1%</td><td>71.6%</td></tr>
+<tr><td>SPK-03</td><td>$39.99</td><td>$14.80</td><td>8%</td><td>$5.90</td><td>$4.20</td><td>$1.60</td><td>$10.29</td><td>25.7%</td><td>63.0%</td></tr>
+<tr><td>LBL-04</td><td>$7.99</td><td>$1.10</td><td>15%</td><td>$3.20</td><td>$1.00</td><td>$0.20</td><td>$1.29</td><td>16.2%</td><td>86.2%</td></tr>
+</tbody>
+</table></section>
+<p>Fees, ads and returns here are sample inputs. Pull your real FBA fee from Amazon's <a href="https://sellercentral.amazon.com/revcalpublic" target="_blank" rel="noopener">Revenue Calculator</a>, and your ad spend and refunds from your reports. Our guide to <a href="/blog/amazon-seller-central-reports-to-excel/">downloading Amazon Seller Central reports to Excel</a> shows where each number lives.</p>
+<p>Look at LBL-04. It has the best gross margin and the worst net margin. Cheap items lose the most to flat per-unit fees.</p>
+<p>Fees also move. Amazon said FBA fees would rise by an average of $0.08 per unit in 2026.<sup><a href="#ref-8">8</a></sup></p>
+<blockquote><p>“In 2026, FBA fees will increase by an average of $0.08 per unit sold”</p><cite><a href="https://sellingpartners.aboutamazon.com/update-to-u-s-referral-and-fulfillment-by-amazon-fees-for-2026" target="_blank" rel="noopener">Amazon, Update to U.S. Referral and Fulfillment by Amazon fees for 2026</a></cite></blockquote>
+<p>Keep fees in their own columns so one update reprices every SKU. Our breakdown of <a href="/blog/amazon-fba-fees-2026/">Amazon FBA fees for 2026</a> covers the size tiers in detail.</p>
+<h3>A cleaner version for Excel 365</h3>
+<p>In Excel for Microsoft 365, 2024 or 2021, <code>LET</code> names each piece so the formula reads like a sentence.<sup><a href="#ref-5">5</a></sup></p>
+<pre tabindex="0"><code>=LET(price,B2, referral,MAX(B2*D2,0.3),
+     profit,price-C2-referral-E2-F2-G2,
+     IFERROR(profit/price,0))</code></pre>
+<p>It returns the same 28.8% for MUG-01. In older Excel, use the H2 and I2 formulas above.</p>
+
+<h2 id="profit-margin-calculator-template">Free profit margin calculator (no Excel needed)</h2>
+<p>Want the marketplace-fee version without building the sheet? Use the free <a href="/profit-calculator.html">FraterCorp profit calculator</a>. Enter price, cost and fees and it returns profit and margin per unit. If you also need to watch stock levels per SKU, see <a href="/blog/track-inventory-in-excel/">how to track inventory in Excel</a>.</p>
+<p>If you sell on several channels, FraterCorp keeps a live Excel workbook per marketplace and syncs orders and stock across Amazon, Shopify, eBay, Walmart and more.</p>
+
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Profit margin in Excel is <code>=(B2-C2)/B2</code> with Percent Style applied.</li>
+<li>Dividing by cost gives markup. Multiplying by 100 and formatting as % double-counts.</li>
+<li>Gross, operating and net margin all divide by revenue. Only the costs subtracted change.</li>
+<li>For marketplace sellers, subtract referral fees, fulfillment fees, ads and returns per SKU. In the example, gross margin overstated the real figure by 37 to 70 points.</li>
+<li>Low-priced items lose the most to flat per-unit fees.</li>
+</ul>
+  </div>
+  <section class="sec faq glass" aria-labelledby="faq-h"><h2 id="faq-h">Frequently asked questions</h2><details><summary>What is the formula for profit margin in Excel?</summary><p>Use =(Price-Cost)/Price, for example =(B2-C2)/B2, then format the cell with Percent Style. A $24.99 item that costs $6.20 returns 75.2%.</p></details><details><summary>How do I calculate profit margin percentage?</summary><p>Subtract cost from selling price to get profit, then divide profit by selling price. Multiply by 100 only if you are not using Excel's percentage format.</p></details><details><summary>What is the difference between markup and margin?</summary><p>Margin divides profit by price; markup divides profit by cost. A 100% markup equals a 50% margin, and margin can never reach 100%.</p></details><details><summary>How do I calculate gross margin vs net profit margin in Excel?</summary><p>Gross margin is =(Revenue-COGS)/Revenue. Net margin also subtracts operating expenses, interest and taxes before dividing by revenue.</p></details><details><summary>How do I calculate profit margin on Amazon FBA?</summary><p>Subtract the unit cost, the referral fee (a percentage of price or a minimum, whichever is greater), the FBA fulfillment fee, ad spend and returns from the price, then divide by price. Get exact FBA fees from Amazon's Revenue Calculator.</p></details></section>
+  <section class="sec refs glass" aria-labelledby="refs-h"><h2 id="refs-h">Sources</h2><ol><li id="ref-1">Exceljet. <a href="https://exceljet.net/formula/get-profit-margin-percentage" target="_blank" rel="noopener">Get profit margin percentage</a>. Accessed December 14, 2026.</li><li id="ref-2">Microsoft Support. <a href="https://support.microsoft.com/en-us/excel/calculate-percentages" target="_blank" rel="noopener">Calculate percentages</a>. Accessed December 14, 2026.</li><li id="ref-3">Microsoft Support. <a href="https://support.microsoft.com/en-us/excel/format-numbers-as-percentages-in-excel" target="_blank" rel="noopener">Format numbers as percentages in Excel</a>. Accessed December 14, 2026.</li><li id="ref-4">Excel Easy. <a href="https://excel-easy.com/examples/profit-margin.html" target="_blank" rel="noopener">Profit Margin Formula in Excel</a>. Accessed December 14, 2026.</li><li id="ref-5">Microsoft Support. <a href="https://support.microsoft.com/en-us/office/let-function-34842dd8-b92b-4d3f-b325-b8b8f9908999" target="_blank" rel="noopener">LET function</a>. Accessed December 14, 2026.</li><li id="ref-6">Microsoft Support. <a href="https://support.microsoft.com/en-us/office/iferror-function-c526fd07-caeb-47b8-8bb6-63f3e417f611" target="_blank" rel="noopener">IFERROR function</a>. Accessed December 14, 2026.</li><li id="ref-7">Amazon (sell.amazon.com). <a href="https://sell.amazon.com/pricing" target="_blank" rel="noopener">Pricing: selling plans and referral fees</a>. Accessed December 14, 2026.</li><li id="ref-8">Amazon. <a href="https://sellingpartners.aboutamazon.com/update-to-u-s-referral-and-fulfillment-by-amazon-fees-for-2026" target="_blank" rel="noopener">Update to U.S. Referral and Fulfillment by Amazon fees for 2026</a>. Accessed December 14, 2026.</li></ol></section>
+  <section class="cta glass"><div><h2>Stop copying reports between tabs</h2><p>FraterCorp keeps one live Excel workbook per marketplace, with orders and stock in sync.</p></div><a class="btn gold" href="../../#early">Early access</a></section>
+</div>
+<aside class="toc-side glass" aria-label="On this page">
+  <p>On this page</p>
+  <ol><li><a href="#profit-margin-formula-excel">The profit margin formula in Excel, step by step</a></li><li><a href="#two-mistakes">Two mistakes that give the wrong margin percentage</a></li><li><a href="#markup-vs-margin">Markup vs margin: formula and conversion chart</a></li><li><a href="#gross-operating-net-margin">Gross margin vs operating vs net profit margin in Excel</a></li><li><a href="#per-product-ecommerce-margin">How to calculate profit margin for a product on Amazon or Shopify</a></li><li><a href="#profit-margin-calculator-template">Free profit margin calculator (no Excel needed)</a></li><li><a href="#key-takeaways">Key takeaways</a></li></ol>
+  <div class="side-cta"><strong>Free tool</strong><br>Check your real margin per marketplace.<a class="btn clear" href="../../profit-calculator.html">Profit calculator</a></div>
+</aside>
+</div>
+</article>
+<section class="related" aria-labelledby="rel-h"><h2 id="rel-h">Keep reading</h2><div class="cards"><a class="card glass" href="../../blog/track-inventory-in-excel/" data-cat-item="Excel"><div class="chips"><span class="chip gold">Excel</span><span class="chip">Free template</span></div><h3>How to Track Inventory in Excel: Free Template with Stock-In, Stock-Out and Reorder Alerts</h3><p>A four-sheet workbook with exact formulas, worked numbers, per-channel sales columns and a low-stock flag you can build in an afternoon.</p><span class="more">Read the template <span aria-hidden="true">→</span></span></a><a class="card glass" href="../../blog/amazon-seller-central-reports-to-excel/" data-cat-item="Amazon"><div class="chips"><span class="chip gold">Amazon</span><span class="chip">Step-by-step guide</span></div><h3>How to Download a Sales Report from Amazon Seller Central (and Every Other Report You Need in Excel)</h3><p>Where to click for sales, orders, inventory and payout reports, how to open them cleanly in Excel, and how to stop exporting by hand.</p><span class="more">Read the guide <span aria-hidden="true">→</span></span></a><a class="card glass" href="../../blog/track-competitor-prices/" data-cat-item="Pricing"><div class="chips"><span class="chip gold">Pricing</span><span class="chip">Step-by-step guide</span></div><h3>How to Track Competitor Pricing on Amazon and Shopify (Free Google Sheets and Excel Price Tracker)</h3><p>A seller's three-tier system, from a free spreadsheet to API feeds, plus a margin-based floor so you never follow rivals into a loss.</p><span class="more">Read the guide <span aria-hidden="true">→</span></span></a></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <span>© 2026 FraterCorp · Every marketplace. One back office.</span>
+  <nav aria-label="Footer"><a href="../../">Home</a><a href="../../blog/">Blog</a><a href="../../profit-calculator.html">Profit calculator</a><a href="../../support.html">Support</a><a href="../../privacy.html">Privacy</a><a href="../../terms.html">Terms</a></nav>
+</div></footer>
+<script src="../../blog/assets/blog.js?v=d55a02a101" defer></script>
+</body>
+</html>
