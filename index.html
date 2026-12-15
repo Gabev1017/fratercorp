@@ -1565,6 +1565,24 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
   .v4-bubbles { display: none; }
   .mkt :is(.fw-tile, .fw-plan, .fw-glass, .fw-groups, .fw-faq-list, .fw-final-in, .pc-form, .pc-res, .pc-sec, .lg-box)::before { display: none; }
   .mkt .fw-plan.fw-plan-top { background: #fff !important; } }
+
+/* ---------- Early access form (2026-12-12): every Start trial / Sign in button lands here ---------- */
+.mkt .fw-ea { max-width: 760px; margin: 0 auto; text-align: left; padding: 28px; border-radius: 26px;
+  background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,.28)); border: 1px solid rgba(255,255,255,.9);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 24px 60px -30px rgba(60,40,100,.45); -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%); }
+.mkt .fw-ea h3 { margin: 0 0 16px; font-size: 22px; color: var(--text); }
+.mkt .fw-ea-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.mkt .fw-ea-wide { grid-column: 1 / -1; }
+.mkt .fw-ea label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; color: var(--text); }
+.mkt .fw-ea :is(input, select) { font: inherit; font-weight: 400; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(40,30,70,.18);
+  background: rgba(255,255,255,.75); color: #16131c; min-width: 0; }
+.mkt .fw-ea :is(input, select):focus-visible { outline: 3px solid rgba(90,60,200,.45); outline-offset: 1px; }
+.mkt .fw-ea .fw-cta { justify-content: flex-start; margin-top: 18px; }
+.mkt .fw-ea-err { color: #8a1020; font-weight: 600; margin: 12px 0 0; }
+.mkt .fw-ea-alt { font-size: 14px; margin: 14px 0 0; color: var(--muted); }
+.mkt .fw-ea-alt a { color: inherit; font-weight: 700; }
+.mkt .fw-ea-copy { font: inherit; font-size: 13px; padding: 3px 10px; margin-left: 6px; border-radius: 99px; border: 1px solid rgba(40,30,70,.2); background: rgba(255,255,255,.7); cursor: pointer; }
+@media (max-width: 640px) { .mkt .fw-ea { padding: 20px; } .mkt .fw-ea-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body class="mkt">
@@ -1813,8 +1831,21 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
 <section class="fw-ink fw-final" id="early"><div class="container">
   <div class="fw-final-in" data-reveal>
     <h2>Run every marketplace<br><span>from one place.</span></h2>
-    <p>Free 14-day trials open at launch. Ask us for an early look.</p>
-    <div class="fw-cta"><a href="#early" class="btn primary fw-btn-lg">Create your workspace</a><a href="#film" class="btn fw-btn-glass fw-btn-lg">Open the live demo</a></div>
+    <p>Free 14-day trials open at launch. Get early access and we set up your workspace with you.</p>
+    <form class="fw-ea" id="eaForm" novalidate aria-labelledby="eaTitle">
+      <h3 id="eaTitle">Get early access</h3>
+      <div class="fw-ea-grid">
+        <label>Name<input name="name" autocomplete="name" required></label>
+        <label>Work email<input name="email" type="email" autocomplete="email" required></label>
+        <label>Store or brand<input name="store" autocomplete="organization"></label>
+        <label>Orders per month<select name="orders"><option value="">Choose</option><option>Under 500</option><option>500 to 5,000</option><option>5,000 to 25,000</option><option>Over 25,000</option></select></label>
+        <label class="fw-ea-wide">Where you sell<input name="channels" placeholder="Amazon, Shopify, eBay ..."></label>
+      </div>
+      <p class="fw-ea-err" id="eaErr" role="alert" hidden></p>
+      <div class="fw-cta"><button type="submit" class="btn primary fw-btn-lg">Request early access</button><a href="#film" class="btn fw-btn-glass fw-btn-lg">Open the live demo</a></div>
+      <p class="fw-ea-alt" id="eaDone" role="status">Your email app opens with the request ready to send. Or write to us directly: <a href="mailto:sales@fratercompany.com">sales@fratercompany.com</a> <button type="button" class="fw-ea-copy" data-copy="sales@fratercompany.com">Copy</button></p>
+      <p class="fw-ea-alt" id="signin">Already have a workspace? Sign-in opens at launch. For your login link, email <a href="mailto:cs@fratercompany.com">cs@fratercompany.com</a>.</p>
+    </form>
   </div>
 </div></section>
 </main>
@@ -2307,5 +2338,14 @@ window.LG_CONFIG = {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true }); else start();
 })();
 </script>
+<script>(()=>{const f=document.getElementById('eaForm');if(!f)return;const err=document.getElementById('eaErr');
+f.addEventListener('submit',(e)=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));
+ if(!d.name.trim()||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){err.textContent='Add your name and a valid work email.';err.hidden=false;(d.name.trim()?f.email:f.name).focus();return;}
+ err.hidden=true;const body=['Name: '+d.name,'Email: '+d.email,'Store or brand: '+(d.store||'-'),'Orders per month: '+(d.orders||'-'),'Where I sell: '+(d.channels||'-'),'','I would like early access to FraterCorp.'].join('\n');
+ location.href='mailto:sales@fratercompany.com?subject='+encodeURIComponent('Early access: '+(d.store||d.name))+'&body='+encodeURIComponent(body);
+ document.getElementById('eaDone').focus?.();});
+f.querySelectorAll('[data-copy]').forEach((b)=>b.addEventListener('click',()=>{const t=b.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)}).catch(()=>{const r=document.createRange();r.selectNodeContents(b.previousElementSibling);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);});}));
+document.querySelectorAll('a[href="#early"]').forEach((a)=>{if(/sign in/i.test(a.textContent))a.setAttribute('href','#signin');a.addEventListener('click',()=>setTimeout(()=>{if(!/sign in/i.test(a.textContent))f.name.focus({preventScroll:true})},450));});
+})();</script>
 </body>
 </html>
