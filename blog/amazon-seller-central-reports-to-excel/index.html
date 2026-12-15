@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to Download a Sales Report from Amazon Seller Central | FraterCorp</title>
+<meta name="description" content="How to download sales report from Amazon Seller Central: Business Reports, All Orders, FBA inventory and payouts, plus clean .txt imports into Excel.">
+<link rel="canonical" href="https://fratercompany.com/blog/amazon-seller-central-reports-to-excel/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FraterCorp">
+<meta property="og:title" content="How to Download a Sales Report from Amazon Seller Central | FraterCorp">
+<meta property="og:description" content="How to download sales report from Amazon Seller Central: Business Reports, All Orders, FBA inventory and payouts, plus clean .txt imports into Excel.">
+<meta property="og:url" content="https://fratercompany.com/blog/amazon-seller-central-reports-to-excel/">
+<meta property="og:image" content="https://fratercompany.com/img/brand/og-1200x630.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Download a Sales Report from Amazon Seller Central | FraterCorp">
+<meta name="twitter:description" content="How to download sales report from Amazon Seller Central: Business Reports, All Orders, FBA inventory and payouts, plus clean .txt imports into Excel.">
+<meta name="theme-color" content="#f4bcd8">
+<meta property="article:published_time" content="2026-12-14">
+<meta property="article:modified_time" content="2026-12-14">
+<meta property="article:section" content="Amazon">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxNDE0MTYiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0IDMpIHNjYWxlKC44NzUpIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNC4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogIDxwYXRoIGQ9Ik0xNS41IDE4LjVIMTEuNWEyIDIgMCAwIDAtMiAyVjQ2LjVNNTQuNSA0Ni41VjIwLjVhMiAyIDAgMCAwLTItMmgtNC41Ii8+CiAgPHBhdGggZD0iTTUgNDYuNWg1NHYyLjVhMyAzIDAgMCAxLTMgM0g4YTMgMyAwIDAgMS0zLTN6Ii8+CiAgPHBhdGggZD0iTTE3IDEyLjVoMjhsLTMuNSAxM2gtMjF6Ii8+CiAgPHBhdGggZD0iTTMxIDEyLjV2MTMiLz4KICA8cGF0aCBkPSJNNDUgMTIuNWwyLjMtNS41aDQuMiIvPgogIDxjaXJjbGUgY3g9IjI1IiBjeT0iMzMuNSIgcj0iMi42Ii8+PGNpcmNsZSBjeD0iMzgiIGN5PSIzMy41IiByPSIyLjYiLz4KPC9nPjwvc3ZnPg==">
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="FraterCorp blog" href="https://fratercompany.com/blog/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../blog/assets/blog.css?v=20261214">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to Download a Sales Report from Amazon Seller Central (and Every Other Report You Need in Excel)","description":"How to download sales report from Amazon Seller Central: Business Reports, All Orders, FBA inventory and payouts, plus clean .txt imports into Excel.","image":["https://fratercompany.com/img/brand/og-1200x630.png"],"datePublished":"2026-12-14","dateModified":"2026-12-14","author":{"@type":"Organization","name":"FraterCorp Research","url":"https://fratercompany.com/blog/"},"publisher":{"@type":"Organization","name":"FraterCorp","url":"https://fratercompany.com/","logo":{"@type":"ImageObject","url":"https://fratercompany.com/icons/apple-touch-icon.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://fratercompany.com/blog/amazon-seller-central-reports-to-excel/"},"url":"https://fratercompany.com/blog/amazon-seller-central-reports-to-excel/","wordCount":1917,"keywords":"how to download sales report from amazon seller central, amazon seller central export orders, amazon seller central reports, amazon seller central business reports, amazon seller central export inventory, amazon seller central csv export, amazon seller excel spreadsheet, connect amazon seller central to excel","articleSection":"Amazon","inLanguage":"en-US","citation":[{"@type":"CreativeWork","name":"Order Reports (report type values)","url":"https://developer-docs.amazon/sp-api/docs/report-type-values-order","publisher":"Amazon Selling Partner API Documentation"},{"@type":"CreativeWork","name":"Get actionable B2B insights with Amazon business reports","url":"https://sell.amazon.com/blog/amazon-business-reports","publisher":"Sell on Amazon (Amazon)"},{"@type":"CreativeWork","name":"Fulfillment by Amazon (FBA) Reports (report type values)","url":"https://developer-docs.amazon/sp-api/docs/report-type-values-fba","publisher":"Amazon Selling Partner API Documentation"},{"@type":"CreativeWork","name":"Date Range reports: how to find and generate them (Amazon forum post)","url":"https://sellercentral-europe.amazon.com/seller-forums/discussions/t/5a7d44ff-358e-4c39-a6de-e67aff1a2770","publisher":"Amazon Seller Forums"},{"@type":"CreativeWork","name":"Settlement Reports (report type values)","url":"https://developer-docs.amazon/sp-api/docs/report-type-values-settlement","publisher":"Amazon Selling Partner API Documentation"},{"@type":"CreativeWork","name":"Reporting (thread on the 600-entry download limit)","url":"https://sellercentral.amazon.ca/seller-forums/discussions/t/20df0cdb-2320-49f5-b3f3-1d3e2c6a6017","publisher":"Amazon Seller Forums"},{"@type":"CreativeWork","name":"Import or export text (.txt or .csv) files","url":"https://support.microsoft.com/en-us/office/import-or-export-text-txt-or-csv-files-5250ac4c-663c-47ce-937b-339e391393ba","publisher":"Microsoft Support"},{"@type":"CreativeWork","name":"Refresh an external data connection in Excel","url":"https://support.microsoft.com/en-us/office/refresh-an-external-data-connection-in-excel-1524175f-777a-48fc-8fc7-c8514b984440","publisher":"Microsoft Support"},{"@type":"CreativeWork","name":"Reports API","url":"https://developer-docs.amazon/sp-api/docs/reports-api","publisher":"Amazon Selling Partner API Documentation"},{"@type":"CreativeWork","name":"Analytics Reports: Sales and Traffic Business Report","url":"https://developer-docs.amazon/sp-api/docs/report-type-values-analytics","publisher":"Amazon Selling Partner API Documentation"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://fratercompany.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://fratercompany.com/blog/"},{"@type":"ListItem","position":3,"name":"How to Download a Sales Report from Amazon Seller Central (and Every Other Report You Need in Excel)","item":"https://fratercompany.com/blog/amazon-seller-central-reports-to-excel/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I download a sales report from Amazon Seller Central?","acceptedAnswer":{"@type":"Answer","text":"Go to Reports > Business Reports, choose a by-date or by-ASIN view, set the From and To dates and click Download. For order-level detail, request the All Orders report instead."}},{"@type":"Question","name":"How do I export orders from Amazon Seller Central to Excel?","acceptedAnswer":{"@type":"Answer","text":"Request the All Orders report for up to 30 days at a time, download it, then in Excel use Data > From Text/CSV with Tab as the delimiter. For a full year, download twelve monthly files and stack them."}},{"@type":"Question","name":"How do I download inventory reports from Amazon Seller Central?","acceptedAnswer":{"@type":"Answer","text":"Use the Manage FBA Inventory report for active FBA stock, or the FBA Inventory Health report for 7, 30, 60 and 90-day sales context. Both download as tab-delimited text files you can import into Excel."}},{"@type":"Question","name":"Why does my Seller Central report download as a .txt file?","acceptedAnswer":{"@type":"Answer","text":"Many Amazon reports are tab-delimited flat files saved as .txt. Open Excel, go to Data > From Text/CSV, select the file and choose Tab as the delimiter so each field lands in its own column."}},{"@type":"Question","name":"Can I connect Amazon Seller Central to Excel automatically?","acceptedAnswer":{"@type":"Answer","text":"Yes. Set up a Power Query import once and use Refresh All on each new file, or pull reports through the Selling Partner API with an authorized app or connector. Do not scrape Seller Central pages."}},{"@type":"Question","name":"What is the difference between the Business Report, the All Orders report and the Transaction View?","acceptedAnswer":{"@type":"Answer","text":"Business Reports show sales and traffic totals, All Orders lists each order line with its status, and payment transaction reports show money posted to your account, including fees and refunds. They measure different things, so totals rarely match exactly."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to Download a Sales Report from Amazon Seller Central (and Every Other Report You Need in Excel)","step":[{"@type":"HowToStep","position":1,"name":"Open Business Reports","text":"In Seller Central, go to Reports > Business Reports, choose a by-date or by-ASIN view, set the date range and click Download."},{"@type":"HowToStep","position":2,"name":"Request the All Orders report","text":"Go to Reports > Fulfillment, open All Orders under Sales, choose a date range of up to 30 days and download the file when it is ready."},{"@type":"HowToStep","position":3,"name":"Request a Transaction report for payouts","text":"Go to Payments > Reports Repository, choose the account type, pick Transaction (not Summary), set the date range and click Request Report."},{"@type":"HowToStep","position":4,"name":"Import the file into Excel","text":"In Excel, go to Data > Get & Transform Data > From Text/CSV, pick the file, choose Tab as the delimiter and click Load."},{"@type":"HowToStep","position":5,"name":"Summarise with SUMIFS","text":"Use =SUMIFS($D$2:$D$7,$A$2:$A$7,A2,$B$2:$B$7,\"Shipped\") to total shipped sales per SKU."},{"@type":"HowToStep","position":6,"name":"Refresh next month","text":"Save the new download over the old file with the same name, then press Ctrl+Alt+F5 or click Data > Refresh All."}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap"><div class="bar-in">
+  <a class="logo" href="../../"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.5 18.5H11.5a2 2 0 0 0-2 2V46.5M54.5 46.5V20.5a2 2 0 0 0-2-2h-4.5"/><path d="M5 46.5h54v2.5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M17 12.5h28l-3.5 13h-21z"/><path d="M31 12.5v13"/><path d="M45 12.5l2.3-5.5h4.2"/><circle cx="25" cy="33.5" r="2.6"/><circle cx="38" cy="33.5" r="2.6"/></svg>FraterCorp</a>
+  <nav aria-label="Main"><a class="keep" href="../../blog/">Blog</a><a href="../../profit-calculator.html">Profit calculator</a><a href="../../#pricing">Pricing</a><a href="../../support.html">Support</a></nav>
+  <a class="btn gold" href="../../#early">Get early access</a>
+</div></div></header>
+<main id="main" class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../blog/">Blog</a></li><li aria-current="page">Amazon</li></ol></nav>
+<article>
+<header>
+  <div class="chips"><a class="chip gold" href="../../blog/#amazon">Amazon</a><span class="chip">Step-by-step guide</span></div>
+  <h1>How to Download a Sales Report from Amazon Seller Central (and Every Other Report You Need in Excel)</h1>
+  <p class="dek">Where to click for sales, orders, inventory and payout reports, how to open them cleanly in Excel, and how to stop exporting by hand.</p>
+  <p class="meta"><span>By FraterCorp Research</span><span>Updated <time datetime="2026-12-14">December 14, 2026</time></span><span>8 min read</span><span>10 sources</span></p>
+</header>
+<div class="post-grid">
+<div>
+  <section class="tldr glass" aria-labelledby="tldr-h"><h2 id="tldr-h">Quick answer</h2><ul><li>Sales totals: Reports &gt; Business Reports, set the dates, then click Download.</li><li>Order-level rows: request the All Orders report. Each request covers up to 30 days.</li><li>Payouts and fees: Payments &gt; Reports Repository, Transaction report (CSV). The Summary report is a PDF.</li><li>Open .txt files with Data &gt; From Text/CSV and choose Tab as the delimiter.</li><li>Automate with Power Query Refresh All, then the Selling Partner API or a connected workbook.</li></ul></section>
+  <section class="clip glass" aria-labelledby="clip-title">
+  <div class="clip-head"><h2 id="clip-title"><span>Watch</span>Seller Central report to Excel summary in under a minute</h2>
+    <div class="clip-ctrl"><button type="button" data-prev aria-label="Previous step">‹</button><button type="button" data-play aria-pressed="false">Pause</button><button type="button" data-next aria-label="Next step">›</button></div></div>
+  <div class="clip-stage"></div>
+  <ol class="clip-steps"><li>Open Reports &gt; Business Reports and download sales</li><li>Request a Transaction report in Payments &gt; Reports Repository</li><li>Import the .txt file with From Text/CSV</li><li>Set the delimiter to Tab, then load</li><li>Total shipped sales per SKU with SUMIFS <code>=SUMIFS($D$2:$D$7,$A$2:$A$7,A2,$B$2:$B$7,&quot;Shipped&quot;)</code></li><li>Compare shipped sales by SKU</li><li>Next month, overwrite the file and Refresh All</li></ol>
+  <script type="application/json" class="clip-data">{"title":"Seller Central report to Excel summary in under a minute","steps":[{"kind":"click","caption":"Open Reports > Business Reports and download sales","app":"Seller Central","path":["Reports","Business Reports"],"button":"Download"},{"kind":"click","caption":"Request a Transaction report in Payments > Reports Repository","app":"Seller Central","path":["Payments","Reports Repository"],"button":"Request Report"},{"kind":"click","caption":"Import the .txt file with From Text/CSV","app":"Excel","path":["Data","Get & Transform Data","From Text/CSV"],"button":"Import"},{"kind":"click","caption":"Set the delimiter to Tab, then load","app":"Excel","path":["Delimiter","Tab"],"button":"Load"},{"kind":"sheet","caption":"Total shipped sales per SKU with SUMIFS","app":"Excel","headers":["sku","order-status","quantity","item-price","Shipped sales"],"rows":[["MUG-11OZ","Shipped",2,37.98,""],["MUG-11OZ","Cancelled",1,18.99,""],["TEE-BLK-M","Shipped",1,24,""],["MUG-11OZ","Shipped",3,56.97,""],["TEE-BLK-M","Pending",2,48,""],["CAP-NVY","Shipped",4,79.96,""]],"active":"E2","formula":"=SUMIFS($D$2:$D$7,$A$2:$A$7,A2,$B$2:$B$7,\"Shipped\")","result":"94.95"},{"kind":"chart","caption":"Compare shipped sales by SKU","app":"Excel","labels":["MUG-11OZ","TEE-BLK-M","CAP-NVY"],"values":[94.95,24,79.96],"unit":"$"},{"kind":"click","caption":"Next month, overwrite the file and Refresh All","app":"Excel","path":["Data"],"button":"Refresh All"}]}</script>
+</section>
+  <details class="toc-inline glass"><summary>In this article</summary><ol><li><a href="#which-amazon-seller-central-reports-you-need">Which Amazon Seller Central reports you need</a></li><li><a href="#how-to-download-sales-report-from-amazon-seller-central">How to download a sales report from Amazon Seller Central (Business Reports)</a></li><li><a href="#amazon-seller-central-export-orders">Amazon Seller Central export orders: the All Orders report</a></li><li><a href="#amazon-seller-central-export-inventory">Amazon Seller Central export inventory: FBA and listings reports</a></li><li><a href="#settlement-and-transaction-reports">Settlement and transaction reports: where the money is</a></li><li><a href="#open-seller-central-txt-file-in-excel">How to open a Seller Central .txt or CSV file in Excel</a></li><li><a href="#amazon-seller-excel-spreadsheet-worked-example">Amazon seller Excel spreadsheet: a worked example</a></li><li><a href="#connect-amazon-seller-central-to-excel">Connect Amazon Seller Central to Excel automatically</a></li><li><a href="#key-takeaways">Key takeaways</a></li></ol></details>
+  <div class="prose glass">
+<p>To download a sales report from Amazon Seller Central, go to <strong>Reports &gt; Business Reports</strong>, pick a report and date range, and click Download. For order-level rows, request the All Orders report under Reports &gt; Fulfillment. For money in and out, request a Transaction report from <strong>Payments &gt; Reports Repository</strong>.</p>
+<p>Then open the file in Excel the right way. Many Seller Central reports arrive as tab-delimited <code>.txt</code> files, not spreadsheets<sup><a href="#ref-1">1</a></sup>. This guide covers every report a third-party (3P) seller needs, where to click, how to import cleanly, and how to stop doing it by hand.</p>
+
+<h2 id="which-amazon-seller-central-reports-you-need">Which Amazon Seller Central reports you need</h2>
+<p>Seller Central has dozens of reports. Four cover most day-to-day questions. Pick the one that matches the question you are asking.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Question</th><th>Report</th><th>Where (labels can vary by marketplace)</th><th>File type</th></tr></thead>
+<tbody>
+<tr><td>How much did I sell, and how many people saw my pages?</td><td>Business Reports (sales and traffic)</td><td>Reports &gt; Business Reports</td><td>CSV download<sup><a href="#ref-2">2</a></sup></td></tr>
+<tr><td>Which orders came in, with SKU, quantity and status?</td><td>All Orders</td><td>Reports &gt; Fulfillment &gt; Sales &gt; All Orders</td><td>Tab-delimited text<sup><a href="#ref-1">1</a></sup></td></tr>
+<tr><td>How much FBA stock do I have?</td><td>Manage FBA Inventory</td><td>Reports &gt; Fulfillment &gt; Inventory</td><td>Tab-delimited text<sup><a href="#ref-3">3</a></sup></td></tr>
+<tr><td>What did Amazon pay me, and what did it charge?</td><td>Date Range Transaction report, or Settlement report</td><td>Payments &gt; Reports Repository</td><td>Transaction report is CSV; Summary is PDF<sup><a href="#ref-4">4</a></sup></td></tr>
+</tbody>
+</table></div>
+<p>Do not expect these reports to tie out to the cent. They measure different things. Business Reports count ordered product sales. The All Orders report lists individual orders and their status. Payment reports follow when money actually posts.</p>
+
+<h2 id="how-to-download-sales-report-from-amazon-seller-central">How to download a sales report from Amazon Seller Central (Business Reports)</h2>
+<p>Business Reports are the fastest answer to "how much did I sell?" Amazon's own instructions start the same way: select <strong>Reports</strong> from the main menu, then <strong>Business Reports</strong><sup><a href="#ref-2">2</a></sup>.</p>
+<ol>
+<li>Open <strong>Reports &gt; Business Reports</strong>.</li>
+<li>Choose a view from the left-hand menu. Use a by-date view for trends. Use a by-ASIN view (such as the child item view) for per-product numbers.</li>
+<li>Set the From and To dates at the top of the page.</li>
+<li>Click <strong>Download</strong>. Amazon says you can download a report from any Business Reports page<sup><a href="#ref-2">2</a></sup>.</li>
+</ol>
+<p>That is all it takes to download a sales report from Amazon Seller Central for any date range. Repeat it with the same view each week so the files stay comparable.</p>
+<p>Amazon lists metrics such as units sold, average selling price, page views and Featured Offer percentage<sup><a href="#ref-2">2</a></sup>. You can also work out a conversion rate yourself. If cell B2 holds sessions (1,250) and C2 holds units ordered (50), then <code>=C2/B2</code> returns 0.04. Format it as a percentage and it reads 4.0%.</p>
+
+<h3>Amazon seller central business reports: by date or by ASIN?</h3>
+<p>Use by-date views for weekly and monthly totals. Use by-ASIN views when you need per-product sales to feed a <a href="/blog/profit-margin-formula-excel/">per-product profit margin formula in Excel</a>. Download the same date range each time so your sheets line up.</p>
+
+<h2 id="amazon-seller-central-export-orders">Amazon Seller Central export orders: the All Orders report</h2>
+<p>Business Reports give totals. When you need one row per order line, use the All Orders report.</p>
+<ol>
+<li>Go to <strong>Reports &gt; Fulfillment</strong>. Menu labels shift between marketplaces, so look for the Sales group.</li>
+<li>Under <strong>Sales</strong>, click <strong>All Orders</strong>.</li>
+<li>Choose the date range and click the request or download button your marketplace shows.</li>
+<li>Wait for the status to read Ready, then click <strong>Download</strong>.</li>
+</ol>
+<p>Know the limits before you plan a year-end export. Amazon's developer documentation says the date range for the All Orders report is limited to 30 days, though you can pick any start date<sup><a href="#ref-1">1</a></sup>. The same documentation says order reports only support orders less than two years old, and that order reports are retained for 30 days<sup><a href="#ref-1">1</a></sup>. For a full year, request twelve monthly files and stack them in one table.</p>
+<div class="callout"><p><strong>Tip:</strong> The All Orders report is tab-delimited<sup><a href="#ref-1">1</a></sup>. Save it somewhere permanent, such as a folder named <code>Amazon/AllOrders</code>. You will point Excel at that folder later.</p></div>
+
+<h2 id="amazon-seller-central-export-inventory">Amazon Seller Central export inventory: FBA and listings reports</h2>
+<p>For FBA stock, use the Manage FBA Inventory report. Amazon describes it as current details of active (not archived) inventory, including condition, quantity and volume<sup><a href="#ref-3">3</a></sup>. A second version also includes archived items<sup><a href="#ref-3">3</a></sup>.</p>
+<p>The FBA Inventory Health report adds a consolidated view of sales over 7, 30, 60 and 90 days<sup><a href="#ref-3">3</a></sup>. That is the one to use for reorder planning. Feed it into a <a href="/blog/reorder-point-formula-excel/">reorder point formula in Excel</a>, or a simple <a href="/blog/track-inventory-in-excel/">inventory tracker in Excel</a>.</p>
+<p>All of these arrive as tab-delimited flat files<sup><a href="#ref-3">3</a></sup>. The import steps below work for each of them.</p>
+
+<h2 id="settlement-and-transaction-reports">Settlement and transaction reports: where the money is</h2>
+<p>Sales numbers are not payouts. Fees, refunds and reserves sit between them. For that view, use the Payments menu.</p>
+<h3>Date Range reports in the Reports Repository</h3>
+<ol>
+<li>Go to <strong>Payments &gt; Reports Repository</strong>.</li>
+<li>Choose an account type, or <strong>All</strong> for a combined report.</li>
+<li>Pick <strong>Transaction</strong> as the report type. Do not pick Summary.</li>
+<li>Set the range: one month, or a custom range up to 365 days.</li>
+<li>Click <strong>Request Report</strong>.</li>
+</ol>
+<p>An Amazon post on the Seller Forums explains the options. The Summary report is a PDF. The Transaction report is a CSV with a detailed list of transactions. Custom ranges run up to 365 days, data goes back to 2012, and a report can take up to three hours to generate<sup><a href="#ref-4">4</a></sup>.</p>
+<p>That PDF detail trips many sellers. If you downloaded a "report" that will not open in Excel, you picked Summary. Request it again as Transaction.</p>
+
+<h3>Settlement reports</h3>
+<p>Settlement reports match your payout cycles. You cannot order one on demand.</p>
+<blockquote><p>“Settlement reports cannot be requested or scheduled.”</p><cite><a href="https://developer-docs.amazon/sp-api/docs/report-type-values-settlement" target="_blank" rel="noopener">Amazon Selling Partner API, Settlement Reports</a></cite></blockquote>
+<p>Amazon generates them on its own schedule. The current flat file version replaces the older flat file and XML settlement reports, and both older types are marked deprecated<sup><a href="#ref-5">5</a></sup>. It is tab-delimited, with price columns condensed into three general-purpose columns: amount-type, amount-description and amount<sup><a href="#ref-5">5</a></sup>. To net those amounts by type, use <code>SUMIFS</code> on the amount-type column.</p>
+
+<h3>The 600-row Transaction View cap</h3>
+<p>Sellers on the Seller Forums report that downloads from the payments transaction screen cap at 600 entries<sup><a href="#ref-6">6</a></sup>. The suggested fix is to split downloads into smaller time windows, or use Date Range reports instead<sup><a href="#ref-6">6</a></sup>.</p>
+
+<h2 id="open-seller-central-txt-file-in-excel">How to open a Seller Central .txt or CSV file in Excel</h2>
+<p>Opening a <code>.txt</code> file directly sends you through a legacy wizard, and a wrong delimiter choice dumps every column into column A.</p>
+<blockquote><p>“If the file is a text file (.txt), Excel starts the Import Text Wizard.”</p><cite><a href="https://support.microsoft.com/en-us/office/import-or-export-text-txt-or-csv-files-5250ac4c-663c-47ce-937b-339e391393ba" target="_blank" rel="noopener">Microsoft Support, Import or export text (.txt or .csv) files</a></cite></blockquote>
+<p>The cleaner route is Power Query. It works for <code>.txt</code> and <code>.csv</code> alike:</p>
+<ol>
+<li>Click an empty cell in a new sheet.</li>
+<li>On the <strong>Data</strong> tab, in the <strong>Get &amp; Transform Data</strong> group, click <strong>From Text/CSV</strong><sup><a href="#ref-7">7</a></sup>.</li>
+<li>Pick the downloaded file and click <strong>Import</strong>.</li>
+<li>Under <strong>Delimiter</strong>, choose <strong>Tab</strong> for Amazon flat files. The preview updates right away<sup><a href="#ref-7">7</a></sup>.</li>
+<li>Click <strong>Load</strong> (or Load To, to choose a location).</li>
+</ol>
+<h3>Common import mistakes</h3>
+<ul>
+<li><strong>Lost leading zeros.</strong> A SKU like <code>000123</code> becomes 123. Set that column to Text during import. Microsoft recommends converting such columns to text to preserve the zeros<sup><a href="#ref-7">7</a></sup>.</li>
+<li><strong>Wrong delimiter.</strong> If everything lands in one column, switch the delimiter to Tab.</li>
+<li><strong>Saving back to CSV.</strong> Excel warns that some features may be lost in CSV format<sup><a href="#ref-7">7</a></sup>. Keep your working file as <code>.xlsx</code>.</li>
+<li><strong>Size.</strong> Excel can import up to 1,048,576 rows and 16,384 columns<sup><a href="#ref-7">7</a></sup>. Very large order histories belong in Power Query, not pasted ranges.</li>
+</ul>
+
+<h2 id="amazon-seller-excel-spreadsheet-worked-example">Amazon seller Excel spreadsheet: a worked example</h2>
+<p>Here is a trimmed All Orders export. Column A is <code>sku</code>, B is <code>order-status</code>, C is <code>quantity</code>, D is <code>item-price</code>. In this sample, item-price is the line total.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Row</th><th>A: sku</th><th>B: order-status</th><th>C: quantity</th><th>D: item-price</th></tr></thead>
+<tbody>
+<tr><td>2</td><td>MUG-11OZ</td><td>Shipped</td><td>2</td><td>37.98</td></tr>
+<tr><td>3</td><td>MUG-11OZ</td><td>Cancelled</td><td>1</td><td>18.99</td></tr>
+<tr><td>4</td><td>TEE-BLK-M</td><td>Shipped</td><td>1</td><td>24.00</td></tr>
+<tr><td>5</td><td>MUG-11OZ</td><td>Shipped</td><td>3</td><td>56.97</td></tr>
+<tr><td>6</td><td>TEE-BLK-M</td><td>Pending</td><td>2</td><td>48.00</td></tr>
+<tr><td>7</td><td>CAP-NVY</td><td>Shipped</td><td>4</td><td>79.96</td></tr>
+</tbody>
+</table></div>
+<p>To get shipped sales for the SKU in A2, enter this in E2 and fill down:</p>
+<pre><code>=SUMIFS($D$2:$D$7,$A$2:$A$7,A2,$B$2:$B$7,"Shipped")</code></pre>
+<p>E2 returns 94.95 (37.98 + 56.97). The cancelled mug order is excluded. Shipped units use the same pattern on column C: <code>=SUMIFS($C$2:$C$7,$A$2:$A$7,A2,$B$2:$B$7,"Shipped")</code> returns 5.</p>
+<p>For a one-row-per-SKU summary in Excel 365, put this in G2:</p>
+<pre><code>=UNIQUE(A2:A7)</code></pre>
+<p>Then in H2:</p>
+<pre><code>=SUMIFS(D2:D7,A2:A7,G2#,B2:B7,"Shipped")</code></pre>
+<p>The result spills: MUG-11OZ 94.95, TEE-BLK-M 24.00, CAP-NVY 79.96. Total shipped sales are 198.91. In older Excel, type the three SKUs by hand in G2:G4 and use <code>G2</code> instead of <code>G2#</code>, filled down. A PivotTable also works in any version.</p>
+<p>Want counted-but-unshipped orders too? Swap the criterion to <code>"&lt;&gt;Cancelled"</code>. TEE-BLK-M then returns 72.00, because the pending order counts.</p>
+<p>Sales are only the top line. Subtract fees and landed cost to see what you keep. Our <a href="/blog/amazon-fba-fees-2026/">Amazon FBA fees 2026 breakdown</a> and the free <a href="/profit-calculator.html">profit calculator</a> help with that step. For tax treatment of these figures, check with your accountant.</p>
+
+<h2 id="connect-amazon-seller-central-to-excel">Connect Amazon Seller Central to Excel automatically</h2>
+<h3>Step 1: make Excel refresh itself</h3>
+<p>Once a Power Query import exists, you rarely rebuild it. Save next month's file over the old one with the same name and path. Then press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F5</kbd>, or click <strong>Data &gt; Refresh All</strong><sup><a href="#ref-8">8</a></sup>. In connection properties you can also set <strong>Refresh every</strong> N minutes, or <strong>Refresh data when opening the file</strong><sup><a href="#ref-8">8</a></sup>. Your SUMIFS formulas update with the new rows.</p>
+<h3>Step 2: pull reports with the Selling Partner API</h3>
+<p>Even when you know how to download a sales report from Amazon Seller Central, the clicking is still manual. The next step is the Selling Partner API (SP-API). Its Reports API lets you request and retrieve reports for managing your selling business<sup><a href="#ref-9">9</a></sup>. The flow is simple to describe:</p>
+<ol>
+<li>Call <code>createReport</code> with a report type, such as <code>GET_FLAT_FILE_ALL_ORDERS_DATA_BY_ORDER_DATE_GENERAL</code><sup><a href="#ref-1">1</a></sup>.</li>
+<li>Verify that report processing is complete<sup><a href="#ref-9">9</a></sup>.</li>
+<li>Call <code>getReportDocument</code> to get the file<sup><a href="#ref-9">9</a></sup>.</li>
+</ol>
+<p>Watch the format. The API's Sales and Traffic report (<code>GET_SALES_AND_TRAFFIC_REPORT</code>) returns JSON, not a spreadsheet<sup><a href="#ref-10">10</a></sup>. You can group it by day, week or month, and by parent ASIN, child ASIN or SKU<sup><a href="#ref-10">10</a></sup>. It can be requested about three times every five minutes, so cache results<sup><a href="#ref-10">10</a></sup>.</p>
+<p>Excel cannot call the SP-API on its own. You need an authorized app with the right roles, or a connector built on the API. Use only Amazon reports, the SP-API, or approved tools. Never scrape Seller Central pages.</p>
+<h3>Step 3: one live workbook per marketplace</h3>
+<p>If you sell on several channels, manual exports multiply fast. FraterCorp keeps a live Excel workbook per marketplace. It syncs orders and stock across Amazon, Shopify, eBay, Walmart and more, so the formulas above run on current data. The same workbook approach helps when you <a href="/blog/track-competitor-prices/">track competitor prices</a> alongside your own.</p>
+
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Sales totals: Reports &gt; Business Reports, then Download.</li>
+<li>Order rows: the All Orders report, 30 days per request. Stack monthly files for a year.</li>
+<li>Payouts: Payments &gt; Reports Repository, Transaction type (CSV), not Summary (PDF).</li>
+<li>Open <code>.txt</code> files with Data &gt; From Text/CSV and a Tab delimiter. Keep SKUs as Text.</li>
+<li>Automate with Power Query refresh first, then the SP-API or a connected workbook such as FraterCorp's.</li>
+</ul>
+
+  </div>
+  <section class="sec faq glass" aria-labelledby="faq-h"><h2 id="faq-h">Frequently asked questions</h2><details><summary>How do I download a sales report from Amazon Seller Central?</summary><p>Go to Reports &gt; Business Reports, choose a by-date or by-ASIN view, set the From and To dates and click Download. For order-level detail, request the All Orders report instead.</p></details><details><summary>How do I export orders from Amazon Seller Central to Excel?</summary><p>Request the All Orders report for up to 30 days at a time, download it, then in Excel use Data &gt; From Text/CSV with Tab as the delimiter. For a full year, download twelve monthly files and stack them.</p></details><details><summary>How do I download inventory reports from Amazon Seller Central?</summary><p>Use the Manage FBA Inventory report for active FBA stock, or the FBA Inventory Health report for 7, 30, 60 and 90-day sales context. Both download as tab-delimited text files you can import into Excel.</p></details><details><summary>Why does my Seller Central report download as a .txt file?</summary><p>Many Amazon reports are tab-delimited flat files saved as .txt. Open Excel, go to Data &gt; From Text/CSV, select the file and choose Tab as the delimiter so each field lands in its own column.</p></details><details><summary>Can I connect Amazon Seller Central to Excel automatically?</summary><p>Yes. Set up a Power Query import once and use Refresh All on each new file, or pull reports through the Selling Partner API with an authorized app or connector. Do not scrape Seller Central pages.</p></details><details><summary>What is the difference between the Business Report, the All Orders report and the Transaction View?</summary><p>Business Reports show sales and traffic totals, All Orders lists each order line with its status, and payment transaction reports show money posted to your account, including fees and refunds. They measure different things, so totals rarely match exactly.</p></details></section>
+  <section class="sec refs glass" aria-labelledby="refs-h"><h2 id="refs-h">Sources</h2><ol><li id="ref-1">Amazon Selling Partner API Documentation. <a href="https://developer-docs.amazon/sp-api/docs/report-type-values-order" target="_blank" rel="noopener">Order Reports (report type values)</a>. Accessed December 14, 2026.</li><li id="ref-2">Sell on Amazon (Amazon). <a href="https://sell.amazon.com/blog/amazon-business-reports" target="_blank" rel="noopener">Get actionable B2B insights with Amazon business reports</a>. Accessed December 14, 2026.</li><li id="ref-3">Amazon Selling Partner API Documentation. <a href="https://developer-docs.amazon/sp-api/docs/report-type-values-fba" target="_blank" rel="noopener">Fulfillment by Amazon (FBA) Reports (report type values)</a>. Accessed December 14, 2026.</li><li id="ref-4">Amazon Seller Forums. <a href="https://sellercentral-europe.amazon.com/seller-forums/discussions/t/5a7d44ff-358e-4c39-a6de-e67aff1a2770" target="_blank" rel="noopener">Date Range reports: how to find and generate them (Amazon forum post)</a>. Accessed December 14, 2026.</li><li id="ref-5">Amazon Selling Partner API Documentation. <a href="https://developer-docs.amazon/sp-api/docs/report-type-values-settlement" target="_blank" rel="noopener">Settlement Reports (report type values)</a>. Accessed December 14, 2026.</li><li id="ref-6">Amazon Seller Forums. <a href="https://sellercentral.amazon.ca/seller-forums/discussions/t/20df0cdb-2320-49f5-b3f3-1d3e2c6a6017" target="_blank" rel="noopener">Reporting (thread on the 600-entry download limit)</a>. Accessed December 14, 2026.</li><li id="ref-7">Microsoft Support. <a href="https://support.microsoft.com/en-us/office/import-or-export-text-txt-or-csv-files-5250ac4c-663c-47ce-937b-339e391393ba" target="_blank" rel="noopener">Import or export text (.txt or .csv) files</a>. Accessed December 14, 2026.</li><li id="ref-8">Microsoft Support. <a href="https://support.microsoft.com/en-us/office/refresh-an-external-data-connection-in-excel-1524175f-777a-48fc-8fc7-c8514b984440" target="_blank" rel="noopener">Refresh an external data connection in Excel</a>. Accessed December 14, 2026.</li><li id="ref-9">Amazon Selling Partner API Documentation. <a href="https://developer-docs.amazon/sp-api/docs/reports-api" target="_blank" rel="noopener">Reports API</a>. Accessed December 14, 2026.</li><li id="ref-10">Amazon Selling Partner API Documentation. <a href="https://developer-docs.amazon/sp-api/docs/report-type-values-analytics" target="_blank" rel="noopener">Analytics Reports: Sales and Traffic Business Report</a>. Accessed December 14, 2026.</li></ol></section>
+  <section class="cta glass"><div><h2>Stop copying reports between tabs</h2><p>FraterCorp keeps one live Excel workbook per marketplace, with orders and stock in sync.</p></div><a class="btn gold" href="../../#early">Get early access</a></section>
+</div>
+<aside class="toc-side glass" aria-label="On this page">
+  <p>On this page</p>
+  <ol><li><a href="#which-amazon-seller-central-reports-you-need">Which Amazon Seller Central reports you need</a></li><li><a href="#how-to-download-sales-report-from-amazon-seller-central">How to download a sales report from Amazon Seller Central (Business Reports)</a></li><li><a href="#amazon-seller-central-export-orders">Amazon Seller Central export orders: the All Orders report</a></li><li><a href="#amazon-seller-central-export-inventory">Amazon Seller Central export inventory: FBA and listings reports</a></li><li><a href="#settlement-and-transaction-reports">Settlement and transaction reports: where the money is</a></li><li><a href="#open-seller-central-txt-file-in-excel">How to open a Seller Central .txt or CSV file in Excel</a></li><li><a href="#amazon-seller-excel-spreadsheet-worked-example">Amazon seller Excel spreadsheet: a worked example</a></li><li><a href="#connect-amazon-seller-central-to-excel">Connect Amazon Seller Central to Excel automatically</a></li><li><a href="#key-takeaways">Key takeaways</a></li></ol>
+  <div class="side-cta"><strong>Free tool</strong><br>Check your real margin per marketplace.<a class="btn clear" href="../../profit-calculator.html">Profit calculator</a></div>
+</aside>
+</div>
+</article>
+<section class="related" aria-labelledby="rel-h"><h2 id="rel-h">Keep reading</h2><div class="cards"><a class="card glass" href="../../blog/amazon-fba-fees-2026/" data-cat-item="Amazon"><div class="chips"><span class="chip gold">Amazon</span><span class="chip">Research summary</span></div><h3>Amazon FBA Fees 2026 (and 2027): What Changed, What It Costs Per Unit, and How It Hits Your Margin</h3><p>A sourced timeline of every 2026 and 2027 FBA fee change, with per-unit math at three price points.</p><span class="more">Read the research <span aria-hidden="true">→</span></span></a><a class="card glass" href="../../blog/track-inventory-in-excel/" data-cat-item="Excel"><div class="chips"><span class="chip gold">Excel</span><span class="chip">Free template</span></div><h3>How to Track Inventory in Excel: Free Template with Stock-In, Stock-Out and Reorder Alerts</h3><p>A four-sheet workbook with exact formulas, worked numbers, per-channel sales columns and a low-stock flag you can build in an afternoon.</p><span class="more">Read the template <span aria-hidden="true">→</span></span></a><a class="card glass" href="../../blog/track-competitor-prices/" data-cat-item="Pricing"><div class="chips"><span class="chip gold">Pricing</span><span class="chip">Step-by-step guide</span></div><h3>How to Track Competitor Pricing on Amazon and Shopify (Free Google Sheets and Excel Price Tracker)</h3><p>A seller's three-tier system, from a free spreadsheet to API feeds, plus a margin-based floor so you never follow rivals into a loss.</p><span class="more">Read the guide <span aria-hidden="true">→</span></span></a></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <span>© 2026 FraterCorp · Every marketplace. One back office.</span>
+  <nav aria-label="Footer"><a href="../../">Home</a><a href="../../blog/">Blog</a><a href="../../profit-calculator.html">Profit calculator</a><a href="../../support.html">Support</a><a href="../../privacy.html">Privacy</a><a href="../../terms.html">Terms</a></nav>
+</div></footer>
+<script src="../../blog/assets/blog.js?v=20261214" defer></script>
+</body>
+</html>
