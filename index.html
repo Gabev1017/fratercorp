@@ -814,13 +814,6 @@ body.mkt { font-size: 16px; line-height: 1.6; text-rendering: optimizeLegibility
 .fw-final { padding: 150px 0; text-align: center; overflow: hidden; }
 .fw-final::before { content: ''; position: absolute; left: 50%; top: 55%; width: 900px; height: 500px; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(212, 178, 106, .4), rgba(192, 131, 71, .12) 60%, transparent); filter: blur(30px); pointer-events: none; }
 .fw-final-in { position: relative; }
-.fw-ea { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 760px; margin: 0 auto 14px; text-align: left; }
-.fw-ea label { display: grid; gap: 6px; font-size: 13px; font-weight: 600; }
-.fw-ea input, .fw-ea select { font: inherit; font-size: 15px; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(138, 90, 36, .28); background: rgba(255, 255, 255, .72); color: #1d1a16; min-height: 46px; }
-.fw-ea input:focus-visible, .fw-ea select:focus-visible { outline: 2px solid #8a5a24; outline-offset: 2px; }
-.fw-ea .btn { grid-column: 1 / -1; justify-self: center; }
-.fw-ea-note { font-size: 14px !important; margin: 0 0 18px !important; }
-@media (max-width: 720px) { .fw-ea { grid-template-columns: 1fr; } }
 .fw-final h2 { font-size: clamp(38px, 6vw, 84px); color: #fff; }
 .fw-final p { color: var(--muted); font-size: 18px; margin: 0 0 34px; }
 
@@ -1572,6 +1565,24 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
   .v4-bubbles { display: none; }
   .mkt :is(.fw-tile, .fw-plan, .fw-glass, .fw-groups, .fw-faq-list, .fw-final-in, .pc-form, .pc-res, .pc-sec, .lg-box)::before { display: none; }
   .mkt .fw-plan.fw-plan-top { background: #fff !important; } }
+
+/* ---------- Early access form (2026-12-12): every Start trial / Sign in button lands here ---------- */
+.mkt .fw-ea { max-width: 760px; margin: 0 auto; text-align: left; padding: 28px; border-radius: 26px;
+  background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,.28)); border: 1px solid rgba(255,255,255,.9);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 24px 60px -30px rgba(60,40,100,.45); -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%); }
+.mkt .fw-ea h3 { margin: 0 0 16px; font-size: 22px; color: var(--text); }
+.mkt .fw-ea-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.mkt .fw-ea-wide { grid-column: 1 / -1; }
+.mkt .fw-ea label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; color: var(--text); }
+.mkt .fw-ea :is(input, select) { font: inherit; font-weight: 400; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(40,30,70,.18);
+  background: rgba(255,255,255,.75); color: #16131c; min-width: 0; }
+.mkt .fw-ea :is(input, select):focus-visible { outline: 3px solid rgba(90,60,200,.45); outline-offset: 1px; }
+.mkt .fw-ea .fw-cta { justify-content: flex-start; margin-top: 18px; }
+.mkt .fw-ea-err { color: #8a1020; font-weight: 600; margin: 12px 0 0; }
+.mkt .fw-ea-alt { font-size: 14px; margin: 14px 0 0; color: var(--muted); }
+.mkt .fw-ea-alt a { color: inherit; font-weight: 700; }
+.mkt .fw-ea-copy { font: inherit; font-size: 13px; padding: 3px 10px; margin-left: 6px; border-radius: 99px; border: 1px solid rgba(40,30,70,.2); background: rgba(255,255,255,.7); cursor: pointer; }
+@media (max-width: 640px) { .mkt .fw-ea { padding: 20px; } .mkt .fw-ea-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body class="mkt">
@@ -1591,14 +1602,14 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
     <div class="mm-item"><button type="button" class="mm-btn" aria-expanded="false" aria-controls="mmRes">Resources</button>
       <div class="mm-panel" id="mmRes" hidden><div class="mm-inner mm-three">
         <div class="mm-col"><p class="mm-h mm-c1">Learn</p><a href="#how">How it works</a><a href="#film">Watch the film</a><a href="#compare">Compare FraterCorp</a><a href="#faq">Questions and answers</a><a href="profit-calculator.html">Profit calculator</a><a href="blog/">Blog and guides</a><a href="support.html">Help center</a></div>
-        <div class="mm-col"><p class="mm-h mm-c3">Get started</p><a href="#early">Choose your apps</a><a href="#pricing">Pricing</a><a href="#early">Start a free trial</a><a href="#signin">Sign in</a></div>
+        <div class="mm-col"><p class="mm-h mm-c3">Get started</p><a href="#early">Choose your apps</a><a href="#pricing">Pricing</a><a href="#early">Start a free trial</a><a href="#early">Sign in</a></div>
         <div class="mm-col"><p class="mm-h mm-c4">Trust</p><a href="#security">Security and privacy</a><a href="#features">Marketplace rules we follow</a><a href="#security">You approve every AI change</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><a href="support.html">Support</a></div></div>
         <div class="mm-foot"><a href="#film">▶ Get a demo</a><span>14-day free trial · no credit card</span></div></div></div>
     <a href="blog/">Blog</a>
     <a href="#pricing">Pricing</a>
   </div>
   <button type="button" class="mm-burger" id="mmBurger" aria-expanded="false" aria-controls="fwMenu" aria-label="Open menu"><span></span><span></span><span></span></button>
-  <a href="#signin" class="btn ghost">Sign in</a><a href="#early" class="btn primary">Start free trial</a>
+  <a href="#early" class="btn ghost">Sign in</a><a href="#early" class="btn primary">Start free trial</a>
 </div></nav>
 
 <main id="main">
@@ -1786,13 +1797,13 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
   <div class="fw-head" data-reveal><span class="fw-kicker">Pricing</span><h2>Every module.<br><span>Every plan.</span></h2><p>14-day free trial, no credit card. Billed through Stripe.</p></div>
   <div class="fw-pricing">
     <div class="fw-plan" data-reveal><h3>Starter</h3><p>For sellers getting organized</p><div class="fw-price">$29<small>/month</small></div>
-      <a href="#early" data-plan="starter" class="btn fw-btn-block">Start free trial</a>
+      <a href="#early" class="btn fw-btn-block">Start free trial</a>
       <ul><li>2 sales channels</li><li>Up to 1,000 SKUs</li><li>500 orders / month</li><li>2 team members</li><li>Email support</li></ul></div>
     <div class="fw-plan fw-plan-top" data-reveal><span class="fw-flag">Most popular</span><h3>Growth</h3><p>For multichannel brands</p><div class="fw-price">$79<small>/month</small></div>
-      <a href="#early" data-plan="growth" class="btn primary fw-btn-block">Start free trial</a>
+      <a href="#early" class="btn primary fw-btn-block">Start free trial</a>
       <ul><li>Unlimited channels</li><li>Up to 25,000 SKUs</li><li>5,000 orders / month</li><li>10 team members</li><li>Webhooks &amp; API access</li><li>Priority support</li></ul></div>
     <div class="fw-plan" data-reveal><h3>Scale</h3><p>For high-volume operations</p><div class="fw-price">$199<small>/month</small></div>
-      <a href="#early" data-plan="scale" class="btn fw-btn-block">Start free trial</a>
+      <a href="#early" class="btn fw-btn-block">Start free trial</a>
       <ul><li>Unlimited everything</li><li>Multi-warehouse, Books &amp; multi-currency</li><li>Dedicated onboarding</li><li>Custom integrations</li><li>SLA &amp; phone support</li></ul></div>
   </div>
   <ul class="fw-trust" id="security" aria-label="Security" data-reveal><li><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Zm-1.2 13.4-3.5-3.5 1.4-1.4 2.1 2.1 4.9-4.9 1.4 1.4-6.3 6.3Z"/></svg>Encrypted credentials</li><li><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3V3Zm2 2v4h4V5H5Zm8-2h8v8h-8V3Zm2 2v4h4V5h-4ZM3 13h8v8H3v-8Zm2 2v4h4v-4H5Zm8-2h8v8h-8v-8Zm2 2v4h4v-4h-4Z"/></svg>Isolated workspaces</li><li><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v2H2V6Zm0 4h20v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8Zm3 4v2h5v-2H5Z"/></svg>Stripe billing</li><li><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.5 4.6 3.4 7.5 8 8-4.6.5-7.5 3.4-8 8-.5-4.6-3.4-7.5-8-8 4.6-.5 7.5-3.4 8-8Zm7 12c.2 1.8 1.2 2.8 3 3-1.8.2-2.8 1.2-3 3-.2-1.8-1.2-2.8-3-3 1.8-.2 2.8-1.2 3-3Z"/></svg>You approve changes</li></ul>
@@ -1820,16 +1831,21 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
 <section class="fw-ink fw-final" id="early"><div class="container">
   <div class="fw-final-in" data-reveal>
     <h2>Run every marketplace<br><span>from one place.</span></h2>
-    <p>Free 14-day trials open at launch. Ask us for an early look.</p>
-    <form class="fw-ea" id="eaForm" action="mailto:cs@fratercompany.com?subject=FraterCorp%20early%20access" method="post" enctype="text/plain">
-      <label><span>Work email</span><input type="email" name="email" required autocomplete="email" placeholder="you@yourstore.com"></label>
-      <label><span>Store or company</span><input type="text" name="company" autocomplete="organization" placeholder="Your store"></label>
-      <label><span>Plan</span><select name="plan" id="eaPlan"><option value="starter">Starter, $29/month</option><option value="growth" selected>Growth, $79/month</option><option value="scale">Scale, $199/month</option></select></label>
-      <button type="submit" class="btn primary fw-btn-lg">Create your workspace</button>
+    <p>Free 14-day trials open at launch. Get early access and we set up your workspace with you.</p>
+    <form class="fw-ea" id="eaForm" novalidate aria-labelledby="eaTitle">
+      <h3 id="eaTitle">Get early access</h3>
+      <div class="fw-ea-grid">
+        <label>Name<input name="name" autocomplete="name" required></label>
+        <label>Work email<input name="email" type="email" autocomplete="email" required></label>
+        <label>Store or brand<input name="store" autocomplete="organization"></label>
+        <label>Orders per month<select name="orders"><option value="">Choose</option><option>Under 500</option><option>500 to 5,000</option><option>5,000 to 25,000</option><option>Over 25,000</option></select></label>
+        <label class="fw-ea-wide">Where you sell<input name="channels" placeholder="Amazon, Shopify, eBay ..."></label>
+      </div>
+      <p class="fw-ea-err" id="eaErr" role="alert" hidden></p>
+      <div class="fw-cta"><button type="submit" class="btn primary fw-btn-lg">Request early access</button><a href="#film" class="btn fw-btn-glass fw-btn-lg">Open the live demo</a></div>
+      <p class="fw-ea-alt" id="eaDone" role="status">Your email app opens with the request ready to send. Or write to us directly: <a href="mailto:sales@fratercompany.com">sales@fratercompany.com</a> <button type="button" class="fw-ea-copy" data-copy="sales@fratercompany.com">Copy</button></p>
+      <p class="fw-ea-alt" id="signin">Already have a workspace? Sign-in opens at launch. For your login link, email <a href="mailto:cs@fratercompany.com">cs@fratercompany.com</a>.</p>
     </form>
-    <p class="fw-ea-note" id="signin">Already on the early list? Sign-in links go out by email when your workspace opens. Questions: <a href="mailto:cs@fratercompany.com">cs@fratercompany.com</a></p>
-    <p class="fw-ea-note" id="eaDone" hidden role="status">Your email app opened with the request. Send it and we will reply within one business day.</p>
-    <div class="fw-cta"><a href="#film" class="btn fw-btn-glass fw-btn-lg">Open the live demo</a></div>
   </div>
 </div></section>
 </main>
@@ -1838,7 +1854,7 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
   <div class="fw-foot-brand"><a class="logo" href="#main"><svg class="logo-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.5 18.5H11.5a2 2 0 0 0-2 2V46.5M54.5 46.5V20.5a2 2 0 0 0-2-2h-4.5"/><path d="M5 46.5h54v2.5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M17 12.5h28l-3.5 13h-21z"/><path d="M31 12.5v13"/><path d="M45 12.5l2.3-5.5h4.2"/><circle cx="25" cy="33.5" r="2.6"/><circle cx="38" cy="33.5" r="2.6"/></svg>FraterCorp</a><p>Every marketplace. One back office.</p></div>
   <nav aria-label="Product"><h4>Product</h4><a href="#how">How it works</a><a href="#features">Features</a><a href="#departments">Departments</a><a href="#pricing">Pricing</a><a href="profit-calculator.html">Profit calculator</a><a href="blog/">Blog</a><a href="#faq">FAQ</a></nav>
   <nav aria-label="Integrations"><h4>Integrations</h4><a href="#connect">Marketplaces</a><a href="#connect">Shipping &amp; freight</a><a href="#connect">Accounting</a><a href="#connect">Email, calendar &amp; Excel</a></nav>
-  <nav aria-label="Account"><h4>Account</h4><a href="#early">Start free trial</a><a href="#signin">Sign in</a><a href="#film">Live demo</a></nav>
+  <nav aria-label="Account"><h4>Account</h4><a href="#early">Start free trial</a><a href="#early">Sign in</a><a href="#film">Live demo</a></nav>
   <nav aria-label="Legal and support"><h4>Company</h4><a href="support.html">Support</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><span class="fw-soon">iPhone app: coming soon on the App Store</span></nav>
   <div class="fw-foot-base"><span>© 2026 FraterCorp</span><span>Encrypted credentials · Isolated workspaces · Stripe billing</span></div>
 </div></footer>
@@ -2322,19 +2338,14 @@ window.LG_CONFIG = {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true }); else start();
 })();
 </script>
-<script>
-(() => {
-  const f = document.getElementById('eaForm'); if (!f) return;
-  const sel = document.getElementById('eaPlan');
-  document.querySelectorAll('a[data-plan]').forEach((a) => a.addEventListener('click', () => { sel.value = a.dataset.plan; setTimeout(() => f.querySelector('input').focus({ preventScroll: true }), 400); }));
-  f.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const d = new FormData(f);
-    const body = `Email: ${d.get('email')}\nCompany: ${d.get('company') || ''}\nPlan: ${sel.options[sel.selectedIndex].text}\n\nPlease set up my FraterCorp workspace and 14-day free trial.`;
-    location.href = 'mailto:cs@fratercompany.com?subject=' + encodeURIComponent('FraterCorp early access: ' + sel.value) + '&body=' + encodeURIComponent(body);
-    document.getElementById('eaDone').hidden = false;
-  });
-})();
-</script>
+<script>(()=>{const f=document.getElementById('eaForm');if(!f)return;const err=document.getElementById('eaErr');
+f.addEventListener('submit',(e)=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));
+ if(!d.name.trim()||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){err.textContent='Add your name and a valid work email.';err.hidden=false;(d.name.trim()?f.email:f.name).focus();return;}
+ err.hidden=true;const body=['Name: '+d.name,'Email: '+d.email,'Store or brand: '+(d.store||'-'),'Orders per month: '+(d.orders||'-'),'Where I sell: '+(d.channels||'-'),'','I would like early access to FraterCorp.'].join('\n');
+ location.href='mailto:sales@fratercompany.com?subject='+encodeURIComponent('Early access: '+(d.store||d.name))+'&body='+encodeURIComponent(body);
+ document.getElementById('eaDone').focus?.();});
+f.querySelectorAll('[data-copy]').forEach((b)=>b.addEventListener('click',()=>{const t=b.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)}).catch(()=>{const r=document.createRange();r.selectNodeContents(b.previousElementSibling);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);});}));
+document.querySelectorAll('a[href="#early"]').forEach((a)=>{if(/sign in/i.test(a.textContent))a.setAttribute('href','#signin');a.addEventListener('click',()=>setTimeout(()=>{if(!/sign in/i.test(a.textContent))f.name.focus({preventScroll:true})},450));});
+})();</script>
 </body>
 </html>
