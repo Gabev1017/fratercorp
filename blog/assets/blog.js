@@ -62,7 +62,7 @@
       '<div class="dots" data-dots>' + steps.map((s, i) => '<button type="button" aria-label="Step ' + (i + 1) + ': ' + esc(s.caption) + '"></button>').join('') + '</div>' +
       '<div class="win-cap" aria-live="polite"><span class="n" data-n></span><p data-cap></p></div></div>';
     const $ = (s) => stage.querySelector(s);
-    const body = $('[data-body]'), sc = $('[data-scene]'), cur = $('[data-cursor]'), dots = [...$('[data-dots]').children];
+    const body = $('[data-body]'), sc = $('[data-scene]'), cur = $('[data-cursor]'), dots = [...$('[data-dots]').children], cap = $('.win-cap');
     const playBtn = root.querySelector('[data-play]');
     // Phones (as blog.css): the step bars are too narrow for a 44 px target, so they show progress only; Previous / Next step do the stepping
     const PHONE = matchMedia('(max-width: 760px)'), dotsBox = $('[data-dots]');
@@ -117,6 +117,8 @@
       playing = p; root.classList.toggle('paused', !p);
       // the label says what a press does, so no aria-pressed on top (a toggle's name must not change), as the home page's Pause
       if (playBtn) playBtn.textContent = p ? 'Pause' : 'Play';
+      // the caption is announced only when the reader moves the steps, not every few seconds while it plays (ARIA carousel pattern)
+      cap.setAttribute('aria-live', p ? 'off' : 'polite');
       clearTimeout(timer);
       if (p && visible && !document.hidden) show(i); else if (!p) finish();
     }

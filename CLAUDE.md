@@ -1,7 +1,7 @@
 # This repo is GENERATED. Do not edit the website here.
 
 Everything that makes up fratercompany.com in this repo (`index.html`, `privacy.html`, `terms.html`, `support.html`,
-`profit-calculator.html`, `404.html`, `docs/`, `img/`, `videos/`, `fonts/`, `icons/`, `sitemap.xml`, `robots.txt`,
+`profit-calculator.html`, `404.html`, `docs/`, `blog/`, `img/`, `videos/`, `fonts/`, `icons/`, `sitemap.xml`, `robots.txt`,
 `.well-known/security.txt`, `marketplace-fees.json`) is build output from **Gabev1017/fratercorp-app**.
 
 ## How to change the website
@@ -11,6 +11,7 @@ Everything that makes up fratercompany.com in this repo (`index.html`, `privacy.
    - profit calculator: `public/profit-calculator.html`, `public/profit-calculator.js`
    - Privacy, Terms, Support: `scripts/build-legal.mjs` (then `node scripts/build-legal.mjs`)
    - Help center (`docs/`): `docs-src/*.md` (then `node scripts/build-docs.mjs`)
+   - Blog (`blog/`: index, `<slug>/index.html`, `assets/blog.css`, `assets/blog.js`, `feed.xml`): `public/blog/`
    - images and video: `public/img`, `public/videos`; brand and theme: `scripts/brand.mjs`
    - the build itself (CSS inlining, CSP, JSON-LD, sitemap, security.txt, 404): `scripts/build-share.mjs`
 2. Publish from fratercorp-app: `scripts/publish-site.sh` (it rebuilds the site and mirrors it into this repo).

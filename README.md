@@ -13,6 +13,7 @@ Make the change in fratercorp-app, then publish it here:
 | Profit calculator | `public/profit-calculator.html`, `public/profit-calculator.js` |
 | Privacy, Terms, Support | `scripts/build-legal.mjs` |
 | Help center (`docs/`) | `docs-src/*.md`, built by `scripts/build-docs.mjs` |
+| Blog (`blog/`: articles, `assets/`, `feed.xml`) | `public/blog/` |
 | Images, video, fonts | `public/img`, `public/videos`, `public/fonts` |
 | Build (CSS inlining, CSP, JSON-LD, sitemap, security.txt, 404) | `scripts/build-share.mjs` |
 

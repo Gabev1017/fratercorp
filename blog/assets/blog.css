@@ -145,7 +145,7 @@ h1 { font-size: clamp(2rem, 4.4vw, 3.1rem); font-weight: 800; margin: 0 0 14px; 
 .sc-path { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .sc-path span { padding: 7px 12px; border-radius: 10px; background: #f1eff8; border: 1px solid var(--line); font-size: .88rem; opacity: .65; transition: opacity .3s, background .3s, transform .3s; }
 .sc-path span.lit { opacity: 1; background: #fff3d6; border-color: #e7c470; transform: translateY(-1px); }
-.sc-path em { font-style: normal; opacity: .4; }
+.sc-path em { font-style: normal; opacity: .65; } /* the '›' between steps: .65 like the step labels, over 5:1 on the window (.4 was 2.5:1) */
 .sc-panel { border: 1px solid var(--line); border-radius: 12px; background: #fff; padding: 14px; display: grid; gap: 8px; }
 .sc-panel .ln { height: 9px; border-radius: 99px; background: #ebe8f3; }
 .sc-panel .ln:nth-child(2) { width: 80%; } .sc-panel .ln:nth-child(3) { width: 62%; }
@@ -182,7 +182,8 @@ h1 { font-size: clamp(2rem, 4.4vw, 3.1rem); font-weight: 800; margin: 0 0 14px; 
 .clip-steps { margin: 12px 4px 0; padding-left: 20px; font-size: .92rem; color: var(--muted); }
 .clip.js .clip-steps { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 @media (max-width: 560px) { .win-body { height: 260px; } .sc-chart { gap: 8px; padding: 22px 10px 34px; } .sc-chart .b span { font-size: .68rem; } .sc-chart .b em { font-size: .66rem; } }
-@media (prefers-reduced-motion: reduce) { .cursor, .sc-chart .b, .sc-path span { transition: none; } .dots button.on::after { animation: none; transform: scaleX(1); } .fx span::after { animation: none; } }
+/* reduced motion: nothing moves by itself; the tap ring and the filled cell show their end state at once */
+@media (prefers-reduced-motion: reduce) { .cursor, .sc-chart .b, .sc-path span, .sc-btn { transition: none; } .cursor.tap::after, .grid td.pop { animation: none; } .dots button.on::after { animation: none; transform: scaleX(1); } .fx span::after { animation: none; } }
 
 /* faq, refs, related */
 .sec { margin: 26px 0 0; padding: clamp(20px, 3.4vw, 34px); }
@@ -228,28 +229,38 @@ h1 { font-size: clamp(2rem, 4.4vw, 3.1rem); font-weight: 800; margin: 0 0 14px; 
 /* ---- Site-wide rules (fratercompany.com): touch targets, more contrast, forced colours ---- */
 /* Targets: 24 px everywhere, 44 px on phones (house rule; WCAG 2.5.8 asks 24 px). Links inside sentences are exempt. */
 .prose thead td { background: rgb(255 255 255 / .6); } /* an empty corner cell is a td, not an empty header (WCAG 1.3.1) */
+/* a sheet's row numbers are row headers (every cell has a full header set, WCAG 1.3.1), drawn like the plain cells they were */
+.prose tbody th[scope="row"] { font-weight: 400; background: none; }
+.prose tr:last-child th[scope="row"] { border-bottom: 0; }
 .prose td.fn-cell sup a { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; min-height: 24px; padding: 0; } /* a cell of source numbers only */
-.foot nav a, .toc-inline a { display: inline-flex; align-items: center; min-height: 24px; }
+/* a quote's source link stands on its own line (not inside a sentence), as do the breadcrumbs: full-size targets */
+.foot nav a, .toc-inline a, .crumbs a, .prose blockquote cite a { display: inline-flex; align-items: center; min-height: 24px; }
 @media (max-width: 760px) {
-  .logo, .btn, .bar nav a, .crumbs a, a.chip, .clip-ctrl button, .filters button, .toc-inline a, .foot nav a, .prose td.fn-cell sup a { min-height: 44px; }
+  .logo, .btn, .bar nav a, .crumbs a, a.chip, .clip-ctrl button, .filters button, .toc-inline a, .foot nav a, .prose td.fn-cell sup a, .prose blockquote cite a { min-height: 44px; }
   .bar nav a, .crumbs a, .chip { display: inline-flex; align-items: center; }
   .clip-ctrl button, .crumbs a, .foot nav a, .prose td.fn-cell sup a { min-width: 44px; justify-content: center; }
+  .prose blockquote cite a { line-height: calc(1.0625rem * 1.7); } /* a source that wraps keeps the quote's line spacing it had as inline text */
   /* phones: the step bars are a progress line only (blog.js takes them out of the tab order); Previous / Pause / Next step */
   .dots { padding-top: 10px; pointer-events: none; }
   .dots button { height: 5px; }
 }
-/* reduced transparency: the top bar's own rule (after the shared one above) put its blur back; take it off again */
-@media (prefers-reduced-transparency: reduce) { .bar-in { background: rgb(252 250 255 / .95); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+/* reduced transparency: solid panes, like the home page's solid nav. It comes after the top bar's and the article pane's own rules
+   (they put back the blur and the see-through gradient), so neither the wallpaper nor scrolled text shows through */
+@media (prefers-reduced-transparency: reduce) { .bar-in, .glass, .prose { background: #fcfaff; -webkit-backdrop-filter: none; backdrop-filter: none; } }
 @media (prefers-contrast: more) {
   :root { --muted: #2b2433; --line: rgb(30 24 60 / .3); --border: rgb(30 24 60 / .45); }
   body::before { display: none; }
   .glass, .bar-in { background: #fcfaff; -webkit-backdrop-filter: none; backdrop-filter: none; border-color: var(--border); }
+  .sc-path em { opacity: 1; }
 }
 @media (forced-colors: active) {
   body::before { display: none; }
   .bar-in { background: Canvas; } /* the sticky bar stays opaque: forced colours keep a clear fill's alpha */
   .win { forced-color-adjust: none; } /* the walkthrough is a picture of an app window: its own colours, like an image */
-  .filters button[aria-pressed="true"] { background: Highlight; color: HighlightText; }
+  /* the pressed filter: Highlight fill with HighlightText, and no forced text backplate (Chrome paints it in Canvas, which is the
+     HighlightText colour, so the label vanished); its focus ring keeps a system colour */
+  .filters button[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
+  .filters button[aria-pressed="true"]:focus-visible { outline-color: CanvasText; }
   .toc-side a.on, .bar nav a[aria-current] { outline: 1px solid CanvasText; }
 }
 @media print { html, body { background: #fff; } body::before, .bar, .clip, .toc-side, .cta, .related { display: none; } .glass { box-shadow: none; border: 0; background: #fff; } }
