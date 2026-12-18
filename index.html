@@ -2,9 +2,9 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-kw4tkG4cLtrUJRdIYDGn/d09EvQounjMJ68I5qZCye0=' 'sha256-euI0wnXkip061yYFT8Hiv9PqxE2OmQ2BssvRXqRLKrc='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-kw4tkG4cLtrUJRdIYDGn/d09EvQounjMJ68I5qZCye0=' 'sha256-e0HHRZG+5BtlhLgFZiJPcZf9ZBAgqXW/Tq3GTD/YZD4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="generator" content="fratercorp-app build-share sha256-0a39506dbc7fea3b6f119708d9860b8fb425da162ee0a4934a797b21b2a6368a"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="fratercorp-app build-share sha256-a1cc020cee763a1558eb086ae38fca9e6160145448502c3fe3547618c3b77c43"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FraterCorp — ERP + CRM for online sellers</title>
 <meta name="description" content="One back office for Amazon, Shopify, eBay, Walmart, WooCommerce, Etsy, TikTok Shop and Mercado Libre sellers: orders, stock, Excel and customers.">
 <meta property="og:type" content="website">
@@ -930,13 +930,13 @@ background: rgb(255 255 255 / .82); color: var(--text); font: inherit; font-weig
 .mkt .fw-ea .fw-cta { justify-content: flex-start; margin-top: 18px; }
 .mkt .fw-ea .fw-cta .btn { white-space: normal; text-align: center; }
 .mkt .fw-final .fw-ea p { margin: 14px 0 0; font-size: 15px; line-height: 1.6; color: var(--muted); overflow-wrap: anywhere; }
-.mkt .fw-final .fw-ea .fw-ea-err { color: var(--bad); font-weight: 600; }
+.mkt .fw-final .fw-ea .fw-ea-err { margin-top: 12px; color: var(--bad); font-size: 18px; font-weight: 600; }
 .mkt .fw-final .fw-ea .fw-ea-status { color: var(--text); font-weight: 600; }
 .mkt .fw-final .fw-ea :is(.fw-ea-err, .fw-ea-status):empty { margin: 0; }
 .mkt .fw-final .fw-ea .fw-ea-alt { font-size: 14px; }
-.fw-ea-alt a { display: inline-flex; align-items: center; min-height: 24px; color: var(--brand); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
-.fw-ea-copy { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 28px; margin-left: 6px; padding: 2px 12px; vertical-align: middle;
-border: 1px solid #625a6c; border-radius: 99px; background: rgb(255 255 255 / .82); color: var(--text); font: inherit; font-size: 13px; font-weight: 600; line-height: 1.2; cursor: pointer; }
+.fw-ea-alt a { display: inline-flex; align-items: center; min-height: 24px; color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.fw-ea-copy { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 28px; margin-left: 6px; padding: 3px 10px; vertical-align: middle;
+border: 1px solid #625a6c; border-radius: 99px; background: rgb(255 255 255 / .82); color: inherit; font: inherit; font-size: 13px; line-height: 1.2; cursor: pointer; }
 .fw-ea-copy:hover { border-color: var(--brand); }
 html:not(.fw-js) .fw-ea :is(.fw-ea-grid, button, .fw-ea-js) { display: none; }
 html.fw-js .fw-ea-nojs { display: none; }
@@ -950,7 +950,7 @@ html.fw-js .fw-ea-nojs { display: none; }
 .mkt .fw-ea :is(input, select)[aria-invalid="true"] { border-color: var(--bad); }}
 @media (forced-colors: active){.mkt .fw-ea { background: Canvas; border-color: CanvasText; box-shadow: none; }
 .mkt .fw-ea :is(input, select) { background: Field; color: FieldText; border-color: FieldText; box-shadow: none; }
-.mkt .fw-ea :is(input, select)[aria-invalid="true"] { border-color: Mark; }}
+.mkt .fw-ea :is(input, select)[aria-invalid="true"] { border: 3px double FieldText; padding: 9px 12px; }}
 .mkt .lg h2 { font-size: 1.375rem; line-height: 1.3; margin: 2em 0 .5em; letter-spacing: -.01em; }
 .mkt .lg h3 { font-size: 1.0625rem; line-height: 1.35; }
 .mkt .lg table { border-collapse: separate; border-spacing: 0; border-radius: 16px; overflow: hidden; }
@@ -1795,11 +1795,12 @@ document.body.classList.add('mkt');
    so nothing here runs there). The owner's form (Pages main fe195bf): a valid request opens the visitor's email app with a message to
    the form's data-to address (sales@): subject "Early access: <store or name>", one line per field ("-" when left blank), "Plan: <name>"
    when a plan button led here, then "I would like early access to FraterCorp." Nothing is sent to a server or stored.
-   Checks: a name, and an email the field itself accepts (required, type=email) that also has a "." after the @. A refused send names the
-   problem in the alert (#eaErr), marks each bad field aria-invalid and ties the alert to it (aria-describedby), and focuses the first
-   one; the fields are re-checked as they change from then on. The status line (#eaStatus) and the Copy result (#eaCopied) are live
-   regions, emptied first so a repeat is announced again. Element ids and data attributes only (no class names here: build-share
-   keeps a CSS rule on a page when the page's text, inline scripts included, names its classes). ---------- */
+   Checks (the owner's): a name, and an email with no spaces, one @ and a "." after it (the type=email field already trims it). A
+   refused send names the problem in the alert (#eaErr), marks each bad field aria-invalid and ties the alert to it (aria-describedby),
+   and focuses the first one; the fields are re-checked as they change from then on. A refusal that leaves the alert's text as it was
+   (another send before fixing anything) empties it and sets it again, so it is announced again. The status line (#eaStatus) and the
+   Copy result (#eaCopied) are live regions, emptied first so a repeat is announced again. Element ids and data attributes only (no
+   class names here: build-share keeps a CSS rule on a page when the page's text, inline scripts included, names its classes). ---------- */
 (() => {
   const f = document.getElementById('eaForm'); if (!f) return;
   const $id = (i) => document.getElementById(i);
@@ -1808,7 +1809,7 @@ document.body.classList.add('mkt');
   if (!err || !status || !name || !email || !to) return;
   f.noValidate = true;
   const val = (n) => (f.elements[n] ? String(f.elements[n].value) : '').trim();
-  const say = (el, t) => { if (!el) return; el.textContent = ''; if (t) setTimeout(() => { el.textContent = t; }, 60); };
+  const say = (el, t) => { if (!el) return; clearTimeout(el.fcSay); el.textContent = ''; if (t) el.fcSay = setTimeout(() => { el.textContent = t; }, 60); };
   const MSG = 'Add your name and a valid work email.';
   const tie = (el, bad) => {
     const ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter((x) => x && x !== err.id);
@@ -1818,17 +1819,17 @@ document.body.classList.add('mkt');
   const check = () => {
     const bad = [];
     if (!val('name')) bad.push(name);
-    if (!email.validity.valid || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val('email'))) bad.push(email);
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val('email'))) bad.push(email);
     tie(name, bad.includes(name)); tie(email, bad.includes(email));
-    const t = bad.length ? MSG : ''; if (err.textContent !== t) err.textContent = t; // unchanged text is not announced again on every key
+    clearTimeout(err.fcSay); const t = bad.length ? MSG : ''; if (err.textContent !== t) err.textContent = t; // unchanged text is not announced again on every key
     return bad;
   };
   let refused = false;
   f.addEventListener('input', () => { if (refused) check(); });
   f.addEventListener('submit', (e) => {
     e.preventDefault();
-    const bad = check();
-    if (bad.length) { refused = true; say(status, ''); bad[0].focus(); return; }
+    const was = err.textContent; const bad = check();
+    if (bad.length) { refused = true; say(status, ''); if (was === MSG) say(err, MSG); bad[0].focus(); return; }
     const store = val('store'), chosen = plan ? val('plan') : '';
     const body = ['Name: ' + val('name'), 'Email: ' + val('email'), 'Store or brand: ' + (store || '-'), 'Orders per month: ' + (val('orders') || '-'),
       'Where I sell: ' + (val('channels') || '-'), ...(chosen ? ['Plan: ' + chosen] : []), '', 'I would like early access to FraterCorp.'].join('\n');
