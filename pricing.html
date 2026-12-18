@@ -7,6 +7,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FraterCorp">
 <meta property="og:title" content="Pricing — FraterCorp">
+<meta property="og:url" content="https://fratercompany.com/pricing.html">
 <meta property="og:description" content="Starter $29, Growth $79 and Scale $199 a month. Every app on every plan, a 14-day free trial and no credit card.">
 <meta property="og:image" content="https://fratercompany.com/img/brand/og-1200x630.png">
 <meta property="og:image:type" content="image/png">
@@ -1618,6 +1619,18 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
   .pr-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   .pr-more { margin: 16px 0 0; font-size: 14px; color: var(--muted); }
   .pr-more a { color: var(--text); }
+  /* Phones (2026-12-18): all three plans side by side, no sideways scroll (Starter was the only plan visible at 390px). Stays a real <table>. */
+  @media (max-width: 47.99rem) {
+    .pr-cmp table.pr-table { min-width: 0; table-layout: fixed; font-size: 13.5px; }
+    .pr-cmp .pr-table thead td { width: 37%; }
+    .pr-cmp .pr-table th, .pr-cmp .pr-table td { padding: 12px 4px; overflow-wrap: anywhere; hyphens: auto; }
+    .pr-cmp .pr-table tbody th[scope="row"] { padding-left: 14px; padding-right: 8px; overflow-wrap: normal; hyphens: manual; font-size: 13.5px; line-height: 1.35; }
+    .pr-cmp .pr-table thead th { padding: 16px 2px 12px; font-size: 14px; }
+    .pr-cmp .pr-table thead th small { display: block; margin-top: 2px; font-size: 12px; }
+    .pr-cmp .pr-table tbody th small { font-size: 12px; }
+    .pr-cmp .pr-grp th { padding-left: 14px !important; font-size: 11.5px !important; letter-spacing: .1em; }
+    .pr-cmp .pr-yes svg, .pr-cmp .pr-no svg { width: 18px; height: 18px; }
+  }
 
   /* What happens when */
   .pr-when { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
