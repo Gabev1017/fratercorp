@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en" class="dc-root">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="generator" content="fratercorp-app build-share sha256-8a094a15dffe174b825705fbb6f04f947da903ebb58d9cd4bd6f6f5a81e69232"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to export your customer list to Excel · FraterCorp Help</title>
+<meta name="description" content="One list of everyone who ever ordered, with location, spend, segments and who you&#39;re allowed to market to.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FraterCorp">
+<meta property="og:title" content="How to export your customer list to Excel · FraterCorp Help">
+<meta property="og:description" content="One list of everyone who ever ordered, with location, spend, segments and who you're allowed to market to.">
+<meta property="og:image" content="https://fratercompany.com/img/brand/og-1200x630.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FraterCorp logo, a laptop with a shopping cart. Every marketplace. One back office.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to export your customer list to Excel · FraterCorp Help">
+<meta name="twitter:description" content="One list of everyone who ever ordered, with location, spend, segments and who you're allowed to market to.">
+<meta name="theme-color" content="#06070d">
+<link rel="icon" href="/img/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/img/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+:root {
+--bg: #f8f5f0; --surface: #ffffff; --surface-2: #f2ede5; --border: #e5ddd1; --text: #1a1611; --muted: #615850;
+--brand: #8a5a24; --brand-2: #74491a; --brand-soft: #f4eadb; --ok: #117b53; --ok-soft: #e3f5ec; --warn: #9e5e00; --warn-soft: #fdf1dc;
+--bad: #c03639; --bad-soft: #fbe7e7; --info: #1e6cbe; --info-soft: #e5f0fc; --shadow: 0 1px 2px rgba(16,20,40,.06), 0 4px 16px rgba(16,20,40,.05);
+--on-brand: #ffffff; --radius: 10px; --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) {
+--bg: #0d0c0b; --surface: #161412; --surface-2: #1e1b18; --border: #322c26; --text: #f1ebe2; --muted: #a89d90;
+--brand: #d4b26a; --brand-2: #e3c78a; --brand-soft: #2e2617; --ok: #3cc98d; --ok-soft: #12301f; --warn: #f0a83a; --warn-soft: #34260e;
+--bad: #f07174; --bad-soft: #3a1618; --info: #6aaaf0; --info-soft: #132a44; --on-brand: #0d0c0b; --shadow: 0 1px 2px rgba(0,0,0,.3);
+}}
+:root[data-theme="dark"] {
+--bg: #0d0c0b; --surface: #161412; --surface-2: #1e1b18; --border: #322c26; --text: #f1ebe2; --muted: #a89d90;
+--brand: #d4b26a; --brand-2: #e3c78a; --brand-soft: #2e2617; --ok: #3cc98d; --ok-soft: #12301f; --warn: #f0a83a; --warn-soft: #34260e;
+--bad: #f07174; --bad-soft: #3a1618; --info: #6aaaf0; --info-soft: #132a44; --on-brand: #0d0c0b; --shadow: 0 1px 2px rgba(0,0,0,.3);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+html { font-size: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--text); font: .875rem/1.5 var(--font); -webkit-font-smoothing: antialiased; }
+a { color: var(--brand); text-decoration: none; }
+h1, h2, h3, h4 { margin: 0 0 .4em; line-height: 1.2; letter-spacing: -.01em; }
+input, select, textarea, button { font: inherit; color: inherit; }
+input, select, textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); outline: none; }
+input:focus, select:focus, textarea:focus { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+input[type=color] { width: 72px; min-width: 72px; height: 40px; padding: 4px; cursor: pointer; background: var(--surface); }
+input[type=color]::-webkit-color-swatch-wrapper { padding: 0; }
+input[type=color]::-webkit-color-swatch { border: 1px solid var(--border); border-radius: 5px; }
+input[type=color]::-moz-color-swatch { border: 1px solid var(--border); border-radius: 5px; }
+label { display: block; font-size: .75rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+.small { font-size: .75rem; }
+.right { text-align: right; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+.logo { display: flex; align-items: center; gap: .5rem; font-weight: 800; font-size: 1.125rem; color: var(--text); text-decoration: none; }
+.logo-icon { flex: none; display: block; width: 1.75rem; height: 1.75rem; }
+.plan { padding: 26px; display: flex; flex-direction: column; }
+.plan .price { font-size: 2.5rem; font-weight: 800; margin: 8px 0; }
+.plan .price small { font-size: .875rem; color: var(--muted); font-weight: 500; }
+.plan ul { list-style: none; padding: 0; margin: 14px 0 22px; flex: 1; }
+.plan li { padding: 5px 0; }
+.plan li::before { content: '✓  '; color: var(--ok); font-weight: 800; }
+footer.site { padding: 36px 0; color: var(--muted); border-top: 1px solid var(--border); margin-top: 72px; }
+.app { display: grid; grid-template-columns: 232px 1fr; min-height: 100vh; }
+.nav a { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; color: var(--text); font-weight: 500; }
+.nav a:hover { background: var(--surface-2); }
+.nav a.active { background: var(--brand-soft); color: var(--brand); font-weight: 700; }
+.nav a .i { width: 18px; text-align: center; opacity: .85; }
+.main { min-width: 0; }
+.content { padding: 24px 28px 60px; max-width: 1400px; }
+.card h3 { font-size: .9375rem; margin-bottom: 12px; }
+table.t { width: 100%; border-collapse: collapse; }
+table.t th { text-align: left; font-size: .6875rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding: 10px 12px; border-bottom: 1px solid var(--border); background: var(--surface-2); position: sticky; top: 0; }
+table.t td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+table.t tr.click { cursor: pointer; }
+table.t tr.click:hover td { background: var(--surface-2); }
+@keyframes up { from { transform: translateY(8px); opacity: 0; } }
+@media (max-width: 900px){.app { grid-template-columns: 1fr; }
+.content, .topbar { padding-left: 16px; padding-right: 16px; }}
+label.check { display: flex; align-items: center; gap: 8px; font-weight: 500; margin: 0; }
+label.check input { width: auto; margin: 0; }
+@keyframes aiDot { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+@keyframes aiFloat { 50% { transform: translateY(-6px) scale(1.03); } }
+.up { color: var(--ok); }
+.down { color: var(--bad); }
+[data-dates][hidden] { display: none; }
+.inbox { display: grid; grid-template-columns: minmax(260px, 360px) 1fr; gap: 14px; min-height: 70vh; }
+.reply { border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+@media (max-width: 900px){.inbox { grid-template-columns: 1fr; }}
+h1, h2, h3, .topbar h1, .kpi .value, .value-md, .logo, .empty-hero h3 { font-family: var(--font-display); }
+h3 { font-size: .9688rem; font-weight: 700; letter-spacing: -.01em; }
+.t td, .t th, .mp-stats, .value-md { font-variant-numeric: tabular-nums; }
+.card { transition: box-shadow .2s; }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+#pageTitle:focus, #content:focus, .drawer:focus { outline: none; }
+select, input, textarea { max-width: 100%; }
+.plan .price { overflow-wrap: anywhere; }
+:root { --sp-1: .25rem; --sp-2: .5rem; --sp-3: .75rem; --sp-4: 1rem; --sp-5: 1.5rem; --sp-6: 2rem; --r-card: 12px; --r-ctl: 8px; --radius: 12px;
+--fs-title: 1.5rem; --fs-num: 1.375rem; --fs-sec: 1rem; --fs-body: .875rem; --fs-label: .75rem; --hair: color-mix(in srgb, var(--border) 70%, transparent); }
+h3 { font-size: var(--fs-sec); font-weight: 700; }
+.card h3 { font-size: var(--fs-sec); margin-bottom: var(--sp-3); }
+h2 { letter-spacing: -.01em; }
+.small { font-size: var(--fs-label); }
+p.muted, .card > p.small, .card .pad > p.small { max-width: 72ch; }
+.content { padding: var(--sp-5) var(--sp-6) 4rem; }
+.content > * + * { margin-top: 0; }
+.card { border-radius: var(--r-card); box-shadow: none; border-color: var(--hair); transition: border-color .15s; }
+.card .card, .card .review-card, .card .chan-conn, .card .flow-box:not(.core), .card .setup-step, .card .conn-card, .card .sh-fbc,
+.card .integ, .drawer .card .card { border: 0; box-shadow: none; background: transparent; border-radius: 0; }
+.card .card { padding-left: 0; padding-right: 0; border-top: 1px solid var(--hair); }
+.card .card:first-child { border-top: 0; }
+a.card, button.card, .card[data-href], .card.click, .mp-card, .conn-card, .integ, .season-card, .sx-app, .rv-plat { cursor: pointer; }
+a.card:hover, button.card:hover, .card.click:hover, .mp-card:hover, .season-card:hover, .rv-plat:hover { border-color: color-mix(in srgb, var(--brand) 55%, var(--border)); transform: none; box-shadow: none; }
+.content > .card, .content > div > .card { margin-bottom: var(--sp-4); }
+table.t th { background: var(--surface); font-size: var(--fs-label); font-weight: 600; text-transform: none; letter-spacing: 0; padding: var(--sp-2) var(--sp-3); border-bottom: 1px solid var(--border); }
+table.t td { padding: var(--sp-3); border-bottom: 1px solid var(--hair); }
+table.t tbody tr:last-child td { border-bottom: 0; }
+table.t tr:hover td, table.t tr.click:hover td { background: color-mix(in srgb, var(--surface-2) 70%, transparent); }
+.content > .table-wrap, .content > table.t { background: var(--surface); border: 1px solid var(--hair); border-radius: var(--r-card); }
+input, select, textarea { border-radius: var(--r-ctl); }
+label { font-size: var(--fs-label); font-weight: 600; }
+details > summary { cursor: pointer; color: var(--brand); font-weight: 600; font-size: var(--fs-body); }
+.nav a { gap: var(--sp-3); font-size: var(--fs-body); }
+.nav a .i { width: 1.125rem; display: inline-grid; place-items: center; color: var(--muted); opacity: 1; }
+.nav a.active .i, .nav a:hover .i { color: inherit; }
+.nav a.active { font-weight: 600; }
+@media (max-width: 900px){.content { padding: var(--sp-4) var(--sp-4) 4rem; }}
+@media (prefers-reduced-motion: reduce){.card, .btn { transition: none; }}
+:root { --cal-event: #4f46e5; --cal-meeting: #0284c7; --cal-promo: #db2777; --cal-shipment: #a16207; --cal-risk: #dc2626; --cal-task: #0d9488;
+--cal-deal: #16a34a; --cal-retail: #ea580c; --cal-return: #7c8a12; --cal-external: #64748b; }
+.content > div[class*="grid"] > .card { margin-bottom: 0; }
+.t td > b:first-child { white-space: nowrap; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/fonts/inter-latin.woff2') format('woff2'); unicode-range: U+0020-007E, U+00A0-00AC, U+00AE-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+215D, U+2190-2193, U+2212, U+2318, U+2606, U+2713, U+2913; }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 600 800; font-display: swap; src: url('/fonts/plus-jakarta-sans-latin.woff2') format('woff2'); unicode-range: U+0020-007E, U+00A0-00AC, U+00AE-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2190-2193, U+2212, U+2215; }
+:root {
+--accent-2: #a8692f; --ice: #8a5a24;
+--r-sm: 10px; --r-md: 14px; --r-lg: 20px; --r-xl: 28px;
+--sh-md: 0 2px 4px rgba(16, 20, 40, .04), 0 14px 34px -10px rgba(16, 20, 40, .14);
+--line: color-mix(in srgb, var(--border) 85%, transparent);
+}
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { overflow-x: hidden; }
+@supports (overflow: clip){body { overflow-x: clip; }}
+@media (prefers-reduced-motion: reduce){html { scroll-behavior: auto; }}
+@keyframes fw-scan { to { transform: translateY(440%); } }
+@keyframes mmIn { from { opacity: 0; transform: translateY(-6px); } }
+@media (max-width: 760px){a.logo { display: inline-flex; align-items: center; min-height: 44px; }}
+html:not(.dc-root), body.mkt { background: #f5f0e8; }
+html:not(.dc-root) { background: linear-gradient(135deg, #f9d39e, #f4bcd8 50%, #c4dbfa) fixed !important; color-scheme: light; }
+html:has(> body.mkt) { background: linear-gradient(135deg, #f9d39e, #f4bcd8 50%, #c4dbfa) fixed !important; color-scheme: light; }
+@media print{html:not(.dc-root), html:has(> body.mkt), body.mkt { background: #fff !important; }}
+@keyframes v4-rise { from { transform: translate3d(0, 26px, 0); } }
+:root.dc-root {
+--bg: #06070d; --surface: #0e1020; --surface-2: #151829; --border: rgba(255, 255, 255, .10); --text: #eef0fb; --muted: #a2a9c0;
+--brand: #d4b26a; --brand-2: #e3c78a; --brand-soft: rgba(212, 178, 106, .14); --on-brand: #0d0c0b;  --ok: #3cc98d; --ok-soft: rgba(60, 201, 141, .14);
+--warn: #f0a83a; --warn-soft: rgba(240, 168, 58, .12); --bad: #f07174; --bad-soft: rgba(240, 113, 116, .12); --info: #6aaaf0; --info-soft: rgba(106, 170, 240, .12);
+--line: rgba(255, 255, 255, .08);
+color-scheme: dark; scroll-padding-top: 0; 
+}
+#dcMain, .dc-main [id], .dc-main a, .dc-main button, .dc-main summary, .dc-main [tabindex], .dc-side a, .dc-side summary, .dc-foot a { scroll-margin-top: 12px; }
+.dc { background: var(--bg); color: var(--text); font: 16px/1.65 var(--font); overflow-x: hidden; margin: 0; }
+@supports (overflow: clip){.dc { overflow-x: clip; }}
+.dc a { color: var(--brand-2); }
+.dc a:hover { text-decoration: underline; }
+.dc :focus-visible { outline: 2px solid var(--brand-2); outline-offset: 2px; border-radius: 6px; }
+.dc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.dc-skip { position: absolute; left: -999px; top: 8px; z-index: 50; background: var(--brand); color: var(--on-brand) !important; padding: 8px 14px; border-radius: 8px; }
+.dc-skip:focus { left: 12px; }
+.dc-wrap { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
+.dc-top { position: relative; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+.dc-topin { display: flex; align-items: center; gap: 14px; min-height: 64px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
+.dc-logo { display: inline-flex; align-items: center; gap: 9px; font: 800 18px/1 var(--font-display); color: var(--text) !important; text-decoration: none !important; }
+.dc-logo .logo-icon { width: 1.75rem; height: 1.75rem; }
+.dc-hc { color: var(--muted) !important; font-weight: 600; font-size: 14px; padding-left: 12px; border-left: 1px solid var(--border); }
+.dc-search { position: relative; flex: 1 1 260px; max-width: 460px; margin-left: auto; }
+.dc-search input { width: 100%; height: 40px; padding: 0 14px 0 38px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23a2a9c0' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 4 4'/%3E%3C/svg%3E") no-repeat 13px center; color: var(--text); font-size: 16px; }
+.dc-search input::placeholder { color: var(--muted); }
+.dc-results { position: absolute; left: 0; right: 0; top: 46px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 20px 50px -12px rgba(0, 0, 0, .6); max-height: min(70vh, 520px); overflow: auto; padding: 6px; z-index: 30; }
+.dc-results a { display: block; padding: 9px 11px; border-radius: 8px; color: var(--text) !important; text-decoration: none !important; }
+.dc-results a b { display: block; font-size: 15px; }
+.dc-results a span { display: block; font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dc-results a small { color: var(--brand-2); font-size: 12px; font-weight: 600; }
+.dc-results a.on, .dc-results a:hover { background: var(--brand-soft); }
+.dc-results .dc-none { padding: 12px; color: var(--muted); font-size: 14px; }
+.dc-toplinks { display: flex; align-items: center; gap: 14px; font-size: 14px; font-weight: 600; }
+.dc-toplinks a:not(.dc-btn) { color: var(--text) !important; }
+.dc-btn { background: var(--brand); color: var(--on-brand) !important; padding: 8px 14px; border-radius: 9px; text-decoration: none !important; }
+.dc-btn:hover { background: var(--brand-2); }
+.dc-layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 40px; padding-top: 28px; padding-bottom: 56px; align-items: start; }
+.dc-main { min-width: 0; outline: none; }
+.dc-side { position: sticky; top: 16px; max-height: max(160px, calc(100vh - 162px)); overflow: auto; font-size: 14px; padding-right: 4px; }
+.dc-sidebox > summary { display: none; }
+.dc-cat { border-bottom: 1px solid var(--line); padding: 6px 0; }
+.dc-cat > summary { cursor: pointer; list-style: none; display: flex; gap: 8px; align-items: center; font-weight: 700; color: var(--text); padding: 6px 4px; border-radius: 8px; }
+.dc-cat > summary::-webkit-details-marker { display: none; }
+.dc-cat > summary::after { content: ''; margin-left: auto; margin-right: 4px; width: 7px; height: 7px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); transition: transform .15s; }
+.dc-cat[open] > summary::after { transform: rotate(45deg); }
+.dc-cat ul { list-style: none; margin: 2px 0 6px; padding: 0 0 0 4px; }
+.dc-cat li a { display: block; padding: 5px 10px; border-radius: 7px; color: var(--muted) !important; line-height: 1.35; text-decoration: none !important; }
+.dc-cat li a:hover { color: var(--text) !important; background: var(--surface); }
+.dc-cat li a[aria-current="page"] { color: var(--text) !important; background: var(--brand-soft); font-weight: 600; }
+.dc-crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; padding: 0; font-size: 13px; color: var(--muted); }
+.dc-crumbs li + li::before { content: '›'; margin-right: 6px; color: var(--muted); }
+.dc-crumbs a { color: var(--muted) !important; }
+.dc-article { max-width: 68ch; }
+.dc h1 { font: 800 clamp(30px, 4.2vw, 44px)/1.1 var(--font-display); letter-spacing: -.03em; margin: 0 0 12px; text-wrap: balance; }
+.dc-lead { font-size: 18px; color: var(--muted); margin: 0 0 16px; }
+.dc-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 22px; font-size: 13px; }
+.dc-chip { background: var(--surface-2); border: 1px solid var(--border); padding: 3px 10px; border-radius: 99px; color: var(--muted); }
+.dc-toc { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; margin: 0 0 26px; font-size: 14px; }
+.dc-toc b { display: block; margin-bottom: 4px; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.dc-toc ul { margin: 0; padding-left: 18px; }
+.dc-toc li a { display: inline-block; padding: 4px 0; }
+.dc-body h2 { font: 700 24px/1.25 var(--font-display); letter-spacing: -.02em; margin: 34px 0 10px; }
+.dc-body h3 { font: 700 19px/1.3 var(--font-display); margin: 26px 0 8px; }
+.dc-body h4 { font-size: 16px; margin: 20px 0 6px; }
+.dc-body a, .dc-count a { text-decoration: underline; text-underline-offset: 2px; }
+.dc-body p, .dc-body ul, .dc-body ol { margin: 0 0 14px; }
+.dc-body ul { padding-left: 22px; }
+.dc-body li { margin: 4px 0; }
+.dc-body code { font: 14px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--surface-2); border: 1px solid var(--border); padding: 1px 6px; border-radius: 6px; overflow-wrap: anywhere; }
+.dc-body pre { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; overflow-x: auto; max-width: 100%; }
+.dc-body pre code { background: none; border: 0; padding: 0; white-space: pre; overflow-wrap: normal; }
+.dc-body li > ul { margin: 6px 0 0; padding-left: 20px; }
+.dc-shot { margin: 22px 0; }
+.dc-shot picture { display: block; }
+.dc-shot img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); box-shadow: 0 18px 50px -20px rgba(0, 0, 0, .7); }
+.dc-shot figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+.dc-callout { border: 1px solid var(--border); border-left: 4px solid var(--info); background: var(--info-soft); border-radius: 10px; padding: 12px 16px; margin: 18px 0; }
+.dc-callout b { display: block; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--info); margin-bottom: 2px; }
+.dc-callout p { margin: 0 !important; }
+.dc-helpful { max-width: 68ch; margin: 36px 0 0; padding: 18px 20px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.dc-helpful h2 { font: 700 17px/1.2 var(--font-display); margin: 0; }
+.dc-thumbs { display: flex; gap: 8px; }
+.dc-thumbs button { font: 600 14px/1 var(--font); color: var(--text); background: var(--surface-2); border: 1px solid var(--border); padding: 9px 14px; border-radius: 9px; cursor: pointer; }
+.dc-thumbs button:hover { border-color: var(--brand); }
+.dc-thumbs button[aria-pressed="true"] { background: var(--brand-soft); border-color: var(--brand); }
+.dc-thanks { margin: 0; color: var(--muted); font-size: 14px; flex-basis: 100%; }
+.dc-thanks:empty { display: none; }
+.dc-related { max-width: 68ch; margin-top: 32px; }
+.dc-related h2 { font: 700 20px/1.2 var(--font-display); margin: 0 0 12px; }
+.dc-related ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.dc-related a { display: block; padding: 12px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); text-decoration: none !important; }
+.dc-related a:hover { border-color: var(--brand); }
+.dc-related b { display: block; color: var(--text); }
+.dc-related span { display: block; color: var(--muted); font-size: 14px; }
+.dc-pn { max-width: 68ch; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 28px; }
+.dc-pn a { display: block; padding: 12px 16px; border: 1px solid var(--border); border-radius: 12px; text-decoration: none !important; min-width: 0; }
+.dc-pn a:hover { border-color: var(--brand); }
+.dc-pn small { display: block; color: var(--muted); font-size: 12px; }
+.dc-pn b { color: var(--text); display: block; overflow-wrap: anywhere; }
+.dc-next { text-align: right; }
+.dc-foot { border-top: 1px solid var(--line); padding: 22px 0 30px; font-size: 14px; color: var(--muted); }
+.dc-foot .dc-wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
+.dc-foot a { color: var(--muted) !important; }
+.dc-hc, .dc-foot a, .dc-catcard li a, .dc-crumbs a { display: inline-flex; align-items: center; min-height: 24px; min-width: 24px; }
+@media (max-width: 900px){.dc-layout { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-top: 16px; }
+.dc-side { position: static; max-height: none; overflow: visible; order: 2; }
+.dc-main { order: 1; }
+.dc-sidebox { border: 1px solid var(--border); border-radius: 12px; background: var(--surface); padding: 4px 12px; }
+.dc-sidebox > summary { display: block; cursor: pointer; font-weight: 700; padding: 10px 2px; }
+.dc-toplinks a:not(.dc-btn) { display: none; }
+.dc-skip, .dc-btn, .dc-popular a, .dc-foot a { display: inline-flex; align-items: center; min-height: 44px; }
+.dc-logo, .dc-sidebox > summary, .dc-cat > summary, .dc-thumbs button { min-height: 44px; }
+.dc-search input { height: 44px; }
+.dc-results { top: 50px; }
+.dc-cat li a { display: flex; align-items: center; min-height: 44px; }
+.dc-catcard li, .dc-toc li { margin: 0; }
+.dc-catcard li a, .dc-toc li a, .dc-crumbs a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+.dc-cat li a { padding-block: calc((44px - 1.35em) / 2); }
+.dc-catcard li a, .dc-toc li a { padding-block: calc((44px - 1.65em) / 2); }
+.dc-hc { display: inline-flex; align-items: center; min-height: 44px; border-left: 0; background: linear-gradient(var(--border), var(--border)) left center / 1px 23px no-repeat; }
+.dc-crumbs ol { align-items: center; margin-bottom: 6px; }}
+@media (max-width: 560px){.dc-hc { display: none; }
+.dc-search { order: 3; flex-basis: 100%; max-width: none; margin-left: 0; }
+.dc-toplinks { margin-left: auto; }
+.dc-pn { grid-template-columns: minmax(0, 1fr); }
+.dc-next { text-align: left; }
+.dc-lead { font-size: 17px; }}
+@media (prefers-reduced-motion: reduce){.dc-cat > summary::after { transition: none; }}</style>
+<script src="/docs/docs.js" defer></script>
+<link rel="canonical" href="https://fratercompany.com/docs/customer-list">
+<meta property="og:url" content="https://fratercompany.com/docs/customer-list">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+</head>
+<body class="dc" data-slug="customer-list">
+<a class="dc-skip" href="#dcMain">Skip to content</a>
+<header class="dc-top"><div class="dc-wrap dc-topin">
+  <a class="dc-logo" href="/"><svg class="logo-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.5 18.5H11.5a2 2 0 0 0-2 2V46.5M54.5 46.5V20.5a2 2 0 0 0-2-2h-4.5"/><path d="M5 46.5h54v2.5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M17 12.5h28l-3.5 13h-21z"/><path d="M31 12.5v13"/><path d="M45 12.5l2.3-5.5h4.2"/><circle cx="25" cy="33.5" r="2.6"/><circle cx="38" cy="33.5" r="2.6"/></svg>FraterCorp</a><a class="dc-hc" href="/docs/">Help center</a>
+  <!-- [html-validate-disable-next wcag/h32: results show as you type; Enter opens the top result or submits the one field] -->
+  <form class="dc-search" role="search" action="/docs/" method="get"><label class="dc-sr" for="dcQ">Search the Help center</label>
+    <input id="dcQ" name="q" type="text" enterkeyhint="search" role="combobox" aria-autocomplete="list" placeholder="Search help — e.g. FBA, reviews, Excel" autocomplete="off" spellcheck="false" aria-controls="dcResults" aria-expanded="false">
+    <!-- [html-validate-disable-next prefer-native-element: the ARIA combobox pattern needs a listbox of result links] -->
+    <div class="dc-results" id="dcResults" role="listbox" aria-label="Search results" hidden></div></form>
+  <nav class="dc-toplinks" aria-label="Site"><a class="dc-btn" href="/#early">Early access</a></nav>
+</div></header>
+<div class="dc-wrap dc-layout">
+<aside class="dc-side" aria-label="Help topics"><details class="dc-sidebox" open data-side data-fold><summary>Browse topics</summary>
+<details class="dc-cat"><summary><span aria-hidden="true">◧</span>Getting started</summary><ul><li><a href="/docs/welcome-tour">A quick tour of FraterCorp</a></li><li><a href="/docs/connect-your-store">Connect your store in one click</a></li><li><a href="/docs/connect-a-marketplace">How to connect a marketplace</a></li><li><a href="/docs/import-your-catalog">How to bring in your catalog and stock counts</a></li><li><a href="/docs/command-center">How to see your whole business at once in the Command Center</a></li><li><a href="/docs/store-apps-for-one-click-connect">Use your own Shopify or Amazon app for one-click connect</a></li><li><a href="/docs/choose-your-apps">How to choose your apps</a></li><li><a href="/docs/invite-your-team">How to invite your team</a></li><li><a href="/docs/turn-on-two-step-sign-in">How to turn on two-step sign-in</a></li><li><a href="/docs/live-excel-workbook">How to set up your daily Excel workbook</a></li><li><a href="/docs/connect-gmail-outlook-calendar-tasks-excel">Connect Gmail, Outlook, calendar, tasks and Excel in about 10 minutes</a></li><li><a href="/docs/report-downloads">Download ready-made Excel reports with charts</a></li><li><a href="/docs/find-anything-fast">Find anything fast: search, favorites and shortcuts</a></li><li><a href="/docs/install-on-your-phone">How to install FraterCorp on your phone or computer</a></li><li><a href="/docs/sheets-on-live-data">Work in Sheets with live data</a></li><li><a href="/docs/dashboards-and-reports">Dashboards and reports</a></li><li><a href="/docs/use-fratercorp-on-your-iphone">Use FraterCorp on your iPhone</a></li></ul></details>
+<details class="dc-cat"><summary><span aria-hidden="true">◎</span>Sell</summary><ul><li><a href="/docs/marketplace-pages">See how each marketplace is doing</a></li><li><a href="/docs/listings-and-prices">How to change prices on many channels at once</a></li><li><a href="/docs/set-up-repricing">How to set up automatic repricing safely</a></li><li><a href="/docs/create-a-listing">How to create and fix listings with product content</a></li><li><a href="/docs/listing-alerts">How to get alerts for Buy Box losses, hijackers, suppressed listings</a></li><li><a href="/docs/marketplace-news">Keep up with marketplace news and policy changes</a></li><li><a href="/docs/answer-reviews-safely">How to answer reviews with rule-checked replies</a></li><li><a href="/docs/email-campaigns">How to send newsletters and automatic emails to your own customers</a></li><li><a href="/docs/ads-acos-tacos">How to read your ad results: ACoS, ROAS and TACoS</a></li><li><a href="/docs/plan-sales-events">How to plan for Prime Day, Black Friday and other sales events</a></li><li><a href="/docs/competitor-research">How to research a competitor&#39;s keywords, traffic and ad spend</a></li><li><a href="/docs/point-of-sale">How to sell in person with Point of Sale</a></li><li><a href="/docs/find-where-to-sell-next">Find where to sell next</a></li><li><a href="/docs/b2b-wholesale-portal">How to give wholesale buyers their own ordering site</a></li><li><a href="/docs/social-marketing">How to plan and schedule social posts</a></li><li><a href="/docs/promotions">How to run promotions without losing money</a></li><li><a href="/docs/retail-edi">How to sell to retailers over EDI</a></li></ul></details>
+<details class="dc-cat" open><summary><span aria-hidden="true">👥</span>Orders &amp; service</summary><ul><li><a href="/docs/manage-orders">How to manage your orders</a></li><li><a href="/docs/customers-and-pipeline">Customers and your sales pipeline</a></li><li><a href="/docs/customer-list" aria-current="page">How to export your customer list to Excel</a></li><li><a href="/docs/backorders-holds-split-orders">How to handle backorders, holds, split orders and partial shipments</a></li><li><a href="/docs/order-routing-rules">How to choose which warehouse ships each order</a></li><li><a href="/docs/team-calendar">Use the team calendar</a></li><li><a href="/docs/one-inbox">How to answer every customer from one inbox</a></li><li><a href="/docs/sync-tasks-google-microsoft">Sync your tasks with Google Tasks or Microsoft To Do</a></li><li><a href="/docs/helpdesk">How to run customer service as tickets with reply deadlines</a></li><li><a href="/docs/customer-updates">How to send shipped and delivered emails automatically</a></li><li><a href="/docs/live-chat">How to add live chat to your own store</a></li><li><a href="/docs/customer-contact-rules">What each marketplace lets you send customers</a></li><li><a href="/docs/track-shipments">How to track parcels and freight (LTL / PRO numbers)</a></li><li><a href="/docs/buy-shipping-labels">How to buy shipping labels at the best rate</a></li><li><a href="/docs/shipping-costs">What does shipping really cost you?</a></li><li><a href="/docs/connect-shipping-carriers">How to connect UPS, USPS, FedEx, freight carriers and 3PL warehouses</a></li><li><a href="/docs/handle-returns">How to handle a return</a></li><li><a href="/docs/subscriptions-and-repeat-orders">How to set up subscriptions and repeat orders</a></li><li><a href="/docs/customer-portal">How to give customers a tracking and returns page</a></li></ul></details>
+<details class="dc-cat"><summary><span aria-hidden="true">📍</span>Stock &amp; warehouse</summary><ul><li><a href="/docs/inventory-basics">Stock levels, adjustments and bundles</a></li><li><a href="/docs/locations-and-transfers">How to use several warehouses and move stock between them</a></li><li><a href="/docs/cycle-counts">How to count your stock (cycle counts)</a></li><li><a href="/docs/lots-serials-expiry">How to track lots, serial numbers and expiry dates</a></li><li><a href="/docs/stock-value">How to see what your stock is worth (FIFO or average cost)</a></li><li><a href="/docs/pick-and-pack">How to pick and pack orders with a scanner or phone</a></li><li><a href="/docs/purchase-orders">How to buy stock from suppliers</a></li><li><a href="/docs/print-barcode-labels">How to print barcode labels (FNSKU, UPC, bins, cartons)</a></li><li><a href="/docs/vendor-emails-and-link">How to email RFQs and purchase orders to the right people</a></li><li><a href="/docs/receive-goods">How to receive a delivery with a barcode scanner</a></li><li><a href="/docs/customs-and-landed-cost">How to handle customs, duties and landed cost</a></li><li><a href="/docs/documents">How to keep supplier bills, certificates and contracts in one place</a></li><li><a href="/docs/reorder-forecast">How to know what to reorder and when</a></li><li><a href="/docs/quality-checks-and-holds">How to check deliveries and hold faulty stock</a></li><li><a href="/docs/dropshipping">How to dropship products straight from your supplier</a></li><li><a href="/docs/supplier-portal">How to let suppliers confirm POs and send tracking and invoices</a></li><li><a href="/docs/send-stock-to-amazon-fba">How to send stock to Amazon FBA</a></li><li><a href="/docs/fba-reimbursements">How to get paid back for lost and damaged FBA units</a></li><li><a href="/docs/fba-capacity-and-storage-fees">How to stay under FBA capacity and cut storage fees</a></li><li><a href="/docs/manufacturing">How to make products with bills of materials and manufacturing orders</a></li></ul></details>
+<details class="dc-cat"><summary><span aria-hidden="true">💰</span>Money</summary><ul><li><a href="/docs/see-your-real-profit">How to see your real profit per order and product</a></li><li><a href="/docs/invoices">How to create and send invoices</a></li><li><a href="/docs/books-accounting">Bookkeeping with Books: ledger, payouts, bank and sales tax</a></li><li><a href="/docs/profit-calculator">How to work out a product&#39;s profit before you sell it</a></li><li><a href="/docs/fixed-assets-and-year-end">Fixed assets, depreciation and year-end close</a></li><li><a href="/docs/connect-quickbooks">How to connect QuickBooks Online</a></li><li><a href="/docs/currencies">Selling in several currencies and group reports</a></li><li><a href="/docs/expenses">How to add, approve and pay back expenses</a></li><li><a href="/docs/plans-and-billing">Plans, billing and your free trial</a></li></ul></details>
+<details class="dc-cat"><summary><span aria-hidden="true">✦</span>AI</summary><ul><li><a href="/docs/ask-ai-assistant">How to ask the AI assistant about your business</a></li><li><a href="/docs/ai-agents">How AI agents work (and why you approve everything)</a></li></ul></details>
+<details class="dc-cat"><summary><span aria-hidden="true">🛡</span>Workspace &amp; security</summary><ul><li><a href="/docs/roles-and-permissions">Roles, permissions and the audit log</a></li><li><a href="/docs/automations">How to automate routine work with &quot;when … then …&quot; rules</a></li><li><a href="/docs/custom-fields">How to add your own fields to products, orders and customers</a></li><li><a href="/docs/approvals">How to require approval for big purchases, refunds and price changes</a></li><li><a href="/docs/teams-alerts-and-connections">Connections: Teams alerts, Gmail, Outlook, calendars and more</a></li><li><a href="/docs/knowledge">How to write your team&#39;s how-to pages (Knowledge)</a></li><li><a href="/docs/employees">How to manage your team (Employees)</a></li><li><a href="/docs/projects">How to plan a launch or Black Friday with Projects</a></li></ul></details>
+</details></aside>
+<main id="dcMain" class="dc-main" tabindex="-1">
+<nav class="dc-crumbs" aria-label="Breadcrumb"><ol><li><a href="/docs/">Help center</a></li><li><a href="/docs/#orders">Orders &amp; service</a></li><li aria-current="page">How to export your customer list to Excel</li></ol></nav>
+<article class="dc-article">
+<h1>How to export your customer list to Excel</h1>
+<p class="dc-lead">One list of everyone who ever ordered, with location, spend, segments and who you&#39;re allowed to market to.</p>
+<div class="dc-meta"><span class="dc-chip">Orders &amp; customers app</span></div>
+<nav class="dc-toc" aria-label="On this page"><b>On this page</b><ul><li><a href="#segments">Segments</a></li><li><a href="#who-you-can-market-to">Who you can market to</a></li><li><a href="#export-to-excel">Export to Excel</a></li><li><a href="#privacy-built-in">Privacy built in</a></li></ul></nav>
+<div class="dc-body">
+<p><strong>Customer list</strong> shows everyone who has ever ordered: name, email, phone, city, state, ZIP and country, first and last order, number of orders, units, lifetime value, average order value, channels and top products.</p>
+<figure class="dc-shot"><picture><source type="image/webp" srcset="/docs/img/studio-screens-customerlist.webp"><img src="/docs/img/studio-screens-customerlist.jpg" alt="The customer list with segments and marketing permission" width="1200" height="750" fetchpriority="high" decoding="async"></picture><figcaption>The customer list with segments and marketing permission</figcaption></figure>
+<h2 id="segments">Segments</h2>
+<p>Each customer gets an <strong>RFM</strong> score (how recently, how often, how much) and a segment: <strong>champions, loyal, new, at risk</strong> or <strong>lost</strong>.</p>
+<h2 id="who-you-can-market-to">Who you can market to</h2>
+<p>Every customer shows what you&#39;re allowed to do:</p>
+<ul><li><strong>Can market — opted in</strong>: a customer from your own channel who said yes to marketing.</li><li><strong>Service only — marketplace customer</strong>: an Amazon, Walmart, eBay (and so on) buyer. Order service only, never marketing.</li><li><strong>Service only — no consent</strong>: your own customer who hasn&#39;t said yes.</li></ul>
+<p>Marketplace email addresses that are relay addresses are flagged.</p>
+<h2 id="export-to-excel">Export to Excel</h2>
+<p>Click <strong>⬇ Download Excel</strong>. The workbook has sheets for all customers, the marketing list (opted-in only), by location, by channel, segments, new vs repeat by month, and a &quot;How to use this list&quot; sheet.</p>
+<div class="dc-callout dc-note" role="note"><b>Note</b><p>Only the owner, admins and roles that can edit customers can export. Every export is logged.</p></div>
+<h2 id="privacy-built-in">Privacy built in</h2>
+<ul><li>FraterCorp only uses what customers gave you: location, what they bought and where. It never guesses age, gender or other sensitive traits.</li><li>Amazon-only customers&#39; names and addresses are hidden once their orders are more than 30 days past delivery, as Amazon requires. Totals, state and country are kept.</li></ul>
+</div>
+</article>
+<section class="dc-helpful" aria-labelledby="dcHelpH"><h2 id="dcHelpH">Was this helpful?</h2><div class="dc-thumbs"><button type="button" data-vote="up" aria-pressed="false">👍 Yes</button><button type="button" data-vote="down" aria-pressed="false">👎 No</button></div><p class="dc-thanks" role="status" aria-live="polite"></p></section>
+<section class="dc-related" aria-labelledby="dcRelH"><h2 id="dcRelH">Related articles</h2><ul><li><a href="/docs/email-campaigns"><b>How to send newsletters and automatic emails to your own customers</b><span>Email customers who opted in on your own store — never marketplace buyers — with segments, a visual editor, flows and one-click unsubscribe.</span></a></li><li><a href="/docs/customer-contact-rules"><b>What each marketplace lets you send customers</b><span>Who tells the buyer about tracking on each channel, what you may send yourself, and what can get your account suspended.</span></a></li><li><a href="/docs/customers-and-pipeline"><b>Customers and your sales pipeline</b><span>A record for every customer with their orders and lifetime value, and a drag-and-drop board for bigger wholesale deals.</span></a></li></ul></section>
+<nav class="dc-pn" aria-label="Previous and next article"><a class="dc-prev" href="/docs/customers-and-pipeline"><small>← Previous</small><b>Customers and your sales pipeline</b></a><a class="dc-next" href="/docs/backorders-holds-split-orders"><small>Next →</small><b>How to handle backorders, holds, split orders and partial shipments</b></a></nav>
+</main>
+</div>
+<footer class="dc-foot"><div class="dc-wrap"><span>© 2026 FraterCorp · Help center</span><a href="/">Website</a><a href="/docs/">All articles</a></div></footer>
+</body>
+</html>

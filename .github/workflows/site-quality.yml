@@ -1,0 +1,77 @@
+# Website quality gate for fratercompany.com (this repo is the generated site; edit the sources in fratercorp-app and rebuild).
+# Runs on every push and pull request, and every Monday: Lighthouse on the key pages, on a phone and on a desktop (accessibility,
+# best practices and SEO must be 100 (median of 3 runs); performance fails under 95 and warns under 100, because shared CI machines
+# are slower and noisier than a real visitor's device; 404.html is checked for accessibility and best practices only, since it is noindex on purpose), and a
+# check of every page, image, CSS url() and in-page #anchor, and a check that every page is exactly what the fratercorp-app build wrote
+# (job "built"). A failure fails the run; the Lighthouse reports are attached to it.
+name: Site quality
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  # This repo is generated: fratercorp-app's scripts/publish-site.sh writes every page and stamps it with
+  # <meta name="generator" content="fratercorp-app build-share sha256-<hex>">, the SHA-256 of the page with that tag reading
+  # content="fratercorp-app build-share". A page without the mark, or whose content no longer matches it, was edited here by
+  # hand (it would be overwritten by the next publish): change the source in fratercorp-app and publish again instead.
+  built:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Every page comes from the fratercorp-app build (not edited here by hand)
+        run: |
+          node - <<'EOF'
+          const fs = require('fs'); const crypto = require('crypto'); const { execFileSync } = require('child_process');
+          const MARK = /<meta name="generator" content="fratercorp-app build-share sha256-([0-9a-f]{64})">/;
+          const BARE = '<meta name="generator" content="fratercorp-app build-share">';
+          const pages = execFileSync('git', ['ls-files', '-z', '--', '*.html'], { encoding: 'utf8' }).split('\0').filter(Boolean);
+          const bad = pages.includes('index.html') ? [] : ['index.html: missing'];
+          for (const p of pages) {
+            const t = fs.readFileSync(p, 'utf8'); const m = MARK.exec(t);
+            if (!m) bad.push(`${p}: no build mark (not written by fratercorp-app scripts/publish-site.sh)`);
+            else if (crypto.createHash('sha256').update(t.replace(m[0], BARE), 'utf8').digest('hex') !== m[1]) bad.push(`${p}: changed after the build`);
+          }
+          if (bad.length) {
+            console.error(`${bad.length} page(s) were not published from fratercorp-app. This repo is generated: make the change in fratercorp-app and run scripts/publish-site.sh (see CLAUDE.md).\n  ${bad.join('\n  ')}`);
+            process.exit(1);
+          }
+          console.log(`${pages.length} pages, each exactly as fratercorp-app built it`);
+          EOF
+  lighthouse:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [mobile, desktop]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Lighthouse CI, ${{ matrix.preset }} (3 runs per page, median kept)
+        run: npx --yes @lhci/cli@0.16.1 autorun ${{ matrix.preset == 'desktop' && '--collect.settings.preset=desktop' || '' }}
+      - name: Keep the reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports-${{ matrix.preset }}
+          path: .lighthouseci
+          include-hidden-files: true
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # linkinator serves this folder on http://127.0.0.1:<port>, so only that host is checked: a "(?!localhost)" skip would
+      # skip the site itself and pass without checking anything. Other sites and mailto: links are not fetched.
+      - name: 'Every page, image, CSS url() and in-page #anchor resolves'
+        run: npx --yes linkinator@8.1.0 . --recurse --clean-urls --check-css --check-fragments --skip '^https?://(?!127\.0\.0\.1)' --skip '^mailto:' --verbosity error
