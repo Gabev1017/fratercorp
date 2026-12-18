@@ -2,9 +2,9 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-kw4tkG4cLtrUJRdIYDGn/d09EvQounjMJ68I5qZCye0=' 'sha256-Qff1tRhdRNNU+bCfHxJCTyXWH/xVtfh9wS4p/6WI4Yg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-kw4tkG4cLtrUJRdIYDGn/d09EvQounjMJ68I5qZCye0=' 'sha256-euI0wnXkip061yYFT8Hiv9PqxE2OmQ2BssvRXqRLKrc='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="generator" content="fratercorp-app build-share sha256-cb5d95b378775e95f4f10096d9b64fabcecf1edcbf92dcc47d9604a7724edf05"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="fratercorp-app build-share sha256-0a39506dbc7fea3b6f119708d9860b8fb425da162ee0a4934a797b21b2a6368a"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FraterCorp — ERP + CRM for online sellers</title>
 <meta name="description" content="One back office for Amazon, Shopify, eBay, Walmart, WooCommerce, Etsy, TikTok Shop and Mercado Libre sellers: orders, stock, Excel and customers.">
 <meta property="og:type" content="website">
@@ -913,9 +913,44 @@ body.mkt::before { animation: none; }
 .mkt .fw-tool-how .fw-tools-foot a { color: var(--text); }
 .mkt .fw-tool { border-radius: 24px; }
 .mkt .fw-cmp-wrap .fw-cmp:focus-visible { outline-offset: -3px; }
-.fw-early-cta { margin-top: 0; }
-.mkt .fw-final .fw-early-alt { margin: 22px 0 0; font-size: 15px; color: var(--muted); overflow-wrap: anywhere; }
-.fw-early-alt a { color: var(--brand); text-decoration: underline; text-underline-offset: 2px; }
+.mkt .fw-ea { max-width: 760px; margin: 0 auto; padding: 28px; border-radius: 26px; text-align: left;
+background: linear-gradient(180deg, rgb(255 255 255 / .46), rgb(255 255 255 / .24)); border: 1px solid rgb(255 255 255 / .9);
+box-shadow: inset 0 1px 0 rgb(255 255 255 / .95), 0 24px 60px -30px rgb(60 40 100 / .45); }
+.mkt .fw-ea h3 { margin: 0 0 16px; font-size: 22px; color: var(--text); }
+.fw-ea-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.fw-ea-f { display: grid; gap: 6px; align-content: start; min-width: 0; }
+.fw-ea-wide { grid-column: 1 / -1; }
+.mkt .fw-ea label { font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--text); }
+.mkt .fw-ea .fw-ea-req { font-weight: 500; color: var(--muted); }
+.mkt .fw-ea :is(input, select) { width: 100%; min-width: 0; min-height: 48px; margin: 0; padding: 11px 14px; border: 1px solid #625a6c; border-radius: 14px;
+background: rgb(255 255 255 / .82); color: var(--text); font: inherit; font-weight: 400; line-height: 1.5; box-shadow: inset 0 1px 2px rgb(40 30 90 / .10); }
+.mkt .fw-ea :is(input, select):focus { border-color: var(--brand); }
+.mkt .fw-ea :is(input, select)[aria-invalid="true"] { border: 2px solid var(--bad); padding: 10px 13px; }
+.mkt .fw-ea ::placeholder { color: #5a5264; opacity: 1; }
+.mkt .fw-ea .fw-cta { justify-content: flex-start; margin-top: 18px; }
+.mkt .fw-ea .fw-cta .btn { white-space: normal; text-align: center; }
+.mkt .fw-final .fw-ea p { margin: 14px 0 0; font-size: 15px; line-height: 1.6; color: var(--muted); overflow-wrap: anywhere; }
+.mkt .fw-final .fw-ea .fw-ea-err { color: var(--bad); font-weight: 600; }
+.mkt .fw-final .fw-ea .fw-ea-status { color: var(--text); font-weight: 600; }
+.mkt .fw-final .fw-ea :is(.fw-ea-err, .fw-ea-status):empty { margin: 0; }
+.mkt .fw-final .fw-ea .fw-ea-alt { font-size: 14px; }
+.fw-ea-alt a { display: inline-flex; align-items: center; min-height: 24px; color: var(--brand); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.fw-ea-copy { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 28px; margin-left: 6px; padding: 2px 12px; vertical-align: middle;
+border: 1px solid #625a6c; border-radius: 99px; background: rgb(255 255 255 / .82); color: var(--text); font: inherit; font-size: 13px; font-weight: 600; line-height: 1.2; cursor: pointer; }
+.fw-ea-copy:hover { border-color: var(--brand); }
+html:not(.fw-js) .fw-ea :is(.fw-ea-grid, button, .fw-ea-js) { display: none; }
+html.fw-js .fw-ea-nojs { display: none; }
+@media (max-width: 960px){.fw-ea-alt a, .fw-ea-copy { min-height: 44px; }}
+@media (max-width: 640px){.mkt .fw-ea { padding: 20px; border-radius: 22px; }
+.fw-ea-grid { grid-template-columns: minmax(0, 1fr); }}
+@media (max-width: 480px){.mkt .fw-ea { margin-inline: -10px; padding: 18px 16px; }}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more){.mkt .fw-ea { background: #fffdf9; box-shadow: none; }
+.mkt .fw-ea :is(input, select, .fw-ea-copy) { background: #fff; }}
+@media (prefers-contrast: more){.mkt .fw-ea, .mkt .fw-ea :is(input, select, .fw-ea-copy) { border-color: var(--text); }
+.mkt .fw-ea :is(input, select)[aria-invalid="true"] { border-color: var(--bad); }}
+@media (forced-colors: active){.mkt .fw-ea { background: Canvas; border-color: CanvasText; box-shadow: none; }
+.mkt .fw-ea :is(input, select) { background: Field; color: FieldText; border-color: FieldText; box-shadow: none; }
+.mkt .fw-ea :is(input, select)[aria-invalid="true"] { border-color: Mark; }}
 .mkt .lg h2 { font-size: 1.375rem; line-height: 1.3; margin: 2em 0 .5em; letter-spacing: -.01em; }
 .mkt .lg h3 { font-size: 1.0625rem; line-height: 1.35; }
 .mkt .lg table { border-collapse: separate; border-spacing: 0; border-radius: 16px; overflow: hidden; }
@@ -1301,13 +1336,13 @@ animation: v4-rise var(--d, 4s) cubic-bezier(.33, 0, .2, 1) 1 both; }
   <div class="fw-head" data-reveal><span class="fw-kicker">Pricing</span><h2>Every app.<br><span>Every plan.</span></h2><p>Launch prices. The 14-day free trial (no credit card) opens at launch. Every plan includes every app; plans differ only by size. Orders are never blocked if you go over. Billed monthly through Stripe, cancel any time.</p></div>
   <div class="fw-pricing">
     <div class="fw-plan" data-reveal><h3>Starter</h3><p>For sellers getting organized</p><div class="fw-price">$29<small>/month</small></div>
-      <a href="mailto:cs@fratercompany.com?subject=FraterCorp%20early%20access%3A%20Starter%20plan&amp;body=Hi%20FraterCorp%20team%2C%0A%0AI%20would%20like%20an%20early%20look.%0A%0ACompany%3A%0AWhere%20we%20sell%3A%0AOrders%20per%20month%3A%0A" class="btn fw-btn-block">Request early access<span class="sr-only">, Starter plan</span></a>
+      <a href="#early" class="btn fw-btn-block" data-plan="Starter">Early access<span class="sr-only">, Starter plan</span></a>
       <ul><li>2 sales channels</li><li>Up to 1,000 SKUs</li><li>500 orders / month</li><li>2 team members</li><li>Every app included</li><li>Email support</li></ul></div>
     <div class="fw-plan fw-plan-top" data-reveal><span class="fw-flag">Recommended</span><h3>Growth</h3><p>For multichannel brands</p><div class="fw-price">$79<small>/month</small></div>
-      <a href="mailto:cs@fratercompany.com?subject=FraterCorp%20early%20access%3A%20Growth%20plan&amp;body=Hi%20FraterCorp%20team%2C%0A%0AI%20would%20like%20an%20early%20look.%0A%0ACompany%3A%0AWhere%20we%20sell%3A%0AOrders%20per%20month%3A%0A" class="btn primary fw-btn-block">Request early access<span class="sr-only">, Growth plan</span></a>
+      <a href="#early" class="btn primary fw-btn-block" data-plan="Growth">Early access<span class="sr-only">, Growth plan</span></a>
       <ul><li>Unlimited channels</li><li>Up to 25,000 SKUs</li><li>5,000 orders / month</li><li>10 team members</li><li>Every app included</li><li>Email support</li></ul></div>
     <div class="fw-plan" data-reveal><h3>Scale</h3><p>For high-volume operations</p><div class="fw-price">$199<small>/month</small></div>
-      <a href="mailto:cs@fratercompany.com?subject=FraterCorp%20early%20access%3A%20Scale%20plan&amp;body=Hi%20FraterCorp%20team%2C%0A%0AI%20would%20like%20an%20early%20look.%0A%0ACompany%3A%0AWhere%20we%20sell%3A%0AOrders%20per%20month%3A%0A" class="btn fw-btn-block">Request early access<span class="sr-only">, Scale plan</span></a>
+      <a href="#early" class="btn fw-btn-block" data-plan="Scale">Early access<span class="sr-only">, Scale plan</span></a>
       <ul><li>Unlimited channels</li><li>Unlimited SKUs</li><li>Unlimited orders</li><li>Unlimited team members</li><li>Every app included</li><li>Email support</li></ul></div>
   </div>
   <ul class="fw-trust" id="security" aria-label="Security" data-reveal><li><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Zm-1.2 13.4-3.5-3.5 1.4-1.4 2.1 2.1 4.9-4.9 1.4 1.4-6.3 6.3Z"/></svg>Encrypted credentials</li><li><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3V3Zm2 2v4h4V5H5Zm8-2h8v8h-8V3Zm2 2v4h4V5h-4ZM3 13h8v8H3v-8Zm2 2v4h4v-4H5Zm8-2h8v8h-8v-8Zm2 2v4h4v-4h-4Z"/></svg>Separate workspaces</li><li><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v2H2V6Zm0 4h20v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8Zm3 4v2h5v-2H5Z"/></svg>Stripe billing</li><li><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.5 4.6 3.4 7.5 8 8-4.6.5-7.5 3.4-8 8-.5-4.6-3.4-7.5-8-8 4.6-.5 7.5-3.4 8-8Zm7 12c.2 1.8 1.2 2.8 3 3-1.8.2-2.8 1.2-3 3-.2-1.8-1.2-2.8-3-3 1.8-.2 2.8-1.2 3-3Z"/></svg>You approve changes</li></ul>
@@ -1336,9 +1371,23 @@ animation: v4-rise var(--d, 4s) cubic-bezier(.33, 0, .2, 1) 1 both; }
 <section class="fw-ink fw-final" id="early"><div class="container">
   <div class="fw-final-in" data-reveal>
     <h2>Run every marketplace<br><span>from one place.</span></h2>
-    <p>Free 14-day trials open at launch. Email the FraterCorp team for an early look: we’ll reply within one business day with a walkthrough, and tell you the moment the trial opens. No credit card.</p>
-    <div class="fw-cta fw-early-cta"><a class="btn primary fw-btn-lg" href="mailto:cs@fratercompany.com?subject=FraterCorp%20early%20access&body=Hi%20FraterCorp%20team%2C%0A%0AI%20would%20like%20an%20early%20look.%0A%0ACompany%3A%0AWhere%20we%20sell%3A%0AOrders%20per%20month%3A%0A">Request early access</a><a class="btn fw-btn-glass fw-btn-lg" href="#film">Watch the 80-second film</a></div>
-    <p class="fw-early-alt">Our address: cs@fratercompany.com · Try the free <a href="profit-calculator.html">profit calculator</a></p>
+    <p>Free 14-day trials open at launch. Get early access and we set up your workspace with you.</p>
+    <form class="fw-ea" id="eaForm" method="dialog" novalidate aria-labelledby="eaTitle" data-to="sales@fratercompany.com">
+      <h3 id="eaTitle">Get early access</h3>
+      <div class="fw-ea-grid">
+        <div class="fw-ea-f"><label for="eaName">Name <span class="fw-ea-req">(required)</span></label><input id="eaName" name="name" type="text" autocomplete="name" required></div>
+        <div class="fw-ea-f"><label for="eaEmail">Work email <span class="fw-ea-req">(required)</span></label><input id="eaEmail" name="email" type="email" autocomplete="email" required></div>
+        <div class="fw-ea-f"><label for="eaStore">Store or brand</label><input id="eaStore" name="store" type="text" autocomplete="organization"></div>
+        <div class="fw-ea-f"><label for="eaOrders">Orders per month</label><select id="eaOrders" name="orders"><option value="">Choose</option><option>Under 500</option><option>500 to 5,000</option><option>5,000 to 25,000</option><option>Over 25,000</option></select></div>
+        <div class="fw-ea-f fw-ea-wide"><label for="eaChannels">Where you sell</label><input id="eaChannels" name="channels" type="text" placeholder="Amazon, Shopify, eBay ..."></div>
+      </div>
+      <input type="hidden" name="plan" id="eaPlan">
+      <p class="fw-ea-err" id="eaErr" role="alert"></p>
+      <div class="fw-cta"><button type="submit" class="btn primary fw-btn-lg">Request early access</button><a href="#film" class="btn fw-btn-glass fw-btn-lg">Watch the 80-second film</a></div>
+      <p class="fw-ea-status" id="eaStatus" role="status"></p>
+      <p class="fw-ea-alt" id="eaDone"><span class="fw-ea-js">Your email app opens with the request ready to send. Or write to us directly:</span><span class="fw-ea-nojs">For early access, write to us directly:</span> <a href="mailto:sales@fratercompany.com">sales@fratercompany.com</a> <button type="button" class="fw-ea-copy" data-copy="sales@fratercompany.com">Copy<span class="sr-only"> sales@fratercompany.com</span></button><span class="sr-only" id="eaCopied" role="status"></span></p>
+      <p class="fw-ea-alt" id="signin">Already have a workspace? Sign-in opens at launch. For your login link, email <a href="mailto:cs@fratercompany.com">cs@fratercompany.com</a>.</p>
+    </form>
   </div>
 </div></section>
 </main>
@@ -1740,6 +1789,70 @@ document.body.classList.add('mkt');
   const wideMq = window.matchMedia('(min-width: 961px)');
   const onWide = () => { if (wideMq.matches && menu.classList.contains('mm-open')) { close(); shut(); } };
   if (wideMq.addEventListener) wideMq.addEventListener('change', onWide); else if (wideMq.addListener) wideMq.addListener(onWide);
+})();
+
+/* ---------- Early access form (preview builds: build-share.mjs writes the form #eaForm into the closing card; the live build has none,
+   so nothing here runs there). The owner's form (Pages main fe195bf): a valid request opens the visitor's email app with a message to
+   the form's data-to address (sales@): subject "Early access: <store or name>", one line per field ("-" when left blank), "Plan: <name>"
+   when a plan button led here, then "I would like early access to FraterCorp." Nothing is sent to a server or stored.
+   Checks: a name, and an email the field itself accepts (required, type=email) that also has a "." after the @. A refused send names the
+   problem in the alert (#eaErr), marks each bad field aria-invalid and ties the alert to it (aria-describedby), and focuses the first
+   one; the fields are re-checked as they change from then on. The status line (#eaStatus) and the Copy result (#eaCopied) are live
+   regions, emptied first so a repeat is announced again. Element ids and data attributes only (no class names here: build-share
+   keeps a CSS rule on a page when the page's text, inline scripts included, names its classes). ---------- */
+(() => {
+  const f = document.getElementById('eaForm'); if (!f) return;
+  const $id = (i) => document.getElementById(i);
+  const err = $id('eaErr'), status = $id('eaStatus'), copied = $id('eaCopied'), plan = $id('eaPlan');
+  const name = f.elements.name, email = f.elements.email, to = f.dataset.to;
+  if (!err || !status || !name || !email || !to) return;
+  f.noValidate = true;
+  const val = (n) => (f.elements[n] ? String(f.elements[n].value) : '').trim();
+  const say = (el, t) => { if (!el) return; el.textContent = ''; if (t) setTimeout(() => { el.textContent = t; }, 60); };
+  const MSG = 'Add your name and a valid work email.';
+  const tie = (el, bad) => {
+    const ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter((x) => x && x !== err.id);
+    if (bad) { el.setAttribute('aria-invalid', 'true'); ids.push(err.id); } else el.removeAttribute('aria-invalid');
+    if (ids.length) el.setAttribute('aria-describedby', ids.join(' ')); else el.removeAttribute('aria-describedby');
+  };
+  const check = () => {
+    const bad = [];
+    if (!val('name')) bad.push(name);
+    if (!email.validity.valid || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val('email'))) bad.push(email);
+    tie(name, bad.includes(name)); tie(email, bad.includes(email));
+    const t = bad.length ? MSG : ''; if (err.textContent !== t) err.textContent = t; // unchanged text is not announced again on every key
+    return bad;
+  };
+  let refused = false;
+  f.addEventListener('input', () => { if (refused) check(); });
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const bad = check();
+    if (bad.length) { refused = true; say(status, ''); bad[0].focus(); return; }
+    const store = val('store'), chosen = plan ? val('plan') : '';
+    const body = ['Name: ' + val('name'), 'Email: ' + val('email'), 'Store or brand: ' + (store || '-'), 'Orders per month: ' + (val('orders') || '-'),
+      'Where I sell: ' + (val('channels') || '-'), ...(chosen ? ['Plan: ' + chosen] : []), '', 'I would like early access to FraterCorp.'].join('\n');
+    location.href = 'mailto:' + to + '?subject=' + encodeURIComponent('Early access: ' + (store || val('name'))) + '&body=' + encodeURIComponent(body);
+    say(status, 'Request ready in your email app: press Send there. Nothing opened? Email ' + to + ' instead.');
+  });
+  // Copy the address: "Copied" on the button for 2 s and announced; if the clipboard is blocked, the address is selected instead
+  f.querySelectorAll('button[data-copy]').forEach((b) => b.addEventListener('click', () => {
+    const t = b.dataset.copy; const label = b.firstChild; const link = f.querySelector('a[href="mailto:' + t + '"]');
+    const done = () => { if (label && label.nodeType === 3) { label.nodeValue = 'Copied'; clearTimeout(b.fcT); b.fcT = setTimeout(() => { label.nodeValue = 'Copy'; }, 2000); } say(copied, 'Copied ' + t); };
+    const pick = () => { if (link) { const r = document.createRange(); r.selectNodeContents(link); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } say(copied, 'Copying is blocked here, so the address is selected: copy it with your device’s Copy command.'); };
+    try { (navigator.clipboard && window.isSecureContext ? navigator.clipboard.writeText(t) : Promise.reject()).then(done, pick); } catch (e) { pick(); }
+  }));
+  // "Early access" links on this page (header, hero, plan buttons) jump to the form; a plan button also names its plan in the request.
+  // Once the jump has scrolled, the Name field takes focus (the browser scrolls it into view only if needed, below the sticky header).
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href="#early"]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (plan && a.dataset.plan) plan.value = a.dataset.plan;
+    let left = true;
+    const go = () => { if (!left) return; left = false; window.removeEventListener('scrollend', go); name.focus(); };
+    if ('onscrollend' in window) window.addEventListener('scrollend', go);
+    setTimeout(go, 'onscrollend' in window ? 1000 : 450);
+  });
 })();
 
 /* ---------- Liquid glass (from the published site, 2026-11-29): pointer light on the small glass controls (all browsers with a fine
