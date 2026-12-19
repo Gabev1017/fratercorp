@@ -148,3 +148,12 @@
   const pick = () => { const b = fb.find((x) => x.dataset.cat.toLowerCase() === decodeURIComponent(location.hash.slice(1)).toLowerCase()); if (b) b.click(); };
   if (fb.length) { pick(); addEventListener('hashchange', pick); }
 })();
+
+/* phone menu: close on Escape, outside tap, or link tap */
+(function () {
+  var m = document.querySelector('.mnav');
+  if (!m) return;
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && m.open) { m.open = false; m.querySelector('summary').focus(); } });
+  document.addEventListener('click', function (e) { if (m.open && !m.contains(e.target)) m.open = false; });
+  m.addEventListener('toggle', function () { m.querySelector('summary').setAttribute('aria-label', m.open ? 'Close menu' : 'Open menu'); });
+})();
