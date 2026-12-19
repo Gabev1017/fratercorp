@@ -1583,6 +1583,14 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
   .pr-crumbs a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
   .az-dir, .eb-way-tag, .wm-price-tag, .tt-map-h span, .az-logo.ml-logo, .ml-msg small, .ml-rules li > em { font-size: 12px; }
   .pc-how td small { font-size: 12px; line-height: 1.4; }
+
+/* Phone touch targets (same rules as the other pages, Front-end bot 2026-12-19) */
+.mm-burger { width: 44px; height: 44px; }
+@media (max-width: 760px) {
+  .mkt .site-nav .btn.primary { min-height: 44px; }
+  .fw-foot nav { gap: 0; }
+  .fw-foot nav a { display: flex; align-items: center; min-height: 44px; }
+}
 </style>
 </head>
 <body class="mkt">

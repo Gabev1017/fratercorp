@@ -1554,6 +1554,14 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
   .sp-lede { font-size: 1.02rem; }
 }
 @media (prefers-reduced-motion: reduce) { .sp-route, .sp-route i, .sp-q summary::after { transition: none; } .sp-route:hover { transform: none; } }
+
+/* Phone touch targets (same rules as the other pages, Front-end bot 2026-12-19) */
+.mm-burger { width: 44px; height: 44px; }
+@media (max-width: 760px) {
+  .mkt .site-nav .btn.primary { min-height: 44px; }
+  .fw-foot nav { gap: 0; }
+  .fw-foot nav a { display: flex; align-items: center; min-height: 44px; }
+}
 </style>
 </head>
 <body class="mkt">
