@@ -245,3 +245,5 @@ h1 { font-size: clamp(2rem, 4.4vw, 3.1rem); font-weight: 800; margin: 0 0 14px; 
 .foot nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .foot a { color: var(--muted); }
 @media print { html, body { background: #fff; } body::before, .bar, .clip, .toc-side, .cta, .related { display: none; } .glass { box-shadow: none; border: 0; background: #fff; } }
+/* Very narrow phones (360px and under): the header can't fit the gold button and the menu, so the button moves into the menu (it already has an early-access link). */
+@media (max-width: 370px) { .bar-in > .btn.gold { display: none; } .mnav { margin-left: auto; } }
