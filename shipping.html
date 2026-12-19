@@ -1973,6 +1973,11 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
   .pr-crumbs a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
   .az-dir, .eb-way-tag, .wm-price-tag, .tt-map-h span, .az-logo.ml-logo, .ml-msg small, .ml-rules li > em { font-size: 12px; }
   .pc-how td small { font-size: 12px; line-height: 1.4; }
+
+  /* 320px phones (2026-12-19): long status pills like "EasyPost / ShipStation" wrap inside the card */
+  @media (max-width: 22.5rem) { .sh-v { white-space: normal; max-width: 100%; } }
+  /* Phones (2026-12-19): the table turns into cards (display:block), which left the caption as a 90px table-caption column, one word per line */
+  @media (max-width: 47.99rem) { .sh-mx caption { display: block; width: auto; } }
 </style>
 </head>
 <body class="mkt">
