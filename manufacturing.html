@@ -2010,6 +2010,11 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
     .mf-tl-cell::before { content: attr(data-d); position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
     .mf-bar { padding: 0 6px; font-size: 11.5px; }
   }
+  @media (max-width: 22.49rem) {
+    .mf-tl-cell { padding-left: 40px; }
+    .mf-tl-cell::before { left: 8px; }
+    .mf-bar { padding: 0 4px; font-size: 11px; letter-spacing: -.01em; }
+  }
   .mf-phone-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: center; }
   @media (min-width: 60rem) { .mf-phone-wrap { grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; } }
   .mkt .mf-phone { justify-self: center; width: min(300px, 78vw); margin: 0; padding: 10px; border-radius: 40px; }
