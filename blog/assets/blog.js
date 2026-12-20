@@ -157,3 +157,10 @@
   document.addEventListener('click', function (e) { if (m.open && !m.contains(e.target)) m.open = false; });
   m.addEventListener('toggle', function () { m.querySelector('summary').setAttribute('aria-label', m.open ? 'Close menu' : 'Open menu'); });
 })();
+// Marketplaces dropdown (2026-12-20): close on Escape and on a click outside
+(function () {
+  var d = document.querySelector('.mk');
+  if (!d) return;
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && d.open) { d.open = false; d.querySelector('summary').focus(); } });
+  document.addEventListener('click', function (e) { if (d.open && !d.contains(e.target)) d.open = false; });
+})();

@@ -53,6 +53,29 @@ a:hover { color: var(--brand-2); text-decoration-thickness: 2px; }
 .btn.clear { color: var(--text); background: rgb(255 255 255 / .35); border-color: rgb(255 255 255 / .8); box-shadow: var(--rim); }
 @media (max-width: 760px) { .bar nav a:not(.keep) { display: none; } .bar-in { gap: 8px; padding-left: 14px; } .bar .btn { padding: 9px 14px; } }
 @media (max-width: 420px) { .bar nav { display: none; } .bar .btn { margin-left: auto; } }
+/* desktop header matches the site (2026-12-20): Marketplaces dropdown, Sign in, Start free trial */
+.bar nav { align-items: center; }
+.mk { position: relative; }
+.mk > summary { list-style: none; display: inline-flex; align-items: center; gap: 4px; padding: 8px 12px; border-radius: 99px; cursor: pointer; font-size: .92rem; font-weight: 500; color: var(--text); }
+.mk > summary::-webkit-details-marker { display: none; }
+.mk > summary svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+.mk[open] > summary svg { transform: rotate(180deg); }
+.mk > summary:hover, .mk[open] > summary { background: rgb(242 223 187 / .6); }
+.mk > summary:focus-visible, .signin:focus-visible { outline: 2px solid #8a5a24; outline-offset: 2px; }
+.bar .mk-panel { position: absolute; left: 50%; top: calc(100% + 18px); width: 360px; transform: translateX(-50%); padding: 14px; border-radius: 22px;
+  background: rgb(255 251 246 / .97); border: 1px solid rgb(255 255 255 / .9); box-shadow: 0 1px 0 rgb(255 255 255 / .9) inset, 0 24px 48px -18px rgb(90 60 30 / .35); animation: mnavIn .18s ease-out; }
+.bar .mk-panel .mk-h { margin: 4px 6px 8px; font: 700 .72rem/1 var(--font); letter-spacing: .08em; text-transform: uppercase; color: #8a5a24; }
+.bar .mk-panel .mk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+.bar nav .mk-panel a { display: block; padding: 10px; border-radius: 12px; }
+.bar nav .mk-panel a.mk-all { margin-top: 8px; padding: 11px 10px; border-top: 1px solid var(--line); border-radius: 0 0 12px 12px; color: #8a5a24; font-weight: 600; }
+.signin { padding: 8px 6px; color: var(--text); text-decoration: none; font-size: .92rem; font-weight: 600; white-space: nowrap; }
+.signin:hover { text-decoration: underline; text-underline-offset: 3px; }
+.bar nav a, .mk > summary { white-space: nowrap; }
+@media (max-width: 1000px) { .bar nav a.opt { display: none; } }
+@media (max-width: 900px) { .signin { display: none; } }
+@media (max-width: 760px) { .mk, .signin { display: none; } }
+@media (prefers-reduced-motion: reduce) { .bar .mk-panel { animation: none; } .mk > summary svg { transition: none; } }
+.bar .mnav-panel .mnav-signin { display: block; margin: 6px 0 8px; padding: 11px 10px; border-radius: 12px; text-align: center; font-weight: 600; color: var(--text); text-decoration: none; background: rgb(255 255 255 / .6); border: 1px solid var(--line); }
 /* phone menu (2026-12-19): the top links hide under 760px, so phones get a glass menu instead of a dead end */
 .mnav { display: none; position: relative; }
 .mnav > summary { list-style: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 99px; cursor: pointer;
