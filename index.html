@@ -889,6 +889,7 @@ body.mkt { font-size: 16px; line-height: 1.6; text-rendering: optimizeLegibility
 /* ---------- Film ---------- */
 .fw-film-frame { border-radius: var(--r-xl); overflow: hidden; border: 1px solid var(--border); box-shadow: 0 40px 90px -40px rgba(212, 178, 106, .6); background: #000; aspect-ratio: 16 / 9; }
 .fw-film-frame video { width: 100%; height: 100%; display: block; object-fit: cover; }
+.fw-film-frame:has(video:focus-visible) { outline: 3px solid var(--brand); outline-offset: 3px; }
 
 /* ---------- Compare ---------- */
 .fw-cmp { overflow-x: auto; border-radius: var(--r-lg); border: 1px solid var(--border); background: var(--surface); }
