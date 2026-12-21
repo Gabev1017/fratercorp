@@ -2,7 +2,7 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-gYGbFUz4ErdLkVr9EtIwH7ETFM8S5XlSwPtUlJYdThQ=' 'sha256-iUeCPdu1kinhnh5r3NADZivrUSMgNxNFkmS9p0I3O7g=' 'sha256-pDlarTh+HvQ2csDJ3gTVSqlLBgETCcMzjC3jKPM58j0=' 'sha256-j0TZvrI+ShvX27i6F2nncAlQn46Pq3GJzATcBPh+3q4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-gYGbFUz4ErdLkVr9EtIwH7ETFM8S5XlSwPtUlJYdThQ=' 'sha256-VjRQN6dXDl0xTmMOB08tAdxuImXzMMX1uS3A/fhX9EM=' 'sha256-pDlarTh+HvQ2csDJ3gTVSqlLBgETCcMzjC3jKPM58j0=' 'sha256-j0TZvrI+ShvX27i6F2nncAlQn46Pq3GJzATcBPh+3q4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="generator" content="fratercorp-app build-share sha256-12545a94597b66d8db7b2b0f3c2ed32432911971e4688f834f4def7193b0d269"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Marketplace profit calculator — FraterCorp</title>
@@ -2080,6 +2080,12 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
         <div class="pc-scroll"><table><thead><tr><th scope="col">Marketplace</th><th scope="col">Fee</th><th scope="col">Source</th></tr></thead><tbody id="fee-rows"></tbody></table></div>
         <p class="pc-hint" id="fee-checked"></p>
       </details>
+
+      <form class="pc-email" aria-label="Email me my results">
+        <label for="in-email">Email me my results</label>
+        <div class="pc-erow"><input id="in-email" type="email" autocomplete="email" placeholder="Email address" required aria-describedby="email-note"><button type="submit" class="btn ghost">Send</button></div>
+        <p class="pc-hint" id="email-note">Opens your email app with your results and a link back to them. We get a copy so we can help you price it.</p>
+      </form>
     </div>
   </main>
 </div>
@@ -2390,6 +2396,15 @@ html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-bad
     $('calc').addEventListener('change', (e) => { touched = true; normalize(e.target); render(); });
     $('calc').addEventListener('submit', (e) => e.preventDefault());
     window.addEventListener('hashchange', () => { if (fillFromHash()) render(); }); // a shared link pasted into this tab (replaceState never fires this)
+    document.querySelector('.pc-email')?.addEventListener('submit', (e) => { // no backend yet: email the results through the visitor's own mail app, copy to FraterCorp
+      e.preventDefault();
+      const to = $('in-email').value.trim(); if (!to) return;
+      const f = read(); writeHash(f);
+      const url = location.href.split('#')[0] + '#' + toHash(f);
+      const body = ($('best')?.innerText || '').trim() + '\n\nOpen your numbers again: ' + url + '\n\nGet FraterCorp early access: https://fratercompany.com/#early';
+      location.href = 'mailto:' + encodeURIComponent(to) + '?cc=cs@fratercompany.com&subject=' + encodeURIComponent('My FraterCorp profit results') + '&body=' + encodeURIComponent(body);
+      say('Your email app opened with your results.');
+    });
     $('share').addEventListener('click', async () => {
       const f = read(); touched = true; writeHash(f);
       const url = location.href.split('#')[0] + '#' + toHash(f);
