@@ -62,11 +62,17 @@
       '<div class="dots" data-dots>' + steps.map((s, i) => '<button type="button" aria-label="Step ' + (i + 1) + ': ' + esc(s.caption) + '"></button>').join('') + '</div>' +
       '<div class="win-cap" aria-live="polite"><span class="n" data-n></span><p data-cap></p></div></div>';
     const $ = (s) => stage.querySelector(s);
-    const body = $('[data-body]'), sc = $('[data-scene]'), cur = $('[data-cursor]'), dots = [...$('[data-dots]').children];
+    const body = $('[data-body]'), sc = $('[data-scene]'), cur = $('[data-cursor]'), dots = [...$('[data-dots]').children], cap = $('.win-cap');
     const playBtn = root.querySelector('[data-play]');
+    // Phones (as blog.css): the step bars are too narrow for a 44 px target, so they show progress only; Previous / Next step do the stepping
+    const PHONE = matchMedia('(max-width: 760px)'), dotsBox = $('[data-dots]');
+    const phoneDots = () => { if (PHONE.matches) dotsBox.setAttribute('aria-hidden', 'true'); else dotsBox.removeAttribute('aria-hidden'); dots.forEach((d) => { d.tabIndex = PHONE.matches ? -1 : 0; }); };
+    PHONE.addEventListener?.('change', phoneDots); phoneDots();
     let i = 0, timer = 0, subs = [], playing = !RM.matches, visible = false;
-    const later = (fn, ms) => subs.push(setTimeout(fn, RM.matches ? 0 : ms));
-    const clearSubs = () => { subs.forEach(clearTimeout); subs = []; };
+    const later = (fn, ms) => { const s = { fn, done: false }; s.t = setTimeout(() => { s.done = true; fn(); }, RM.matches ? 0 : ms); subs.push(s); };
+    const clearSubs = () => { subs.forEach((s) => clearTimeout(s.t)); subs = []; };
+    // Pause (WCAG 2.2.2): the step on screen jumps to its end state at once, so nothing keeps moving after the press
+    const finish = () => { while (subs.length) { const run = subs; subs = []; run.forEach((s) => { clearTimeout(s.t); if (!s.done) { s.done = true; s.fn(); } }); } };
     const moveCursor = (el, tap) => {
       if (!el) return;
       const b = body.getBoundingClientRect(), r = el.getBoundingClientRect();
@@ -109,10 +115,14 @@
     }
     function setPlaying(p) {
       playing = p; root.classList.toggle('paused', !p);
-      if (playBtn) { playBtn.textContent = p ? 'Pause' : 'Play'; playBtn.setAttribute('aria-pressed', String(!p)); }
+      // the label says what a press does, so no aria-pressed on top (a toggle's name must not change), as the home page's Pause
+      if (playBtn) playBtn.textContent = p ? 'Pause' : 'Play';
+      // the caption is announced only when the reader moves the steps, not every few seconds while it plays (ARIA carousel pattern)
+      cap.setAttribute('aria-live', p ? 'off' : 'polite');
       clearTimeout(timer);
-      if (p && visible && !document.hidden) show(i);
+      if (p && visible && !document.hidden) show(i); else if (!p) finish();
     }
+    playBtn?.removeAttribute('aria-pressed');
     dots.forEach((d, k) => d.addEventListener('click', () => { setPlaying(false); show(k); }));
     root.querySelector('[data-prev]')?.addEventListener('click', () => { setPlaying(false); show(i - 1); });
     root.querySelector('[data-next]')?.addEventListener('click', () => { setPlaying(false); show(i + 1); });
@@ -147,4 +157,20 @@
   }));
   const pick = () => { const b = fb.find((x) => x.dataset.cat.toLowerCase() === decodeURIComponent(location.hash.slice(1)).toLowerCase()); if (b) b.click(); };
   if (fb.length) { pick(); addEventListener('hashchange', pick); }
+})();
+
+/* phone menu: close on Escape, outside tap, or link tap */
+(function () {
+  var m = document.querySelector('.mnav');
+  if (!m) return;
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && m.open) { m.open = false; m.querySelector('summary').focus(); } });
+  document.addEventListener('click', function (e) { if (m.open && !m.contains(e.target)) m.open = false; });
+  m.addEventListener('toggle', function () { m.querySelector('summary').setAttribute('aria-label', m.open ? 'Close menu' : 'Open menu'); });
+})();
+// Marketplaces dropdown (2026-12-20): close on Escape and on a click outside
+(function () {
+  var d = document.querySelector('.mk');
+  if (!d) return;
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && d.open) { d.open = false; d.querySelector('summary').focus(); } });
+  document.addEventListener('click', function (e) { if (d.open && !d.contains(e.target)) d.open = false; });
 })();
