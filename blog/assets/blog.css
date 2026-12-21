@@ -270,3 +270,20 @@ h1 { font-size: clamp(2rem, 4.4vw, 3.1rem); font-weight: 800; margin: 0 0 14px; 
 @media print { html, body { background: #fff; } body::before, .bar, .clip, .toc-side, .cta, .related { display: none; } .glass { box-shadow: none; border: 0; background: #fff; } }
 /* Very narrow phones (360px and under): the header can't fit the gold button and the menu, so the button moves into the menu (it already has an early-access link). */
 @media (max-width: 370px) { .bar-in > .btn.gold { display: none; } .mnav { margin-left: auto; } }
+
+/* Site footer on blog pages (2026-12-21): same four columns as every other page */
+.sitefoot { margin-top: 72px; padding: 56px 0 calc(28px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); font-size: .9rem; }
+.sitefoot .wrap { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 32px; align-items: start; }
+.sitefoot .sf-brand p { margin: 14px 0 0; }
+.sitefoot nav { display: flex; flex-direction: column; flex-wrap: nowrap; gap: 10px; }
+.sitefoot .sf-h { margin: 0 0 4px; color: var(--text); font: 700 .875rem/1.2 var(--display); letter-spacing: -.01em; }
+.sitefoot nav a { color: var(--muted); text-decoration: none; }
+.sitefoot nav a:hover { color: var(--text); text-decoration: underline; }
+.sitefoot .sf-soon { font-size: .82rem; color: var(--muted); }
+.sitefoot .sf-base { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-top: 24px; margin-top: 16px; border-top: 1px solid var(--line); font-size: .82rem; }
+@media (max-width: 900px) { .sitefoot .wrap { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sitefoot .sf-brand { grid-column: 1 / -1; } }
+@media (max-width: 640px) {
+  .sitefoot .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+  .sitefoot nav { gap: 0; }
+  .sitefoot nav a { display: flex; align-items: center; min-height: 44px; }
+}
