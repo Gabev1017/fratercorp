@@ -2,9 +2,9 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-kw4tkG4cLtrUJRdIYDGn/d09EvQounjMJ68I5qZCye0=' 'sha256-e0HHRZG+5BtlhLgFZiJPcZf9ZBAgqXW/Tq3GTD/YZD4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-kw4tkG4cLtrUJRdIYDGn/d09EvQounjMJ68I5qZCye0=' 'sha256-rHfgQt92lZgW89IiwwoC63D5UXIjgCu1MGN/iBxYfV4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="generator" content="fratercorp-app build-share sha256-a1cc020cee763a1558eb086ae38fca9e6160145448502c3fe3547618c3b77c43"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="fratercorp-app build-share sha256-cce1e385df8fa547cc43654e136c3fb654a052207bb9a8a22919bda47436b0d8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FraterCorp — ERP + CRM for online sellers</title>
 <meta name="description" content="One back office for Amazon, Shopify, eBay, Walmart, WooCommerce, Etsy, TikTok Shop and Mercado Libre sellers: orders, stock, Excel and customers.">
 <meta property="og:type" content="website">
@@ -27,7 +27,7 @@
 <link rel="icon" type="image/svg+xml" href="/img/brand/favicon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/screens/dashboard-1440.webp" imagesrcset="img/screens/dashboard-640.webp 640w, img/screens/dashboard-960.webp 960w, img/screens/dashboard-1440.webp 1440w" imagesizes="(min-width: 1180px) 1100px, 94vw" fetchpriority="high">
 <script>document.documentElement.classList.add('fw-js')</script>
 <style>
@@ -69,6 +69,7 @@ label { display: block; font-size: .75rem; font-weight: 600; color: var(--muted)
 .btn:hover { border-color: var(--brand); }
 .btn.primary { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
 .btn.primary:hover { background: var(--brand-2); }
+.btn.ghost { border-color: transparent; background: transparent; }
 .btn:disabled { opacity: .5; cursor: default; }
 .muted { color: var(--muted); }
 .small { font-size: .75rem; }
@@ -83,11 +84,6 @@ label { display: block; font-size: .75rem; font-weight: 600; color: var(--muted)
 .nav-links { display: flex; gap: 22px; flex: 1; }
 .nav-links a { color: var(--muted); font-weight: 500; }
 .nav-links a:hover { color: var(--text); }
-.hero { padding: 88px 0 56px; text-align: center; }
-.hero h1 { font-size: clamp(2.125rem, 5.5vw, 3.625rem); font-weight: 800; letter-spacing: -.03em; max-width: 860px; margin: 0 auto 18px; }
-.hero h1 span { background: linear-gradient(90deg, var(--brand), #22b8cf); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.hero p { font-size: 1.125rem; color: var(--muted); max-width: 640px; margin: 0 auto 28px; }
-.hero .btn { padding: 12px 22px; font-size: .9375rem; }
 .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: s; }
 .step { padding: 22px; }
@@ -133,8 +129,6 @@ table.t tr.click:hover td { background: var(--surface-2); }
 .deal b { display: block; margin-bottom: 4px; }
 .deal .row { justify-content: space-between; font-size: .75rem; }
 .integrations { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 14px; }
-.drop { border: 2px dashed var(--border); border-radius: var(--radius); padding: 28px; text-align: center; cursor: pointer; }
-.drop.over, .drop:hover { border-color: var(--brand); background: var(--brand-soft); }
 @keyframes up { from { transform: translateY(8px); opacity: 0; } }
 @media (max-width: 900px){.app { grid-template-columns: 1fr; }
 .sidebar { position: fixed; left: 0; top: 0; bottom: 0; width: 250px; z-index: 30; transform: translateX(-100%); transition: transform .2s; }
@@ -144,23 +138,15 @@ label.check { display: flex; align-items: center; gap: 8px; font-weight: 500; ma
 label.check input { width: auto; margin: 0; }
 @keyframes aiDot { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
 @keyframes aiFloat { 50% { transform: translateY(-6px) scale(1.03); } }
-.seg { display: inline-flex; flex-wrap: wrap; gap: 4px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 4px; margin-bottom: 10px; }
-.seg button { border: 0; background: none; color: var(--text); font: 600 .8125rem var(--font); padding: 7px 12px; border-radius: 7px; cursor: pointer; text-align: left; }
-.seg button .small { font-weight: 400; margin-left: 4px; }
-.seg button.on { background: var(--surface); box-shadow: var(--shadow); color: var(--brand); }
 .up { color: var(--ok); }
 [data-dates][hidden] { display: none; }
 .inbox { display: grid; grid-template-columns: minmax(260px, 360px) 1fr; gap: 14px; min-height: 70vh; }
-.ctx { border-bottom: 1px solid var(--border); background: var(--surface-2); padding-top: 8px; padding-bottom: 8px; }
 .reply { border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
 @media (max-width: 900px){.inbox { grid-template-columns: 1fr; }}
 h1, h2, h3, .topbar h1, .kpi .value, .value-md, .logo, .empty-hero h3 { font-family: var(--font-display); }
 h3 { font-size: .9688rem; font-weight: 700; letter-spacing: -.01em; }
 .t td, .t th, .mp-stats, .value-md { font-variant-numeric: tabular-nums; }
 svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
-svg.chart .bar path { transition: opacity .15s; }
-svg.chart:hover .bar path { opacity: .55; }
-svg.chart .bar:hover path { opacity: 1; filter: drop-shadow(0 4px 8px rgba(91,75,219,.35)); }
 .card { transition: box-shadow .2s; }
 .stars { color: #b87400; letter-spacing: 1px; white-space: nowrap; }
 .stars i { color: var(--muted); font-style: normal; }
@@ -198,6 +184,8 @@ table.t tr:hover td, table.t tr.click:hover td { background: color-mix(in srgb, 
 .btn { padding: var(--sp-2) var(--sp-3); border-radius: var(--r-ctl); border-color: var(--border); background: var(--surface); font-weight: 600; font-size: var(--fs-body); gap: var(--sp-2); }
 .btn:hover { border-color: color-mix(in srgb, var(--text) 28%, var(--border)); background: var(--surface-2); }
 .btn.primary:hover { border-color: var(--brand-2); }
+.btn.ghost { color: var(--text); }
+.btn.ghost:hover { background: var(--surface-2); border-color: transparent; }
 input, select, textarea { border-radius: var(--r-ctl); }
 label { font-size: var(--fs-label); font-weight: 600; }
 .tabs { border-bottom-color: var(--hair); gap: 0; margin-bottom: var(--sp-4); }
@@ -217,8 +205,8 @@ details > summary { cursor: pointer; color: var(--brand); font-weight: 600; font
 @media (max-width: 640px){.tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
 .tabs button { flex: none; white-space: nowrap; }}
 @media (max-width: 1023px){.sidebar.open ~ .main::after { content: ''; position: fixed; inset: 0; z-index: 29; background: var(--scrim, rgba(10, 8, 6, .45)); }}
-@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('fonts/inter-latin.woff2') format('woff2'); unicode-range: U+0020-007E, U+00A0-00AC, U+00AE-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+215D, U+2190-2193, U+2212, U+2318, U+2606, U+2713, U+2913; }
-@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 600 800; font-display: swap; src: url('fonts/plus-jakarta-sans-latin.woff2') format('woff2'); unicode-range: U+0020-007E, U+00A0-00AC, U+00AE-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2190-2193, U+2212, U+2215; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('fonts/inter-latin.woff2') format('woff2'); unicode-range: U+0020-007E, U+00A0, U+00A2-00A4, U+00A7, U+00A9, U+00B0-00B1, U+00B7, U+00BF, U+00D7, U+00E0-00E4, U+00E6-00FF, U+2013-2014, U+2019, U+201C-201D, U+2022, U+2026, U+2039-203A, U+20AC, U+215D, U+2190-2193, U+2212, U+2318, U+2606, U+2713, U+2913; }
+html:root { --font-display: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
 :root {
 --accent-2: #a8692f; --ice: #8a5a24;
 --r-sm: 10px; --r-md: 14px; --r-lg: 20px; --r-xl: 28px;
@@ -262,12 +250,14 @@ box-shadow: 0 1px 0 rgba(255, 255, 255, .25) inset, 0 10px 30px -10px rgba(212, 
 .mkt .site-nav { z-index: 30; background: color-mix(in srgb, var(--bg) 72%, transparent); backdrop-filter: saturate(1.6) blur(16px); -webkit-backdrop-filter: saturate(1.6) blur(16px); border-bottom: 1px solid var(--line); transition: background .25s, border-color .25s; }
 .mkt .site-nav .container { height: 68px; }
 .mkt .site-nav .logo { font-size: 18px; letter-spacing: -.02em; }
+.mkt .site-nav .btn.ghost { color: var(--text); }
 .mkt .nav-links { gap: 30px; }
 .mkt .nav-links a { font-size: 14.5px; }
 .mkt .site-nav.at-top { background: transparent; border-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
 .mkt .site-nav.at-top .logo, .mkt .site-nav.at-top .btn.ghost { color: #fff; }
 .mkt .site-nav.at-top .nav-links > a { color: var(--muted); }
 .mkt .site-nav.at-top .nav-links > a:hover { color: var(--text); }
+.mkt .site-nav.at-top .btn.ghost:hover { background: rgba(255, 255, 255, .08); border-color: transparent; }
 .fw-js [data-reveal] { opacity: 0; transform: translateY(22px); transition: opacity .9s cubic-bezier(.2, .7, .2, 1), transform .9s cubic-bezier(.2, .7, .2, 1); }
 .fw-js [data-reveal].is-in { opacity: 1; transform: none; }
 .fw-hero { margin-top: -68px; padding: 168px 0 72px; overflow: hidden; text-align: center; }
@@ -312,6 +302,22 @@ background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .025) 0 1px, tra
 .fw-chips { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0; padding: 0; }
 .fw-chips li { display: inline-flex; align-items: center; padding: 8px 18px; border-radius: 99px; font-weight: 600; font-size: 14.5px; background: var(--surface); border: 1px solid var(--border); }
 .fw-sec { padding: 140px 0; }
+#fwHero ~ section:not(.fw-channels) { content-visibility: auto; contain-intrinsic-size: auto var(--cis, 1500px); }
+#fwHero ~ #how { --cis: 4470px; }
+#fwHero ~ #connect { --cis: 1200px; }
+#fwHero ~ #features { --cis: 1680px; }
+#fwHero ~ #departments { --cis: 1320px; }
+#fwHero ~ #film { --cis: 1310px; }
+#fwHero ~ #pricing { --cis: 1290px; }
+#fwHero ~ #faq { --cis: 1070px; }
+#fwHero ~ #early { --cis: 1340px; }
+@media (max-width: 960px){#fwHero ~ #connect { --cis: 1910px; }
+#fwHero ~ #features { --cis: 2770px; }
+#fwHero ~ #departments { --cis: 3210px; }
+#fwHero ~ #film { --cis: 790px; }
+#fwHero ~ #pricing { --cis: 2440px; }
+#fwHero ~ #faq { --cis: 990px; }
+#fwHero ~ #early { --cis: 1450px; }}
 .fw-sec-tight { padding-top: 40px; }
 .fw-head { max-width: 820px; margin: 0 0 64px; }
 .fw-head p { font-size: 18px; color: var(--muted); margin: 0; }
@@ -420,7 +426,8 @@ box-shadow: 0 30px 70px -30px rgba(212, 178, 106, .7); }
 .fw-connect-grid { grid-template-columns: minmax(0, 1fr); }
 .fw-globe { max-width: 520px; margin: 0 auto; width: 100%; }
 .fw-pricing { grid-template-columns: minmax(0, 1fr); max-width: 480px; margin: 0 auto; }}
-@media (max-width: 860px){.site-nav .container { gap: 8px; }
+@media (max-width: 860px){.mkt .site-nav .btn.ghost { margin-left: auto; }
+.site-nav .container { gap: 8px; }
 .fw-sec { padding: 96px 0; }
 .fw-sec-tight { padding-top: 24px; }
 .fw-how, .fw-connect { padding: 96px 0; }
@@ -517,7 +524,10 @@ box-shadow: 0 30px 70px -30px rgba(212, 178, 106, .7); }
 .mm-inner, .mm-apps, .mm-two, .mm-three { grid-template-columns: minmax(0, 1fr); padding: 12px 0; gap: 18px; }
 .mm-foot { padding: 8px 0 16px; }
 .mm-foot span { margin-left: 0; }}
-@media (max-width: 520px){.mm-burger { flex: 0 0 auto; }}
+.mkt .site-nav .fw-menu > a.mm-signin { display: none; }
+@media (max-width: 520px){.mkt .site-nav .btn.ghost { display: none; }
+.mm-burger { flex: 0 0 auto; }
+.mkt .site-nav .fw-menu.mm-open > a.mm-signin { display: flex; }}
 @media (max-width: 400px){.fw-foot nav[aria-label="Legal and support"] { grid-column: 1 / -1; }}
 .fw-tm { display: block; margin-top: 18px; color: var(--muted); font-size: 12px; }
 body.mkt { --bg: #f8f4ee; --surface: #ffffff; --surface-2: #f1ebe2; --border: #e4dacb; --text: #17130e; --muted: #665c51;
@@ -710,6 +720,7 @@ box-shadow: inset 0 1px 1px #fff, 0 16px 40px -20px rgba(90, 60, 20, .45); }
 .mkt .site-nav.at-top .logo, .mkt .site-nav.at-top .btn.ghost { color: var(--text); }
 .mkt .site-nav.at-top .nav-links a, .mkt .site-nav.at-top .mm-btn { color: var(--muted); }
 .mkt .site-nav.at-top .nav-links a:hover { color: var(--text); }
+.mkt .site-nav.at-top .btn.ghost:hover { background: rgba(255, 255, 255, .6); }
 .mkt .fw-btn-glass { color: var(--text); background: linear-gradient(180deg, rgba(255, 255, 255, .9), rgba(255, 255, 255, .5)); border-color: rgba(255, 255, 255, .95);
 box-shadow: inset 0 1px 1px #fff, inset 0 -2px 6px rgba(120, 80, 30, .10), 0 8px 22px -10px rgba(90, 60, 20, .45); }
 .mkt .btn.primary { color: #1a1206; }
@@ -765,7 +776,7 @@ html.lg-refract .mkt .lg-on:not(.site-nav .container), html.lg-refract .mkt .sit
 .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-badge, .fw-pills li, .fw-chips li) { background: #fffdf9; }
 .mkt :is(.pc-form, .pc-res, .pc-sec, .lg-box, .lg table, .lg-top nav) { background: #fffdf9; }}
 @media (prefers-reduced-transparency: reduce){body.mkt::before, .fw-how::after { display: none; }
-.mkt :is(.fw-tile, .fw-plan, .fw-cmp, .fw-trust, .fw-faq-list, .fw-final-in, .fw-groups, .fw-glass, .fw-window, .fw-step-shot, .fw-step-ic, .site-nav:not(.at-top) .container, .fw-btn-glass, .fw-badge, .fw-pills li, .fw-chips li) {
+.mkt :is(.site-nav:not(.at-top) .container, .fw-tile, .fw-plan, .fw-cmp, .fw-trust, .fw-faq-list, .fw-final-in, .fw-groups, .fw-glass, .fw-window, .fw-step-shot, .fw-step-ic, .fw-btn-glass, .fw-badge, .fw-pills li, .fw-chips li) {
 background: #fffdf9; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .mkt :is(.site-nav .container, .fw-btn-glass, .fw-badge, .fw-pills li, .fw-chips li, .btn.primary)::before { display: none; }}
 @media (prefers-reduced-motion: reduce){html.lg-light .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-badge, .fw-pills li, .fw-chips li, .btn.primary)::before { transition: none; }}
@@ -1051,7 +1062,6 @@ animation: v4-rise var(--d, 4s) cubic-bezier(.33, 0, .2, 1) 1 both; }
 .mm-foot-c a, .fw-skip { min-height: 44px; }
 .fw-skip { display: inline-flex; align-items: center; }
 .hub-pause { min-height: 44px; padding-inline: 14px; font-size: 13px; }}
-@media (min-width: 861px){.fw-foot .container { grid-template-columns: 2fr 1fr 1fr 1fr; }}
 .mkt .container { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 </style>
 </head>
@@ -1078,8 +1088,9 @@ animation: v4-rise var(--d, 4s) cubic-bezier(.33, 0, .2, 1) 1 both; }
         <div class="mm-foot"><span>14-day free trial at launch · no credit card</span></div></div></div>
     <a href="blog/">Blog</a>
     <a href="#pricing">Pricing</a>
+    <a href="signin.html" class="mm-signin">Sign in</a>
   </div>
-  <a href="#early" class="btn primary">Early access</a>
+  <a href="signin.html" class="btn ghost">Sign in</a><a href="#early" class="btn primary">Early access</a>
 </div></nav>
 
 <main id="main">
@@ -1128,7 +1139,7 @@ animation: v4-rise var(--d, 4s) cubic-bezier(.33, 0, .2, 1) 1 both; }
         <span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7H7a5 5 0 0 0 0 10h2v-2H7a3 3 0 0 1 0-6h2V7Zm6 0h-2v2h2a3 3 0 0 1 0 6h-2v2h2a5 5 0 0 0 0-10Zm-7 4h8v2H8v-2Z"/></svg></span>
         <h3>Connect your marketplaces.</h3>
         <p>Paste the keys from each marketplace once; the form shows where to find them. Credentials are encrypted before they are stored.</p>
-        <figure class="fw-step-shot fw-frame"><img src="img/screens/connections-1440.webp" srcset="img/screens/connections-640.webp 640w, img/screens/connections-960.webp 960w, img/screens/connections-1440.webp 1440w" sizes="(min-width: 961px) 1px, 92vw" width="1440" height="900" loading="lazy" decoding="async" alt="The Connections screen showing marketplaces, shipping, Excel, QuickBooks and email integrations"><figcaption>Connections · marketplaces, carriers, Excel, QuickBooks and email</figcaption></figure>
+        <figure class="fw-step-shot fw-frame"><picture><source media="(max-width: 960px)" srcset="img/screens/connections-640.webp 640w, img/screens/connections-960.webp 960w, img/screens/connections-1440.webp 1440w" sizes="92vw"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1440" height="900" loading="lazy" decoding="async" alt="The Connections screen showing marketplaces, shipping, Excel, QuickBooks and email integrations"></picture><figcaption>Connections · marketplaces, carriers, Excel, QuickBooks and email</figcaption></figure>
         </div>
       </article>
       <article class="fw-step" data-cap="Orders · Walmart, eBay, Shopify, Amazon and POS in one list">
@@ -1137,7 +1148,7 @@ animation: v4-rise var(--d, 4s) cubic-bezier(.33, 0, .2, 1) 1 both; }
         <span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V1L8 5l4 4V6a6 6 0 0 1 6 6c0 1-.25 1.95-.7 2.8l1.5 1.5A8 8 0 0 0 12 4Zm0 14a6 6 0 0 1-6-6c0-1 .25-1.95.7-2.8L5.2 7.7A8 8 0 0 0 12 20v3l4-4-4-4v3Z"/></svg></span>
         <h3>Orders in. Stock out.</h3>
         <p>New orders arrive on their own, every 15 minutes by default. Once you switch on stock push for a channel, stock levels go back out to Amazon, Shopify, eBay, Walmart, WooCommerce and Mercado Libre, so overselling becomes rare.</p>
-        <figure class="fw-step-shot fw-frame"><img src="img/screens/orders-1440.webp" srcset="img/screens/orders-640.webp 640w, img/screens/orders-960.webp 960w, img/screens/orders-1440.webp 1440w" sizes="(min-width: 961px) 1px, 92vw" width="1440" height="900" loading="lazy" decoding="async" alt="The Orders screen listing sales from several marketplaces"><figcaption>Orders · Walmart, eBay, Shopify, Amazon and POS in one list</figcaption></figure>
+        <figure class="fw-step-shot fw-frame"><picture><source media="(max-width: 960px)" srcset="img/screens/orders-640.webp 640w, img/screens/orders-960.webp 960w, img/screens/orders-1440.webp 1440w" sizes="92vw"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1440" height="900" loading="lazy" decoding="async" alt="The Orders screen listing sales from several marketplaces"></picture><figcaption>Orders · Walmart, eBay, Shopify, Amazon and POS in one list</figcaption></figure>
         </div>
       </article>
       <article class="fw-step" id="how-excel" data-cap="Excel &amp; reports · exports and the live daily order output">
@@ -1146,7 +1157,7 @@ animation: v4-rise var(--d, 4s) cubic-bezier(.33, 0, .2, 1) 1 both; }
         <span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3V3Zm2 2v4h4V5H5Zm8-2h8v8h-8V3Zm2 2v4h4V5h-4ZM3 13h8v8H3v-8Zm2 2v4h4v-4H5Zm8-2h8v8h-8v-8Zm2 2v4h4v-4h-4Z"/></svg></span>
         <h3>Excel that fills itself.</h3>
         <p>A daily orders workbook with a sheet per platform that refreshes itself, plus a dated copy saved every day. Upload catalogs and stock from .xlsx, .csv, .txt, .ods or .json.</p>
-        <figure class="fw-step-shot fw-frame"><img src="img/screens/excel-1440.webp" srcset="img/screens/excel-640.webp 640w, img/screens/excel-960.webp 960w, img/screens/excel-1440.webp 1440w" sizes="(min-width: 961px) 1px, 92vw" width="1440" height="900" loading="lazy" decoding="async" alt="The Excel and reports screen: one-click CSV exports and report downloads, with the daily order output marked Live"><figcaption>Excel &amp; reports · exports and the live daily order output</figcaption></figure>
+        <figure class="fw-step-shot fw-frame"><picture><source media="(max-width: 960px)" srcset="img/screens/excel-640.webp 640w, img/screens/excel-960.webp 960w, img/screens/excel-1440.webp 1440w" sizes="92vw"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1440" height="900" loading="lazy" decoding="async" alt="The Excel and reports screen: one-click CSV exports and report downloads, with the daily order output marked Live"></picture><figcaption>Excel &amp; reports · exports and the live daily order output</figcaption></figure>
         </div>
       </article>
       <article class="fw-step" id="how-shipping" data-cap="Shipments · LTL freight tracking">
@@ -1155,7 +1166,7 @@ animation: v4-rise var(--d, 4s) cubic-bezier(.33, 0, .2, 1) 1 both; }
         <span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h11v3h4l3 4v5h-2a3 3 0 0 1-6 0H9a3 3 0 0 1-6 0H1V7a2 2 0 0 1 2-2Zm11 5v3h5l-1.6-3H14ZM6 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/></svg></span>
         <h3>Parcels and pallets, tracked.</h3>
         <p>UPS, FedEx and USPS parcels next to LTL freight PROs. Send tracking back to Shopify or Amazon in one click.</p>
-        <figure class="fw-step-shot fw-frame"><img src="img/screens/shipment-freight-1440.webp" srcset="img/screens/shipment-freight-640.webp 640w, img/screens/shipment-freight-960.webp 960w, img/screens/shipment-freight-1440.webp 1440w" sizes="(min-width: 961px) 1px, 92vw" width="1440" height="900" loading="lazy" decoding="async" alt="A freight shipment with carrier, PRO number and tracking history"><figcaption>Shipments · LTL freight tracking</figcaption></figure>
+        <figure class="fw-step-shot fw-frame"><picture><source media="(max-width: 960px)" srcset="img/screens/shipment-freight-640.webp 640w, img/screens/shipment-freight-960.webp 960w, img/screens/shipment-freight-1440.webp 1440w" sizes="92vw"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1440" height="900" loading="lazy" decoding="async" alt="A freight shipment with carrier, PRO number and tracking history"></picture><figcaption>Shipments · LTL freight tracking</figcaption></figure>
         </div>
       </article>
       <article class="fw-step" id="how-reviews" data-cap="Reviews · policy check before you send">
@@ -1164,7 +1175,7 @@ animation: v4-rise var(--d, 4s) cubic-bezier(.33, 0, .2, 1) 1 both; }
         <span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7L12 3Z"/></svg></span>
         <h3>Replies checked against the rules.</h3>
         <p>Every review reply is checked against the platform’s policy before it goes out. A reply that offers a coupon for a better rating, for example, can’t be sent until you fix it.</p>
-        <figure class="fw-step-shot fw-frame"><img src="img/screens/review-compliance-1440.webp" srcset="img/screens/review-compliance-640.webp 640w, img/screens/review-compliance-960.webp 960w, img/screens/review-compliance-1440.webp 1440w" sizes="(min-width: 961px) 1px, 92vw" width="1440" height="900" loading="lazy" decoding="async" alt="A review reply blocked because it offers a coupon, with the platform rules it would break"><figcaption>Reviews · policy check before you send</figcaption></figure>
+        <figure class="fw-step-shot fw-frame"><picture><source media="(max-width: 960px)" srcset="img/screens/review-compliance-640.webp 640w, img/screens/review-compliance-960.webp 960w, img/screens/review-compliance-1440.webp 1440w" sizes="92vw"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1440" height="900" loading="lazy" decoding="async" alt="A review reply blocked because it offers a coupon, with the platform rules it would break"></picture><figcaption>Reviews · policy check before you send</figcaption></figure>
         </div>
       </article>
       <article class="fw-step" data-cap="Seasons · Black Friday plan and checklist">
@@ -1173,7 +1184,7 @@ animation: v4-rise var(--d, 4s) cubic-bezier(.33, 0, .2, 1) 1 both; }
         <span class="fw-step-ic"><svg class="fw-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.6 9.4 11l4 4 6.2-6.2V12h2V5.5h-6.5v2h3.2L13.4 12.4l-4-4L1.6 16.2 3 17.6Z"/></svg></span>
         <h3>Ready before the rush.</h3>
         <p>Forecasts use your sales, weekly patterns and supplier lead times. Prime Day, Black Friday and Cyber Monday come with a prep checklist.</p>
-        <figure class="fw-step-shot fw-frame"><img src="img/screens/season-blackfriday-1440.webp" srcset="img/screens/season-blackfriday-640.webp 640w, img/screens/season-blackfriday-960.webp 960w, img/screens/season-blackfriday-1440.webp 1440w" sizes="(min-width: 961px) 1px, 92vw" width="1440" height="900" loading="lazy" decoding="async" alt="The Black Friday plan with expected demand and a dated prep checklist"><figcaption>Seasons · Black Friday plan and checklist</figcaption></figure>
+        <figure class="fw-step-shot fw-frame"><picture><source media="(max-width: 960px)" srcset="img/screens/season-blackfriday-640.webp 640w, img/screens/season-blackfriday-960.webp 960w, img/screens/season-blackfriday-1440.webp 1440w" sizes="92vw"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1440" height="900" loading="lazy" decoding="async" alt="The Black Friday plan with expected demand and a dated prep checklist"></picture><figcaption>Seasons · Black Friday plan and checklist</figcaption></figure>
         </div>
       </article>
     </div>
@@ -1396,6 +1407,7 @@ animation: v4-rise var(--d, 4s) cubic-bezier(.33, 0, .2, 1) 1 both; }
   <div class="fw-foot-brand"><a class="logo" href="#main"><svg class="logo-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.5 18.5H11.5a2 2 0 0 0-2 2V46.5M54.5 46.5V20.5a2 2 0 0 0-2-2h-4.5"/><path d="M5 46.5h54v2.5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M17 12.5h28l-3.5 13h-21z"/><path d="M31 12.5v13"/><path d="M45 12.5l2.3-5.5h4.2"/><circle cx="25" cy="33.5" r="2.6"/><circle cx="38" cy="33.5" r="2.6"/></svg>FraterCorp</a><p>Every marketplace. One back office.</p></div>
   <nav aria-label="Product"><h2 class="fw-foot-h">Product</h2><a href="#how">How it works</a><a href="#features">Features</a><a href="#departments">Departments</a><a href="#pricing">Pricing</a><a href="profit-calculator.html">Profit calculator</a><a href="blog/">Blog</a><a href="#faq">FAQ</a></nav>
   <nav aria-label="Integrations"><h2 class="fw-foot-h">Integrations</h2><a href="docs/connect-a-marketplace">Marketplaces</a><a href="docs/connect-shipping-carriers">Shipping &amp; freight</a><a href="docs/connect-quickbooks">QuickBooks</a><a href="docs/connect-gmail-outlook-calendar-tasks-excel">Email, calendar &amp; Excel</a></nav>
+  <nav aria-label="Account"><h2 class="fw-foot-h">Account</h2><a href="signin.html">Sign in</a></nav>
   <nav aria-label="Legal and support"><h2 class="fw-foot-h">Company</h2><a href="support.html">Support</a><a href="mailto:cs@fratercompany.com">cs@fratercompany.com</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a></nav>
   <div class="fw-foot-base"><span>© 2026 FraterCorp</span><span>Encrypted credentials · Separate workspaces · Stripe billing</span></div>
 </div></footer>
@@ -1403,634 +1415,7 @@ animation: v4-rise var(--d, 4s) cubic-bezier(.33, 0, .2, 1) 1 both; }
 </div>
 <script>
 document.body.classList.add('mkt');
-/* FraterCorp marketing site (v5): real-screen hero, scroll gallery, reveals, integration globe.
-   No dependencies. Every animation pauses offscreen / in hidden tabs and respects prefers-reduced-motion. */(() => {
-  'use strict';
-
-  const RM = matchMedia('(prefers-reduced-motion: reduce)');
-  let reduced = RM.matches;
-  const $ = (s, r = document) => r.querySelector(s);
-  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-  const lerp = (a, b, p) => a + (b - a) * p;
-  const ease = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
-  const easeOut = (p) => 1 - Math.pow(1 - p, 3);
-  const lin = (p) => p;
-  const seg = (t, a, b, f = ease) => f(clamp((t - a) / (b - a)));
-  const fmt = (n) => Math.round(n).toLocaleString('en-US');
-  const money = (n, d = 0) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
-  const mmss = (s) => { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
-  const visHooks = [];
-  document.addEventListener('visibilitychange', () => visHooks.forEach((f) => f()));
-  const motionHooks = [];
-  RM.addEventListener('change', (e) => { reduced = e.matches; motionHooks.forEach((f) => f()); });
-
-  // rAF loop that only runs while started; dt is clamped so a backgrounded frame never jumps.
-  function Loop(step) {
-    let raf = 0, last = 0, on = false;
-    const tick = (now) => { if (!on) return; const dt = Math.min(0.05, (now - last) / 1000); last = now; step(dt); if (on) raf = requestAnimationFrame(tick); };
-    return {
-      start() { if (on) return; on = true; last = performance.now(); raf = requestAnimationFrame(tick); },
-      stop() { on = false; cancelAnimationFrame(raf); },
-      get on() { return on; },
-    };
-  }
-  function inView(el, cb, threshold = 0.1) {
-    if (!('IntersectionObserver' in window)) { cb(true); return; }
-    new IntersectionObserver((es) => es.forEach((e) => cb(e.isIntersecting)), { threshold }).observe(el);
-  }
-
-  /* =====================================================================
-     0. HEADER
-     ===================================================================== */
-  // The bar is transparent over the top 24 px of the page (.at-top, which the page ships with). A 24 px marker at the top of the page tells
-  // when that is: the observer reports it without the script reading scrollY, so no layout is forced while the page starts.
-  function header() {
-    const nav = $('#siteNav'); if (!nav) return;
-    if (!('IntersectionObserver' in window)) { const set = () => nav.classList.toggle('at-top', window.scrollY < 24); window.addEventListener('scroll', set, { passive: true }); return; }
-    const mark = document.createElement('div'); mark.setAttribute('aria-hidden', 'true');
-    mark.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:24px;pointer-events:none;visibility:hidden';
-    document.body.prepend(mark);
-    new IntersectionObserver(([e]) => nav.classList.toggle('at-top', e.isIntersecting)).observe(mark);
-  }
-
-  /* =====================================================================
-     3. INTEGRATION HUB: rotating wireframe globe on canvas
-     ===================================================================== */
-  function hub() {
-    const cv = $('#hubCanvas'); if (!cv || !cv.getContext) return;
-    const ctx = cv.getContext('2d');
-    const D2R = Math.PI / 180;
-    // Marketplaces are named in plain text, in the site's own colours: no logo look-alikes (content-kit §0).
-    const nodes = [
-      { n: 'Amazon', lat: 28, lon: 10 },
-      { n: 'Shopify', lat: -22, lon: 55 },
-      { n: 'eBay', lat: 42, lon: 100 },
-      { n: 'Walmart', lat: -38, lon: 145 },
-      { n: 'WooCommerce', lat: 14, lon: 190 },
-      { n: 'Etsy', lat: -12, lon: 235 },
-      { n: 'TikTok Shop', lat: 46, lon: 280 },
-      { n: 'Mercado Libre', lat: -42, lon: 325 },
-    ].map((o) => {
-      const la = o.lat * D2R, lo = o.lon * D2R;
-      const v = [Math.cos(la) * Math.cos(lo), Math.sin(la), Math.cos(la) * Math.sin(lo)];
-      // tangent for a curved link: cross(v, up) normalised
-      let tg = [-v[2], 0, v[0]]; const m = Math.hypot(...tg) || 1; tg = tg.map((x) => x / m);
-      const ctrl = v.map((x, i) => x * 0.55 + tg[i] * 0.32);
-      return { ...o, v, ctrl, pulse: 0 };
-    });
-    const rings = [];
-    for (const lat of [-60, -30, 0, 30, 60]) { const pts = []; for (let i = 0; i <= 72; i++) { const lo = (i / 72) * Math.PI * 2, la = lat * D2R; pts.push([Math.cos(la) * Math.cos(lo), Math.sin(la), Math.cos(la) * Math.sin(lo)]); } rings.push(pts); }
-    for (let k = 0; k < 6; k++) { const lo = k * 30 * D2R, pts = []; for (let i = 0; i <= 48; i++) { const la = -Math.PI / 2 + (i / 48) * Math.PI; pts.push([Math.cos(la) * Math.cos(lo), Math.sin(la), Math.cos(la) * Math.sin(lo)]); } rings.push(pts); }
-    const bez = (nd, u) => nd.v.map((x, i) => 2 * (1 - u) * u * nd.ctrl[i] + u * u * x);
-    const LOGO = typeof Path2D === 'function' ? ['M15.5 18.5H11.5a2 2 0 0 0-2 2V46.5M54.5 46.5V20.5a2 2 0 0 0-2-2h-4.5', 'M5 46.5h54v2.5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z', 'M17 12.5h28l-3.5 13h-21z', 'M31 12.5v13', 'M45 12.5l2.3-5.5h4.2',
-      'M27.6 33.5a2.6 2.6 0 1 1-5.2 0a2.6 2.6 0 1 1 5.2 0', 'M40.6 33.5a2.6 2.6 0 1 1-5.2 0a2.6 2.6 0 1 1 5.2 0'].map((d) => new Path2D(d)) : [];
-
-    let col = {}, W = 0, H = 0, dpr = 1, yaw = 0.6, pitch = 0.32, pitchT = 0.32, BASE = 0.22, vel = BASE;
-    let packets = [], acc = 0, nextSpawn = 0.2, corePulse = 0, time = 0, dragging = false, lastX = 0, lastT = 0, visible = false;
-    const readColors = () => {
-      const cs = getComputedStyle(cv), g = (n) => cs.getPropertyValue(n).trim();
-      col = { brand: g('--brand') || '#5b4bdb', ok: g('--ok') || '#13865a', text: g('--text') || '#161a26', muted: g('--muted') || '#646b80', surface: g('--surface') || '#fff', accent: g('--accent-2') || '#c08347' };
-    };
-    // ctx.font = … flushes pending style even for the same value: set it only on a change (a new canvas size resets it).
-    let curFont = '';
-    const setFont = (f) => { if (f !== curFont) { ctx.font = f; curFont = f; } };
-    const resize = (w, h) => {
-      dpr = Math.min(2, window.devicePixelRatio || 1); W = w; H = h;
-      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); curFont = '';
-    };
-    // Reduced motion shows one still frame: turn the globe to the angle where no name sits on another marketplace's node or name and
-    // no node hides behind the core (tried every 3°, the same projection as draw()); ties go to the most spread-out nodes.
-    const restYaw = () => {
-      if (!W || !H) return yaw;
-      const R = Math.min(W, H) * 0.34, DST = 3.4, cp = Math.cos(0.32), sp = Math.sin(0.32), fs = W < 420 ? 10.5 : 12, core = R * 0.17 * 1.4;
-      setFont(`600 ${fs}px 'Plus Jakarta Sans', Inter, system-ui, sans-serif`);
-      const widths = nodes.map((nd) => ctx.measureText(nd.n).width);
-      let best = yaw, bestScore = Infinity;
-      for (let d = 0; d < 360; d += 3) {
-        const a = d * D2R, ca = Math.cos(a), sa = Math.sin(a);
-        const pts = nodes.map((nd, i) => { const [x, y, z] = nd.v; const x1 = x * ca - z * sa, z1 = x * sa + z * ca; const y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp;
-          const k = DST / (DST - z2), r = Math.max(9, R * 0.075) * k, px = x1 * R * k, py = -y2 * R * k; return { px, py, z: z2, r, ly: py + r + fs * 0.95, w: widths[i] }; });
-        let score = 0, gap = Infinity;
-        pts.forEach((p, i) => {
-          if (p.z < 0 && Math.hypot(p.px, p.py) < core + p.r) score += 10;
-          pts.forEach((o, j) => {
-            if (i === j) return;
-            if (Math.abs(p.px - o.px) < p.w / 2 + o.r && Math.abs(p.ly - o.py) < fs / 2 + o.r) score += 5; // name i on node j
-            if (j > i) { gap = Math.min(gap, Math.hypot(p.px - o.px, p.py - o.py)); if (Math.abs(p.px - o.px) < (p.w + o.w) / 2 + 4 && Math.abs(p.ly - o.ly) < fs + 2) score += 5; } // two names
-          });
-        });
-        score -= gap / R;
-        if (score < bestScore) { bestScore = score; best = a; }
-      }
-      return best;
-    };
-    const seedStatic = () => { yaw = restYaw(); packets = nodes.flatMap((_, i) => [{ i, out: i % 2 === 1, u: 0.35 + (i % 3) * 0.18, sp: 0 }]); };
-
-    function draw(dt) {
-      if (!W || !H) return;
-      time += dt;
-      if (!dragging) vel += (BASE - vel) * Math.min(1, dt * 1.2);
-      yaw += vel * dt; pitch += (pitchT - pitch) * Math.min(1, dt * 3);
-      corePulse = Math.max(0, corePulse - dt * 2.2);
-      const cyw = Math.cos(yaw), syw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
-      const R = Math.min(W, H) * 0.34, cx = W / 2, cy = H / 2 - H * 0.02, DST = 3.4;
-      const P = (p) => { const x1 = p[0] * cyw - p[2] * syw, z1 = p[0] * syw + p[2] * cyw; const y2 = p[1] * cp - z1 * sp, z2 = p[1] * sp + z1 * cp; const s = DST / (DST - z2); return [cx + x1 * R * s, cy - y2 * R * s, z2, s]; };
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-
-      // halo
-      const halo = ctx.createRadialGradient(cx, cy, R * 0.1, cx, cy, R * 1.35);
-      halo.addColorStop(0, col.brand); halo.addColorStop(1, 'transparent');
-      ctx.globalAlpha = 0.12; ctx.fillStyle = halo; ctx.fillRect(0, 0, W, H);
-
-      // wireframe, back then front
-      const back = new Path2D(), front = new Path2D();
-      for (const ring of rings) {
-        let prev = P(ring[0]);
-        for (let i = 1; i < ring.length; i++) { const p = P(ring[i]); const path = prev[2] + p[2] > 0 ? front : back; path.moveTo(prev[0], prev[1]); path.lineTo(p[0], p[1]); prev = p; }
-      }
-      ctx.lineWidth = 1; ctx.strokeStyle = col.muted;
-      ctx.globalAlpha = 0.1; ctx.stroke(back); ctx.globalAlpha = 0.26; ctx.stroke(front);
-
-      // links
-      const np = nodes.map((nd) => P(nd.v));
-      nodes.forEach((nd, i) => {
-        ctx.beginPath();
-        for (let k = 0; k <= 20; k++) { const q = P(bez(nd, k / 20)); k ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }
-        ctx.globalAlpha = 0.16 + 0.34 * ((np[i][2] + 1) / 2); ctx.strokeStyle = col.brand; ctx.lineWidth = 1.3; ctx.stroke();
-      });
-
-      // packets
-      if (!reduced) {
-        acc += dt;
-        if (acc > nextSpawn && packets.length < 40) { acc = 0; nextSpawn = 0.14 + Math.random() * 0.28; packets.push({ i: (Math.random() * nodes.length) | 0, out: Math.random() < 0.42, u: 0, sp: 0.42 + Math.random() * 0.3 }); }
-        packets.forEach((pk) => { pk.u += pk.sp * dt; });
-        packets = packets.filter((pk) => { if (pk.u < 1) return true; if (pk.out) nodes[pk.i].pulse = 1; else corePulse = 1; return false; });
-      }
-      const drawPackets = (wantFront) => {
-        for (const pk of packets) {
-          const nd = nodes[pk.i];
-          for (let k = 5; k >= 0; k--) {
-            const u = clamp(pk.u - k * 0.03); const ue = pk.out ? u : 1 - u;
-            const q = P(bez(nd, ue)); if ((q[2] > 0) !== wantFront) continue;
-            ctx.globalAlpha = (k ? (1 - k / 6) * 0.45 : 1) * (0.55 + 0.45 * ((q[2] + 1) / 2));
-            ctx.fillStyle = pk.out ? col.ok : col.brand;
-            ctx.beginPath(); ctx.arc(q[0], q[1], (k ? 2.2 : 3.4) * q[3], 0, Math.PI * 2); ctx.fill();
-          }
-        }
-      };
-      const fs = W < 420 ? 10.5 : 12;
-      const drawNode = (i) => {
-        const nd = nodes[i], q = np[i], depth = (q[2] + 1) / 2, r = Math.max(9, R * 0.075) * q[3];
-        nd.pulse = Math.max(0, nd.pulse - dt * 1.8);
-        if (nd.pulse > 0) { ctx.globalAlpha = nd.pulse * 0.7; ctx.strokeStyle = col.ok; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(q[0], q[1], r + (1 - nd.pulse) * 14, 0, Math.PI * 2); ctx.stroke(); }
-        ctx.globalAlpha = 0.45 + 0.55 * depth;
-        ctx.fillStyle = col.surface; ctx.beginPath(); ctx.arc(q[0], q[1], r, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = col.brand; ctx.lineWidth = 1.5; ctx.stroke();
-        ctx.fillStyle = col.brand; ctx.beginPath(); ctx.arc(q[0], q[1], r * 0.3, 0, Math.PI * 2); ctx.fill(); // a plain node; the name below says which channel
-        ctx.globalAlpha = 0.3 + 0.7 * depth; ctx.fillStyle = col.text; setFont(`600 ${fs}px 'Plus Jakarta Sans', Inter, system-ui, sans-serif`); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText(nd.n, q[0], q[1] + r + fs * 0.95);
-      };
-      const order = np.map((q, i) => [q[2], i]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
-      drawPackets(false);
-      order.filter((i) => np[i][2] <= 0).forEach(drawNode);
-
-      // core
-      const cr = R * 0.17;
-      const glow = ctx.createRadialGradient(cx, cy, cr * 0.5, cx, cy, cr * (2.3 + corePulse * 0.6));
-      glow.addColorStop(0, col.brand); glow.addColorStop(1, 'transparent');
-      ctx.globalAlpha = 0.35 + corePulse * 0.25; ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(cx, cy, cr * 3, 0, Math.PI * 2); ctx.fill();
-      ctx.globalAlpha = 0.6; ctx.strokeStyle = col.accent; ctx.lineWidth = 1.5; ctx.setLineDash([4, 6]); ctx.lineDashOffset = -time * 18;
-      ctx.beginPath(); ctx.arc(cx, cy, cr * 1.4, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
-      const lg = ctx.createLinearGradient(cx - cr, cy - cr, cx + cr, cy + cr); lg.addColorStop(0, col.brand); lg.addColorStop(1, col.accent);
-      ctx.globalAlpha = 1; ctx.fillStyle = lg; ctx.beginPath(); ctx.arc(cx, cy, cr * (1 + corePulse * 0.06), 0, Math.PI * 2); ctx.fill();
-      // the FraterCorp mark (laptop with a shopping cart, the same paths as the header logo, 64-unit box) in dark ink on the gold core
-      const ls = (cr * 1.25) / 64; ctx.save(); ctx.translate(cx - 32 * ls, cy - 31 * ls); ctx.scale(ls, ls);
-      ctx.strokeStyle = '#0a0a0b'; ctx.lineWidth = 4.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-      for (const d of LOGO) ctx.stroke(d);
-      ctx.restore();
-
-      drawPackets(true);
-      order.filter((i) => np[i][2] > 0).forEach(drawNode);
-      ctx.globalAlpha = 1;
-    }
-
-    const loop = Loop(draw);
-    // Pause / play (WCAG 2.2.2): a "Pause animation" button in .hub-legend, if the page has one. Its label says what a press does,
-    // so it carries no aria-pressed on top (a toggle's label must not change). Hidden under reduced motion: the globe is static then.
-    const pauseBtn = $('.hub-pause'); let paused = false;
-    const sync = () => {
-      if (pauseBtn) pauseBtn.classList.toggle('is-ready', !reduced);
-      if (!reduced && !paused && visible && !document.hidden) loop.start(); else { loop.stop(); if (reduced) { seedStatic(); draw(0); } }
-    };
-    if (pauseBtn) {
-      pauseBtn.removeAttribute('aria-pressed');
-      pauseBtn.addEventListener('click', () => {
-        paused = !paused; pauseBtn.textContent = paused ? 'Play animation' : 'Pause animation'; pauseBtn.classList.toggle('is-paused', paused); sync();
-      });
-    }
-    cv.addEventListener('pointerdown', (e) => { if (reduced) return; dragging = true; lastX = e.clientX; lastT = performance.now(); cv.setPointerCapture(e.pointerId); cv.classList.add('drag'); });
-    cv.addEventListener('pointermove', (e) => {
-      const r = cv.getBoundingClientRect(); pitchT = 0.32 + ((e.clientY - r.top) / r.height - 0.5) * 0.35;
-      if (!dragging) return;
-      const now = performance.now(), dx = e.clientX - lastX, dts = Math.max(0.008, (now - lastT) / 1000);
-      yaw += dx * 0.009; vel = clamp((dx * 0.009) / dts, -5, 5); lastX = e.clientX; lastT = now;
-      if (!loop.on) draw(0); // paused: dragging still turns it, one frame at a time
-    });
-    const end = () => { dragging = false; cv.classList.remove('drag'); };
-    cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
-    cv.addEventListener('pointerleave', () => { pitchT = 0.32; });
-    // colours, size and the first frame in the ResizeObserver callback (right after layout): no forced reflow at start
-    const sized = (w, h) => { if (!col.brand) readColors(); resize(w, h); if (!loop.on) { if (reduced) seedStatic(); draw(0); } };
-    if ('ResizeObserver' in window) new ResizeObserver(([e]) => sized(e.contentRect.width, e.contentRect.height)).observe(cv);
-    else sized(cv.clientWidth, cv.clientHeight);
-    const recolor = () => { readColors(); if (!loop.on) draw(0); };
-    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', recolor);
-    new MutationObserver(recolor).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
-    inView(cv, (v) => { visible = v; sync(); });
-    visHooks.push(sync); motionHooks.push(sync);
-  }
-
-  /* =====================================================================
-     1. HERO: real dashboard in a framed window; tilts flat as you scroll, leans toward the pointer
-     ===================================================================== */
-  function heroScene() {
-    const stage = $('#fwHero'); if (!stage) return;
-    const win = $('.fw-window', stage);
-    let tx = 0, ty = 0, cx = 0, cy = 0, visible = true, lastP = -1;
-    // No layout read in the frame loop (a forced reflow): stage offset + viewport come from a ResizeObserver (right after layout) and
-    // resize, the scroll offset from the scroll listener.
-    let top0 = null, vw = 0, vh = 0, sy = 0;
-    const measure = () => { sy = window.scrollY; top0 = stage.getBoundingClientRect().top + sy; vw = innerWidth; vh = innerHeight; };
-    const apply = () => {
-      if (top0 === null) { loop.stop(); return; } // not measured yet
-      const p = clamp(1 - (top0 - sy - vh * 0.15) / (vh * 0.85)); // 0 when below the fold → 1 when near top
-      const k = 0.12; cx += (tx - cx) * k; cy += (ty - cy) * k;
-      if (Math.abs(tx - cx) < 0.002 && Math.abs(ty - cy) < 0.002 && Math.abs(p - lastP) < 0.0005) loop.stop(); // settled: no work every frame
-      lastP = p;
-      win.style.setProperty('--rx', ((1 - p) * 14 - cy * 2).toFixed(2) + 'deg');
-      win.style.setProperty('--ry', (cx * 3).toFixed(2) + 'deg');
-      win.style.setProperty('--s', (0.94 + p * 0.06).toFixed(4));
-    };
-    const loop = Loop(apply);
-    const wake = () => { if (!reduced && visible && !document.hidden && top0 !== null) loop.start(); };
-    window.addEventListener('scroll', () => { sy = window.scrollY; wake(); }, { passive: true });
-    window.addEventListener('resize', () => { if (top0 !== null) { measure(); wake(); } }, { passive: true });
-    const sync = () => {
-      if (reduced) { loop.stop(); win.style.setProperty('--rx', '0deg'); win.style.setProperty('--ry', '0deg'); win.style.setProperty('--s', '1'); return; }
-      if (visible && !document.hidden) wake(); else loop.stop();
-    };
-    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      window.addEventListener('pointermove', (e) => { if (top0 === null) return; tx = (e.clientX / vw - 0.5) * 2; ty = (e.clientY / vh - 0.5) * 2; wake(); }, { passive: true });
-    }
-    // stage + page box: a size change above or of the stage moves it. Reads, then writes.
-    if ('ResizeObserver' in window) {
-      const ro = new ResizeObserver(() => { measure(); if (!reduced) { apply(); wake(); } });
-      ro.observe(stage); ro.observe(document.documentElement);
-    } else { measure(); }
-    inView(stage, (v) => { visible = v; sync(); }, 0);
-    visHooks.push(sync); motionHooks.push(sync);
-    sync();
-  }
-
-  /* =====================================================================
-     2. SCROLL REVEALS: [data-reveal] fades/rises in once
-     ===================================================================== */
-  function reveal() {
-    const els = $$('[data-reveal]');
-    if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('is-in')); return; }
-    document.documentElement.classList.add('fw-js');
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    els.forEach((e) => io.observe(e));
-  }
-
-  /* =====================================================================
-     3. HOW-IT-WORKS GALLERY: the step in the middle of the viewport drives the sticky screen + "0N / 06"
-     ===================================================================== */
-  function gallery() {
-    const root = $('#fwGallery'); if (!root) return;
-    const steps = $$('.fw-step', root), shots = $$('.fw-stage-shot', root), dots = $$('.fw-dots i', root);
-    const num = $('.fw-count b', root), cap = $('.fw-stage-cap', root);
-    const stage = $('.fw-stage', root);
-    let cur = -1, near = false;
-    // Only the first stage screen ships with src/srcset; the others carry data-src / data-srcset / data-sizes (invisible, stacked screens would
-    // all download at load: lazy loading ignores opacity). A screen gets its real source once the gallery is near and its step,
-    // or the step before it, is the current one. Phones hide the stage and use the inline step shots, so nothing is fetched there.
-    const load = (s) => { const im = s && s.querySelector('img'); if (!im) return; if (im.dataset.sizes) { im.sizes = im.dataset.sizes; delete im.dataset.sizes; } if (im.dataset.srcset) { im.srcset = im.dataset.srcset; delete im.dataset.srcset; } if (im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; } im.loading = 'eager'; };
-    const narrow = matchMedia('(max-width: 960px)'); // site.css hides the stage there (not offsetParent: a layout read after set()'s writes)
-    const preload = () => { if (near && stage && !narrow.matches) { load(shots[cur]); load(shots[cur + 1]); } };
-    const set = (i) => {
-      if (i === cur) return; cur = i;
-      steps.forEach((s, j) => s.classList.toggle('is-active', j === i));
-      shots.forEach((s, j) => s.classList.toggle('is-active', j === i)); preload();
-      dots.forEach((d, j) => d.classList.toggle('on', j <= i));
-      if (num) num.textContent = String(i + 1).padStart(2, '0');
-      if (cap) cap.textContent = steps[i].dataset.cap || '';
-    };
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) set(steps.indexOf(e.target)); }), { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
-      steps.forEach((s) => io.observe(s));
-      new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { near = true; preload(); o.disconnect(); } }, { rootMargin: '600px 0px' }).observe(root);
-    } else near = true;
-    if (narrow.addEventListener) narrow.addEventListener('change', preload); // phone → desktop: the stage appears
-    set(0);
-  }
-
-  /* =====================================================================
-     4. DISCLOSURES: a link or address that names a closed <details> (#compare, #tools, #all-features) or something inside one
-        opens it first, so the jump lands on content, not on a closed summary. Clicks run before the browser scrolls.
-     ===================================================================== */
-  function disclosures() {
-    const openFor = (id) => {
-      let el = null; try { el = id && document.getElementById(decodeURIComponent(id)); } catch (e) { return; }
-      for (let p = el; p; p = p.parentElement) if (p.tagName === 'DETAILS' && !p.open) p.open = true;
-    };
-    openFor(location.hash.slice(1));
-    window.addEventListener('hashchange', () => openFor(location.hash.slice(1)));
-    document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[href^="#"]'); if (a) openFor(a.getAttribute('href').slice(1)); });
-  }
-
-  const init = () => { header(); heroScene(); disclosures(); const rest = [reveal, gallery, hub]; const next = () => { const f = rest.shift(); if (f) { f(); setTimeout(next, 0); } }; setTimeout(next, 0); };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
-  document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[href$="#film"]'); const v = document.querySelector('#film video'); if (a && v) setTimeout(() => v.play().catch(() => {}), 600); });
-})();
-
-/* ---------- Mega menu (desktop: hover/click panels; phone: burger + accordion) ---------- */
-(() => {
-  const menu = document.getElementById('fwMenu'); if (!menu) return;
-  const btns = [...menu.querySelectorAll('.mm-btn')]; const burger = document.getElementById('mmBurger');
-  const wide = () => window.matchMedia('(min-width: 961px)').matches;
-  const close = (except) => btns.forEach((b) => { if (b !== except) { b.setAttribute('aria-expanded', 'false'); document.getElementById(b.getAttribute('aria-controls')).hidden = true; } });
-  const open = (b) => { close(b); b.setAttribute('aria-expanded', 'true'); document.getElementById(b.getAttribute('aria-controls')).hidden = false; };
-  let t; let hoverAt = 0, hoverBtn = null; // a mouse click on a desktop button comes right after the hover that opened it: keep it open
-  btns.forEach((b) => {
-    const item = b.parentElement;
-    b.addEventListener('click', (e) => { e.stopPropagation(); if (hoverBtn === b && Date.now() - hoverAt < 600) { open(b); return; } b.getAttribute('aria-expanded') === 'true' ? close() : open(b); });
-    item.addEventListener('mouseenter', () => { if (!wide()) return; clearTimeout(t); if (b.getAttribute('aria-expanded') !== 'true') { hoverAt = Date.now(); hoverBtn = b; } open(b); });
-    item.addEventListener('mouseleave', () => { if (!wide()) return; t = setTimeout(() => close(), 160); });
-  });
-  // Phone menu open = a full-screen layer: the page behind it is inert (no Tab, no screen-reader browse) and the nav gets .mm-on (site.css).
-  const nav = document.getElementById('siteNav');
-  const behind = () => document.querySelectorAll('main, footer, .fw-skip');
-  const layer = (on) => { behind().forEach((el) => { el.inert = on; }); if (nav) nav.classList.toggle('mm-on', on); document.body.style.overflow = on ? 'hidden' : ''; };
-  const shut = () => { menu.classList.remove('mm-open'); if (burger) { burger.setAttribute('aria-expanded', 'false'); burger.setAttribute('aria-label', 'Open menu'); } layer(false); };
-  // Any link in the header (menu links, the logo, the trial / early-access button) closes the panels and the phone menu first, so the
-  // page behind is no longer inert or locked when the link jumps to a section of it.
-  (nav || menu).addEventListener('click', (e) => { const a = e.target.closest('a'); if (a) { close(); shut(); } });
-  document.addEventListener('click', (e) => { if (!menu.contains(e.target) && e.target !== burger) close(); });
-  document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; const o = btns.find((b) => b.getAttribute('aria-expanded') === 'true'); close(); if (menu.classList.contains('mm-open')) { shut(); burger && burger.focus({ preventScroll: true }); } else if (o) o.focus({ preventScroll: true }); });
-  btns.forEach((b) => b.parentElement.addEventListener('focusout', (e) => { if (wide() && !b.parentElement.contains(e.relatedTarget)) close(); }));
-  if (burger) burger.addEventListener('click', () => {
-    if (menu.classList.contains('mm-open')) { close(); shut(); return; }
-    menu.classList.add('mm-open'); burger.setAttribute('aria-expanded', 'true'); burger.setAttribute('aria-label', 'Close menu'); layer(true);
-    if (btns[0]) btns[0].focus({ preventScroll: true });
-  });
-  // rotated / resized to the desktop layout with the phone menu open: close it, or the page would stay locked and inert
-  const wideMq = window.matchMedia('(min-width: 961px)');
-  const onWide = () => { if (wideMq.matches && menu.classList.contains('mm-open')) { close(); shut(); } };
-  if (wideMq.addEventListener) wideMq.addEventListener('change', onWide); else if (wideMq.addListener) wideMq.addListener(onWide);
-})();
-
-/* ---------- Early access form (preview builds: build-share.mjs writes the form #eaForm into the closing card; the live build has none,
-   so nothing here runs there). The owner's form (Pages main fe195bf): a valid request opens the visitor's email app with a message to
-   the form's data-to address (sales@): subject "Early access: <store or name>", one line per field ("-" when left blank), "Plan: <name>"
-   when a plan button led here, then "I would like early access to FraterCorp." Nothing is sent to a server or stored.
-   Checks (the owner's): a name, and an email with no spaces, one @ and a "." after it (the type=email field already trims it). A
-   refused send names the problem in the alert (#eaErr), marks each bad field aria-invalid and ties the alert to it (aria-describedby),
-   and focuses the first one; the fields are re-checked as they change from then on. A refusal that leaves the alert's text as it was
-   (another send before fixing anything) empties it and sets it again, so it is announced again. The status line (#eaStatus) and the
-   Copy result (#eaCopied) are live regions, emptied first so a repeat is announced again. Element ids and data attributes only (no
-   class names here: build-share keeps a CSS rule on a page when the page's text, inline scripts included, names its classes). ---------- */
-(() => {
-  const f = document.getElementById('eaForm'); if (!f) return;
-  const $id = (i) => document.getElementById(i);
-  const err = $id('eaErr'), status = $id('eaStatus'), copied = $id('eaCopied'), plan = $id('eaPlan');
-  const name = f.elements.name, email = f.elements.email, to = f.dataset.to;
-  if (!err || !status || !name || !email || !to) return;
-  f.noValidate = true;
-  const val = (n) => (f.elements[n] ? String(f.elements[n].value) : '').trim();
-  const say = (el, t) => { if (!el) return; clearTimeout(el.fcSay); el.textContent = ''; if (t) el.fcSay = setTimeout(() => { el.textContent = t; }, 60); };
-  const MSG = 'Add your name and a valid work email.';
-  const tie = (el, bad) => {
-    const ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter((x) => x && x !== err.id);
-    if (bad) { el.setAttribute('aria-invalid', 'true'); ids.push(err.id); } else el.removeAttribute('aria-invalid');
-    if (ids.length) el.setAttribute('aria-describedby', ids.join(' ')); else el.removeAttribute('aria-describedby');
-  };
-  const check = () => {
-    const bad = [];
-    if (!val('name')) bad.push(name);
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val('email'))) bad.push(email);
-    tie(name, bad.includes(name)); tie(email, bad.includes(email));
-    clearTimeout(err.fcSay); const t = bad.length ? MSG : ''; if (err.textContent !== t) err.textContent = t; // unchanged text is not announced again on every key
-    return bad;
-  };
-  let refused = false;
-  f.addEventListener('input', () => { if (refused) check(); });
-  f.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const was = err.textContent; const bad = check();
-    if (bad.length) { refused = true; say(status, ''); if (was === MSG) say(err, MSG); bad[0].focus(); return; }
-    const store = val('store'), chosen = plan ? val('plan') : '';
-    const body = ['Name: ' + val('name'), 'Email: ' + val('email'), 'Store or brand: ' + (store || '-'), 'Orders per month: ' + (val('orders') || '-'),
-      'Where I sell: ' + (val('channels') || '-'), ...(chosen ? ['Plan: ' + chosen] : []), '', 'I would like early access to FraterCorp.'].join('\n');
-    location.href = 'mailto:' + to + '?subject=' + encodeURIComponent('Early access: ' + (store || val('name'))) + '&body=' + encodeURIComponent(body);
-    say(status, 'Request ready in your email app: press Send there. Nothing opened? Email ' + to + ' instead.');
-  });
-  // Copy the address: "Copied" on the button for 2 s and announced; if the clipboard is blocked, the address is selected instead
-  f.querySelectorAll('button[data-copy]').forEach((b) => b.addEventListener('click', () => {
-    const t = b.dataset.copy; const label = b.firstChild; const link = f.querySelector('a[href="mailto:' + t + '"]');
-    const done = () => { if (label && label.nodeType === 3) { label.nodeValue = 'Copied'; clearTimeout(b.fcT); b.fcT = setTimeout(() => { label.nodeValue = 'Copy'; }, 2000); } say(copied, 'Copied ' + t); };
-    const pick = () => { if (link) { const r = document.createRange(); r.selectNodeContents(link); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } say(copied, 'Copying is blocked here, so the address is selected: copy it with your device’s Copy command.'); };
-    try { (navigator.clipboard && window.isSecureContext ? navigator.clipboard.writeText(t) : Promise.reject()).then(done, pick); } catch (e) { pick(); }
-  }));
-  // "Early access" links on this page (header, hero, plan buttons) jump to the form; a plan button also names its plan in the request.
-  // Once the jump has scrolled, the Name field takes focus (the browser scrolls it into view only if needed, below the sticky header).
-  document.addEventListener('click', (e) => {
-    const a = e.target.closest && e.target.closest('a[href="#early"]');
-    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    if (plan && a.dataset.plan) plan.value = a.dataset.plan;
-    let left = true;
-    const go = () => { if (!left) return; left = false; window.removeEventListener('scrollend', go); name.focus(); };
-    if ('onscrollend' in window) window.addEventListener('scrollend', go);
-    setTimeout(go, 'onscrollend' in window ? 1000 : 450);
-  });
-})();
-
-/* ---------- Liquid glass (from the published site, 2026-11-29): pointer light on the small glass controls (all browsers with a fine
-   pointer) and edge refraction behind them (Chromium, wide screens: an SVG displacement map in backdrop-filter; only what is BEHIND the
-   glass bends, text is never filtered). Off with reduced motion (light), reduced transparency, more contrast or forced colours; site.css
-   keeps the rim and thickness everywhere. Kill switch: ?lg=0 or localStorage lg-off=1. The SVG filter defs are added to <body> here. ---------- */
-(() => {
-  'use strict';
-  const C = {
-    cap: 6, maxArea: 90000, totalArea: 200000, minWidth: 961,
-    light: '.mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-badge, .fw-pills li, .fw-chips li, .btn.primary)',
-    targets: [
-      { sel: '.mkt .site-nav:not(.at-top) .container', bezel: (w, h) => h * .34, scale: (w, h) => h * .62 }, /* no ca: the sticky nav re-filters every scroll frame */
-      { sel: '.mkt .fw-badge', bezel: (w, h) => h * .4, scale: (w, h) => h * .6 },
-      { sel: '.mkt .fw-btn-glass', bezel: (w, h) => h * .38, scale: (w, h) => h * .64 },
-      { sel: '.mkt :is(.fw-pills, .fw-chips) li', bezel: (w, h) => h * .4, scale: (w, h) => h * .5 },
-    ] };
-  const root = document.documentElement;
-  const mq = (q) => { try { return matchMedia(q).matches; } catch (e) { return false; } };
-  try { if (localStorage.getItem('lg-off') === '1' || /[?&]lg=0(&|$)/.test(location.search)) return; } catch (e) { /* storage blocked: carry on */ }
-
-  /* ---- pointer light ---- */
-  let raf = 0, ev = null, lit = null, lightOn = false;
-  const lightOK = () => !!C.light && mq('(hover: hover) and (pointer: fine)') && !mq('(prefers-reduced-motion: reduce)') && !mq('(prefers-reduced-transparency: reduce)') && !mq('(prefers-contrast: more)');
-  const unlit = () => { if (lit) { lit.style.removeProperty('--lg-o'); lit = null; } };
-  const paint = () => {
-    raf = 0; const t = ev && ev.target;
-    const host = t && t.closest ? t.closest(C.light) : null;
-    if (lit && lit !== host) unlit();
-    if (!host) return;
-    const r = host.getBoundingClientRect(); if (!r.width || !r.height) return;
-    host.style.setProperty('--lg-x', ((ev.clientX - r.left) / r.width * 100).toFixed(1) + '%');
-    host.style.setProperty('--lg-y', ((ev.clientY - r.top) / r.height * 100).toFixed(1) + '%');
-    host.style.setProperty('--lg-o', '1'); lit = host;
-  };
-  const onMove = (e) => { if (e.pointerType === 'touch') return; ev = e; if (!raf) raf = requestAnimationFrame(paint); };
-  const syncLight = () => {
-    const ok = lightOK(); if (ok === lightOn) return; lightOn = ok;
-    root.classList.toggle('lg-light', ok);
-    if (ok) { document.addEventListener('pointermove', onMove, { passive: true }); root.addEventListener('mouseleave', unlit); }
-    else { document.removeEventListener('pointermove', onMove); root.removeEventListener('mouseleave', unlit); unlit(); }
-  };
-
-  /* ---- refraction (Chromium only) ---- */
-  const brands = navigator.userAgentData && navigator.userAgentData.brands;
-  const chromium = Array.isArray(brands) && brands.some((b) => /Chromium/i.test(b.brand));
-  const canRefract = () => chromium && C.targets.length > 0 && CSS.supports('backdrop-filter', 'blur(1px)') && innerWidth >= C.minWidth
-    && (navigator.hardwareConcurrency || 8) >= 4 && (navigator.deviceMemory || 8) >= 4
-    && !mq('(prefers-reduced-transparency: reduce)') && !mq('(forced-colors: active)') && !mq('(prefers-contrast: more)');
-  const NS = 'http://www.w3.org/2000/svg', XL = 'http://www.w3.org/1999/xlink';
-  const attrs = (el, a) => { for (const k in a) el.setAttribute(k, a[k]); return el; };
-  let defs = null;
-  const getDefs = () => {
-    if (defs && defs.isConnected) return defs;
-    const svg = attrs(document.createElementNS(NS, 'svg'), { width: 0, height: 0, 'aria-hidden': 'true', focusable: 'false' });
-    svg.style.cssText = 'position:absolute;left:0;top:0;width:0;height:0;overflow:hidden;pointer-events:none'; /* never display:none */
-    defs = svg.appendChild(document.createElementNS(NS, 'defs')); document.body.appendChild(svg); return defs;
-  };
-
-  /* Displacement map: neutral centre, inward bend inside the bezel. R = x, G = y, 128 = no shift. */
-  const maps = new Map();
-  const mapURL = (w, h, r, bez) => {
-    const key = w + 'x' + h + 'r' + r + 'b' + bez;
-    if (maps.has(key)) return maps.get(key);
-    if (maps.size > 64) maps.clear();
-    const k = Math.min(1, 256 / Math.max(w, h));            /* one uniform factor keeps corner shapes true */
-    const W = Math.max(4, Math.round(w * k)), H = Math.max(4, Math.round(h * k));
-    const hw = W / 2, hh = H / 2, R = Math.min(r * k, hw, hh), B = Math.max(1, bez * k);
-    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
-    const ctx = cv.getContext('2d'); const img = ctx.createImageData(W, H); const d = img.data;
-    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-      const px = x + .5 - hw, py = y + .5 - hh;
-      const qx = Math.abs(px) - (hw - R), qy = Math.abs(py) - (hh - R);
-      let nx = 0, ny = 0, sd;
-      if (qx > 0 && qy > 0) { const l = Math.hypot(qx, qy) || 1; sd = l - R; nx = qx / l; ny = qy / l; }
-      else if (qx > qy) { sd = qx - R; nx = 1; } else { sd = qy - R; ny = 1; }
-      nx *= px < 0 ? -1 : 1; ny *= py < 0 ? -1 : 1;            /* outward normal */
-      const dist = -sd; let m = 0;                               /* px inside the edge */
-      if (dist >= 0 && dist < B) { const t = 1 - dist / B; m = t * t; }
-      const i = (y * W + x) * 4;
-      d[i] = Math.round(128 - 127 * m * nx);                     /* minus = sample inward */
-      d[i + 1] = Math.round(128 - 127 * m * ny);
-      d[i + 2] = 128; d[i + 3] = 255;
-    }
-    ctx.putImageData(img, 0, 0);
-    const url = cv.toDataURL('image/png'); maps.set(key, url); return url;
-  };
-
-  const filters = new Map(); let fid = 0;
-  const filterFor = (w, h, r, o) => {
-    const bez = Math.max(2, Math.round(o.bezel(w, h, r))), scale = Math.round(o.scale(w, h, r));
-    const key = [w, h, r, bez, scale, o.ca ? 1 : 0].join('_');
-    if (filters.has(key)) return filters.get(key);
-    const id = 'lg-f' + (++fid);
-    const f = attrs(document.createElementNS(NS, 'filter'), { id, x: 0, y: 0, width: w, height: h,
-      filterUnits: 'userSpaceOnUse', primitiveUnits: 'userSpaceOnUse', 'color-interpolation-filters': 'sRGB' });
-    const fe = (tag, a) => f.appendChild(attrs(document.createElementNS(NS, tag), a));
-    const url = mapURL(w, h, r, bez);
-    const im = fe('feImage', { href: url, x: 0, y: 0, width: w, height: h, preserveAspectRatio: 'none', result: 'map' });
-    im.setAttributeNS(XL, 'xlink:href', url);
-    const dm = { in: 'SourceGraphic', in2: 'map', xChannelSelector: 'R', yChannelSelector: 'G', 'color-interpolation-filters': 'sRGB' };
-    if (!o.ca) fe('feDisplacementMap', Object.assign({ scale }, dm));
-    else {
-      [[1, '1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0', 'r'], [1.05, '0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0', 'g'], [1.1, '0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0', 'b']]
-        .forEach(([m, mat, n]) => {
-          fe('feDisplacementMap', Object.assign({ scale: Math.round(scale * m), result: 'd' + n }, dm));
-          fe('feColorMatrix', { in: 'd' + n, type: 'matrix', values: mat, result: 'c' + n });
-        });
-      fe('feBlend', { in: 'cr', in2: 'cg', mode: 'screen', result: 'rg' });
-      fe('feBlend', { in: 'rg', in2: 'cb', mode: 'screen' });
-    }
-    getDefs().appendChild(f); filters.set(key, id); return id;
-  };
-
-  const cands = new Set(), vis = new Set(), on = new Set();
-  let st = 0; const schedule = () => { clearTimeout(st); st = setTimeout(apply, 120); };
-  const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? vis.add(e.target) : vis.delete(e.target))); schedule(); }, { rootMargin: '48px' }) : null;
-  const ro = 'ResizeObserver' in window ? new ResizeObserver(schedule) : null;
-  const collect = () => C.targets.forEach((o, i) => document.querySelectorAll(o.sel).forEach((el) => {
-    if (cands.has(el)) return; el.__lgT = i; cands.add(el); io.observe(el); ro.observe(el); }));
-  const blocked = (el) => {                                       /* backdrop-root ancestor: refraction would show only the parent fill */
-    for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
-      const s = getComputedStyle(p);
-      if (s.backdropFilter !== 'none' || s.filter !== 'none' || s.opacity !== '1' || s.mixBlendMode !== 'normal'
-        || s.clipPath !== 'none' || (s.maskImage || 'none') !== 'none') return true;
-    }
-    return false;
-  };
-  const release = (el) => { if (el.classList.contains('lg-on')) el.classList.remove('lg-on'); el.style.removeProperty('--lg-filter'); };
-  const prune = () => {
-    const used = new Set([...on].map((el) => el.style.getPropertyValue('--lg-filter').replace(/^url\(#|\)$/g, '')));
-    filters.forEach((id, key) => { if (!used.has(id)) { const n = document.getElementById(id); if (n) n.remove(); filters.delete(key); } });
-  };
-  function apply() {
-    const ok = canRefract(); root.classList.toggle('lg-refract', ok);
-    const want = new Set(); let n = 0, area = 0;
-    if (ok) {
-      cands.forEach((el) => { if (!el.isConnected) { cands.delete(el); vis.delete(el); on.delete(el); io.unobserve(el); ro.unobserve(el); } });
-      const list = [...cands].filter((el) => vis.has(el)).sort((a, b) => a.__lgT - b.__lgT);
-      for (const el of list) {
-        if (n >= C.cap) break;
-        const o = C.targets[el.__lgT]; if (!el.matches(o.sel)) continue;
-        const w = el.offsetWidth, h = el.offsetHeight, a = w * h;     /* layout size: ignores hover transforms */
-        if (w < 8 || h < 8 || a > C.maxArea || area + a > C.totalArea || blocked(el)) continue;
-        const r = Math.round(Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, w / 2, h / 2));
-        el.style.setProperty('--lg-filter', 'url(#' + filterFor(w, h, r, o) + ')');
-        if (!el.classList.contains('lg-on')) el.classList.add('lg-on');
-        want.add(el); n++; area += a;
-      }
-    }
-    on.forEach((el) => { if (!want.has(el)) release(el); });
-    on.clear(); want.forEach((el) => on.add(el));
-    if (filters.size > 48) prune();
-  }
-  const strip = (s) => (s || '').replace(/\blg-(on|light|refract)\b/g, '').replace(/\s+/g, ' ').trim();
-  let mt = 0;
-  const mo = new MutationObserver((recs) => {
-    if (recs.every((r) => r.type === 'attributes' && r.attributeName === 'class' && strip(r.oldValue) === strip(r.target.getAttribute('class')))) return; /* our own toggles */
-    if (recs.some((r) => r.target.id === 'siteNav' && r.attributeName === 'class')) {   /* nav pill <-> at-top: drop refraction now, re-check soon */
-      const c = document.querySelector('#siteNav.at-top .container'); if (c) release(c); schedule(); }
-    clearTimeout(mt); mt = setTimeout(() => { collect(); schedule(); }, 250);
-  });
-
-  const start = () => {
-    syncLight();
-    ['(prefers-reduced-motion: reduce)', '(prefers-reduced-transparency: reduce)', '(hover: hover) and (pointer: fine)', '(forced-colors: active)', '(prefers-contrast: more)']
-      .forEach((q) => { try { matchMedia(q).addEventListener('change', () => { syncLight(); if (chromium) schedule(); }); } catch (e) { /* old engine */ } });
-    if (!chromium || !C.targets.length || !io || !ro) return;
-    collect(); schedule();
-    mo.observe(document.body, { subtree: true, childList: true, attributes: true, attributeOldValue: true, attributeFilter: ['class', 'aria-selected', 'hidden'] });
-    addEventListener('resize', schedule, { passive: true });
-    document.addEventListener('transitionend', schedule, { passive: true, capture: true });   /* data-reveal fades finish -> re-check opacity ancestors */
-    document.addEventListener('animationend', schedule, { passive: true, capture: true });
-  };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true }); else start();
-})();
-
+(()=>{"use strict";const e=matchMedia("(prefers-reduced-motion: reduce)");let t=e.matches;const n=(e,t=document)=>t.querySelector(e),a=(e,t=document)=>[...t.querySelectorAll(e)],o=(e,t=0,n=1)=>Math.min(n,Math.max(t,e)),r=[];document.addEventListener("visibilitychange",()=>r.forEach(e=>e()));const s=[];function i(e){let t=0,n=0,a=!1;const o=r=>{if(!a)return;const s=Math.min(.05,(r-n)/1e3);n=r,e(s),a&&(t=requestAnimationFrame(o))};return{start(){a||(a=!0,n=performance.now(),t=requestAnimationFrame(o))},stop(){a=!1,cancelAnimationFrame(t)},get on(){return a}}}function l(e,t,n=.1){"IntersectionObserver"in window?new IntersectionObserver(e=>e.forEach(e=>t(e.isIntersecting)),{threshold:n}).observe(e):t(!0)}function c(){const e=n("#hubCanvas");if(!e||!e.getContext)return;const a=e.getContext("2d"),c=Math.PI/180,d=[{n:"Amazon",lat:28,lon:10},{n:"Shopify",lat:-22,lon:55},{n:"eBay",lat:42,lon:100},{n:"Walmart",lat:-38,lon:145},{n:"WooCommerce",lat:14,lon:190},{n:"Etsy",lat:-12,lon:235},{n:"TikTok Shop",lat:46,lon:280},{n:"Mercado Libre",lat:-42,lon:325}].map(e=>{const t=e.lat*c,n=e.lon*c,a=[Math.cos(t)*Math.cos(n),Math.sin(t),Math.cos(t)*Math.sin(n)];let o=[-a[2],0,a[0]];const r=Math.hypot(...o)||1;o=o.map(e=>e/r);const s=a.map((e,t)=>.55*e+.32*o[t]);return{...e,v:a,ctrl:s,pulse:0}}),h=[];for(const e of[-60,-30,0,30,60]){const t=[];for(let n=0;n<=72;n++){const a=n/72*Math.PI*2,o=e*c;t.push([Math.cos(o)*Math.cos(a),Math.sin(o),Math.cos(o)*Math.sin(a)])}h.push(t)}for(let e=0;e<6;e++){const t=30*e*c,n=[];for(let e=0;e<=48;e++){const a=-Math.PI/2+e/48*Math.PI;n.push([Math.cos(a)*Math.cos(t),Math.sin(a),Math.cos(a)*Math.sin(t)])}h.push(n)}const u=(e,t)=>e.v.map((n,a)=>2*(1-t)*t*e.ctrl[a]+t*t*n),m="function"==typeof Path2D?["M15.5 18.5H11.5a2 2 0 0 0-2 2V46.5M54.5 46.5V20.5a2 2 0 0 0-2-2h-4.5","M5 46.5h54v2.5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z","M17 12.5h28l-3.5 13h-21z","M31 12.5v13","M45 12.5l2.3-5.5h4.2","M27.6 33.5a2.6 2.6 0 1 1-5.2 0a2.6 2.6 0 1 1 5.2 0","M40.6 33.5a2.6 2.6 0 1 1-5.2 0a2.6 2.6 0 1 1 5.2 0"].map(e=>new Path2D(e)):[];let p={},f=0,g=0,v=1,b=.6,y=.32,w=.32,M=.22,E=[],x=0,L=.2,S=0,A=0,C=!1,I=0,P=0,k=!1;const T=()=>{const t=getComputedStyle(e),n=e=>t.getPropertyValue(e).trim();p={brand:n("--brand")||"#5b4bdb",ok:n("--ok")||"#13865a",text:n("--text")||"#161a26",muted:n("--muted")||"#646b80",surface:n("--surface")||"#fff",accent:n("--accent-2")||"#c08347"}};let O="";const R=e=>{e!==O&&(a.font=e,O=e)},z=()=>{b=(()=>{if(!f||!g)return b;const e=.34*Math.min(f,g),t=Math.cos(.32),n=Math.sin(.32),o=f<420?10.5:12,r=.17*e*1.4;R(`600 ${o}px Inter, system-ui, sans-serif`);const s=d.map(e=>a.measureText(e.n).width);let i=b,l=1/0;for(let a=0;a<360;a+=3){const h=a*c,u=Math.cos(h),m=Math.sin(h),p=d.map((a,r)=>{const[i,l,c]=a.v,d=i*u-c*m,h=i*m+c*u,p=l*t-h*n,f=l*n+h*t,g=3.4/(3.4-f),v=Math.max(9,.075*e)*g,b=-p*e*g;return{px:d*e*g,py:b,z:f,r:v,ly:b+v+.95*o,w:s[r]}});let f=0,g=1/0;p.forEach((e,t)=>{e.z<0&&Math.hypot(e.px,e.py)<r+e.r&&(f+=10),p.forEach((n,a)=>{t!==a&&(Math.abs(e.px-n.px)<e.w/2+n.r&&Math.abs(e.ly-n.py)<o/2+n.r&&(f+=5),a>t&&(g=Math.min(g,Math.hypot(e.px-n.px,e.py-n.py)),Math.abs(e.px-n.px)<(e.w+n.w)/2+4&&Math.abs(e.ly-n.ly)<o+2&&(f+=5)))})}),f-=g/e,f<l&&(l=f,i=h)}return i})(),E=d.flatMap((e,t)=>[{i:t,out:t%2==1,u:.35+t%3*.18,sp:0}])};function B(e){if(!f||!g)return;A+=e,C||(M+=(.22-M)*Math.min(1,1.2*e)),b+=M*e,y+=(w-y)*Math.min(1,3*e),S=Math.max(0,S-2.2*e);const n=Math.cos(b),r=Math.sin(b),s=Math.cos(y),i=Math.sin(y),l=.34*Math.min(f,g),c=f/2,I=g/2-.02*g,P=e=>{const t=e[0]*n-e[2]*r,a=e[0]*r+e[2]*n,o=e[1]*s-a*i,d=e[1]*i+a*s,h=3.4/(3.4-d);return[c+t*l*h,I-o*l*h,d,h]};a.setTransform(v,0,0,v,0,0),a.clearRect(0,0,f,g);const k=a.createRadialGradient(c,I,.1*l,c,I,1.35*l);k.addColorStop(0,p.brand),k.addColorStop(1,"transparent"),a.globalAlpha=.12,a.fillStyle=k,a.fillRect(0,0,f,g);const T=new Path2D,O=new Path2D;for(const e of h){let t=P(e[0]);for(let n=1;n<e.length;n++){const a=P(e[n]),o=t[2]+a[2]>0?O:T;o.moveTo(t[0],t[1]),o.lineTo(a[0],a[1]),t=a}}a.lineWidth=1,a.strokeStyle=p.muted,a.globalAlpha=.1,a.stroke(T),a.globalAlpha=.26,a.stroke(O);const z=d.map(e=>P(e.v));d.forEach((e,t)=>{a.beginPath();for(let t=0;t<=20;t++){const n=P(u(e,t/20));t?a.lineTo(n[0],n[1]):a.moveTo(n[0],n[1])}a.globalAlpha=.16+(z[t][2]+1)/2*.34,a.strokeStyle=p.brand,a.lineWidth=1.3,a.stroke()}),t||(x+=e,x>L&&E.length<40&&(x=0,L=.14+.28*Math.random(),E.push({i:Math.random()*d.length|0,out:Math.random()<.42,u:0,sp:.42+.3*Math.random()})),E.forEach(t=>{t.u+=t.sp*e}),E=E.filter(e=>e.u<1||(e.out?d[e.i].pulse=1:S=1,!1)));const B=e=>{for(const t of E){const n=d[t.i];for(let r=5;r>=0;r--){const s=o(t.u-.03*r),i=t.out?s:1-s,l=P(u(n,i));l[2]>0===e&&(a.globalAlpha=(r?.45*(1-r/6):1)*(.55+(l[2]+1)/2*.45),a.fillStyle=t.out?p.ok:p.brand,a.beginPath(),a.arc(l[0],l[1],(r?2.2:3.4)*l[3],0,2*Math.PI),a.fill())}}},D=f<420?10.5:12,F=t=>{const n=d[t],o=z[t],r=(o[2]+1)/2,s=Math.max(9,.075*l)*o[3];n.pulse=Math.max(0,n.pulse-1.8*e),n.pulse>0&&(a.globalAlpha=.7*n.pulse,a.strokeStyle=p.ok,a.lineWidth=2,a.beginPath(),a.arc(o[0],o[1],s+14*(1-n.pulse),0,2*Math.PI),a.stroke()),a.globalAlpha=.45+.55*r,a.fillStyle=p.surface,a.beginPath(),a.arc(o[0],o[1],s,0,2*Math.PI),a.fill(),a.strokeStyle=p.brand,a.lineWidth=1.5,a.stroke(),a.fillStyle=p.brand,a.beginPath(),a.arc(o[0],o[1],.3*s,0,2*Math.PI),a.fill(),a.globalAlpha=.3+.7*r,a.fillStyle=p.text,R(`600 ${D}px Inter, system-ui, sans-serif`),a.textAlign="center",a.textBaseline="middle",a.fillText(n.n,o[0],o[1]+s+.95*D)},N=z.map((e,t)=>[e[2],t]).sort((e,t)=>e[0]-t[0]).map(e=>e[1]);B(!1),N.filter(e=>z[e][2]<=0).forEach(F);const W=.17*l,q=a.createRadialGradient(c,I,.5*W,c,I,W*(2.3+.6*S));q.addColorStop(0,p.brand),q.addColorStop(1,"transparent"),a.globalAlpha=.35+.25*S,a.fillStyle=q,a.beginPath(),a.arc(c,I,3*W,0,2*Math.PI),a.fill(),a.globalAlpha=.6,a.strokeStyle=p.accent,a.lineWidth=1.5,a.setLineDash([4,6]),a.lineDashOffset=18*-A,a.beginPath(),a.arc(c,I,1.4*W,0,2*Math.PI),a.stroke(),a.setLineDash([]);const V=a.createLinearGradient(c-W,I-W,c+W,I+W);V.addColorStop(0,p.brand),V.addColorStop(1,p.accent),a.globalAlpha=1,a.fillStyle=V,a.beginPath(),a.arc(c,I,W*(1+.06*S),0,2*Math.PI),a.fill();const _=1.25*W/64;a.save(),a.translate(c-32*_,I-31*_),a.scale(_,_),a.strokeStyle="#0a0a0b",a.lineWidth=4.5,a.lineCap="round",a.lineJoin="round";for(const e of m)a.stroke(e);a.restore(),B(!0),N.filter(e=>z[e][2]>0).forEach(F),a.globalAlpha=1}const D=i(B),F=n(".hub-pause");let N=!1;const W=()=>{F&&F.classList.toggle("is-ready",!t),t||N||!k||document.hidden?(D.stop(),t&&(z(),B(0))):D.start()};F&&(F.removeAttribute("aria-pressed"),F.addEventListener("click",()=>{N=!N,F.textContent=N?"Play animation":"Pause animation",F.classList.toggle("is-paused",N),W()})),e.addEventListener("pointerdown",n=>{t||(C=!0,I=n.clientX,P=performance.now(),e.setPointerCapture(n.pointerId),e.classList.add("drag"))}),e.addEventListener("pointermove",t=>{const n=e.getBoundingClientRect();if(w=.32+.35*((t.clientY-n.top)/n.height-.5),!C)return;const a=performance.now(),r=t.clientX-I,s=Math.max(.008,(a-P)/1e3);b+=.009*r,M=o(.009*r/s,-5,5),I=t.clientX,P=a,D.on||B(0)});const q=()=>{C=!1,e.classList.remove("drag")};e.addEventListener("pointerup",q),e.addEventListener("pointercancel",q),e.addEventListener("pointerleave",()=>{w=.32});const V=(n,a)=>{p.brand||T(),((t,n)=>{v=Math.min(2,window.devicePixelRatio||1),f=t,g=n,e.width=Math.round(f*v),e.height=Math.round(g*v),O=""})(n,a),D.on||(t&&z(),B(0))};"ResizeObserver"in window?new ResizeObserver(([e])=>V(e.contentRect.width,e.contentRect.height)).observe(e):V(e.clientWidth,e.clientHeight);const _=()=>{T(),D.on||B(0)};matchMedia("(prefers-color-scheme: dark)").addEventListener("change",_),new MutationObserver(_).observe(document.documentElement,{attributes:!0,attributeFilter:["data-theme","class"]}),l(e,e=>{k=e,W()}),r.push(W),s.push(W)}function d(){const e=a("[data-reveal]");if(!("IntersectionObserver"in window))return void e.forEach(e=>e.classList.add("is-in"));document.documentElement.classList.add("fw-js");const t=new IntersectionObserver(e=>e.forEach(e=>{e.isIntersecting&&(e.target.classList.add("is-in"),t.unobserve(e.target))}),{rootMargin:"0px 0px -8% 0px",threshold:.08});e.forEach(e=>t.observe(e))}function h(){const e=n("#fwGallery");if(!e)return;const t=a(".fw-step",e),o=a(".fw-stage-shot",e),r=a(".fw-dots i",e),s=n(".fw-count b",e),i=n(".fw-stage-cap",e),l=n(".fw-stage",e);let c=-1,d=!1;const h=e=>{const t=e&&e.querySelector("img");t&&(t.dataset.sizes&&(t.sizes=t.dataset.sizes,delete t.dataset.sizes),t.dataset.srcset&&(t.srcset=t.dataset.srcset,delete t.dataset.srcset),t.dataset.src&&(t.src=t.dataset.src,delete t.dataset.src),t.loading="eager")},u=matchMedia("(max-width: 960px)"),m=()=>{d&&l&&!u.matches&&(h(o[c]),h(o[c+1]))},p=e=>{e!==c&&(c=e,t.forEach((t,n)=>t.classList.toggle("is-active",n===e)),o.forEach((t,n)=>t.classList.toggle("is-active",n===e)),m(),r.forEach((t,n)=>t.classList.toggle("on",n<=e)),s&&(s.textContent=String(e+1).padStart(2,"0")),i&&(i.textContent=t[e].dataset.cap||""))};if("IntersectionObserver"in window){const n=new IntersectionObserver(e=>e.forEach(e=>{e.isIntersecting&&p(t.indexOf(e.target))}),{rootMargin:"-45% 0px -45% 0px",threshold:0});t.forEach(e=>n.observe(e)),new IntersectionObserver((e,t)=>{e.some(e=>e.isIntersecting)&&(d=!0,m(),t.disconnect())},{rootMargin:"600px 0px"}).observe(e)}else d=!0;u.addEventListener&&u.addEventListener("change",m),p(0)}e.addEventListener("change",e=>{t=e.matches,s.forEach(e=>e())});const u=()=>{!function(){const e=n("#siteNav");if(!e)return;if(!("IntersectionObserver"in window)){const t=()=>e.classList.toggle("at-top",window.scrollY<24);return void window.addEventListener("scroll",t,{passive:!0})}const t=document.createElement("div");t.setAttribute("aria-hidden","true"),t.style.cssText="position:absolute;top:0;left:0;width:1px;height:24px;pointer-events:none;visibility:hidden",document.body.prepend(t),new IntersectionObserver(([t])=>e.classList.toggle("at-top",t.isIntersecting)).observe(t)}(),function(){const e=n("#fwHero");if(!e)return;const a=n(".fw-window",e);let c=0,d=0,h=0,u=0,m=!0,p=-1,f=null,g=0,v=0,b=0;const y=()=>{b=window.scrollY,f=e.getBoundingClientRect().top+b,g=innerWidth,v=innerHeight},w=()=>{if(null===f)return void M.stop();const e=o(1-(f-b-.15*v)/(.85*v));h+=.12*(c-h),u+=.12*(d-u),Math.abs(c-h)<.002&&Math.abs(d-u)<.002&&Math.abs(e-p)<5e-4&&M.stop(),p=e,a.style.setProperty("--rx",(14*(1-e)-2*u).toFixed(2)+"deg"),a.style.setProperty("--ry",(3*h).toFixed(2)+"deg"),a.style.setProperty("--s",(.94+.06*e).toFixed(4))},M=i(w),E=()=>{t||!m||document.hidden||null===f||M.start()};window.addEventListener("scroll",()=>{b=window.scrollY,E()},{passive:!0}),window.addEventListener("resize",()=>{null!==f&&(y(),E())},{passive:!0});const x=()=>{if(t)return M.stop(),a.style.setProperty("--rx","0deg"),a.style.setProperty("--ry","0deg"),void a.style.setProperty("--s","1");m&&!document.hidden?E():M.stop()};if(matchMedia("(hover: hover) and (pointer: fine)").matches&&window.addEventListener("pointermove",e=>{null!==f&&(c=2*(e.clientX/g-.5),d=2*(e.clientY/v-.5),E())},{passive:!0}),"ResizeObserver"in window){const n=new ResizeObserver(()=>{y(),t||(w(),E())});n.observe(e),n.observe(document.documentElement)}else y();l(e,e=>{m=e,x()},0),r.push(x),s.push(x),x()}(),function(){const e=e=>{let t=null;try{t=e&&document.getElementById(decodeURIComponent(e))}catch(e){return}for(let e=t;e;e=e.parentElement)"DETAILS"!==e.tagName||e.open||(e.open=!0)};e(location.hash.slice(1)),window.addEventListener("hashchange",()=>e(location.hash.slice(1))),document.addEventListener("click",t=>{const n=t.target.closest&&t.target.closest('a[href^="#"]');n&&e(n.getAttribute("href").slice(1))})}();const e=[d,h,c],a=()=>{const t=e.shift();t&&(t(),setTimeout(a,0))};setTimeout(a,0)};"loading"===document.readyState?document.addEventListener("DOMContentLoaded",u):u(),document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest('a[href$="#film"]'),n=document.querySelector("#film video");t&&n&&setTimeout(()=>n.play().catch(()=>{}),600)})})(),(()=>{const e=document.getElementById("fwMenu");if(!e)return;const t=[...e.querySelectorAll(".mm-btn")],n=document.getElementById("mmBurger"),a=()=>window.matchMedia("(min-width: 961px)").matches,o=e=>t.forEach(t=>{t!==e&&(t.setAttribute("aria-expanded","false"),document.getElementById(t.getAttribute("aria-controls")).hidden=!0)}),r=e=>{o(e),e.setAttribute("aria-expanded","true"),document.getElementById(e.getAttribute("aria-controls")).hidden=!1};let s,i=0,l=null;t.forEach(e=>{const t=e.parentElement;e.addEventListener("click",t=>{t.stopPropagation(),l===e&&Date.now()-i<600?r(e):"true"===e.getAttribute("aria-expanded")?o():r(e)}),t.addEventListener("mouseenter",()=>{a()&&(clearTimeout(s),"true"!==e.getAttribute("aria-expanded")&&(i=Date.now(),l=e),r(e))}),t.addEventListener("mouseleave",()=>{a()&&(s=setTimeout(()=>o(),160))})});const c=document.getElementById("siteNav"),d=e=>{document.querySelectorAll("main, footer, .fw-skip").forEach(t=>{t.inert=e}),c&&c.classList.toggle("mm-on",e),document.body.style.overflow=e?"hidden":""},h=()=>{e.classList.remove("mm-open"),n&&(n.setAttribute("aria-expanded","false"),n.setAttribute("aria-label","Open menu")),d(!1)};(c||e).addEventListener("click",e=>{e.target.closest("a")&&(o(),h())}),document.addEventListener("click",t=>{e.contains(t.target)||t.target===n||o()}),document.addEventListener("keydown",a=>{if("Escape"!==a.key)return;const r=t.find(e=>"true"===e.getAttribute("aria-expanded"));o(),e.classList.contains("mm-open")?(h(),n&&n.focus({preventScroll:!0})):r&&r.focus({preventScroll:!0})}),t.forEach(e=>e.parentElement.addEventListener("focusout",t=>{a()&&!e.parentElement.contains(t.relatedTarget)&&o()})),n&&n.addEventListener("click",()=>{if(e.classList.contains("mm-open"))return o(),void h();e.classList.add("mm-open"),n.setAttribute("aria-expanded","true"),n.setAttribute("aria-label","Close menu"),d(!0),t[0]&&t[0].focus({preventScroll:!0})});const u=window.matchMedia("(min-width: 961px)"),m=()=>{u.matches&&e.classList.contains("mm-open")&&(o(),h())};u.addEventListener?u.addEventListener("change",m):u.addListener&&u.addListener(m)})(),(()=>{const e=document.getElementById("eaForm");if(!e)return;const t=e=>document.getElementById(e),n=t("eaErr"),a=t("eaStatus"),o=t("eaCopied"),r=t("eaPlan"),s=e.elements.name,i=e.elements.email,l=e.dataset.to;if(!(n&&a&&s&&i&&l))return;e.noValidate=!0;const c=t=>(e.elements[t]?String(e.elements[t].value):"").trim(),d=(e,t)=>{e&&(clearTimeout(e.fcSay),e.textContent="",t&&(e.fcSay=setTimeout(()=>{e.textContent=t},60)))},h="Add your name and a valid work email.",u=(e,t)=>{const a=(e.getAttribute("aria-describedby")||"").split(/\s+/).filter(e=>e&&e!==n.id);t?(e.setAttribute("aria-invalid","true"),a.push(n.id)):e.removeAttribute("aria-invalid"),a.length?e.setAttribute("aria-describedby",a.join(" ")):e.removeAttribute("aria-describedby")},m=()=>{const e=[];c("name")||e.push(s),/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c("email"))||e.push(i),u(s,e.includes(s)),u(i,e.includes(i)),clearTimeout(n.fcSay);const t=e.length?h:"";return n.textContent!==t&&(n.textContent=t),e};let p=!1;e.addEventListener("input",()=>{p&&m()}),e.addEventListener("submit",e=>{e.preventDefault();const t=n.textContent,o=m();if(o.length)return p=!0,d(a,""),t===h&&d(n,h),void o[0].focus();const s=c("store"),i=r?c("plan"):"",u=["Name: "+c("name"),"Email: "+c("email"),"Store or brand: "+(s||"-"),"Orders per month: "+(c("orders")||"-"),"Where I sell: "+(c("channels")||"-"),...i?["Plan: "+i]:[],"","I would like early access to FraterCorp."].join("\n");location.href="mailto:"+l+"?subject="+encodeURIComponent("Early access: "+(s||c("name")))+"&body="+encodeURIComponent(u),d(a,"Request ready in your email app: press Send there. Nothing opened? Email "+l+" instead.")}),e.querySelectorAll("button[data-copy]").forEach(t=>t.addEventListener("click",()=>{const n=t.dataset.copy,a=t.firstChild,r=e.querySelector('a[href="mailto:'+n+'"]'),s=()=>{a&&3===a.nodeType&&(a.nodeValue="Copied",clearTimeout(t.fcT),t.fcT=setTimeout(()=>{a.nodeValue="Copy"},2e3)),d(o,"Copied "+n)},i=()=>{if(r){const e=document.createRange();e.selectNodeContents(r);const t=getSelection();t.removeAllRanges(),t.addRange(e)}d(o,"Copying is blocked here, so the address is selected: copy it with your device’s Copy command.")};try{(navigator.clipboard&&window.isSecureContext?navigator.clipboard.writeText(n):Promise.reject()).then(s,i)}catch(e){i()}})),document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest('a[href="#early"]');if(!t||e.defaultPrevented||0!==e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;r&&t.dataset.plan&&(r.value=t.dataset.plan);let n=!0;const a=()=>{n&&(n=!1,window.removeEventListener("scrollend",a),s.focus())};"onscrollend"in window&&window.addEventListener("scrollend",a),setTimeout(a,"onscrollend"in window?1e3:450)})})(),(()=>{"use strict";const e={cap:6,maxArea:9e4,totalArea:2e5,minWidth:961,light:".mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-badge, .fw-pills li, .fw-chips li, .btn.primary)",targets:[{sel:".mkt .site-nav:not(.at-top) .container",bezel:(e,t)=>.34*t,scale:(e,t)=>.62*t},{sel:".mkt .fw-badge",bezel:(e,t)=>.4*t,scale:(e,t)=>.6*t},{sel:".mkt .fw-btn-glass",bezel:(e,t)=>.38*t,scale:(e,t)=>.64*t},{sel:".mkt :is(.fw-pills, .fw-chips) li",bezel:(e,t)=>.4*t,scale:(e,t)=>.5*t}]},t=document.documentElement,n=e=>{try{return matchMedia(e).matches}catch(e){return!1}};try{if("1"===localStorage.getItem("lg-off")||/[?&]lg=0(&|$)/.test(location.search))return}catch(e){}let a=0,o=null,r=null,s=!1;const i=()=>{r&&(r.style.removeProperty("--lg-o"),r=null)},l=()=>{a=0;const t=o&&o.target,n=t&&t.closest?t.closest(e.light):null;if(r&&r!==n&&i(),!n)return;const s=n.getBoundingClientRect();s.width&&s.height&&(n.style.setProperty("--lg-x",((o.clientX-s.left)/s.width*100).toFixed(1)+"%"),n.style.setProperty("--lg-y",((o.clientY-s.top)/s.height*100).toFixed(1)+"%"),n.style.setProperty("--lg-o","1"),r=n)},c=e=>{"touch"!==e.pointerType&&(o=e,a||(a=requestAnimationFrame(l)))},d=()=>{const a=!!e.light&&n("(hover: hover) and (pointer: fine)")&&!n("(prefers-reduced-motion: reduce)")&&!n("(prefers-reduced-transparency: reduce)")&&!n("(prefers-contrast: more)");a!==s&&(s=a,t.classList.toggle("lg-light",a),a?(document.addEventListener("pointermove",c,{passive:!0}),t.addEventListener("mouseleave",i)):(document.removeEventListener("pointermove",c),t.removeEventListener("mouseleave",i),i()))},h=navigator.userAgentData&&navigator.userAgentData.brands,u=Array.isArray(h)&&h.some(e=>/Chromium/i.test(e.brand)),m="http://www.w3.org/2000/svg",p=(e,t)=>{for(const n in t)e.setAttribute(n,t[n]);return e};let f=null;const g=new Map,v=new Map;let b=0;const y=(e,t,n,a)=>{const o=Math.max(2,Math.round(a.bezel(e,t,n))),r=Math.round(a.scale(e,t,n)),s=[e,t,n,o,r,a.ca?1:0].join("_");if(v.has(s))return v.get(s);const i="lg-f"+ ++b,l=p(document.createElementNS(m,"filter"),{id:i,x:0,y:0,width:e,height:t,filterUnits:"userSpaceOnUse",primitiveUnits:"userSpaceOnUse","color-interpolation-filters":"sRGB"}),c=(e,t)=>l.appendChild(p(document.createElementNS(m,e),t)),d=((e,t,n,a)=>{const o=e+"x"+t+"r"+n+"b"+a;if(g.has(o))return g.get(o);g.size>64&&g.clear();const r=Math.min(1,256/Math.max(e,t)),s=Math.max(4,Math.round(e*r)),i=Math.max(4,Math.round(t*r)),l=s/2,c=i/2,d=Math.min(n*r,l,c),h=Math.max(1,a*r),u=document.createElement("canvas");u.width=s,u.height=i;const m=u.getContext("2d"),p=m.createImageData(s,i),f=p.data;for(let e=0;e<i;e++)for(let t=0;t<s;t++){const n=t+.5-l,a=e+.5-c,o=Math.abs(n)-(l-d),r=Math.abs(a)-(c-d);let i,u=0,m=0;if(o>0&&r>0){const e=Math.hypot(o,r)||1;i=e-d,u=o/e,m=r/e}else o>r?(i=o-d,u=1):(i=r-d,m=1);u*=n<0?-1:1,m*=a<0?-1:1;const p=-i;let g=0;if(p>=0&&p<h){const e=1-p/h;g=e*e}const v=4*(e*s+t);f[v]=Math.round(128-127*g*u),f[v+1]=Math.round(128-127*g*m),f[v+2]=128,f[v+3]=255}m.putImageData(p,0,0);const v=u.toDataURL("image/png");return g.set(o,v),v})(e,t,n,o);c("feImage",{href:d,x:0,y:0,width:e,height:t,preserveAspectRatio:"none",result:"map"}).setAttributeNS("http://www.w3.org/1999/xlink","xlink:href",d);const h={in:"SourceGraphic",in2:"map",xChannelSelector:"R",yChannelSelector:"G","color-interpolation-filters":"sRGB"};return a.ca?([[1,"1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0","r"],[1.05,"0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0","g"],[1.1,"0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0","b"]].forEach(([e,t,n])=>{c("feDisplacementMap",Object.assign({scale:Math.round(r*e),result:"d"+n},h)),c("feColorMatrix",{in:"d"+n,type:"matrix",values:t,result:"c"+n})}),c("feBlend",{in:"cr",in2:"cg",mode:"screen",result:"rg"}),c("feBlend",{in:"rg",in2:"cb",mode:"screen"})):c("feDisplacementMap",Object.assign({scale:r},h)),(()=>{if(f&&f.isConnected)return f;const e=p(document.createElementNS(m,"svg"),{width:0,height:0,"aria-hidden":"true",focusable:"false"});return e.style.cssText="position:absolute;left:0;top:0;width:0;height:0;overflow:hidden;pointer-events:none",f=e.appendChild(document.createElementNS(m,"defs")),document.body.appendChild(e),f})().appendChild(l),v.set(s,i),i},w=new Set,M=new Set,E=new Set;let x=0;const L=()=>{clearTimeout(x),x=setTimeout(T,120)},S="IntersectionObserver"in window?new IntersectionObserver(e=>{e.forEach(e=>e.isIntersecting?M.add(e.target):M.delete(e.target)),L()},{rootMargin:"48px"}):null,A="ResizeObserver"in window?new ResizeObserver(L):null,C=()=>e.targets.forEach((e,t)=>document.querySelectorAll(e.sel).forEach(e=>{w.has(e)||(e.__lgT=t,w.add(e),S.observe(e),A.observe(e))})),I=e=>{for(let t=e.parentElement;t&&t!==document.body;t=t.parentElement){const e=getComputedStyle(t);if("none"!==e.backdropFilter||"none"!==e.filter||"1"!==e.opacity||"normal"!==e.mixBlendMode||"none"!==e.clipPath||"none"!==(e.maskImage||"none"))return!0}return!1},P=e=>{e.classList.contains("lg-on")&&e.classList.remove("lg-on"),e.style.removeProperty("--lg-filter")},k=()=>{const e=new Set([...E].map(e=>e.style.getPropertyValue("--lg-filter").replace(/^url\(#|\)$/g,"")));v.forEach((t,n)=>{if(!e.has(t)){const e=document.getElementById(t);e&&e.remove(),v.delete(n)}})};function T(){const a=u&&e.targets.length>0&&CSS.supports("backdrop-filter","blur(1px)")&&innerWidth>=e.minWidth&&(navigator.hardwareConcurrency||8)>=4&&(navigator.deviceMemory||8)>=4&&!n("(prefers-reduced-transparency: reduce)")&&!n("(forced-colors: active)")&&!n("(prefers-contrast: more)");t.classList.toggle("lg-refract",a);const o=new Set;let r=0,s=0;if(a){w.forEach(e=>{e.isConnected||(w.delete(e),M.delete(e),E.delete(e),S.unobserve(e),A.unobserve(e))});const t=[...w].filter(e=>M.has(e)).sort((e,t)=>e.__lgT-t.__lgT);for(const n of t){if(r>=e.cap)break;const t=e.targets[n.__lgT];if(!n.matches(t.sel))continue;const a=n.offsetWidth,i=n.offsetHeight,l=a*i;if(a<8||i<8||l>e.maxArea||s+l>e.totalArea||I(n))continue;const c=Math.round(Math.min(parseFloat(getComputedStyle(n).borderTopLeftRadius)||0,a/2,i/2));n.style.setProperty("--lg-filter","url(#"+y(a,i,c,t)+")"),n.classList.contains("lg-on")||n.classList.add("lg-on"),o.add(n),r++,s+=l}}E.forEach(e=>{o.has(e)||P(e)}),E.clear(),o.forEach(e=>E.add(e)),v.size>48&&k()}const O=e=>(e||"").replace(/\blg-(on|light|refract)\b/g,"").replace(/\s+/g," ").trim();let R=0;const z=new MutationObserver(e=>{if(!e.every(e=>"attributes"===e.type&&"class"===e.attributeName&&O(e.oldValue)===O(e.target.getAttribute("class")))){if(e.some(e=>"siteNav"===e.target.id&&"class"===e.attributeName)){const e=document.querySelector("#siteNav.at-top .container");e&&P(e),L()}clearTimeout(R),R=setTimeout(()=>{C(),L()},250)}}),B=()=>{d(),["(prefers-reduced-motion: reduce)","(prefers-reduced-transparency: reduce)","(hover: hover) and (pointer: fine)","(forced-colors: active)","(prefers-contrast: more)"].forEach(e=>{try{matchMedia(e).addEventListener("change",()=>{d(),u&&L()})}catch(e){}}),u&&e.targets.length&&S&&A&&(C(),L(),z.observe(document.body,{subtree:!0,childList:!0,attributes:!0,attributeOldValue:!0,attributeFilter:["class","aria-selected","hidden"]}),addEventListener("resize",L,{passive:!0}),document.addEventListener("transitionend",L,{passive:!0,capture:!0}),document.addEventListener("animationend",L,{passive:!0,capture:!0}))};"loading"===document.readyState?document.addEventListener("DOMContentLoaded",B,{once:!0}):B()})();
 </script>
 </body>
 </html>
