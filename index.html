@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-kw4tkG4cLtrUJRdIYDGn/d09EvQounjMJ68I5qZCye0=' 'sha256-rHfgQt92lZgW89IiwwoC63D5UXIjgCu1MGN/iBxYfV4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="generator" content="fratercorp-app build-share sha256-15b8d6d708a99b2cce1560849b2552916449b350e1f2da4992461bf4ccb3e3af"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="fratercorp-app build-share sha256-cce1e385df8fa547cc43654e136c3fb654a052207bb9a8a22919bda47436b0d8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FraterCorp — ERP + CRM for online sellers</title>
 <meta name="description" content="One back office for Amazon, Shopify, eBay, Walmart, WooCommerce, Etsy, TikTok Shop and Mercado Libre sellers: orders, stock, Excel and customers.">
 <meta property="og:type" content="website">
@@ -302,6 +302,22 @@ background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .025) 0 1px, tra
 .fw-chips { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0; padding: 0; }
 .fw-chips li { display: inline-flex; align-items: center; padding: 8px 18px; border-radius: 99px; font-weight: 600; font-size: 14.5px; background: var(--surface); border: 1px solid var(--border); }
 .fw-sec { padding: 140px 0; }
+#fwHero ~ section:not(.fw-channels) { content-visibility: auto; contain-intrinsic-size: auto var(--cis, 1500px); }
+#fwHero ~ #how { --cis: 4470px; }
+#fwHero ~ #connect { --cis: 1200px; }
+#fwHero ~ #features { --cis: 1680px; }
+#fwHero ~ #departments { --cis: 1320px; }
+#fwHero ~ #film { --cis: 1310px; }
+#fwHero ~ #pricing { --cis: 1290px; }
+#fwHero ~ #faq { --cis: 1070px; }
+#fwHero ~ #early { --cis: 1340px; }
+@media (max-width: 960px){#fwHero ~ #connect { --cis: 1910px; }
+#fwHero ~ #features { --cis: 2770px; }
+#fwHero ~ #departments { --cis: 3210px; }
+#fwHero ~ #film { --cis: 790px; }
+#fwHero ~ #pricing { --cis: 2440px; }
+#fwHero ~ #faq { --cis: 990px; }
+#fwHero ~ #early { --cis: 1450px; }}
 .fw-sec-tight { padding-top: 40px; }
 .fw-head { max-width: 820px; margin: 0 0 64px; }
 .fw-head p { font-size: 18px; color: var(--muted); margin: 0; }
