@@ -1,8 +1,7 @@
 /* FraterCorp blog — clear light glass, matching fratercompany.com (Clear glass v3 tokens).
    One stylesheet for every post and the index. No dependencies. */
-/* Fonts: the site's own files (/fonts, OFL; see site.css), no request to Google: Inter 400-700, Plus Jakarta Sans 600-800. */
+/* Font: the site's own file (/fonts, OFL; see site.css), no request to Google: Inter 400-700 for headings and text. */
 @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('../../fonts/inter-latin.woff2') format('woff2'); unicode-range: U+0020-007E, U+00A0, U+00A2-00A4, U+00A7, U+00A9, U+00B0-00B1, U+00B7, U+00BF, U+00D7, U+00E0-00E4, U+00E6-00FF, U+2013-2014, U+2019, U+201C-201D, U+2022, U+2026, U+2039-203A, U+20AC, U+215D, U+2190-2193, U+2212, U+2318, U+2606, U+2713, U+2913; }
-@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 600 800; font-display: swap; src: url('../../fonts/plus-jakarta-sans-latin.woff2') format('woff2'); unicode-range: U+0020-007E, U+00A0, U+00A2-00A4, U+00A7, U+00A9, U+00B0-00B1, U+00B7, U+00BF, U+00D7, U+00E1, U+00ED, U+00F3, U+00F7, U+00FA, U+2013-2014, U+2019, U+201C-201D, U+2022, U+2026, U+2039-203A, U+20AC, U+2190-2193, U+2212; }
 :root {
   --text: #16131c; --muted: #3f3747; --brand: #5e3a0e; --brand-2: #4a2d08; --line: rgb(30 24 60 / .12); --border: rgb(30 24 60 / .16);
   --pane: rgb(255 255 255 / .22); --pane-strong: rgb(255 255 255 / .46); --float: rgb(255 255 255 / .42);
@@ -12,7 +11,7 @@
   --blur: blur(28px) saturate(180%);
   --gold: #b47e0e; --sky: #1e8ae6; --violet: #531fcb; --rose: #e0107f; --teal: #0f6259;
   --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --display: 'Inter', system-ui, sans-serif; /* one font for headings and text (Yellow Lab Tools counts every webfont) */
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   color-scheme: light;
 }
