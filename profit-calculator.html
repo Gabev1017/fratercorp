@@ -2,9 +2,9 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-iUeCPdu1kinhnh5r3NADZivrUSMgNxNFkmS9p0I3O7g='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-nho2FwuidlWuO7AWUxjipoH2dnogG78367B5Skv3eNA='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="generator" content="fratercorp-app build-share sha256-12545a94597b66d8db7b2b0f3c2ed32432911971e4688f834f4def7193b0d269"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="generator" content="fratercorp-app build-share sha256-2044582b5c92cb5d37b10cd3e7484c5dbac94173925a9a471fd13cedbb79238a"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Marketplace profit calculator — FraterCorp</title>
 <meta name="description" content="Free profit calculator. Compare profit, margin and break-even price on Amazon, eBay, Etsy, Walmart, Shopify, WooCommerce, TikTok Shop and Mercado Libre.">
 
@@ -86,9 +86,7 @@ label { display: block; font-size: .75rem; font-weight: 600; color: var(--muted)
 .plan ul { list-style: none; padding: 0; margin: 14px 0 22px; flex: 1; }
 .plan li { padding: 5px 0; }
 .plan li::before { content: '✓  '; color: var(--ok); font-weight: 800; }
-footer.site { padding: 36px 0; color: var(--muted); border-top: 1px solid var(--border); margin-top: 72px; }
 @media (max-width: 860px){.features, .steps, .pricing { grid-template-columns: 1fr; }}
-.hint { background: var(--info-soft); color: var(--info); padding: 10px 12px; border-radius: 8px; font-size: .8125rem; margin-bottom: 14px; }
 .app { display: grid; grid-template-columns: 232px 1fr; min-height: 100vh; }
 .nav a { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; color: var(--text); font-weight: 500; }
 .nav a:hover { background: var(--surface-2); }
@@ -101,7 +99,6 @@ table.t th { text-align: left; font-size: .6875rem; text-transform: uppercase; l
 table.t td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
 table.t tr.click { cursor: pointer; }
 table.t tr.click:hover td { background: var(--surface-2); }
-.empty { padding: 40px; text-align: center; color: var(--muted); }
 .col { background: var(--surface-2); border-radius: var(--radius); padding: 10px; min-height: 300px; }
 .dl { display: grid; grid-template-columns: 130px 1fr; gap: 6px 12px; font-size: .8125rem; }
 .dl dt { color: var(--muted); }
@@ -112,10 +109,6 @@ table.t tr.click:hover td { background: var(--surface-2); }
 @keyframes aiDot { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
 @keyframes aiFloat { 50% { transform: translateY(-6px) scale(1.03); } }
 [data-dates][hidden] { display: none; }
-.rank { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: var(--brand-soft); color: var(--brand); font-size: .6875rem; font-weight: 800; margin-right: 8px; }
-.msg { max-width: 80%; }
-.msg.in { align-self: flex-start; }
-.msg.out { align-self: flex-end; text-align: right; }
 .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--border); margin-right: 6px; vertical-align: middle; }
 .dot.ok { background: var(--ok); box-shadow: 0 0 0 3px var(--ok-soft); }
 h1, h2, h3, .topbar h1, .kpi .value, .value-md, .logo, .empty-hero h3 { font-family: var(--font-display); }
@@ -156,8 +149,6 @@ table.t tr:hover td, table.t tr.click:hover td { background: color-mix(in srgb, 
 .btn.ghost:hover { background: var(--surface-2); border-color: transparent; }
 input, select, textarea { border-radius: var(--r-ctl); }
 label { font-size: var(--fs-label); font-weight: 600; }
-.hint { background: transparent; border-left: 2px solid var(--info); border-radius: 0; padding: var(--sp-1) 0 var(--sp-1) var(--sp-3); }
-.empty { padding: var(--sp-6) var(--sp-4); }
 details > summary { cursor: pointer; color: var(--brand); font-weight: 600; font-size: var(--fs-body); }
 .nav a { gap: var(--sp-3); font-size: var(--fs-body); }
 .nav a .i { width: 1.125rem; display: inline-grid; place-items: center; color: var(--muted); opacity: 1; }
@@ -168,8 +159,8 @@ details > summary { cursor: pointer; color: var(--brand); font-weight: 600; font
 --cal-deal: #16a34a; --cal-retail: #ea580c; --cal-return: #7c8a12; --cal-external: #64748b; }
 .content > div[class*="grid"] > .card { margin-bottom: 0; }
 .t td > b:first-child { white-space: nowrap; }
-@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('fonts/inter-latin.woff2') format('woff2'); unicode-range: U+0020-007E, U+00A0-00AC, U+00AE-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+215D, U+2190-2193, U+2212, U+2318, U+2606, U+2713, U+2913; }
-@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 600 800; font-display: swap; src: url('fonts/plus-jakarta-sans-latin.woff2') format('woff2'); unicode-range: U+0020-007E, U+00A0-00AC, U+00AE-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2190-2193, U+2212, U+2215; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('fonts/inter-latin.woff2') format('woff2'); unicode-range: U+0020-007E, U+00A0, U+00A2-00A4, U+00A7, U+00A9, U+00B0-00B1, U+00B7, U+00BF, U+00D7, U+00E0-00E4, U+00E6-00FF, U+2013-2014, U+2019, U+201C-201D, U+2022, U+2026, U+2039-203A, U+20AC, U+215D, U+2190-2193, U+2212, U+2318, U+2606, U+2713, U+2913; }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 600 800; font-display: swap; src: url('fonts/plus-jakarta-sans-latin.woff2') format('woff2'); unicode-range: U+0020-007E, U+00A0, U+00A2-00A4, U+00A7, U+00A9, U+00B0-00B1, U+00B7, U+00BF, U+00D7, U+00E1, U+00ED, U+00F3, U+00F7, U+00FA, U+2013-2014, U+2019, U+201C-201D, U+2022, U+2026, U+2039-203A, U+20AC, U+2190-2193, U+2212; }
 :root {
 --accent-2: #a8692f; --ice: #8a5a24;
 --r-sm: 10px; --r-md: 14px; --r-lg: 20px; --r-xl: 28px;
@@ -260,7 +251,7 @@ mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000); mask-clip:
 .mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-badge, .fw-pills li, .fw-chips li) { background: #fffdf9; }
 .mkt :is(.pc-form, .pc-res, .pc-sec, .lg-box, .lg table, .lg-top nav) { background: #fffdf9; }}
 @media (prefers-reduced-transparency: reduce){body.mkt::before, .fw-how::after { display: none; }
-.mkt :is(.fw-tile, .fw-plan, .fw-cmp, .fw-trust, .fw-faq-list, .fw-final-in, .fw-groups, .fw-glass, .fw-window, .fw-step-shot, .fw-step-ic, .site-nav:not(.at-top) .container, .fw-btn-glass, .fw-badge, .fw-pills li, .fw-chips li) {
+.mkt :is(.site-nav:not(.at-top) .container, .fw-tile, .fw-plan, .fw-cmp, .fw-trust, .fw-faq-list, .fw-final-in, .fw-groups, .fw-glass, .fw-window, .fw-step-shot, .fw-step-ic, .fw-btn-glass, .fw-badge, .fw-pills li, .fw-chips li) {
 background: #fffdf9; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .mkt :is(.site-nav .container, .fw-btn-glass, .fw-badge, .fw-pills li, .fw-chips li, .btn.primary)::before { display: none; }}
 @media (prefers-contrast: more){.mkt :is(.site-nav:not(.at-top) .container, .fw-btn-glass, .fw-badge, .fw-pills li, .fw-chips li) { background: #fffdf9; -webkit-backdrop-filter: none; backdrop-filter: none; }}
@@ -479,13 +470,15 @@ filter: drop-shadow(0 0 3px rgb(255 255 255 / .9)); }
   /* wide stacked pane (over 44rem, about 779-832 px): four columns of at least 5.75rem that grow for a long figure (a month of
      $1,435,800, a margin of -1,825% or -102.2% with its ring) instead of spilling past the card; normal figures keep 5.75rem */
   .pc-nums { display: grid; grid-template-columns: repeat(4, minmax(5.75rem, max-content)); gap: .75rem; margin: 0; text-align: right; }
-  .pc-nums dt { font-size: .8125rem; color: var(--muted); } .pc-nums dd { margin: 0; font: 600 1rem/1.3 var(--font); font-variant-numeric: tabular-nums; }
-  /* last resort: a figure longer than its cell breaks inside the cell, never over Break-even or past the card (the script keeps every
-     figure to 10 characters, so this only ever wraps the screen-reader copy of a full figure inside its 1 px box) */
-  .pc-nums dd { overflow-wrap: anywhere; }
+  /* overflow-wrap is the last resort: a figure longer than its cell breaks inside the cell, never over Break-even or past the card (the script
+     keeps every figure to 10 characters, so this only ever wraps the screen-reader copy of a full figure inside its 1 px box) */
+  .pc-nums dt { font-size: .8125rem; color: var(--muted); } .pc-nums dd { margin: 0; font: 600 1rem/1.3 var(--font); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
   .pc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .pc-res { container-type: inline-size; min-width: 0; }
-  @container (max-width: 44rem) {
+  .pc-res { min-width: 0; }
+  /* the result pane's width decides the row layout. Media queries, not container queries: free site checkers (Yellow Lab Tools) still use a
+     CSS parser that stops at a container query. The pane is 44rem wide or less up to 794 px (one column, it fills the page) and from 833 px (the
+     results sit beside the form; the page width caps it), so these match the container query (max-width: 44rem) they replace, pixel for pixel */
+  @media (max-width: 49.625rem), (min-width: 52.01rem) {
     .pc-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     .pc-nums { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); text-align: left; gap: .5rem; }
   }
@@ -493,10 +486,10 @@ filter: drop-shadow(0 0 3px rgb(255 255 255 / .9)); }
     .pc-row { grid-template-columns: minmax(0, 1fr); }
     .pc-nums { grid-template-columns: repeat(4, minmax(0, 1fr)); text-align: left; gap: .5rem; }
   }
-  /* narrow result pane (.pc-res is the container: phones up to 488 px, and 833-946 px where the results sit beside the form):
+  /* narrow result pane (26rem or less: phones up to 490 px, and 833-946 px where the results sit beside the form):
      the four figures in two rows of two, so a margin with its ring never runs into Break-even and Per month stays inside the
-     card. From 961 px the pane is 431 px or more, so the desktop site keeps its one row of four */
-  @container (max-width: 26rem) { .pc-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: .625rem; } }
+     card. From 947 px the pane is 417 px or more, so the desktop site keeps its one row of four */
+  @media (max-width: 30.625rem), (min-width: 52.01rem) and (max-width: 59.125rem) { .pc-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: .625rem; } }
   .pc-actions { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-top: 1.25rem; }
   .pc-actions .btn { display: inline-flex; align-items: center; gap: .5rem; }
   .pc-actions .btn:disabled { opacity: .5; cursor: not-allowed; }
@@ -686,218 +679,6 @@ filter: drop-shadow(0 0 3px rgb(255 255 255 / .9)); }
   ]
 }</script>
 <script>
-// Public, no-login marketplace profit calculator (public/profit-calculator.html). Runs fully in the browser; no server calls.
-// The math is the in-app calculator's (profit-calc.js calc()): same per-cent rounding of every line, same break-even rule.
-// Fees come from marketplace-fees.json (generated from finance.js by scripts/build-fees-json.mjs), embedded in the page
-// (<script id="fc-fees" type="application/json">) or fetched from its data-src. tests/public-calc-test.mjs checks parity.
-// Shareable results: numbers only in the URL hash (#p=…&c=…); never an email or a name.
-(function (root) {
-  'use strict';
-  // Cents, half away from zero for losses too, never -0 (identical to profit-calc.js r2).
-  const r2 = (n) => { const c = Math.sign(n) * Math.round(Math.abs(n) * 100 + 1e-7) / 100; return c === 0 ? 0 : c; };
-
-  /** One marketplace for inputs o (app field names). fee = { referral_pct, fixed_fee }. Mirrors profit-calc.js calc(). */
-  function calc(o, fee, netOnly) {
-    const v = (k) => o[k] || 0; const P = v('price');
-    const pct = fee.referral_pct || 0, acos = o.ad_cost === undefined ? v('target_acos') : 0;
-    const lines = {
-      referral_fee: P * pct / 100, fixed_fee: fee.fixed_fee || 0, product_cost: v('product_cost'), inbound_cost: v('inbound_cost'), prep_cost: v('prep_cost'),
-      packaging_cost: v('packaging_cost'), shipping_cost: v('shipping_cost'), fulfilment_fee: v('fulfilment_fee'),
-      ad_cost: o.ad_cost !== undefined ? o.ad_cost : P * acos / 100, returns_cost: v('return_rate') / 100 * v('cost_per_return'), other_cost: v('other_cost'),
-    };
-    for (const k of Object.keys(lines)) lines[k] = r2(lines[k]);
-    const total = r2(Object.values(lines).reduce((a, b) => a + b, 0)); const net = r2(P - total);
-    if (netOnly) return net;
-    const invest = v('product_cost') + v('inbound_cost') + v('prep_cost') + v('packaging_cost');
-    const flat = total - lines.referral_fee - (o.ad_cost === undefined ? lines.ad_cost : 0); const denom = 1 - pct / 100 - acos / 100;
-    let be = null;
-    if (denom > 0) { be = Math.ceil(flat / denom * 100 - 1e-7) / 100; for (let i = 0; i < 5 && calc(Object.assign({}, o, { price: be }), fee, true) < 0; i++) be = r2(be + 0.01); }
-    return { costs: lines, total_costs: r2(total), net_profit: r2(net), margin_pct: P > 0 ? r2(net / P * 100) : null, roi_pct: invest > 0 ? r2(net / invest * 100) : null, break_even_price: be };
-  }
-
-  /** Form values → app inputs. f = { price, cost, ship, units, mode: 'fbm'|'fba', ffee, acos, pack, other }. */
-  function toInputs(f) {
-    const o = { price: f.price, product_cost: f.cost, packaging_cost: f.pack, other_cost: f.other, target_acos: f.acos };
-    if (f.mode === 'fba') { o.inbound_cost = f.ship; o.fulfilment_fee = f.ffee; } else o.shipping_cost = f.ship;
-    for (const k of Object.keys(o)) if (!(o[k] > 0)) delete o[k];
-    return o;
-  }
-
-  /** Every marketplace, best monthly profit first. */
-  function compare(f, fees) {
-    const o = toInputs(f); const units = Math.max(0, Math.floor(f.units || 0));
-    const rows = fees.marketplaces.map((m) => { const c = calc(o, { referral_pct: m.referral_pct, fixed_fee: m.fixed_fee });
-      return { marketplace: m.name, referral_pct: m.referral_pct, fixed_fee: m.fixed_fee, fee_per_unit: r2(c.costs.referral_fee + c.costs.fixed_fee), net_profit: c.net_profit,
-        margin_pct: c.margin_pct, break_even_price: c.break_even_price, monthly_profit: r2(c.net_profit * units) }; });
-    return rows.map((r, i) => [r, i]).sort((a, b) => b[0].net_profit - a[0].net_profit || a[1] - b[1]).map(([r]) => r);
-  }
-
-  /** Every marketplace tied for the top profit, e.g. "Shopify and WooCommerce" (equal fees always tie). */
-  function bestTied(rows) { return rows.filter((r) => r.net_profit === rows[0].net_profit).map((r) => r.marketplace); }
-
-  // ---------- URL hash (numbers + fulfilment mode only) ----------
-  const KEYS = { p: 'price', c: 'cost', s: 'ship', u: 'units', f: 'mode', ff: 'ffee', a: 'acos', k: 'pack', o: 'other' };
-  const MAX = { price: 1e6, cost: 1e6, ship: 1e6, units: 1e7, ffee: 1e6, acos: 100, pack: 1e6, other: 1e6 };
-  function clean(f) {
-    const out = { mode: f.mode === 'fba' ? 'fba' : 'fbm' };
-    for (const k of Object.keys(MAX)) { const n = Number(f[k]); out[k] = Number.isFinite(n) && n >= 0 ? Math.min(n, MAX[k]) : 0; }
-    out.units = Math.floor(out.units); return out;
-  }
-  function toHash(f) {
-    const parts = []; for (const [s, k] of Object.entries(KEYS)) { const v = f[k]; if (k === 'mode' ? v === 'fba' : v > 0) parts.push(s + '=' + (k === 'mode' ? v : String(v))); }
-    return parts.join('&');
-  }
-  function fromHash(h) {
-    const f = {}; for (const part of String(h || '').replace(/^#/, '').split('&')) { const [s, v] = part.split('='); const k = KEYS[s]; if (k && v !== undefined) f[k] = k === 'mode' ? v : Number(v); }
-    return f;
-  }
-
-  /** Why a typed value is not used as typed (shown under the field), or '' when it is. raw = the field text; bad = browser could not parse it. */
-  function fieldIssue(k, raw, bad) {
-    if (bad) return 'Use digits and a dot, like 1.5.';
-    const t = String(raw == null ? '' : raw).trim(); if (t === '') return '';
-    const n = Number(t); if (!Number.isFinite(n)) return 'Use digits and a dot, like 1.5.';
-    if (n < 0) return 'Use 0 or more. Using 0.';
-    if (n > MAX[k]) return `Max ${MAX[k].toLocaleString('en-US')}. Using that.`;
-    if (k === 'units' && n !== Math.floor(n)) return `Whole units only. Using ${Math.floor(n)}.`;
-    return '';
-  }
-  /** true when the hash carries at least one calculator key (#main, #anchor … leave the inputs alone). */
-  const isCalcHash = (h) => Object.keys(fromHash(h)).length > 0;
-
-  const api = { r2, calc, toInputs, compare, bestTied, clean, toHash, fromHash, fieldIssue, isCalcHash, MAX };
-  root.FCProfit = api;
-  if (typeof document === 'undefined') return; // node tests load this file without a page
-
-  // ---------- page ----------
-  const $ = (id) => document.getElementById(id);
-  // $100,000 or more without cents ($1,435,800) and margins past ±1,000 % to the whole percent (-1,825%): long figures still fit
-  // a column when the four sit in one row (431 px result pane at 961 px). Display only: the math keeps its cents.
-  const money = (n) => { if (n == null) return '—'; const c = Math.abs(n) >= 1e5 ? 0 : 2; return (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: c, maximumFractionDigits: c }); };
-  const pct = (n, d = 1) => { if (n == null) return '—'; if (Math.abs(n) >= 1000) d = 0; return n.toLocaleString('en-US', { maximumFractionDigits: d }) + '%'; };
-  // Result cells: at their narrowest (four in a row on a 417 px pane) a column is 98 px, 10 characters of a figure (Inter's tabular
-  // digits, $, comma, dot and minus are all about 10.4 px) or 7 beside the margin ring. A longer figure goes whole-dollar
-  // (-$12,346), then compact ($86.57M, $9.6B, -$100.31M, -100K%); the full one is screen-reader text first in the cell (it wraps
-  // a character a line inside its 1 px box, so it never reaches past the cell) and the short one's tooltip.
-  const usdShort = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', notation: 'compact', minimumFractionDigits: 0, maximumFractionDigits: 2 });
-  const numShort = new Intl.NumberFormat('en-US', { notation: 'compact' });
-  const short = (s, full) => `<span class="pc-sr">${full}</span><span aria-hidden="true" title="${full}">${s}</span>`;
-  const moneyCell = (n) => { const full = money(n); if (n == null || full.length <= 10) return full;
-    const whole = (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US', { maximumFractionDigits: 0 }); return short(whole.length <= 10 ? whole : usdShort.format(n), full); };
-  const pctCell = (n) => { const full = pct(n); return n == null || full.length <= 7 ? full : short(numShort.format(n) + '%', full); };
-  const feeText = (m) => pct(m.referral_pct, 2) + (m.fixed_fee ? ' + ' + money(m.fixed_fee) : ''); // 13.25%, never rounded to 13.3%
-  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const bestNames = (rows) => { const n = bestTied(rows).map((x) => `<b>${esc(x)}</b>`); return n.length > 1 ? n.slice(0, -1).join(', ') + ' and ' + n[n.length - 1] : n[0]; };
-  const FIELDS = ['price', 'cost', 'ship', 'units', 'ffee', 'acos', 'pack', 'other'];
-  let fees = null;
-  let touched = false; // the URL hash is only written once a link came in or the visitor edited something
-  let msgTimer = 0;
-
-  function read() {
-    const f = { mode: document.querySelector('input[name="mode"]:checked')?.value };
-    for (const k of FIELDS) { const el = $('in-' + k); f[k] = el && el.value.trim() !== '' ? Number(el.value) : 0; }
-    return clean(f);
-  }
-  /** Mark fields whose typed value is not what the math uses (too big, negative, not a number, part units). */
-  function checkFields() {
-    for (const k of FIELDS) {
-      const el = $('in-' + k); if (!el) continue;
-      const msg = fieldIssue(k, el.value, el.validity && el.validity.badInput);
-      let hint = $('err-' + k);
-      if (msg && !hint) {
-        hint = document.createElement('p'); hint.className = 'pc-hint pc-err'; hint.id = 'err-' + k;
-        el.closest('.pc-in').after(hint); el.setAttribute('aria-describedby', ((el.getAttribute('aria-describedby') || '') + ' err-' + k).trim());
-      }
-      if (hint) { hint.textContent = msg; hint.hidden = !msg; }
-      if (msg) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
-    }
-  }
-  /** On commit (blur / Enter): put the value the math uses back into the field, so the field, results and link agree. */
-  function normalize(el) {
-    const k = el && el.id && el.id.startsWith('in-') ? el.id.slice(3) : null; if (!k || !FIELDS.includes(k)) return;
-    if (!fieldIssue(k, el.value, el.validity && el.validity.badInput)) return;
-    const v = read()[k]; el.value = v > 0 ? String(v) : '';
-  }
-  function fill(f) {
-    for (const k of FIELDS) { const el = $('in-' + k); if (el && f[k] != null && Number.isFinite(f[k])) el.value = f[k] > 0 ? String(f[k]) : ''; }
-    const m = document.querySelector(`input[name="mode"][value="${f.mode === 'fba' ? 'fba' : 'fbm'}"]`); if (m) m.checked = true;
-    const more = $('more-costs'); if (more && (f.acos > 0 || f.pack > 0 || f.other > 0)) more.open = true; // a shared link's hidden costs stay visible
-  }
-  function fillFromHash() { if (!isCalcHash(location.hash)) return false; fill(clean(fromHash(location.hash))); touched = true; return true; }
-  function syncMode() {
-    const fba = read().mode === 'fba';
-    $('fba-fee').hidden = !fba; $('lbl-ship').textContent = fba ? 'Shipping to warehouse' : 'Shipping to customer';
-  }
-  function say(text, keep) {
-    const msg = $('share-msg'); clearTimeout(msgTimer); msg.textContent = text;
-    if (text && !keep) msgTimer = setTimeout(() => { msg.textContent = ''; }, 4000);
-  }
-  function writeHash(f) { const h = toHash(f); try { history.replaceState(null, '', h ? '#' + h : location.pathname + location.search); } catch { /* file:// or sandboxed frame */ } }
-
-  function render() {
-    syncMode(); checkFields(); say('');
-    const f = read(); const out = $('results'); const best = $('best'); const be = $('be-note');
-    if (!fees) return;
-    if (touched) writeHash(f);
-    const stop = (text) => { best.textContent = text; out.innerHTML = ''; be.hidden = true; $('share').disabled = true; };
-    if (!(f.price > 0)) return stop('Enter a price to compare.');
-    if (f.mode === 'fba' && !(f.ffee > 0)) return stop('Add your fulfillment fee per unit.');
-    const rows = compare(f, fees); const top = rows[0]; const units = f.units;
-    best.innerHTML = top.net_profit > 0
-      ? `Best: ${bestNames(rows)} · ${money(top.net_profit)} per unit${units ? ` · ${money(top.monthly_profit)} a month` : ''}`
-      : 'No marketplace makes a profit at this price.';
-    const scale = Math.max(...rows.map((r) => Math.abs(r.net_profit)), 0.01);
-    out.innerHTML = rows.map((r) => {
-      const w = Math.round(Math.abs(r.net_profit) / scale * 100); const loss = r.net_profit < 0;
-      const c = Math.max(0, fees.marketplaces.findIndex((m) => m.name === r.marketplace)) % 8 + 1; // bar colour follows the marketplace, not its rank (site.css --c-1…8)
-      const ring = r.margin_pct == null ? '' : `<i class="pc-ring" data-m="${Math.round(Math.min(100, Math.max(0, r.margin_pct)) * 10) / 10}" aria-hidden="true"></i>`; // margin ring (0-100 %, a loss is an empty ring): the number beside it says it
-      return `<li class="pc-row${loss ? ' pc-loss' : ''}" data-c="${c}">
-        <div class="pc-name">${esc(r.marketplace)}<span>${feeText(r)} fee</span></div>
-        <div class="pc-bar" aria-hidden="true"><i data-w="${w}"></i></div>
-        <dl class="pc-nums">
-          <div><dt>Profit / unit</dt><dd>${moneyCell(r.net_profit)}</dd></div>
-          <div><dt>Margin</dt><dd>${ring}${pctCell(r.margin_pct)}</dd></div>
-          <div><dt>Break-even</dt><dd>${r.break_even_price == null ? 'None' : moneyCell(r.break_even_price)}</dd></div>
-          <div><dt>Per month</dt><dd>${units ? moneyCell(r.monthly_profit) : '—'}</dd></div>
-        </dl>${loss ? '<span class="pc-sr">Loss</span>' : ''}</li>`;
-    }).join('');
-    out.querySelectorAll('.pc-bar i[data-w]').forEach((i) => { i.style.width = i.dataset.w + '%'; }); // CSSOM write: no inline style attribute in the markup (strict CSP)
-    out.querySelectorAll('.pc-row[data-c]').forEach((li) => { li.style.setProperty('--bar', `var(--c-${li.dataset.c})`); });
-    out.querySelectorAll('.pc-ring[data-m]').forEach((i) => { i.style.setProperty('--m', i.dataset.m); }); // ring fill (site.css reads --m) through the CSSOM too
-    be.hidden = !rows.some((r) => r.break_even_price == null);
-    $('share').disabled = false;
-  }
-
-  function feeTable() {
-    $('fee-rows').innerHTML = fees.marketplaces.map((m) => `<tr><th scope="row">${esc(m.name)}</th><td class="pc-nw">${feeText(m)}</td>
-      <td>${m.source_url ? `<a href="${esc(m.source_url)}" rel="noopener noreferrer" target="_blank">${esc(m.source || 'Source')}</a>` : esc(m.source || '—')}${m.secondary ? ' <span class="pc-muted">· via other sources</span>' : ''}${m.note ? `<small>${esc(m.note)}</small>` : ''}${m.watch ? `<small>${esc(m.watch)}</small>` : ''}</td></tr>`).join('');
-    const dates = [...new Set(fees.marketplaces.map((m) => m.checked).filter(Boolean))].sort();
-    $('fee-checked').textContent = !dates.length ? '' : dates.length === 1 ? `Rates checked ${dates[0]}.` : `Rates checked ${dates[0]} to ${dates[dates.length - 1]}.`;
-  }
-
-  async function loadFees() {
-    const el = $('fc-fees'); const txt = el && el.textContent.trim();
-    if (txt) return JSON.parse(txt);
-    const r = await fetch(el?.dataset.src || 'marketplace-fees.json'); if (!r.ok) throw new Error('fees ' + r.status); return r.json();
-  }
-
-  async function start() {
-    try { fees = await loadFees(); } catch { $('best').textContent = 'Fee table could not load. Refresh to try again.'; return; }
-    feeTable();
-    fillFromHash();
-    $('calc').addEventListener('input', () => { touched = true; render(); });
-    $('calc').addEventListener('change', (e) => { touched = true; normalize(e.target); render(); });
-    $('calc').addEventListener('submit', (e) => e.preventDefault());
-    window.addEventListener('hashchange', () => { if (fillFromHash()) render(); }); // a shared link pasted into this tab (replaceState never fires this)
-    $('share').addEventListener('click', async () => {
-      const f = read(); touched = true; writeHash(f);
-      const url = location.href.split('#')[0] + '#' + toHash(f);
-      try { await navigator.clipboard.writeText(url); say('Link copied.'); } catch { say('Copy the link from the address bar.', true); }
-    });
-    render();
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
-})(typeof window !== 'undefined' ? window : globalThis);
-</script>
+!function(t){"use strict";const e=t=>{const e=Math.sign(t)*Math.round(100*Math.abs(t)+1e-7)/100;return 0===e?0:e};function n(t,r,o){const a=e=>t[e]||0,i=a("price"),c=r.referral_pct||0,s=void 0===t.ad_cost?a("target_acos"):0,d={referral_fee:i*c/100,fixed_fee:r.fixed_fee||0,product_cost:a("product_cost"),inbound_cost:a("inbound_cost"),prep_cost:a("prep_cost"),packaging_cost:a("packaging_cost"),shipping_cost:a("shipping_cost"),fulfilment_fee:a("fulfilment_fee"),ad_cost:void 0!==t.ad_cost?t.ad_cost:i*s/100,returns_cost:a("return_rate")/100*a("cost_per_return"),other_cost:a("other_cost")};for(const t of Object.keys(d))d[t]=e(d[t]);const l=e(Object.values(d).reduce((t,e)=>t+e,0)),u=e(i-l);if(o)return u;const f=a("product_cost")+a("inbound_cost")+a("prep_cost")+a("packaging_cost"),p=l-d.referral_fee-(void 0===t.ad_cost?d.ad_cost:0),m=1-c/100-s/100;let h=null;if(m>0){h=Math.ceil(p/m*100-1e-7)/100;for(let o=0;o<5&&n(Object.assign({},t,{price:h}),r,!0)<0;o++)h=e(h+.01)}return{costs:d,total_costs:e(l),net_profit:e(u),margin_pct:i>0?e(u/i*100):null,roi_pct:f>0?e(u/f*100):null,break_even_price:h}}function r(t){const e={price:t.price,product_cost:t.cost,packaging_cost:t.pack,other_cost:t.other,target_acos:t.acos};"fba"===t.mode?(e.inbound_cost=t.ship,e.fulfilment_fee=t.ffee):e.shipping_cost=t.ship;for(const t of Object.keys(e))e[t]>0||delete e[t];return e}function o(t,o){const a=r(t),i=Math.max(0,Math.floor(t.units||0));return o.marketplaces.map(t=>{const r=n(a,{referral_pct:t.referral_pct,fixed_fee:t.fixed_fee});return{marketplace:t.name,referral_pct:t.referral_pct,fixed_fee:t.fixed_fee,fee_per_unit:e(r.costs.referral_fee+r.costs.fixed_fee),net_profit:r.net_profit,margin_pct:r.margin_pct,break_even_price:r.break_even_price,monthly_profit:e(r.net_profit*i)}}).map((t,e)=>[t,e]).sort((t,e)=>e[0].net_profit-t[0].net_profit||t[1]-e[1]).map(([t])=>t)}function a(t){return t.filter(e=>e.net_profit===t[0].net_profit).map(t=>t.marketplace)}const i={p:"price",c:"cost",s:"ship",u:"units",f:"mode",ff:"ffee",a:"acos",k:"pack",o:"other"},c={price:1e6,cost:1e6,ship:1e6,units:1e7,ffee:1e6,acos:100,pack:1e6,other:1e6};function s(t){const e={mode:"fba"===t.mode?"fba":"fbm"};for(const n of Object.keys(c)){const r=Number(t[n]);e[n]=Number.isFinite(r)&&r>=0?Math.min(r,c[n]):0}return e.units=Math.floor(e.units),e}function d(t){const e=[];for(const[n,r]of Object.entries(i)){const o=t[r];("mode"===r?"fba"===o:o>0)&&e.push(n+"="+("mode"===r?o:String(o)))}return e.join("&")}function l(t){const e={};for(const n of String(t||"").replace(/^#/,"").split("&")){const[t,r]=n.split("="),o=i[t];o&&void 0!==r&&(e[o]="mode"===o?r:Number(r))}return e}function u(t,e,n){if(n)return"Use digits and a dot, like 1.5.";const r=String(e??"").trim();if(""===r)return"";const o=Number(r);return Number.isFinite(o)?o<0?"Use 0 or more. Using 0.":o>c[t]?`Max ${c[t].toLocaleString("en-US")}. Using that.`:"units"===t&&o!==Math.floor(o)?`Whole units only. Using ${Math.floor(o)}.`:"":"Use digits and a dot, like 1.5."}const f=t=>Object.keys(l(t)).length>0,p={r2:e,calc:n,toInputs:r,compare:o,bestTied:a,clean:s,toHash:d,fromHash:l,fieldIssue:u,isCalcHash:f,MAX:c};if(t.FCProfit=p,"undefined"==typeof document)return;const m=t=>document.getElementById(t),h=t=>{if(null==t)return"—";const e=Math.abs(t)>=1e5?0:2;return(t<0?"-$":"$")+Math.abs(t).toLocaleString("en-US",{minimumFractionDigits:e,maximumFractionDigits:e})},_=(t,e=1)=>null==t?"—":(Math.abs(t)>=1e3&&(e=0),t.toLocaleString("en-US",{maximumFractionDigits:e})+"%"),b=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",notation:"compact",minimumFractionDigits:0,maximumFractionDigits:2}),g=new Intl.NumberFormat("en-US",{notation:"compact"}),v=(t,e)=>`<span class="pc-sr">${e}</span><span aria-hidden="true" title="${e}">${t}</span>`,k=t=>{const e=h(t);if(null==t||e.length<=10)return e;const n=(t<0?"-$":"$")+Math.abs(t).toLocaleString("en-US",{maximumFractionDigits:0});return v(n.length<=10?n:b.format(t),e)},y=t=>_(t.referral_pct,2)+(t.fixed_fee?" + "+h(t.fixed_fee):""),$=t=>String(t??"").replace(/[&<>"']/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[t])),M=["price","cost","ship","units","ffee","acos","pack","other"];let S=null,x=!1,w=0;function L(){const t={mode:document.querySelector('input[name="mode"]:checked')?.value};for(const e of M){const n=m("in-"+e);t[e]=n&&""!==n.value.trim()?Number(n.value):0}return s(t)}function j(){return!!f(location.hash)&&(function(t){for(const e of M){const n=m("in-"+e);n&&null!=t[e]&&Number.isFinite(t[e])&&(n.value=t[e]>0?String(t[e]):"")}const e=document.querySelector(`input[name="mode"][value="${"fba"===t.mode?"fba":"fbm"}"]`);e&&(e.checked=!0);const n=m("more-costs");n&&(t.acos>0||t.pack>0||t.other>0)&&(n.open=!0)}(s(l(location.hash))),x=!0,!0)}function E(t,e){const n=m("share-msg");clearTimeout(w),n.textContent=t,t&&!e&&(w=setTimeout(()=>{n.textContent=""},4e3))}function F(t){const e=d(t);try{history.replaceState(null,"",e?"#"+e:location.pathname+location.search)}catch{}}function N(){!function(){const t="fba"===L().mode;m("fba-fee").hidden=!t,m("lbl-ship").textContent=t?"Shipping to warehouse":"Shipping to customer"}(),function(){for(const t of M){const e=m("in-"+t);if(!e)continue;const n=u(t,e.value,e.validity&&e.validity.badInput);let r=m("err-"+t);n&&!r&&(r=document.createElement("p"),r.className="pc-hint pc-err",r.id="err-"+t,e.closest(".pc-in").after(r),e.setAttribute("aria-describedby",((e.getAttribute("aria-describedby")||"")+" err-"+t).trim())),r&&(r.textContent=n,r.hidden=!n),n?e.setAttribute("aria-invalid","true"):e.removeAttribute("aria-invalid")}}(),E("");const t=L(),e=m("results"),n=m("best"),r=m("be-note");if(!S)return;x&&F(t);const i=t=>{n.textContent=t,e.innerHTML="",r.hidden=!0,m("share").disabled=!0};if(!(t.price>0))return i("Enter a price to compare.");if("fba"===t.mode&&!(t.ffee>0))return i("Add your fulfillment fee per unit.");const c=o(t,S),s=c[0],d=t.units;n.innerHTML=s.net_profit>0?`Best: ${(t=>{const e=a(t).map(t=>`<b>${$(t)}</b>`);return e.length>1?e.slice(0,-1).join(", ")+" and "+e[e.length-1]:e[0]})(c)} · ${h(s.net_profit)} per unit${d?` · ${h(s.monthly_profit)} a month`:""}`:"No marketplace makes a profit at this price.";const l=Math.max(...c.map(t=>Math.abs(t.net_profit)),.01);e.innerHTML=c.map(t=>{const e=Math.round(Math.abs(t.net_profit)/l*100),n=t.net_profit<0,r=Math.max(0,S.marketplaces.findIndex(e=>e.name===t.marketplace))%8+1,o=null==t.margin_pct?"":`<i class="pc-ring" data-m="${Math.round(10*Math.min(100,Math.max(0,t.margin_pct)))/10}" aria-hidden="true"></i>`;return`<li class="pc-row${n?" pc-loss":""}" data-c="${r}">\n        <div class="pc-name">${$(t.marketplace)}<span>${y(t)} fee</span></div>\n        <div class="pc-bar" aria-hidden="true"><i data-w="${e}"></i></div>\n        <dl class="pc-nums">\n          <div><dt>Profit / unit</dt><dd>${k(t.net_profit)}</dd></div>\n          <div><dt>Margin</dt><dd>${o}${(t=>{const e=_(t);return null==t||e.length<=7?e:v(g.format(t)+"%",e)})(t.margin_pct)}</dd></div>\n          <div><dt>Break-even</dt><dd>${null==t.break_even_price?"None":k(t.break_even_price)}</dd></div>\n          <div><dt>Per month</dt><dd>${d?k(t.monthly_profit):"—"}</dd></div>\n        </dl>${n?'<span class="pc-sr">Loss</span>':""}</li>`}).join(""),e.querySelectorAll(".pc-bar i[data-w]").forEach(t=>{t.style.width=t.dataset.w+"%"}),e.querySelectorAll(".pc-row[data-c]").forEach(t=>{t.style.setProperty("--bar",`var(--c-${t.dataset.c})`)}),e.querySelectorAll(".pc-ring[data-m]").forEach(t=>{t.style.setProperty("--m",t.dataset.m)}),r.hidden=!c.some(t=>null==t.break_even_price),m("share").disabled=!1}async function U(){try{S=await async function(){const t=m("fc-fees"),e=t&&t.textContent.trim();if(e)return JSON.parse(e);const n=await fetch(t?.dataset.src||"marketplace-fees.json");if(!n.ok)throw new Error("fees "+n.status);return n.json()}()}catch{return void(m("best").textContent="Fee table could not load. Refresh to try again.")}!function(){m("fee-rows").innerHTML=S.marketplaces.map(t=>`<tr><th scope="row">${$(t.name)}</th><td class="pc-nw">${y(t)}</td>\n      <td>${t.source_url?`<a href="${$(t.source_url)}" rel="noopener noreferrer" target="_blank">${$(t.source||"Source")}</a>`:$(t.source||"—")}${t.secondary?' <span class="pc-muted">· via other sources</span>':""}${t.note?`<small>${$(t.note)}</small>`:""}${t.watch?`<small>${$(t.watch)}</small>`:""}</td></tr>`).join("");const t=[...new Set(S.marketplaces.map(t=>t.checked).filter(Boolean))].sort();m("fee-checked").textContent=t.length?1===t.length?`Rates checked ${t[0]}.`:`Rates checked ${t[0]} to ${t[t.length-1]}.`:""}(),j(),m("calc").addEventListener("input",()=>{x=!0,N()}),m("calc").addEventListener("change",t=>{x=!0,function(t){const e=t&&t.id&&t.id.startsWith("in-")?t.id.slice(3):null;if(!e||!M.includes(e))return;if(!u(e,t.value,t.validity&&t.validity.badInput))return;const n=L()[e];t.value=n>0?String(n):""}(t.target),N()}),m("calc").addEventListener("submit",t=>t.preventDefault()),window.addEventListener("hashchange",()=>{j()&&N()}),m("share").addEventListener("click",async()=>{const t=L();x=!0,F(t);const e=location.href.split("#")[0]+"#"+d(t);try{await navigator.clipboard.writeText(e),E("Link copied.")}catch{E("Copy the link from the address bar.",!0)}}),N()}"loading"===document.readyState?document.addEventListener("DOMContentLoaded",U):U()}("undefined"!=typeof window?window:globalThis);</script>
 </body>
 </html>

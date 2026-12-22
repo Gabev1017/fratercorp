@@ -1,8 +1,8 @@
 /* FraterCorp blog — clear light glass, matching fratercompany.com (Clear glass v3 tokens).
    One stylesheet for every post and the index. No dependencies. */
 /* Fonts: the site's own files (/fonts, OFL; see site.css), no request to Google: Inter 400-700, Plus Jakarta Sans 600-800. */
-@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('../../fonts/inter-latin.woff2') format('woff2'); unicode-range: U+0020-007E, U+00A0-00AC, U+00AE-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+215D, U+2190-2193, U+2212, U+2318, U+2606, U+2713, U+2913; }
-@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 600 800; font-display: swap; src: url('../../fonts/plus-jakarta-sans-latin.woff2') format('woff2'); unicode-range: U+0020-007E, U+00A0-00AC, U+00AE-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2190-2193, U+2212, U+2215; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('../../fonts/inter-latin.woff2') format('woff2'); unicode-range: U+0020-007E, U+00A0, U+00A2-00A4, U+00A7, U+00A9, U+00B0-00B1, U+00B7, U+00BF, U+00D7, U+00E0-00E4, U+00E6-00FF, U+2013-2014, U+2019, U+201C-201D, U+2022, U+2026, U+2039-203A, U+20AC, U+215D, U+2190-2193, U+2212, U+2318, U+2606, U+2713, U+2913; }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 600 800; font-display: swap; src: url('../../fonts/plus-jakarta-sans-latin.woff2') format('woff2'); unicode-range: U+0020-007E, U+00A0, U+00A2-00A4, U+00A7, U+00A9, U+00B0-00B1, U+00B7, U+00BF, U+00D7, U+00E1, U+00ED, U+00F3, U+00F7, U+00FA, U+2013-2014, U+2019, U+201C-201D, U+2022, U+2026, U+2039-203A, U+20AC, U+2190-2193, U+2212; }
 :root {
   --text: #16131c; --muted: #3f3747; --brand: #5e3a0e; --brand-2: #4a2d08; --line: rgb(30 24 60 / .12); --border: rgb(30 24 60 / .16);
   --pane: rgb(255 255 255 / .22); --pane-strong: rgb(255 255 255 / .46); --float: rgb(255 255 255 / .42);
@@ -126,8 +126,8 @@ h1 { font-size: clamp(2rem, 4.4vw, 3.1rem); font-weight: 800; margin: 0 0 14px; 
 .clip-ctrl { display: flex; gap: 6px; }
 .clip-ctrl button { font: 600 .85rem/1 var(--font); padding: 8px 12px; border-radius: 99px; border: 1px solid rgb(255 255 255 / .85); background: rgb(255 255 255 / .5); color: var(--text); cursor: pointer; min-width: 40px; }
 .clip-ctrl button:hover { background: rgb(255 255 255 / .8); }
-.win { border-radius: 16px; overflow: hidden; background: #fbfaff; border: 1px solid var(--border); box-shadow: 0 20px 40px -24px rgb(40 30 90 / .45); }
-.win-top { display: flex; align-items: center; gap: 8px; padding: 9px 12px; background: #efedf6; border-bottom: 1px solid var(--line); font-size: .8rem; color: var(--muted); }
+.win { border-radius: 16px; overflow: hidden; background: #fcfaff; border: 1px solid var(--border); box-shadow: 0 20px 40px -24px rgb(40 30 90 / .45); }
+.win-top { display: flex; align-items: center; gap: 8px; padding: 9px 12px; background: #f1eff8; border-bottom: 1px solid var(--line); font-size: .8rem; color: var(--muted); }
 .win-top i { width: 10px; height: 10px; border-radius: 50%; background: #d8d4e6; display: inline-block; }
 .win-top b { margin-left: 8px; font-weight: 600; color: var(--text); }
 .win-body { position: relative; height: 300px; overflow: hidden; }
@@ -169,8 +169,8 @@ h1 { font-size: clamp(2rem, 4.4vw, 3.1rem); font-weight: 800; margin: 0 0 14px; 
 .grid th, .grid td { border: 1px solid #e3e0ec; padding: 6px 10px; white-space: nowrap; text-align: left; }
 .grid thead th { background: #f1eff8; color: var(--muted); font-weight: 600; font-size: .75rem; text-align: center; }
 .grid tbody th { background: #f1eff8; color: var(--muted); font-weight: 600; font-size: .75rem; width: 30px; text-align: center; }
-.grid tr.hdr td { font-weight: 700; background: #faf8ff; }
 .grid td.act { outline: 2px solid #1f7a43; outline-offset: -2px; background: #effaf2; }
+.grid .hdr td { font-weight: 700; background: #faf8ff; } /* after td.act, so a header row keeps its own background */
 .grid td.pop { animation: pop .5s ease-out; }
 @keyframes pop { from { background: #c9f0d6; } to { background: #effaf2; } }
 /* scene: chart */
@@ -232,14 +232,14 @@ h1 { font-size: clamp(2rem, 4.4vw, 3.1rem); font-weight: 800; margin: 0 0 14px; 
 /* a sheet's row numbers are row headers (every cell has a full header set, WCAG 1.3.1), drawn like the plain cells they were */
 .prose tbody th[scope="row"] { font-weight: 400; background: none; }
 .prose tr:last-child th[scope="row"] { border-bottom: 0; }
-.prose td.fn-cell sup a { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; min-height: 24px; padding: 0; } /* a cell of source numbers only */
+.fn-cell sup a { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; min-height: 24px; padding: 0; } /* a cell of source numbers only */
 /* a quote's source link stands on its own line (not inside a sentence), as do the breadcrumbs: full-size targets */
-.foot nav a, .toc-inline a, .crumbs a, .prose blockquote cite a { display: inline-flex; align-items: center; min-height: 24px; }
+.foot nav a, .toc-inline a, .crumbs a, .prose cite a { display: inline-flex; align-items: center; min-height: 24px; }
 @media (max-width: 760px) {
-  .logo, .btn, .bar nav a, .crumbs a, a.chip, .clip-ctrl button, .filters button, .toc-inline a, .foot nav a, .prose td.fn-cell sup a, .prose blockquote cite a { min-height: 44px; }
+  .logo, .btn, .bar nav a, .crumbs a, a.chip, .clip-ctrl button, .filters button, .toc-inline a, .foot nav a, .fn-cell sup a, .prose cite a { min-height: 44px; }
   .bar nav a, .crumbs a, .chip { display: inline-flex; align-items: center; }
-  .clip-ctrl button, .crumbs a, .foot nav a, .prose td.fn-cell sup a { min-width: 44px; justify-content: center; }
-  .prose blockquote cite a { line-height: calc(1.0625rem * 1.7); } /* a source that wraps keeps the quote's line spacing it had as inline text */
+  .clip-ctrl button, .crumbs a, .foot nav a, .fn-cell sup a { min-width: 44px; justify-content: center; }
+  .prose cite a { line-height: calc(1.0625rem * 1.7); } /* a source that wraps keeps the quote's line spacing it had as inline text */
   /* phones: the step bars are a progress line only (blog.js takes them out of the tab order); Previous / Pause / Next step */
   .dots { padding-top: 10px; pointer-events: none; }
   .dots button { height: 5px; }
