@@ -37,7 +37,6 @@ a:hover { color: var(--brand-2); text-decoration-thickness: 2px; }
   -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass, .bar-in { background: linear-gradient(120deg, rgb(250 232 206 / .95), rgb(248 224 236 / .95) 50%, rgb(226 236 252 / .95)); } }
-@media (prefers-reduced-transparency: reduce) { .glass, .bar-in { background: rgb(252 250 255 / .95); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 
 /* top bar */
 .bar { position: sticky; top: 0; z-index: 20; padding-top: calc(10px + env(safe-area-inset-top, 0px)); padding-bottom: 10px; }
@@ -100,7 +99,7 @@ h1 { font-size: clamp(2rem, 4.4vw, 3.1rem); font-weight: 800; margin: 0 0 14px; 
 .prose h3 { font-size: 1.2rem; margin: 1.7em 0 .4em; }
 .prose ul, .prose ol { padding-left: 1.3em; }
 .prose li { margin: .35em 0; }
-.prose code { font: 500 .9em/1.4 var(--mono); padding: .12em .4em; border-radius: 6px; background: rgb(255 255 255 / .7); border: 1px solid var(--line); word-break: break-word; }
+.prose code { font: 500 .9em/1.4 var(--mono); padding: .12em .4em; border-radius: 6px; background: rgb(255 255 255 / .7); border: 1px solid var(--line); overflow-wrap: anywhere; word-break: normal; }
 .prose pre { overflow-x: auto; padding: 16px 18px; border-radius: 14px; background: rgb(22 19 28 / .9); color: #f4f0ff; font-size: .9rem; line-height: 1.55; }
 .prose pre code { background: none; border: 0; padding: 0; color: inherit; word-break: normal; white-space: pre; }
 .prose kbd { font: 600 .82em/1 var(--mono); padding: .25em .5em; border-radius: 6px; background: #fff; border: 1px solid var(--border); box-shadow: 0 2px 0 var(--border); }
@@ -179,7 +178,7 @@ h1 { font-size: clamp(2rem, 4.4vw, 3.1rem); font-weight: 800; margin: 0 0 14px; 
 .sc-chart .b span { position: absolute; top: -22px; left: 50%; transform: translateX(-50%); font: 700 .78rem/1 var(--font); white-space: nowrap; }
 .sc-chart .b em { position: absolute; bottom: -22px; left: 50%; transform: translateX(-50%); font-style: normal; font-size: .75rem; color: var(--muted); white-space: nowrap; }
 .clip-steps { margin: 12px 4px 0; padding-left: 20px; font-size: .92rem; color: var(--muted); }
-.clip.js .clip-steps { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.clip.js .clip-steps { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (max-width: 560px) { .win-body { height: 260px; } .sc-chart { gap: 8px; padding: 22px 10px 34px; } .sc-chart .b span { font-size: .68rem; } .sc-chart .b em { font-size: .66rem; } }
 /* reduced motion: nothing moves by itself; the tap ring and the filled cell show their end state at once */
 @media (prefers-reduced-motion: reduce) { .cursor, .sc-chart .b, .sc-path span, .sc-btn { transition: none; } .cursor.tap::after, .grid td.pop { animation: none; } .dots button.on::after { animation: none; transform: scaleX(1); } .fx span::after { animation: none; } }
